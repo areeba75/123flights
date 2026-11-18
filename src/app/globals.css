@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens (decided 18 Nov 2026). Never use raw hex in components — use these.
+ * Contrast: navy on sky 6.2:1 · white on sky-strong 5.5:1 · sky-strong on white 5.5:1.
+ * sky = button fill only (navy text on it); sky-strong = links/eyebrows on white and hover fills.
+ * lime = highlighter/background only, never text on white.
+ */
+:root {
+  --brand-sky: #2aa7e0;
+  --brand-sky-strong: #0b6fa3;
+  --brand-lime: #c8ec3c;
+  --brand-navy: #061d34;
+  --brand-mist: #f4f8fa;
+  --brand-line: #d9e3ea;
+  --brand-muted: #4a5d70;
+}
+
+@theme inline {
+  --color-sky: var(--brand-sky);
+  --color-sky-strong: var(--brand-sky-strong);
+  --color-lime: var(--brand-lime);
+  --color-navy: var(--brand-navy);
+  --color-mist: var(--brand-mist);
+  --color-line: var(--brand-line);
+  --color-muted: var(--brand-muted);
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-display-face);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Display face is used heavy and tight; components layer so utilities can still override. */
+@layer components {
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--brand-navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-sky-strong);
+  outline-offset: 2px;
+}
+
+/* Lime as a highlighter behind navy text — never as text colour on white. */
+.highlight {
+  background-image: linear-gradient(transparent 58%, var(--brand-lime) 58%, var(--brand-lime) 92%, transparent 92%);
+}
+
+/* Plane gliding along the hero route line — transform + opacity only. */
+@keyframes route-fly {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+.route-fly {
+  animation: route-fly 4s cubic-bezier(0.45, 0, 0.55, 1) 0.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

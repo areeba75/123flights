@@ -58,6 +58,42 @@ export const africaExtra: Airport[] = [
   { code: "CMN", city: "Casablanca", name: "Mohammed V", country: "Morocco" },
 ];
 
+/** Common connection airports on UK–Africa itineraries (shown in flight details, not searchable). */
+export const hubAirports: Airport[] = [
+  { code: "IST", city: "Istanbul", name: "Istanbul Airport", country: "Türkiye" },
+  { code: "AMS", city: "Amsterdam", name: "Schiphol", country: "Netherlands" },
+  { code: "DOH", city: "Doha", name: "Hamad International", country: "Qatar" },
+  { code: "CDG", city: "Paris", name: "Charles de Gaulle", country: "France" },
+  { code: "FRA", city: "Frankfurt", name: "Frankfurt", country: "Germany" },
+];
+
+/** Regions used to group fares on the homepage (by country). */
+export type Region = "Africa" | "Middle East" | "South Asia" | "Americas" | "Asia Pacific";
+export const regions: Region[] = ["Africa", "Middle East", "South Asia", "Americas", "Asia Pacific"];
+const regionByCountry: Record<string, Region> = {
+  "United Arab Emirates": "Middle East",
+  Qatar: "Middle East",
+  "Saudi Arabia": "Middle East",
+  Pakistan: "South Asia",
+  India: "South Asia",
+  Bangladesh: "South Asia",
+  "Sri Lanka": "South Asia",
+  "United States": "Americas",
+  Canada: "Americas",
+  Thailand: "Asia Pacific",
+  Philippines: "Asia Pacific",
+  Australia: "Asia Pacific",
+};
+/** Region for a destination airport; anything African (or unknown in Africa lists) is "Africa". */
+export function regionOf(a?: Airport): Region | undefined {
+  if (!a) return undefined;
+  if ([...africaAirports, ...africaExtra].some((x) => x.code === a.code)) return "Africa";
+  return regionByCountry[a.country];
+}
+
+/** Every airport the site knows about, for lookups by code. */
+export const allAirports: Airport[] = [...ukAirports, ...moreUkAirports, ...africaAirports, ...africaExtra, ...worldAirports, ...hubAirports];
+
 /** Autocomplete lists for the enquiry form: Africa first, then worldwide. */
 export const fromSuggestions = [...ukAirports, ...moreUkAirports];
 export const toSuggestions = [...africaAirports, ...africaExtra, ...worldAirports];

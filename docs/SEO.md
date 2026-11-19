@@ -24,8 +24,9 @@ Johannesburg / Abuja / Cape Town*, *flights from London / Manchester / Birmingha
   heading just for styling (labels, eyebrows and footer group titles are `<p>`).
 - **`lang="en-GB"`** is set in `layout.tsx`. Keep it.
 - **Indexing**:
-  - `noindex`: `/thank-you`, `/flights/results` (search permutations), `/privacy-policy` (until
-    legally final), the 404 page, and any draft page.
+  - `noindex`: `/thank-you`, `/flights/results` (search permutations), `/flights/[offerId]` (flight
+    details: fares expire and change daily), `/privacy-policy` (until legally final), the 404 page,
+    and any draft page.
   - `noindex` pages must **not** be in `sitemap.ts`. Every indexable page **must** be.
   - `robots.ts` blocks `/api/` and `/thank-you`. Never block CSS, JS or `/_next/`.
 - **Production domain**: set `NEXT_PUBLIC_SITE_URL` (canonicals, sitemap, Open Graph and JSON-LD

@@ -1,96 +1,116 @@
 import Link from "next/link";
-import { ArrowRight, Clock, Luggage, Plane, Route } from "lucide-react";
+import { ArrowRight, CalendarRange, Luggage, Plane } from "lucide-react";
 import type { Offer } from "@/data/offers";
 import { routes } from "@/config/site";
 import { airportByCode } from "@/lib/search";
 import { cabinLabel, formatDate, formatDuration, formatGBP, formatMonth, stopsLabel, tripLabel } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
-/** Boarding-pass style fare card. No hooks: renders on the server or inside client lists. */
-export default function OfferCard({ offer }: { offer: Offer }) {
+/**
+ * Compact fare ROW for result lists (/flights, /flight-deals, /flights/results). Deliberately a
+ * different layout from the homepage's grid cards. One scan line: airline · route · price · action.
+ * Every price shows indicative, £, per person and last checked (CLAUDE.md rule 1). No hooks.
+ * `tag` (e.g. "Lowest fare") is a factual label computed by the list, never a sales claim.
+ */
+export default function OfferCard({ offer, tag }: { offer: Offer; tag?: string }) {
   const from = airportByCode(offer.from);
   const to = airportByCode(offer.to);
-  const initials = offer.airline
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2);
+  const via = offer.via ? (airportByCode(offer.via)?.city ?? offer.via) : undefined;
+  const initials = offer.airline.split(" ").map((w) => w[0]).join("").slice(0, 2);
+  const route = `${from?.city ?? offer.from} to ${to?.city ?? offer.to}`;
+  const direct = offer.stops === 0;
+  const pill = "inline-flex items-center gap-1.5 rounded-full bg-mist px-2.5 py-1 text-xs text-muted";
 
   return (
     <article
-      aria-label={`${offer.airline}, ${from?.city ?? offer.from} to ${to?.city ?? offer.to}, ${formatGBP(offer.priceGBP)} per person`}
-      className="grid overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition-shadow hover:shadow-xl md:grid-cols-[1fr_15rem]"
+      aria-label={`${offer.airline}, ${route}, ${formatGBP(offer.priceGBP)} per person`}
+      className={cn(
+        "relative grid gap-4 rounded-2xl border bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-primary/40 hover:shadow-lg hover:shadow-navy/5 sm:p-5 md:grid-cols-[10rem_minmax(0,1fr)_auto] md:items-center md:gap-6 lg:grid-cols-[11rem_minmax(0,1fr)_auto]",
+        tag ? "border-primary/40" : "border-line",
+      )}
     >
-      {/* Main ticket */}
-      <div className="p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="flex items-center gap-3 font-semibold">
-            {/* TODO: replace initials with licensed airline logos if the lead approves. */}
-            <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-mist text-sm font-bold text-primary">
-              {initials}
-            </span>
-            {offer.airline}
-          </p>
-          <p className="flex gap-2 text-xs font-semibold">
-            <span className="rounded-full bg-mist px-3 py-1">{cabinLabel[offer.cabin]}</span>
-            <span className="rounded-full bg-mist px-3 py-1">{tripLabel[offer.trip]}</span>
+      {tag && (
+        <span className="absolute -top-2.5 left-4 rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-white shadow-sm">
+          {tag}
+        </span>
+      )}
+
+      {/* Airline */}
+      <div className="flex items-center gap-3">
+        {/* TODO: licensed airline logos if the lead approves. */}
+        <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-soft font-display text-sm text-primary-strong ring-4 ring-accent-soft/40">
+          {initials}
+        </span>
+        <div className="min-w-0">
+          <p className="truncate font-semibold text-navy">{offer.airline}</p>
+          <p className="text-xs text-muted">
+            {cabinLabel[offer.cabin]} · {tripLabel[offer.trip]}
           </p>
         </div>
-
-        <div className="mt-5 flex items-center gap-3">
-          <div>
-            <p className="font-display text-4xl leading-none">{offer.from}</p>
-            <p className="mt-1 text-sm text-muted">{from?.city}</p>
-          </div>
-          <div aria-hidden className="flex flex-1 flex-col items-center gap-1 px-1">
-            <span className="text-xs font-semibold text-muted">{stopsLabel(offer.stops, offer.via)}</span>
-            <span className="flex w-full items-center gap-1">
-              <span className="h-px flex-1 border-t border-dashed border-line" />
-              <Plane size={18} className="text-primary" />
-              <span className="h-px flex-1 border-t border-dashed border-line" />
-            </span>
-            <span className="text-xs text-muted">{formatDuration(offer.durationMins)}</span>
-          </div>
-          <div className="text-right">
-            <p className="font-display text-4xl leading-none">{offer.to}</p>
-            <p className="mt-1 text-sm text-muted">{to?.city}</p>
-          </div>
-        </div>
-
-        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4 text-sm text-muted">
-          <li className="flex items-center gap-1.5">
-            <Route size={15} aria-hidden /> {stopsLabel(offer.stops, offer.via)}
-          </li>
-          <li className="flex items-center gap-1.5">
-            <Clock size={15} aria-hidden /> {formatDuration(offer.durationMins)} typical
-          </li>
-          <li className="flex items-center gap-1.5">
-            <Luggage size={15} aria-hidden /> {offer.baggage}
-          </li>
-          <li>
-            Seen for travel {formatMonth(offer.travelFrom)} – {formatMonth(offer.travelTo)}
-          </li>
-        </ul>
       </div>
 
-      {/* Tear-off stub */}
-      <div className="relative flex flex-col justify-between gap-4 border-t-2 border-dashed border-line bg-mist p-5 sm:p-6 md:border-l-2 md:border-t-0">
-        <span aria-hidden className="absolute -left-3 -top-3 h-6 w-6 rounded-full bg-white md:-top-3" />
-        <span aria-hidden className="absolute -right-3 -top-3 h-6 w-6 rounded-full bg-white md:-bottom-3 md:-left-3 md:right-auto md:top-auto" />
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Indicative fare</p>
-          <p className="mt-1">
-            <span className="font-display text-4xl">{formatGBP(offer.priceGBP)}</span>
+      {/* Route */}
+      <div className="min-w-0">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <p>
+            <span className="block font-display text-2xl leading-none text-navy">{offer.from}</span>
+            <span className="mt-1 block text-xs text-muted">{from?.city}</span>
           </p>
-          <p className="text-sm">per person, {tripLabel[offer.trip].toLowerCase()}</p>
-          <p className="mt-2 text-xs text-muted">Last checked {formatDate(offer.lastChecked)}</p>
+          <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
+            <span className="text-xs font-semibold tabular-nums text-navy">{formatDuration(offer.durationMins)}</span>
+            <span aria-hidden className="flex w-full items-center">
+              <span className="size-2 rounded-full border-2 border-primary bg-white" />
+              <span className="h-px flex-1 border-t border-dashed border-primary/40" />
+              <Plane className="mx-1 size-4 fill-primary text-primary" />
+              <span className="h-px flex-1 border-t border-dashed border-primary/40" />
+              <span className="size-2 rounded-full bg-primary" />
+            </span>
+            <span
+              className={cn(
+                "max-w-full truncate rounded-full px-2 py-0.5 text-xs font-semibold",
+                direct ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900",
+              )}
+            >
+              {stopsLabel(offer.stops, via)}
+            </span>
+          </div>
+          <p className="text-right">
+            <span className="block font-display text-2xl leading-none text-navy">{offer.to}</span>
+            <span className="mt-1 block text-xs text-muted">{to?.city}</span>
+          </p>
         </div>
-        <Link
-          href={`${routes.quote}?offer=${offer.id}`}
-          className="flex min-h-12 items-center justify-between rounded-lg bg-navy px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-strong"
-        >
-          Request this fare
-          <ArrowRight size={16} aria-hidden />
-        </Link>
+        <p className="mt-3 flex flex-wrap gap-2">
+          <span className={pill}>
+            <Luggage aria-hidden className="size-3.5 text-primary" /> {offer.baggage}
+          </span>
+          <span className={pill}>
+            <CalendarRange aria-hidden className="size-3.5 text-primary" /> {formatMonth(offer.travelFrom)} – {formatMonth(offer.travelTo)}
+          </span>
+        </p>
+      </div>
+
+      {/* Price + actions */}
+      <div className="flex items-center justify-between gap-4 border-t border-line pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0 lg:gap-6">
+        <p className="text-xs leading-5 text-muted md:text-right">
+          <span className="block font-display text-3xl tabular-nums leading-tight text-navy">{formatGBP(offer.priceGBP)}</span>
+          <span className="block">per person, {tripLabel[offer.trip].toLowerCase()}</span>
+          <span className="block">Indicative · checked {formatDate(offer.lastChecked)}</span>
+        </p>
+        <div className="flex shrink-0 flex-col items-stretch gap-1 text-center">
+          <Link
+            href={`/flights/${offer.id}`}
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-bold text-white transition-colors hover:bg-primary-strong"
+          >
+            View details <ArrowRight aria-hidden className="size-4" />
+            <span className="sr-only">: {offer.airline}, {route}</span>
+          </Link>
+          <Link
+            href={`${routes.quote}?offer=${offer.id}`}
+            className="inline-flex min-h-9 items-center justify-center text-xs font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Request this fare<span className="sr-only">: {offer.airline}, {route}</span>
+          </Link>
+        </div>
       </div>
     </article>
   );

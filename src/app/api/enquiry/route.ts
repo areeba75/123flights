@@ -38,7 +38,7 @@ const esc = (s: string) =>
 function buildEmail(d: EnquiryData) {
   const cabin = cabinOptions.find((c) => c.value === d.cabin)?.label ?? d.cabin;
   const dates = d.trip === "return" && d.ret ? `${formatDate(d.depart)} – ${formatDate(d.ret)}` : formatDate(d.depart);
-  const travellers = `${d.adults} adult${d.adults > 1 ? "s" : ""}${d.children ? `, ${d.children} child${d.children > 1 ? "ren" : ""}` : ""}`;
+  const travellers = `${d.adults} adult${d.adults > 1 ? "s" : ""}${d.children ? `, ${d.children} child${d.children > 1 ? "ren" : ""}` : ""}${d.infants ? `, ${d.infants} infant${d.infants > 1 ? "s" : ""}` : ""}`;
 
   const rows: [string, string][] = [
     ["Name", d.fullName],
@@ -47,9 +47,11 @@ function buildEmail(d: EnquiryData) {
     ["Route", `${d.from} → ${d.to}`],
     ["Trip", d.trip === "return" ? "Return" : "One way"],
     ["Dates", dates],
+    ["Flexible dates", d.flexibleDates ? "Yes, nearby dates are fine" : "No"],
     ["Travellers", travellers],
     ["Cabin", cabin],
     ["Selected fare", d.offerId ?? "—"],
+    ["Special requirements", d.notes || "—"],
     ["Marketing opt-in", d.marketingOptIn ? "Yes" : "No"],
     ["Source page", d.sourcePage ?? "—"],
     ["UTM", d.utm && Object.keys(d.utm).length ? Object.entries(d.utm).map(([k, v]) => `${k}=${v}`).join(", ") : "—"],

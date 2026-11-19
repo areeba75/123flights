@@ -12,14 +12,15 @@ export const defaultHeroImage = "/images/hero-africa.png";
 
 /**
  * Homepage hero background video, hotlinked from Pexels (free Pexels licence, no credit required):
- * "Drone footage of coastal landscape during sunset" (Camps Bay, Cape Town), https://www.pexels.com/video/drone-footage-of-coastal-landscape-during-sunset-4873090/
- * The poster photo shows first (it is the LCP); the video fades in after the page has loaded.
+ * "Airplane on its flight" (wing view high above clouds and coast), https://www.pexels.com/video/airplane-on-its-flight-2252797/
+ * The poster (a frame of the same clip, public/images/hero-poster.jpg) shows first: it is the LCP.
+ * The video fades in after the page has loaded.
  * TODO before launch: self-host these files (e.g. Vercel Blob) so a Pexels URL change can't break the hero.
  */
 export const heroVideo = {
-  desktop: "https://videos.pexels.com/video-files/4873090/4873090-hd_1280_720_25fps.mp4",
-  mobile: "https://videos.pexels.com/video-files/4873090/4873090-sd_960_540_25fps.mp4",
-  poster: defaultHeroImage,
+  desktop: "https://videos.pexels.com/video-files/2252797/2252797-hd_1280_720_30fps.mp4",
+  mobile: "https://videos.pexels.com/video-files/2252797/2252797-sd_960_540_30fps.mp4",
+  poster: "/images/hero-poster.jpg",
 };
 
 export const heroSlides: HeroSlide[] = [
@@ -166,5 +167,137 @@ export const faqs = [
   {
     q: "How quickly will I hear back?",
     a: "Fares are usually sent within hours of your enquiry.",
+  },
+];
+
+/**
+ * Seasonal collections (homepage). Copy is general planning advice, not fare claims; no prices.
+ * `months` is display text only. Replace from Sanity later without changing the design.
+ */
+export type Season = {
+  id: string;
+  months: string;
+  title: string;
+  body: string;
+  /** Destination IATA codes for this season. */
+  destinations: string[];
+  /** Travel dates the season covers (ISO). A fare is shown only if its travel window overlaps these. */
+  window: { from: string; to: string };
+  image: string;
+};
+
+export const seasons: Season[] = [
+  {
+    id: "christmas",
+    months: "Dec – Jan",
+    title: "Christmas & New Year",
+    body: "A favourite time to be home with family. Asking early gives you more choice of flights and times.",
+    destinations: ["LOS", "ACC", "ABV", "NBO"],
+    window: { from: "2026-12-01", to: "2027-01-15" },
+    image: "/images/destinations/lagos.jpg",
+  },
+  {
+    id: "easter",
+    months: "Mar – Apr",
+    title: "Easter & spring",
+    body: "Short school holidays: ideal for a quick trip home or an early-season break in the sun.",
+    destinations: ["ACC", "LOS", "DXB", "JNB"],
+    window: { from: "2027-03-20", to: "2027-04-20" },
+    image: "/images/destinations/accra.jpg",
+  },
+  {
+    id: "summer",
+    months: "Jul – Aug",
+    title: "Summer holidays",
+    body: "The long school break for family visits, weddings and celebrations.",
+    destinations: ["LOS", "NBO", "ISB", "LHE"],
+    window: { from: "2027-07-15", to: "2027-09-05" },
+    image: "/images/destinations/nairobi.jpg",
+  },
+  {
+    id: "winter-sun",
+    months: "Nov – Mar",
+    title: "Winter sun",
+    body: "Swap the UK winter for summer in southern Africa, or sunshine in Dubai and Bangkok.",
+    destinations: ["CPT", "JNB", "DXB", "BKK"],
+    window: { from: "2026-11-01", to: "2027-03-31" },
+    image: "/images/destinations/cape-town.jpg",
+  },
+];
+
+/**
+ * Travel purposes (homepage). Each links to the quote form with `?purpose=<id>`, which adds a short
+ * note to the enquiry so the team knows the context. No services are promised beyond quoting flights.
+ */
+export type TravelPurpose = { id: string; title: string; body: string; note: string };
+
+export const travelPurposes: TravelPurpose[] = [
+  { id: "family", title: "Visiting family", body: "Trips home, school holidays and long stays.", note: "Travel purpose: visiting family" },
+  { id: "celebration", title: "Weddings & celebrations", body: "Getting everyone there on the same dates.", note: "Travel purpose: wedding or celebration" },
+  { id: "business", title: "Business travel", body: "Flexible fares and tight schedules.", note: "Travel purpose: business" },
+  { id: "students", title: "Students", body: "Term dates, one-way flights and extra bags.", note: "Travel purpose: student travel" },
+  { id: "group", title: "Groups & multi-city", body: "Several travellers or several stops.", note: "Travel purpose: group or multi-city" },
+  { id: "assistance", title: "Special assistance", body: "Wheelchairs, infants and travelling alone.", note: "Travel purpose: special assistance needed" },
+];
+
+/**
+ * Travel tips (homepage "Before you fly"). Advice is general and points to official sources;
+ * it never states a country's entry rules.
+ */
+export type TravelTip = { title: string; body: string; href: string; linkText: string; external?: boolean };
+
+export const travelTips: TravelTip[] = [
+  {
+    title: "Check entry requirements early",
+    body: "Visa and entry rules differ by country and can change. Check the official advice for your destination before you book.",
+    href: "https://www.gov.uk/foreign-travel-advice",
+    linkText: "GOV.UK foreign travel advice",
+    external: true,
+  },
+  {
+    title: "Look at your passport dates",
+    body: "Some countries need your passport to be valid for months after you arrive. Renewals can take weeks, so check now.",
+    href: "https://www.gov.uk/renew-adult-passport",
+    linkText: "Renew a UK passport",
+    external: true,
+  },
+  {
+    title: "Taking gifts home?",
+    body: "Baggage allowances vary by airline and fare. Tell us what you're carrying and we'll compare options for you.",
+    href: "#enquiry",
+    linkText: "Ask about baggage",
+  },
+];
+
+/**
+ * Route guides (homepage): readable, semantic SEO copy that replaces long scrolling text boxes.
+ * Factual and claim-free; every city links to its quote (or results for Africa).
+ */
+export type RouteGuide = { id: string; title: string; body: string; cities: string[] };
+
+export const routeGuides: RouteGuide[] = [
+  {
+    id: "africa",
+    title: "Flights to Africa",
+    body: "Our speciality. We quote flights from London Heathrow, Gatwick, Manchester and Birmingham to West, East and Southern Africa, with direct and connecting options compared for you.",
+    cities: ["LOS", "ABV", "ACC", "NBO", "JNB", "CPT"],
+  },
+  {
+    id: "south-asia",
+    title: "Flights to Pakistan and India",
+    body: "For family visits, weddings and holidays. Tell us your dates and baggage needs and we'll compare direct and one-stop routes.",
+    cities: ["ISB", "LHE", "DEL", "BOM"],
+  },
+  {
+    id: "middle-east",
+    title: "Flights to the Middle East",
+    body: "Dubai is a short break in its own right and a popular place to connect onwards to Africa and Asia.",
+    cities: ["DXB"],
+  },
+  {
+    id: "americas-asia",
+    title: "Flights to the Americas and Asia",
+    body: "From city breaks in New York to long-haul trips to Toronto and Bangkok. Not listed? We quote every country.",
+    cities: ["JFK", "YYZ", "BKK"],
   },
 ];

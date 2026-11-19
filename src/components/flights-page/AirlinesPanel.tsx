@@ -1,0 +1,47 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Plane } from "lucide-react";
+import { routes } from "@/config/site";
+import { Reveal, StaggerItem, StaggerList } from "@/components/motion/Reveal";
+
+/**
+ * Airlines on our checked fares, as plain name tiles beside a photo panel.
+ * NOT "partners" and NOT logos: partnerships and logo licences are unverified (CLAUDE.md rule 4).
+ */
+export default function AirlinesPanel({ airlines }: { airlines: string[] }) {
+  if (!airlines.length) return null;
+  return (
+    <section aria-labelledby="airlines-title" className="bg-mist py-14 sm:py-20">
+      <div className="container-site grid gap-5 lg:grid-cols-[1fr_1.1fr] lg:items-stretch">
+        <Reveal className="relative isolate flex min-h-72 flex-col justify-center overflow-hidden rounded-3xl bg-navy p-7 text-white sm:p-10">
+          <Image src="/images/destinations/worldwide.jpg" alt="" fill sizes="(min-width: 1024px) 32rem, 100vw" className="-z-20 object-cover" />
+          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/20" />
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+            <Plane aria-hidden className="size-4 fill-accent" /> Fly with comfort
+          </p>
+          <h2 id="airlines-title" className="mt-3 font-display text-3xl leading-tight sm:text-4xl">
+            Airlines we compare
+          </h2>
+          <p className="mt-3 max-w-sm text-base leading-7 text-white/85">
+            These airlines appear on fares we&apos;ve checked recently. Prefer a particular airline? Tell us and we&apos;ll check it.
+          </p>
+          <Link
+            href={routes.quote}
+            className="mt-6 inline-flex min-h-12 items-center gap-2 self-start rounded-full bg-white px-6 text-sm font-bold text-navy transition-colors hover:bg-accent-soft"
+          >
+            Ask about an airline <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </Reveal>
+        <StaggerList className="grid grid-cols-2 content-center gap-3 rounded-3xl bg-white p-4 ring-1 ring-line sm:grid-cols-3 sm:p-5">
+          {airlines.map((name) => (
+            <StaggerItem key={name}>
+              <p className="flex min-h-20 items-center justify-center rounded-2xl border border-line px-3 text-center font-display text-base leading-tight text-navy">
+                {name}
+              </p>
+            </StaggerItem>
+          ))}
+        </StaggerList>
+      </div>
+    </section>
+  );
+}

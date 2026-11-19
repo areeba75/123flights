@@ -105,7 +105,7 @@ async function Results({ searchParams }: Pick<PageProps<"/flights/results">, "se
         )}
 
         {shown.length ? (
-          <FareList offers={shown} destinationFilter={!search.to} />
+          <FareList offers={shown} destinationFilter={!search.to} layout="inline" />
         ) : (
           <NoResults search={search} quoteHref={quoteHref} />
         )}

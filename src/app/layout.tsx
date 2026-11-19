@@ -1,23 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { siteConfig } from "@/config/site";
 import { jsonLd } from "@/lib/utils";
 import "./globals.css";
 
-// One UI font + one display font, loaded once (CLAUDE.md). Both are variable fonts: one file each.
-const uiFont = Plus_Jakarta_Sans({
+// One UI font + one display font, loaded once (CLAUDE.md). Both are variable fonts (one file each),
+// SELF-HOSTED from src/fonts (latin subset, SIL Open Font License) so builds and dev servers never
+// depend on downloading from Google Fonts. Plus Jakarta Sans 200–800; Bricolage Grotesque 200–800.
+const uiFont = localFont({
+  src: "../fonts/plus-jakarta-sans-latin.woff2",
+  weight: "200 800",
   variable: "--font-ui",
-  subsets: ["latin"],
   display: "swap",
+  fallback: ["system-ui", "Segoe UI", "Arial", "sans-serif"],
 });
 
-const displayFont = Bricolage_Grotesque({
+const displayFont = localFont({
+  src: "../fonts/bricolage-grotesque-latin.woff2",
+  weight: "200 800",
   variable: "--font-display-face",
-  subsets: ["latin"],
   display: "swap",
+  fallback: ["system-ui", "Segoe UI", "Arial", "sans-serif"],
 });
 
 const title = "Cheap Flights to Africa & Worldwide from the UK | 123Flights";
@@ -121,6 +128,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </div>
           <Footer />
+          <ScrollToTop />
         </MotionProvider>
       </body>
     </html>

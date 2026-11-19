@@ -4,7 +4,6 @@ import { ArrowRight, Clock, Headset, Mail, Phone, Send, ShieldCheck, Zap } from 
 import { routes, siteConfig } from "@/config/site";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
-import { Swoosh } from "./decor";
 
 const perks = [
   { icon: Zap, label: "Quick response" },
@@ -71,7 +70,7 @@ export default function NeedAHand() {
   const { phone, phoneIntl, phoneLabel, email, emailLabel, quoteLabel, quoteNote } = siteConfig.contact;
 
   return (
-    <section aria-labelledby="help-title" className="bg-white py-16 sm:py-20">
+    <section aria-labelledby="help-title" className="bg-white py-16 sm:py-24">
       <div className="container-site">
         <Reveal className="relative isolate overflow-hidden rounded-3xl bg-primary-strong text-white shadow-2xl shadow-primary/20">
           <Image
@@ -92,15 +91,7 @@ export default function NeedAHand() {
                 Talk to our travel experts
               </p>
               <h2 id="help-title" className="mt-6 text-balance font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-                Need a hand with{" "}
-                <span className="italic">
-                  your{" "}
-                  <span className="relative inline-block text-accent">
-                    flight
-                    <Swoosh />
-                  </span>
-                  ?
-                </span>
+                Need a hand with <span className="text-[#C4E12E]">your flight?</span>
               </h2>
               <p className="mt-6 max-w-md text-base leading-7 text-white/90 sm:text-lg">
                 Multi-city, group travel or flexible dates? Our travel experts are here to help you find the best

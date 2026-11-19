@@ -1,4 +1,7 @@
-import { africaAirports, ukAirports } from "@/data/airports";
+import { africaAirports, africaExtra, allAirports, ukAirports, worldAirports } from "@/data/airports";
+
+/** Destinations a link may preselect: Africa first, plus worldwide. */
+const destinations = [...africaAirports, ...africaExtra, ...worldAirports];
 import type { Cabin, TripType } from "@/data/offers";
 
 export type FlightSearch = {
@@ -28,7 +31,7 @@ export function parseSearch(params: RawParams): FlightSearch {
 
   return {
     from: ukAirports.some((a) => a.code === from) ? from : undefined,
-    to: africaAirports.some((a) => a.code === to) ? to : undefined,
+    to: destinations.some((a) => a.code === to) ? to : undefined,
     depart: isISODate(depart) ? depart : undefined,
     ret: isISODate(ret) ? ret : undefined,
     trip: first(params.trip) === "one-way" ? "one-way" : "return",
@@ -37,5 +40,5 @@ export function parseSearch(params: RawParams): FlightSearch {
   };
 }
 
-export const airportByCode = (code?: string) =>
-  [...ukAirports, ...africaAirports].find((a) => a.code === code);
+/** Any known airport by IATA code (UK, Africa, worldwide and connection hubs). */
+export const airportByCode = (code?: string) => allAirports.find((a) => a.code === code);

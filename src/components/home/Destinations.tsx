@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Globe, MapPin, Plane } from "lucide-react";
+import { ArrowRight, Globe, Plane } from "lucide-react";
 import { GH, KE, NG, ZA } from "country-flag-icons/react/1x1";
 import { destinations, worldwideImage, type Destination } from "@/data/home";
 import { routes } from "@/config/site";
 import { cn } from "@/lib/utils";
-import { Reveal, StaggerItem, StaggerList } from "@/components/motion/Reveal";
-import { FlightPath, Swoosh } from "./decor";
+import { StaggerItem, StaggerList } from "@/components/motion/Reveal";
+import SectionHeading, { SectionCta } from "./SectionHeading";
 
 const flags = { NG, GH, KE, ZA } as const;
 
@@ -90,34 +90,16 @@ export default function Destinations() {
     <section
       id="destinations"
       aria-labelledby="destinations-title"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-gradient-to-b from-white via-mist to-accent-soft/40 py-16 sm:py-20"
+      className="scroll-mt-20 bg-mist py-16 sm:py-24"
     >
       <div className="container-site">
-        <Reveal className="relative mb-8 flex flex-col gap-6 sm:mb-10 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-              <MapPin aria-hidden className="size-4 fill-primary/15" />
-              Destinations
-            </p>
-            <h2 id="destinations-title" className="mt-2 text-balance font-display text-4xl leading-tight text-navy sm:text-5xl lg:text-6xl">
-              Where are you{" "}
-              <span className="relative inline-block text-primary">
-                flying to?
-                <Swoosh />
-              </span>
-            </h2>
-            <p className="mt-5 text-base text-muted">Explore top destinations, compare fares and plan your next journey.</p>
-          </div>
-
-          <FlightPath className="-top-8 right-48" />
-          <Link
-            href={routes.flights}
-            className="group inline-flex min-h-13 shrink-0 items-center gap-3 self-start rounded-full bg-primary px-7 text-base font-bold text-white shadow-lg shadow-primary/25 transition-colors hover:bg-primary-strong md:self-auto"
-          >
-            View all flights
-            <ArrowRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </Reveal>
+        <SectionHeading
+          id="destinations-title"
+          eyebrow="Destinations"
+          title="Where are you flying to?"
+          intro="Explore our African destinations, compare fares and plan your next journey."
+          action={<SectionCta href={routes.flights}>View all flights</SectionCta>}
+        />
 
         <StaggerList className="grid auto-rows-[minmax(13rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {destinations.map((d) => (
@@ -130,7 +112,7 @@ export default function Destinations() {
           {/* Worldwide: Africa is the focus, but we quote anywhere. Fills the last two grid cells. */}
           <StaggerItem lift className="relative min-h-52 sm:col-span-2">
             <Link
-              href="#enquiry"
+              href="#worldwide"
               className="group relative isolate flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-primary p-6 text-white shadow-lg shadow-primary/20 sm:p-7"
             >
               <Image
@@ -149,7 +131,7 @@ export default function Destinations() {
               <span className="flex flex-col">
                 <h3 className="font-display text-4xl leading-none">Anywhere else?</h3>
                 <span className="mt-2 text-sm text-white/90">Dubai, Pakistan, India, the USA and more.</span>
-                <Pill large>Get a free quote</Pill>
+                <Pill large>See worldwide flights</Pill>
               </span>
             </Link>
           </StaggerItem>

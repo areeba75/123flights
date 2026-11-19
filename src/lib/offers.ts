@@ -27,3 +27,23 @@ export function cheapestByDestination(list: Offer[]) {
   }
   return map;
 }
+
+const isLive = (o: Offer) => new Date(`${o.expiresAt}T23:59:59Z`).getTime() >= Date.now();
+
+/**
+ * One offer by id, for the flight details page. Returns expired offers too (flagged `live: false`)
+ * so the page can say "no longer available" instead of a bare 404. Unknown id → null.
+ */
+export async function getOfferById(id: string): Promise<{ offer: Offer; live: boolean } | null> {
+  "use cache";
+  cacheLife("hours");
+  const offer = offers.find((o) => o.id === id);
+  return offer ? { offer, live: isLive(offer) } : null;
+}
+
+/** Every offer id (live and expired), for prerendering flight details pages. */
+export async function getAllOfferIds(): Promise<string[]> {
+  "use cache";
+  cacheLife("hours");
+  return offers.map((o) => o.id);
+}

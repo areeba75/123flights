@@ -24,6 +24,10 @@ export const enquirySchema = z
     ret: z.string().optional(),
     adults: z.coerce.number().int().min(1).max(9),
     children: z.coerce.number().int().min(0).max(8),
+    infants: z.coerce.number().int().min(0).max(4).default(0),
+    // Optional extras (flight details page): open to nearby dates, and free-text requirements.
+    flexibleDates: z.boolean().default(false),
+    notes: z.string().trim().max(500, "Please keep this under 500 characters").optional(),
     cabin: z.enum(["economy", "premium-economy", "business", "first"]),
     fullName: z.string().trim().min(2, "Enter your full name").max(80),
     email: z.string().trim().email("Enter a valid email address").max(120),
@@ -38,6 +42,7 @@ export const enquirySchema = z
     utm: z.record(z.string(), z.string().max(100)).optional(),
   })
   .superRefine((d, ctx) => {
+    if (d.infants > d.adults) ctx.addIssue({ code: "custom", path: ["infants"], message: "Each infant needs an adult on their lap" });
     if (d.trip !== "return") return;
     if (!d.ret) ctx.addIssue({ code: "custom", path: ["ret"], message: "Choose a return date" });
     else if (d.ret < d.depart) ctx.addIssue({ code: "custom", path: ["ret"], message: "Return must be after departure" });

@@ -21,6 +21,14 @@ export const formatDuration = (mins: number) => {
   return m ? `${h}h ${m}m` : `${h}h`;
 };
 
+const dayDateFmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/** Local ISO date-time "2027-02-04T11:40" → "11:40" (already local to the airport; no conversion). */
+export const formatTime = (local: string) => local.slice(11, 16);
+
+/** "2027-02-04" or "2027-02-04T11:40" → "Thu 4 Feb 2027" */
+export const formatDayDate = (isoOrLocal: string) => dayDateFmt.format(new Date(`${isoOrLocal.slice(0, 10)}T00:00:00Z`));
+
 export const cabinLabel: Record<Cabin, string> = {
   economy: "Economy",
   "premium-economy": "Premium economy",

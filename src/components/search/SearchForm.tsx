@@ -3,7 +3,7 @@
 import { useState, type FocusEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { africaAirports, ukAirports } from "@/data/airports";
+import { africaAirports, ukAirports, worldAirports } from "@/data/airports";
 import { routes } from "@/config/site";
 import { cn } from "@/lib/utils";
 import type { FlightSearch } from "@/lib/search";
@@ -96,11 +96,20 @@ export default function SearchForm({
         <label className={field}>
           <span className={label}>To</span>
           <select name="to" value={to} onChange={(e) => setTo(e.target.value)} className={control}>
-            {africaAirports.map((a) => (
-              <option key={a.code} value={a.code}>
-                {a.city} ({a.code})
-              </option>
-            ))}
+            <optgroup label="Africa">
+              {africaAirports.map((a) => (
+                <option key={a.code} value={a.code}>
+                  {a.city} ({a.code})
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Worldwide">
+              {worldAirports.map((a) => (
+                <option key={a.code} value={a.code}>
+                  {a.city} ({a.code})
+                </option>
+              ))}
+            </optgroup>
           </select>
         </label>
 

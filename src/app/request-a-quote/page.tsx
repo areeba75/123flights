@@ -4,7 +4,7 @@ import { BadgeCheck, Clock, Headset } from "lucide-react";
 import EnquiryForm from "@/components/enquiry/EnquiryForm";
 import PageHero from "@/components/flights/PageHero";
 import { airportLabel } from "@/data/airports";
-import { heroSlides, popularRoutes } from "@/data/home";
+import { heroSlides, popularRoutes, travelPurposes } from "@/data/home";
 import type { EnquiryInput } from "@/lib/enquiry";
 import { formatDate, formatGBP } from "@/lib/format";
 import { getLiveOffers } from "@/lib/offers";
@@ -80,6 +80,10 @@ async function PrefilledForm({ searchParams }: Pick<PageProps<"/request-a-quote"
   const route = typeof params.route === "string" ? popularRoutes.find((r) => r.id === params.route) : undefined;
   if (route && !offer) Object.assign(defaults, { from: label(route.from.code), to: label(route.to.code) });
 
+  // ?purpose=<id> (homepage "Your reason to travel"): noted on the enquiry for the team.
+  const purpose = typeof params.purpose === "string" ? travelPurposes.find((p) => p.id === params.purpose) : undefined;
+  if (purpose) defaults.notes = purpose.note;
+
   // Drop undefined keys so the form's own defaults apply.
   const clean = Object.fromEntries(Object.entries(defaults).filter(([, v]) => v !== undefined)) as Partial<EnquiryInput>;
 
@@ -93,6 +97,10 @@ async function PrefilledForm({ searchParams }: Pick<PageProps<"/request-a-quote"
             Requesting: <strong>{offer.from} → {offer.to}</strong> with {offer.airline}, indicative fare{" "}
             <strong>{formatGBP(offer.priceGBP)}</strong> per person (last checked {formatDate(offer.lastChecked)}). Add
             your dates and we&apos;ll confirm the price.
+          </p>
+        ) : purpose ? (
+          <p className="mb-4 rounded-xl bg-white/10 px-4 py-3 text-sm">
+            Planning: <strong>{purpose.title.toLowerCase()}</strong>. Tell us your route and dates and we&apos;ll take it from there.
           </p>
         ) : undefined
       }

@@ -56,18 +56,18 @@ export default function RouteBoard({ items, interval = 4000 }: { items: PopularR
   return (
     <section
       aria-labelledby="route-board-title"
-      className="relative isolate overflow-hidden bg-navy py-14 text-white sm:py-20"
+      className="relative isolate overflow-hidden bg-accent-soft/60 py-14 text-navy sm:py-20"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       onFocus={() => setFocused(true)}
       onBlur={onBlur}
     >
-      <span aria-hidden className="absolute -left-40 top-1/2 -z-10 size-112 -translate-y-1/2 rounded-full bg-primary/25 blur-3xl" />
-      <span aria-hidden className="absolute -right-40 -top-20 -z-10 size-112 rounded-full bg-accent/10 blur-3xl" />
+      <span aria-hidden className="absolute -left-40 top-1/2 -z-10 size-112 -translate-y-1/2 rounded-full bg-white/80 blur-3xl" />
+      <span aria-hidden className="absolute -right-40 -top-20 -z-10 size-112 rounded-full bg-primary/10 blur-3xl" />
 
       <div className="container-site">
         <div className="flex items-center justify-between gap-4">
-          <h2 id="route-board-title" className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
+          <h2 id="route-board-title" className="text-sm font-semibold uppercase tracking-[0.16em] text-primary-strong">
             Flights from London to Africa
           </h2>
           {items.length > 1 && (
@@ -84,7 +84,7 @@ export default function RouteBoard({ items, interval = 4000 }: { items: PopularR
                   <span
                     className={cn(
                       "block h-1.5 w-5 origin-center rounded-full transition-transform duration-300",
-                      i === active ? "scale-x-100 bg-accent" : "scale-x-[0.3] bg-white/50",
+                      i === active ? "scale-x-100 bg-primary" : "scale-x-[0.3] bg-navy/30",
                     )}
                   />
                 </button>
@@ -94,7 +94,7 @@ export default function RouteBoard({ items, interval = 4000 }: { items: PopularR
                   type="button"
                   aria-label={paused ? "Play routes" : "Pause routes"}
                   onClick={() => setPaused((p) => !p)}
-                  className="ml-1 flex size-11 items-center justify-center rounded-full hover:bg-white/10"
+                  className="ml-1 flex size-11 items-center justify-center rounded-full hover:bg-white/70"
                 >
                   {paused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
                 </button>
@@ -107,14 +107,14 @@ export default function RouteBoard({ items, interval = 4000 }: { items: PopularR
         <div aria-hidden className="mt-6 flex items-center gap-3 font-display text-6xl leading-none sm:gap-5 sm:text-8xl lg:text-9xl">
           {flip(`from-${r.from.code}`, r.from.code)}
           <span className="relative flex h-8 flex-1 items-center overflow-hidden">
-            <span className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-white/40" />
+            <span className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-navy/25" />
             <span className="route-fly absolute inset-0 flex items-center">
-              <Plane className="size-6 fill-accent text-accent sm:size-9" />
+              <Plane className="size-6 fill-primary text-primary sm:size-9" />
             </span>
           </span>
           {flip(`to-${r.to.code}`, r.to.code)}
         </div>
-        <div aria-hidden className="mt-3 flex justify-between gap-4 text-sm text-white/75 sm:text-base">
+        <div aria-hidden className="mt-3 flex justify-between gap-4 text-sm text-muted sm:text-base">
           {flip(`fromc-${r.id}`, r.from.city)}
           {flip(`toc-${r.id}`, `${r.to.city}, ${r.to.country}`, "text-right")}
         </div>
@@ -122,8 +122,8 @@ export default function RouteBoard({ items, interval = 4000 }: { items: PopularR
           {r.from.city} to {r.to.city}, {r.to.country}
         </p>
 
-        <div className="mt-10 flex flex-col items-start gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-md text-base text-white/80">{r.note}</p>
+        <div className="mt-10 flex flex-col items-start gap-4 border-t border-navy/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-md text-base text-muted">{r.note}</p>
           <Link
             href={`${routes.quote}?route=${r.id}`}
             className="group inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-primary-strong"

@@ -44,7 +44,7 @@ export default async function FlightDealsPage() {
           <SectionHeading
             id="deals-title"
             eyebrow="Indicative fares"
-            title={<>Recently <span className="highlight">checked deals</span></>}
+            title="Recently checked deals"
             action={<SectionCta href={routes.quote}>Get a free quote</SectionCta>}
           />
           <div className="mb-6">

@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import Airlines from "@/components/home/Airlines";
 import Destinations from "@/components/home/Destinations";
+import FareHighlights from "@/components/home/FareHighlights";
 import Faqs from "@/components/home/Faqs";
 import Hero from "@/components/home/Hero";
 import HowItWorks from "@/components/home/HowItWorks";
 import NeedAHand from "@/components/home/NeedAHand";
-import PopularRoutes from "@/components/home/PopularRoutes";
 import RouteBoard from "@/components/home/RouteBoard";
+import RouteGuides from "@/components/home/RouteGuides";
+import Seasons from "@/components/home/Seasons";
+import TravelPurposes from "@/components/home/TravelPurposes";
+import TravelTips from "@/components/home/TravelTips";
 import TrustStrip from "@/components/home/TrustStrip";
 import WhyUs from "@/components/home/WhyUs";
 import { popularRoutes } from "@/data/home";
@@ -15,20 +20,28 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-// Order per CLAUDE.md "Homepage order". Header/Footer live in layout.tsx.
+/**
+ * Homepage order (CLAUDE.md "Homepage order"). Rhythm: emotion comes from the hero video and the
+ * destination photos only; everything else is calm white / mist sections with one shared header
+ * style. Backgrounds alternate white ↔ mist, with two navy bands (route board, why us) as pauses.
+ */
 export default function Home() {
   return (
     <main>
       <Hero />
       <TrustStrip />
-      <PopularRoutes />
-      <HowItWorks />
-      {/* Giant LHR ✈ LOS route board (moved out of the hero to keep it light). */}
-      <RouteBoard items={popularRoutes.filter((r) => r.from.code === "LHR")} />
+      <FareHighlights />
       <Destinations />
+      <Seasons />
+      <TravelPurposes />
+      <Airlines />
+      <RouteBoard items={popularRoutes.filter((r) => r.from.code === "LHR")} />
+      <HowItWorks />
       <WhyUs />
-      <NeedAHand />
+      <RouteGuides />
+      <TravelTips />
       <Faqs />
+      <NeedAHand />
     </main>
   );
 }

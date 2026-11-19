@@ -57,10 +57,11 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
 - Colours (client-approved 18 Nov 2026: dark navy + bright blue; tokens in `globals.css`, never raw hex):
   `primary` #1A6FD6 (buttons/links, white text on it) · `primary-strong` #1556AD (hover) · `accent` #7CB7FF
   (text/icons on navy ONLY) · `accent-soft` #DCE9FB (tints, heading highlighter) · `navy` #061D34 · `mist`
-  #F4F8FA · `warm` #D99A7D terracotta (added 19 Nov 2026 at the client's request; on navy ONLY, used in the
-  "Why 123Flights" section; navy text on it). The old sky/lime scheme was not approved — do not reintroduce it (the logo keeps its own colours).
+  #F4F8FA · `warm` #D99A7D terracotta (token kept but currently unused: the Why 123Flights section moved to
+  light blue on 19 Nov 2026; only ever use it on navy). The old sky/lime scheme was not approved — do not reintroduce it (the logo keeps its own colours).
 - Fonts (decided): Plus Jakarta Sans (UI, `font-sans`) + Bricolage Grotesque (display, `font-display`,
-  bold, used for headings and airport codes). Loaded once in `layout.tsx`.
+  bold, used for headings and airport codes). Loaded once in `layout.tsx` via `next/font/local` from `src/fonts/`
+  (self-hosted latin woff2, OFL) so dev/builds never depend on Google Fonts downloads.
 - Never redraw, retype or recolour the logo — use the supplied SVG/PNG files only.
   `Logo.tsx` uses `public/images/logo-trimmed.png`, a cropped copy of the supplied `logo.png` (which has a
   large empty canvas). If `logo.png` is replaced, regenerate it:
@@ -103,15 +104,17 @@ Product rules above always win over SEO.
 
 ## Routes (target IA)
 
-`/` · `/flights` · `/flights/results` · `/flight-deals` · `/destinations/[slug]` ·
+`/` · `/flights` · `/flights/results` · `/flights/[offerId]` (flight details, noindex) · `/flight-deals` · `/destinations/[slug]` ·
 `/request-a-quote` · `/thank-you` (noindex) · `/contact` · `/about-us` · `/faq` ·
 `/privacy-policy` · `/cookie-policy` · `/terms` · `not-found.tsx` · `error.tsx` / `global-error.tsx`.
 Do not link to a route that does not exist yet without a TODO in `src/config/site.ts` nav.
 
 ## Homepage order
 
-Header → Hero + search → Trust strip → Popular routes (boarding-pass cards) → How it works →
-Route board (giant LHR ✈ LOS codes, moved out of the hero) → Destinations (mixed-size tiles) → Why 123Flights → "Need a hand?" → FAQs → Footer.
+Header → Hero (video) + search → Trust strip → Flight deals (region tabs, compact cards) → Destinations (photos) →
+Seasonal offers → Travel purposes → Airlines we compare → Route board (LHR ✈ LOS) → How it works → Why 123Flights →
+Route guides (SEO copy, #worldwide) → Travel tips → FAQs → Final CTA ("Need a hand?") → Footer. Emotion comes from the hero video and destination photos ONLY; every
+other section is calm (white/mist, one `SectionHeading` style, no doodles or swooshes).
 Header and Footer live in `layout.tsx`, not inside page sections.
 
 ## Enquiry system (Phase 3, partly built)
@@ -136,6 +139,10 @@ any public/CDN-readable query, and only read them with an authenticated token.
   is SAMPLE data; `OFFERS_ARE_SAMPLE = true` shows a visible notice on every fare list — set it false only
   when real, checked offers come from Sanity. Formatting (dates, £, durations) lives in `src/lib/format.ts`;
   search-param parsing/validation in `src/lib/search.ts`.
+- Flight details (`/flights/[offerId]`, `src/components/flight-details/`): reads `getOfferById()`. Optional offer
+  fields `itinerary` (local times per airport), `baggageDetail`, `conditions`, `taxesIncluded` come ONLY from the fare;
+  anything missing renders as "on request" / "to be confirmed". Never fill from generic airline policy. Quote requests
+  use the native `<dialog>` in `QuoteActions` and post to `/api/enquiry` with the offer id.
 - `/flights/results` reads `searchParams`, so its data sits inside `<Suspense>` (Cache Components) and the
   page is `noindex`. After adding a route, run `npx next typegen` if `PageProps<"/route">` fails type-check.
 - Shared `cn()` helper in `src/lib/utils.ts` (clsx + tailwind-merge).

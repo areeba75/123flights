@@ -7,7 +7,7 @@ import MobileNav from "./MobileNav";
 export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 text-navy backdrop-blur supports-[backdrop-filter]:bg-white/80">
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="flex h-16 container-site items-center justify-between gap-6">
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -31,12 +31,12 @@ export default function Header() {
             aria-label={`${siteConfig.contact.phoneLabel}: ${siteConfig.contact.phone}`}
             className="hidden min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold hover:bg-mist xl:inline-flex"
           >
-            <Phone size={16} aria-hidden className="text-sky-strong" />
+            <Phone size={16} aria-hidden className="text-primary" />
             {siteConfig.contact.phone}
           </a>
           <Link
             href={routes.quote}
-            className="hidden min-h-11 items-center rounded-full bg-sky px-5 text-sm font-semibold text-navy transition-colors hover:bg-sky-strong hover:text-white sm:inline-flex"
+            className="hidden min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary-strong sm:inline-flex"
           >
             Get a flight quote
           </Link>

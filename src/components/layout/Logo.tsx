@@ -1,18 +1,35 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+// Trimmed copy of public/images/logo.png (the original has a 1080×1350 transparent canvas with the
+// logo small in the middle). Made with sharp's trim — cropped only, never redrawn or recoloured.
+// If the logo file is replaced, regenerate this trimmed copy (see CLAUDE.md).
+import logo from "../../../public/images/logo-trimmed.png";
 
 /**
- * TODO(logo): replace this text wordmark with the supplied logo SVG/PNG.
- * Do not redraw, retype or recolour the real logo.
+ * Supplied logo (transparent PNG). Never redraw, retype or recolour it.
+ * - "header": on the white header.
+ * - "footer": the navy "FLIGHTS" text would vanish on the navy footer, so it sits on a white card.
+ * TODO: ask the designer for a reversed (white) version for dark backgrounds; then the card can go.
  */
-export default function Logo({ className }: { className?: string }) {
+export default function Logo({ variant = "header", className }: { variant?: "header" | "footer"; className?: string }) {
   return (
     <Link
       href="/"
-      aria-label="123Flights home"
-      className={cn("inline-flex min-h-11 items-center text-xl font-bold tracking-tight", className)}
+      className={cn(
+        "inline-flex shrink-0 items-center",
+        variant === "footer" && "rounded-xl bg-white px-4 py-3",
+        className,
+      )}
     >
-      123Flights
+      <Image
+        src={logo}
+        alt="123Flights – Travel Made Easy. Home"
+        // Static import gives intrinsic width/height (no layout shift). Small and above the fold: load eagerly.
+        loading="eager"
+        sizes="13rem"
+        className={variant === "footer" ? "h-auto w-48" : "h-11 w-auto sm:h-12"}
+      />
     </Link>
   );
 }

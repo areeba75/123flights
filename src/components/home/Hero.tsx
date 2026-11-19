@@ -1,53 +1,45 @@
-import Image from "next/image";
-import { Plane } from "lucide-react";
-import { HeroBackdrop, RouteCode } from "@/components/motion/HeroMotion";
-import SearchForm from "./SearchForm";
+import { BadgeCheck, Headset, Plane } from "lucide-react";
+import EnquiryForm from "@/components/enquiry/EnquiryForm";
+import HeroVideo from "@/components/motion/HeroVideo";
+import { heroVideo } from "@/data/home";
+
+const promises = [
+  { icon: Headset, text: "Real UK travel agents" },
+  { icon: BadgeCheck, text: "Free, no-obligation quotes" },
+];
 
 export default function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-navy text-white">
-      {/* LCP image: preloaded, no entrance animation. */}
-      <HeroBackdrop>
-        <Image
-          src="/images/hero-africa.avif"
-          alt=""
-          fill
-          preload
-          fetchPriority="high"
-          sizes="100vw"
-          className="object-cover"
-        />
-      </HeroBackdrop>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/80 via-navy/55 to-navy/90" />
+    <HeroVideo
+      desktopSrc={heroVideo.desktop}
+      mobileSrc={heroVideo.mobile}
+      poster={heroVideo.poster}
+      labelledBy="hero-title"
+      contentClassName="container-site pb-14 pt-10 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-20"
+    >
+      {/* H1 + form are static server-rendered content: visible on first paint (LCP). */}
+      <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md">
+        <Plane aria-hidden className="size-4 fill-accent text-accent" />
+        UK travel agency · Africa &amp; worldwide
+      </p>
+      <h1 id="hero-title" className="mt-5 max-w-3xl text-balance font-display text-4xl leading-[1.05] sm:text-6xl lg:text-7xl">
+        Flights to Africa <span className="text-accent">&amp; worldwide</span>
+      </h1>
+      <p className="mt-5 max-w-xl text-base leading-7 text-white/90 sm:text-lg">
+        Tell us your trip. A real travel agent sends your best fare within hours.
+      </p>
+      <ul className="mt-5 hidden flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-white/85 sm:flex">
+        {promises.map(({ icon: Icon, text }) => (
+          <li key={text} className="flex items-center gap-2">
+            <Icon aria-hidden className="size-4 text-accent" /> {text}
+          </li>
+        ))}
+      </ul>
 
-      <div className="mx-auto flex max-w-[1280px] flex-col px-4 pb-10 pt-8 sm:px-6 sm:pt-14 lg:px-8 lg:pb-16 lg:pt-20">
-        {/* "The Journey Home" — giant airport codes with a route line. Decorative. */}
-        <div aria-hidden className="mb-4 flex items-center gap-3 font-display text-5xl leading-none sm:mb-6 sm:text-7xl lg:text-8xl">
-          <RouteCode from="left">LHR</RouteCode>
-          <span className="relative flex h-6 flex-1 items-center overflow-hidden">
-            <span className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-white/50" />
-            <span className="route-fly absolute inset-0 flex items-center">
-              <Plane className="h-5 w-5 text-lime sm:h-7 sm:w-7" />
-            </span>
-          </span>
-          <RouteCode from="right">LOS</RouteCode>
-        </div>
-
-        <h1 id="hero-title" className="max-w-3xl text-balance font-display text-4xl leading-[1.05] sm:text-6xl">
-          Flights from the UK to Africa. <span className="text-lime">Travel Made Easy.</span>
-        </h1>
-        <p className="mt-3 max-w-2xl text-base text-white/90 sm:text-lg">
-          Compare indicative fares to Lagos, Accra, Nairobi and more, then send an enquiry. A real
-          travel agent checks the price and comes back to you.
-        </p>
-
-        <div id="flight-search" className="mt-6 scroll-mt-24 sm:mt-8">
-          <SearchForm />
-          <p className="mt-3 text-sm text-white/85">
-            Fares are indicative and confirmed by our team. Sending an enquiry is free and is not a booking.
-          </p>
-        </div>
+      {/* #enquiry: section CTAs on the homepage scroll back here. */}
+      <div id="enquiry" className="mt-10 scroll-mt-24 sm:mt-12">
+        <EnquiryForm />
       </div>
-    </section>
+    </HeroVideo>
   );
 }

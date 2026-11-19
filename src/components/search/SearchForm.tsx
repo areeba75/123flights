@@ -6,26 +6,38 @@ import { Search } from "lucide-react";
 import { africaAirports, ukAirports } from "@/data/airports";
 import { routes } from "@/config/site";
 import { cn } from "@/lib/utils";
+import type { FlightSearch } from "@/lib/search";
 
 type Trip = "return" | "one-way";
 
 const field =
-  "flex min-h-[52px] flex-col justify-center rounded-lg border border-line bg-white px-3 focus-within:border-sky-strong focus-within:ring-2 focus-within:ring-sky/40";
+  "flex min-h-13 flex-col justify-center rounded-lg border border-line bg-white px-3 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/40";
 const label = "text-xs font-semibold text-muted";
-const control = "w-full min-w-0 bg-transparent text-[15px] font-semibold text-navy outline-none";
+const control = "w-full min-w-0 bg-transparent text-[0.9375rem] font-semibold text-navy outline-none";
 
 // Local YYYY-MM-DD. Read on focus (not during render) so prerendering stays deterministic.
 const todayISO = () => new Date().toLocaleDateString("en-CA");
 
-export default function SearchForm() {
+/** `initial` pre-fills the form, e.g. from the current search on the results page. */
+export default function SearchForm({
+  initial,
+  className,
+  layout = "row",
+}: {
+  initial?: Partial<FlightSearch>;
+  className?: string;
+  /** "stacked" = single column, for narrow sidebars. */
+  layout?: "row" | "stacked";
+}) {
+  const stacked = layout === "stacked";
   const router = useRouter();
-  const [trip, setTrip] = useState<Trip>("return");
-  const [from, setFrom] = useState("LHR");
-  const [to, setTo] = useState("LOS");
-  const [depart, setDepart] = useState("");
-  const [ret, setRet] = useState("");
-  const [travellers, setTravellers] = useState(1);
-  const [cabin, setCabin] = useState("economy");
+  const [trip, setTrip] = useState<Trip>(initial?.trip ?? "return");
+  const [from, setFrom] = useState(initial?.from ?? "LHR");
+  const [to, setTo] = useState(initial?.to ?? "LOS");
+  const [depart, setDepart] = useState(initial?.depart ?? "");
+  const [ret, setRet] = useState(initial?.ret ?? "");
+  const [travellers, setTravellers] = useState(initial?.travellers ?? 1);
+  const [cabin, setCabin] = useState<string>(initial?.cabin ?? "economy");
 
   const setMinDate = (e: FocusEvent<HTMLInputElement>, floor?: string) => {
     const today = todayISO();
@@ -44,7 +56,7 @@ export default function SearchForm() {
     <form
       onSubmit={onSubmit}
       aria-label="Search flights"
-      className="rounded-2xl bg-white p-3 text-navy shadow-[0_20px_60px_rgba(6,29,52,0.35)] sm:p-4"
+      className={cn("rounded-2xl bg-white p-3 text-navy shadow-[0_20px_60px_rgba(6,29,52,0.35)] sm:p-4", className)}
     >
       <fieldset className="mb-3 flex gap-1" aria-label="Trip type">
         <legend className="sr-only">Trip type</legend>
@@ -52,7 +64,7 @@ export default function SearchForm() {
           <label
             key={t}
             className={cn(
-              "inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-sky-strong",
+              "inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-primary",
               trip === t ? "bg-navy text-white" : "text-muted hover:bg-mist",
             )}
           >
@@ -69,7 +81,7 @@ export default function SearchForm() {
         ))}
       </fieldset>
 
-      <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.8fr_0.8fr_1fr_auto]">
+      <div className={cn("grid gap-2", !stacked && "md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.8fr_0.8fr_1fr_auto]")}>
         <label className={field}>
           <span className={label}>From</span>
           <select name="from" value={from} onChange={(e) => setFrom(e.target.value)} className={control}>
@@ -122,7 +134,7 @@ export default function SearchForm() {
           />
         </label>
 
-        <div className={cn(field, "md:col-span-2 lg:col-span-1")}>
+        <div className={cn(field, !stacked && "md:col-span-2 lg:col-span-1")}>
           <span className={label} aria-hidden>
             Travellers &amp; cabin
           </span>
@@ -155,7 +167,10 @@ export default function SearchForm() {
 
         <button
           type="submit"
-          className="flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-sky px-6 text-base font-bold text-navy transition-colors hover:bg-sky-strong hover:text-white md:col-span-2 lg:col-span-1"
+          className={cn(
+            "flex min-h-13 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-base font-bold text-white transition-colors hover:bg-primary-strong",
+            !stacked && "md:col-span-2 lg:col-span-1",
+          )}
         >
           <Search size={18} aria-hidden />
           Search flights

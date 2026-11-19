@@ -1,28 +1,84 @@
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BadgePoundSterling, Globe2, Headset, HeartHandshake } from "lucide-react";
 import { reasons } from "@/data/home";
-import { StaggerItem, StaggerList } from "@/components/motion/Reveal";
-import SectionHeading from "./SectionHeading";
+import { siteConfig } from "@/config/site";
+import { Reveal, StaggerItem, StaggerList } from "@/components/motion/Reveal";
+import { cn } from "@/lib/utils";
 
+const icons = [Headset, Globe2, BadgePoundSterling, HeartHandshake];
+
+/**
+ * Why 123Flights: editorial two-column layout on navy with a terracotta (`warm`) accent.
+ * Hairline rules instead of cards; `warm` is only used on navy (see globals.css).
+ */
 export default function WhyUs() {
+  const { phone, phoneIntl } = siteConfig.contact;
   return (
-    <section aria-labelledby="why-title" className="bg-navy py-16 text-white sm:py-20">
-      <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
-        <SectionHeading
-          id="why-title"
-          tone="dark"
-          eyebrow="Why 123Flights"
-          title="Help from people who know the route home"
-          intro="Many of our customers are visiting family. We keep things simple, clear and personal."
-        />
-        <StaggerList className="grid gap-4 sm:grid-cols-2">
-          {reasons.map((r) => (
-            <StaggerItem key={r.title} className="rounded-2xl border border-white/15 p-6 transition-colors hover:border-lime/60">
+    <section aria-labelledby="why-title" className="relative isolate overflow-hidden bg-navy py-20 text-white sm:py-28">
+      {/* Quiet warmth: soft glow and a faint dashed route arc. Decorative only. */}
+      <span aria-hidden className="absolute -bottom-40 -left-40 -z-10 size-112 rounded-full bg-warm/10 blur-3xl" />
+      <svg
+        aria-hidden
+        viewBox="0 0 800 400"
+        fill="none"
+        className="absolute -right-24 -top-10 -z-10 hidden w-[60rem] max-w-none text-white/[0.06] lg:block"
+      >
+        <path d="M0 380 C 220 60, 560 20, 800 120" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 8" strokeLinecap="round" />
+      </svg>
 
-              <Check size={22} aria-hidden className="text-lime" />
-              <h3 className="mt-3 text-lg font-bold">{r.title}</h3>
-              <p className="mt-2 text-base leading-7 text-white/80">{r.body}</p>
-            </StaggerItem>
-          ))}
+      <div className="container-site grid gap-14 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-20">
+        <Reveal>
+          <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-warm">
+            <span aria-hidden className="h-px w-10 bg-warm" />
+            Why 123Flights
+          </p>
+          <h2 id="why-title" className="mt-6 text-balance font-display text-5xl leading-[0.95] sm:text-6xl lg:text-7xl">
+            People who know the <span className="text-warm">route home.</span>
+          </h2>
+          <p className="mt-6 max-w-md text-lg leading-8 text-white/75">
+            From the UK to Africa, we&apos;re here to help make your journey simpler.
+          </p>
+
+          <div className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-7">
+            <Link
+              href="#enquiry"
+              className="group inline-flex min-h-13 items-center gap-3 rounded-full bg-warm px-7 text-base font-bold text-navy transition-colors hover:bg-warm-strong"
+            >
+              Get my free quote
+              <ArrowRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <a
+              href={`tel:${phoneIntl}`}
+              className="inline-flex min-h-11 items-center text-sm text-white/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-warm"
+            >
+              or call {phone}
+            </a>
+          </div>
+        </Reveal>
+
+        <StaggerList className="grid sm:grid-cols-2">
+          {reasons.map((r, i) => {
+            const Icon = icons[i] ?? Headset;
+            return (
+              <StaggerItem
+                key={r.title}
+                className={cn(
+                  "border-t border-white/12 py-8 sm:py-10",
+                  i % 2 === 0 ? "sm:pr-10" : "sm:border-l sm:pl-10",
+                  i >= 2 && "sm:pb-0",
+                )}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon aria-hidden strokeWidth={1.5} className="size-8 text-warm" />
+                  <span aria-hidden className="font-display text-sm tracking-[0.2em] text-white/35">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="mt-6 font-display text-2xl leading-tight">{r.title}</h3>
+                <p className="mt-2 max-w-xs leading-7 text-white/70">{r.body}</p>
+              </StaggerItem>
+            );
+          })}
         </StaggerList>
       </div>
     </section>

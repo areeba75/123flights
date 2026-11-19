@@ -13,32 +13,30 @@ export default function Footer() {
 
   return (
     <footer className="bg-navy text-white">
-      <div className="mx-auto max-w-[1280px] px-4 pb-8 pt-14 sm:px-6 lg:px-8">
+      <div className="container-site pb-8 pt-14">
         <div className="grid gap-10 border-b border-white/15 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
-            <Logo className="text-white" />
-            <p className="mt-1 text-sm font-semibold">{siteConfig.tagline}</p>
+            <Logo variant="footer" />
             <p className="mt-4 text-sm leading-6 text-white/75">
-              Indicative fares on flights from the UK to Africa. Send an enquiry and a travel agent
-              checks and quotes your fare.
+              Flights from the UK to Africa and worldwide. Tell us your trip and a real travel agent sends your best fare.
             </p>
 
             <ul className="mt-6 space-y-3 text-sm">
               <li>
                 <span className="block text-white/60">{phoneLabel}</span>
-                <a href={`tel:${phoneIntl}`} className="inline-flex min-h-11 items-center text-lg font-bold hover:text-lime">
+                <a href={`tel:${phoneIntl}`} className="inline-flex min-h-11 items-center text-lg font-bold hover:text-accent">
                   {phone}
                 </a>
               </li>
               <li>
                 <span className="block text-white/60">{emailLabel}</span>
-                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-lime">
+                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-accent">
                   {email}
                 </a>
               </li>
               <li>
                 <span className="block text-white/60">{quoteNote}</span>
-                <Link href={routes.quote} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-lime">
+                <Link href={routes.quote} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-accent">
                   {quoteLabel}
                 </Link>
               </li>
@@ -47,9 +45,9 @@ export default function Footer() {
 
           {footerNav.map((group) => (
             <nav key={group.title} aria-label={group.title}>
-              <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
                 {group.title}
-              </h2>
+              </p>
               <ul>
                 {group.items.map((item) => (
                   <li key={item.href}>

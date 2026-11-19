@@ -1,16 +1,46 @@
 // Homepage content. Kept out of components so Sanity can replace it (Phase 5).
 
+/**
+ * Hero background slideshow. Each slide changes the giant route code (LHR → LOS …) and, once
+ * supplied, the photo. TODO: set `image` to each city's wide crop from the photo brief
+ * (e.g. /images/destinations/lagos-wide.jpg). Slides without an image reuse the default hero photo
+ * with a different pan, so the slideshow still moves today.
+ */
+export type HeroSlide = { code: string; city: string; country: string; image?: string; alt?: string };
+
+export const defaultHeroImage = "/images/hero-africa.png";
+
+/**
+ * Homepage hero background video, hotlinked from Pexels (free Pexels licence, no credit required):
+ * "Drone footage of coastal landscape during sunset" (Camps Bay, Cape Town), https://www.pexels.com/video/drone-footage-of-coastal-landscape-during-sunset-4873090/
+ * The poster photo shows first (it is the LCP); the video fades in after the page has loaded.
+ * TODO before launch: self-host these files (e.g. Vercel Blob) so a Pexels URL change can't break the hero.
+ */
+export const heroVideo = {
+  desktop: "https://videos.pexels.com/video-files/4873090/4873090-hd_1280_720_25fps.mp4",
+  mobile: "https://videos.pexels.com/video-files/4873090/4873090-sd_960_540_25fps.mp4",
+  poster: defaultHeroImage,
+};
+
+export const heroSlides: HeroSlide[] = [
+  { code: "LOS", city: "Lagos", country: "Nigeria" },
+  { code: "ACC", city: "Accra", country: "Ghana" },
+  { code: "NBO", city: "Nairobi", country: "Kenya" },
+  { code: "JNB", city: "Johannesburg", country: "South Africa" },
+];
+
+/** Prices are NOT stored here: the card shows the cheapest live offer for the route, if any. */
 export type PopularRoute = {
   id: string;
   from: { code: string; city: string };
   to: { code: string; city: string; country: string };
   note: string;
   /**
-   * Indicative fare from curated offers (Phase 4). Leave undefined until a real, checked
-   * fare exists — never invent one. When present, the card shows "Indicative fare",
-   * "per person" and the last-checked date, and expired offers must be filtered out.
+   * Card photo + the city named on its location tag. TODO: add `image` from the photo brief
+   * (e.g. /images/routes/london.jpg, 4:3, a landmark of `photo.city`). Without one the card shows a
+   * branded gradient so the layout holds.
    */
-  offer?: { priceGBP: number; lastChecked: string; expiresAt: string };
+  photo: { city: string; image?: string; alt?: string };
 };
 
 export const popularRoutes: PopularRoute[] = [
@@ -19,24 +49,60 @@ export const popularRoutes: PopularRoute[] = [
     from: { code: "LHR", city: "London" },
     to: { code: "LOS", city: "Lagos", country: "Nigeria" },
     note: "A favourite for visiting family over the holidays.",
+    photo: {
+      city: "London",
+      image: "/images/routes/london.jpg",
+      alt: "The Tower of London beside the River Thames, with the City skyline behind",
+    },
   },
   {
     id: "lhr-acc",
     from: { code: "LHR", city: "London" },
     to: { code: "ACC", city: "Accra", country: "Ghana" },
     note: "Direct and connecting options to compare.",
+    photo: { city: "Accra", image: "/images/destinations/accra.jpg", alt: "Independence Arch in Accra under a blue sky" },
   },
   {
     id: "lhr-nbo",
     from: { code: "LHR", city: "London" },
     to: { code: "NBO", city: "Nairobi", country: "Kenya" },
     note: "City breaks, safaris and trips home.",
+    photo: { city: "Nairobi", image: "/images/destinations/nairobi.jpg", alt: "Nairobi skyline with the Kenyatta International Convention Centre" },
   },
   {
     id: "man-los",
     from: { code: "MAN", city: "Manchester" },
     to: { code: "LOS", city: "Lagos", country: "Nigeria" },
     note: "Start your journey closer to home in the North.",
+    photo: { city: "Manchester" },
+  },
+  {
+    id: "lhr-jnb",
+    from: { code: "LHR", city: "London" },
+    to: { code: "JNB", city: "Johannesburg", country: "South Africa" },
+    note: "Overnight flights into southern Africa.",
+    photo: { city: "Johannesburg", image: "/images/destinations/johannesburg.jpg", alt: "Johannesburg skyline with the Hillbrow Tower" },
+  },
+  {
+    id: "lgw-acc",
+    from: { code: "LGW", city: "London" },
+    to: { code: "ACC", city: "Accra", country: "Ghana" },
+    note: "Flying from Gatwick? Compare connecting options.",
+    photo: { city: "Accra", image: "/images/destinations/accra.jpg", alt: "Independence Arch in Accra under a blue sky" },
+  },
+  {
+    id: "lhr-abv",
+    from: { code: "LHR", city: "London" },
+    to: { code: "ABV", city: "Abuja", country: "Nigeria" },
+    note: "Straight to Nigeria's capital.",
+    photo: { city: "Abuja", image: "/images/destinations/abuja.jpg", alt: "The golden dome of the National Mosque in Abuja" },
+  },
+  {
+    id: "lhr-cpt",
+    from: { code: "LHR", city: "London" },
+    to: { code: "CPT", city: "Cape Town", country: "South Africa" },
+    note: "Mountains, coast and long summer days.",
+    photo: { city: "Cape Town", image: "/images/destinations/cape-town.jpg", alt: "Table Mountain above Cape Town in golden light" },
   },
 ];
 
@@ -44,74 +110,61 @@ export type Destination = {
   code: string;
   city: string;
   country: string;
+  /** ISO 3166-1 alpha-2, for the flag icon. */
+  countryCode: "NG" | "GH" | "KE" | "ZA";
   blurb: string;
-  /** Optional photo in /public/images/destinations. TODO: add once the image brief is shot. */
+  /** Photo in /public/images/destinations (Unsplash licence: free to use, no credit required). */
   image?: string;
+  alt?: string;
   size: "large" | "wide" | "small";
 };
 
 export const destinations: Destination[] = [
-  { code: "LOS", city: "Lagos", country: "Nigeria", blurb: "Energy, food and family.", size: "large" },
-  { code: "ACC", city: "Accra", country: "Ghana", blurb: "Culture, coastline and connection.", size: "small" },
-  { code: "NBO", city: "Nairobi", country: "Kenya", blurb: "Where city life meets the wild.", size: "small" },
-  { code: "JNB", city: "Johannesburg", country: "South Africa", blurb: "Gateway to southern Africa.", size: "wide" },
-  { code: "ABV", city: "Abuja", country: "Nigeria", blurb: "Nigeria's capital, calm and green.", size: "small" },
-  { code: "CPT", city: "Cape Town", country: "South Africa", blurb: "Mountain, sea and vineyards.", size: "small" },
+  { code: "LOS", city: "Lagos", country: "Nigeria", countryCode: "NG", blurb: "Energy, food and family.", size: "large", image: "/images/destinations/lagos.jpg", alt: "The Lekki-Ikoyi Link Bridge in Lagos lit up at night" },
+  { code: "ACC", city: "Accra", country: "Ghana", countryCode: "GH", blurb: "Culture, coastline and connection.", size: "small", image: "/images/destinations/accra.jpg", alt: "Independence Arch in Accra under a blue sky" },
+  { code: "NBO", city: "Nairobi", country: "Kenya", countryCode: "KE", blurb: "Where city life meets the wild.", size: "small", image: "/images/destinations/nairobi.jpg", alt: "Nairobi skyline with the Kenyatta International Convention Centre" },
+  { code: "JNB", city: "Johannesburg", country: "South Africa", countryCode: "ZA", blurb: "Gateway to southern Africa.", size: "wide", image: "/images/destinations/johannesburg.jpg", alt: "Johannesburg skyline with the Hillbrow Tower" },
+  { code: "ABV", city: "Abuja", country: "Nigeria", countryCode: "NG", blurb: "Nigeria's capital, calm and green.", size: "small", image: "/images/destinations/abuja.jpg", alt: "The golden dome of the National Mosque in Abuja" },
+  { code: "CPT", city: "Cape Town", country: "South Africa", countryCode: "ZA", blurb: "Mountain, sea and vineyards.", size: "small", image: "/images/destinations/cape-town.jpg", alt: "Table Mountain above Cape Town in golden light" },
 ];
 
+/** Background photo for the "Anywhere else?" tile. */
+export const worldwideImage = "/images/destinations/worldwide.jpg";
+
+// Copy is deliberately short: one line per card.
+
 export const steps = [
-  {
-    title: "Search your route",
-    body: "Choose a UK airport, your destination and dates. See indicative fares where we have them.",
-  },
-  {
-    title: "Send an enquiry",
-    body: "Request the fare you like, or ask for a quote. It takes a couple of minutes and costs nothing.",
-  },
-  {
-    title: "Get a checked quote",
-    body: "A real travel agent checks live availability and comes back to you with a confirmed price.",
-  },
+  { title: "Tell us your trip", body: "Share your travel details: route, dates and passengers." },
+  { title: "We check the fares", body: "Our travel agents find the best options and prices for you." },
+  { title: "Get your quote", body: "Receive a personal flight quote, usually within hours." },
 ];
 
 export const reasons = [
-  {
-    title: "Real people, not a chatbot",
-    body: "A travel agent looks at every enquiry and talks you through the options.",
-  },
-  {
-    title: "Focused on UK to Africa",
-    body: "We concentrate on the routes our customers fly most, so we know them well.",
-  },
-  {
-    title: "Honest about prices",
-    body: "Fares we show are indicative, with the date we last checked them. We confirm before you pay anything.",
-  },
-  {
-    title: "No obligation",
-    body: "An enquiry is not a booking. You decide whether to go ahead once you have your quote.",
-  },
+  { title: "Real people, real help", body: "Every enquiry is handled by a travel agent." },
+  { title: "Africa is our speciality", body: "We focus on UK–Africa journeys, alongside worldwide flights." },
+  { title: "Clear, honest pricing", body: "Know your confirmed fare before making payment." },
+  { title: "No pressure to book", body: "Request a quote without committing to a booking." },
 ];
 
 export const faqs = [
   {
-    q: "Can I book a flight directly on 123Flights?",
-    a: "Not online. 123Flights helps you find flights and send an enquiry. A travel agent then checks availability and sends you a quote, and you decide whether to go ahead.",
+    q: "Can I book online?",
+    a: "Not yet. Send an enquiry and a travel agent sends you a quote. You decide whether to go ahead.",
+  },
+  {
+    q: "Do you only fly to Africa?",
+    a: "No. Africa is our speciality, but we quote flights from the UK to anywhere in the world.",
   },
   {
     q: "Are the prices on the site live?",
-    a: "No. Fares are indicative and show the date they were last checked. Airline prices change often, so our team confirms the current fare before anything is booked.",
+    a: "No. Fares are indicative and show when we last checked them. We confirm the price before you book.",
   },
   {
-    q: "Which UK airports do you cover?",
-    a: "We currently focus on flights from London Heathrow, London Gatwick, Manchester and Birmingham. If your airport isn't listed, send an enquiry and we'll see what we can do.",
+    q: "Does an enquiry cost anything?",
+    a: "No. It's free and there's no obligation.",
   },
   {
-    q: "Does sending an enquiry cost anything?",
-    a: "No. Sending an enquiry is free and there is no obligation to book.",
-  },
-  {
-    q: "What happens after I send an enquiry?",
-    a: "You'll see an 'Enquiry received' confirmation. A member of our team then checks your route and dates and contacts you with options and a quote.",
+    q: "How quickly will I hear back?",
+    a: "Fares are usually sent within hours of your enquiry.",
   },
 ];

@@ -20,7 +20,7 @@ const displayFont = Bricolage_Grotesque({
   display: "swap",
 });
 
-const title = "Flights from the UK to Africa | 123Flights";
+const title = "Cheap Flights to Africa & Worldwide from the UK | 123Flights";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -39,6 +39,9 @@ export const metadata: Metadata = {
     "UK to Nigeria flights",
     "UK to Ghana flights",
     "flight quote",
+    "cheap flights from UK",
+    "flights to Dubai",
+    "flights to Pakistan",
   ],
   openGraph: {
     type: "website",
@@ -87,7 +90,8 @@ const organizationLd = {
         areaServed: "GB",
         availableLanguage: "en-GB",
       },
-      // TODO: add logo and postal address once supplied.
+      logo: `${siteConfig.url}/images/logo-trimmed.png`,
+      // TODO: add postal address once supplied.
     },
     {
       "@type": "WebSite",

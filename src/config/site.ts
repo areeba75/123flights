@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "123Flights",
   tagline: "Travel Made Easy.",
   description:
-    "Find indicative fares on flights from UK airports to Africa — Lagos, Accra, Nairobi, Johannesburg and more. Send an enquiry and a real travel agent checks and quotes your fare.",
+    "Cheap flights from the UK to Africa and worldwide. Tell us your trip and a real travel agent sends your best fare within hours. Free, no-obligation quotes.",
   // TODO: set NEXT_PUBLIC_SITE_URL to the production domain once confirmed.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_GB",
@@ -28,44 +28,49 @@ export const siteConfig = {
 
 export type NavItem = { label: string; href: string };
 
-// TODO(routes): none of these pages exist yet apart from "/". Build order: see CLAUDE.md.
+// Only link to routes that exist (crawl-checked). Built: "/", "/flights", "/flights/results", "/flight-deals",
+// "/contact", "/request-a-quote", "/thank-you", "/privacy-policy" (draft, noindex).
+// TODO(routes): add "/about-us", "/cookie-policy", "/terms" here once those pages are built (Phase 6).
 export const mainNav: NavItem[] = [
-  { label: "Flights", href: "/flights" }, // TODO: Phase 4
-  { label: "Flight deals", href: "/flight-deals" }, // TODO: Phase 4
+  { label: "Flights", href: "/flights" },
+  { label: "Flight deals", href: "/flight-deals" },
   { label: "Destinations", href: "/#destinations" },
   { label: "FAQs", href: "/#faqs" },
-  { label: "Contact", href: "/contact" }, // TODO: Phase 3
+  { label: "Contact", href: "/contact" },
 ];
 
 export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Explore",
     items: [
-      { label: "Flights", href: "/flights" }, // TODO: Phase 4
-      { label: "Flight deals", href: "/flight-deals" }, // TODO: Phase 4
+      { label: "Flights", href: "/flights" },
+      { label: "Flight deals", href: "/flight-deals" },
       { label: "Destinations", href: "/#destinations" },
-      { label: "About us", href: "/about-us" }, // TODO: Phase 6
     ],
   },
   {
     title: "Help",
     items: [
-      { label: "Get a flight quote", href: "/request-a-quote" }, // TODO: Phase 3
+      { label: "Get a flight quote", href: "/request-a-quote" },
       { label: "FAQs", href: "/#faqs" },
-      { label: "Contact", href: "/contact" }, // TODO: Phase 3
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
     title: "Legal",
     items: [
-      { label: "Privacy policy", href: "/privacy-policy" }, // TODO: Phase 6
-      { label: "Cookie policy", href: "/cookie-policy" }, // TODO: Phase 6
-      { label: "Terms", href: "/terms" }, // TODO: Phase 6
+      { label: "Privacy policy", href: "/privacy-policy" },
+      // TODO(Phase 6): Cookie policy, Terms
     ],
   },
 ];
 
 export const routes = {
-  quote: "/request-a-quote", // TODO: Phase 3
-  results: "/flights/results", // TODO: Phase 4
+  quote: "/request-a-quote",
+  thankYou: "/thank-you",
+  flights: "/flights",
+  results: "/flights/results",
+  deals: "/flight-deals",
+  contact: "/contact",
+  privacy: "/privacy-policy",
 } as const;

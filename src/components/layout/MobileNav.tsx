@@ -51,7 +51,7 @@ export default function MobileNav() {
         <Link
           href={routes.quote}
           onClick={() => setOpen(false)}
-          className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-sky font-semibold text-navy"
+          className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-primary font-semibold text-white"
         >
           Get a flight quote
         </Link>

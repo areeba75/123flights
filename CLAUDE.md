@@ -4,8 +4,8 @@ Guidance for Claude Code in this repository. Read fully before every task.
 
 ## What this project is
 
-123Flights: a UK-to-Africa flight **discovery and enquiry** website. It is NOT a booking
-engine. Customers browse indicative fares and send an enquiry; a human agent verifies and quotes.
+123Flights: a UK flight **discovery and enquiry** website for flights to **all countries, with Africa as
+the main focus**. It is NOT a booking engine. Customers browse indicative fares and send an enquiry; a human agent verifies and quotes.
 Brand line (locked): "Travel Made Easy."  Audience: UK travellers, many visiting family in Africa.
 Source of truth: "123Flights — Improved Build Plan & Image Brief" (Claude Project doc) and the
 Master Website Development Blueprint v1.0. If code and these disagree, ask before changing direction.
@@ -54,18 +54,34 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
 
 ## Brand & design rules
 
-- Colours (decided; tokens in `globals.css`, never raw hex in components):
-  `--brand-sky` #2AA7E0 (CTA fill, navy text on it) · `--brand-sky-strong` #0B6FA3 (links/eyebrows on
-  white, hover fills, white text on it) · `--brand-lime` #C8EC3C (highlighter/background only, NEVER
-  text on white) · `--brand-navy` #061D34 (headings, body, nav) · white · `--brand-mist` #F4F8FA.
+- Colours (client-approved 18 Nov 2026: dark navy + bright blue; tokens in `globals.css`, never raw hex):
+  `primary` #1A6FD6 (buttons/links, white text on it) · `primary-strong` #1556AD (hover) · `accent` #7CB7FF
+  (text/icons on navy ONLY) · `accent-soft` #DCE9FB (tints, heading highlighter) · `navy` #061D34 · `mist`
+  #F4F8FA · `warm` #D99A7D terracotta (added 19 Nov 2026 at the client's request; on navy ONLY, used in the
+  "Why 123Flights" section; navy text on it). The old sky/lime scheme was not approved — do not reintroduce it (the logo keeps its own colours).
 - Fonts (decided): Plus Jakarta Sans (UI, `font-sans`) + Bricolage Grotesque (display, `font-display`,
   bold, used for headings and airport codes). Loaded once in `layout.tsx`.
 - Never redraw, retype or recolour the logo — use the supplied SVG/PNG files only.
+  `Logo.tsx` uses `public/images/logo-trimmed.png`, a cropped copy of the supplied `logo.png` (which has a
+  large empty canvas). If `logo.png` is replaced, regenerate it:
+  `node -e "const s=require('sharp');s('public/images/logo.png').trim({threshold:10}).toBuffer().then(b=>s(b).extend({top:8,bottom:8,left:8,right:8,background:{r:0,g:0,b:0,alpha:0}}).png().toFile('public/images/logo-trimmed.png'))"`
 - Original look; do not imitate Times Travel. Reference sites are for study only.
-- 8 px spacing rhythm; buttons 44–52 px tall; container ~1200–1280 px; usable at 320 px.
+- 8 px spacing rhythm; buttons 44–52 px tall; usable at 320 px.
+- Scale + container: the client wants the desktop site to look exactly like the original design at
+  80% browser zoom. So at ≥1280px the root font is 80% (12.8px), and every section's inner wrapper uses
+  the `container-site` utility (max 80rem = 1024px on desktop; defined in `globals.css`). Verified
+  against a headless-Chrome render of the old design at 80% zoom. Use rem-based Tailwind sizes —
+  never `[NNpx]` arbitrary values, `max-w-[1280px]`, or Lucide `size={n}` where an icon sits in text
+  (use `className="size-5"`) — so everything scales together. Never use CSS `zoom`.
+- Motion components (`src/components/motion/`): `HeroVideo` (homepage hero: poster photo is the LCP,
+  Pexels video from `heroVideo` in `src/data/home.ts` attaches after `load`, none for reduced motion /
+  Data Saver, pause button; self-host the files before launch), `HeroSlideshow` (inner-page heroes; slides
+  in `heroSlides` in `src/data/home.ts`, add `image` when photos arrive), `Carousel` (scroll-snap card
+  row with arrows + auto-advance), `Reveal`/`StaggerList`. All pause on hover/focus/hidden tab and
+  respect reduced motion; keep it that way.
 - Concept "The Journey Home": giant airport-code typography (LHR → LOS) with route line,
-  boarding-pass flight cards, animated route arcs on the UK–Africa SVG map, big real photography,
-  lime used like a highlighter.
+  boarding-pass flight cards, big real photography. Keep copy short (one line per card); every
+  section needs a CTA (`SectionHeading` `action` / `SectionCta`). Homepage CTAs scroll to `#enquiry`.
 - One UI font family + at most one display font, loaded once in `layout.tsx` via `next/font`.
 
 ## Animation & performance
@@ -78,6 +94,13 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
   everything below the fold lazy-loads; always set `sizes`.
 - Homepage: hero H1 + start of search visible on a 390×844 phone without scrolling.
 
+## SEO (read `docs/SEO.md` before adding or changing any page, heading, link or image)
+
+Key rules: unique keyword-led title (≤ 60 chars incl. " | 123Flights"), description 120–160, canonical
+per page; exactly one H1; H2/H3 in order; only link to routes that exist (crawl before shipping);
+noindex pages stay out of the sitemap; no duplicate markup; JSON-LD must match visible content.
+Product rules above always win over SEO.
+
 ## Routes (target IA)
 
 `/` · `/flights` · `/flights/results` · `/flight-deals` · `/destinations/[slug]` ·
@@ -88,13 +111,17 @@ Do not link to a route that does not exist yet without a TODO in `src/config/sit
 ## Homepage order
 
 Header → Hero + search → Trust strip → Popular routes (boarding-pass cards) → How it works →
-Destinations (mixed-size tiles) → Why 123Flights → "Need a hand?" → FAQs → Footer.
+Route board (giant LHR ✈ LOS codes, moved out of the hero) → Destinations (mixed-size tiles) → Why 123Flights → "Need a hand?" → FAQs → Footer.
 Header and Footer live in `layout.tsx`, not inside page sections.
 
-## Enquiry system (Phase 3)
+## Enquiry system (Phase 3, partly built)
 
-Form (RHF + Zod) → route handler `src/app/api/enquiry/route.ts` → same Zod schema server-side →
-create a `lead` document in Sanity (server-side write client) → Resend notification → redirect to /thank-you.
+Built: `EnquiryForm` (RHF + Zod, `src/components/enquiry/`) in every hero and on `/request-a-quote` →
+`/api/enquiry` (same schema from `src/lib/enquiry.ts`) → email via Resend REST → `/thank-you`.
+Honeypot, in-memory rate limit, Resend `Idempotency-Key` are in place. Env: `RESEND_API_KEY`,
+`ENQUIRY_TO_EMAIL` (currently areebaars1@gmail.com), `ENQUIRY_FROM_EMAIL` — see `.env.example`. Without a
+key: dev accepts but does not email; production returns 503.
+TODO: create a `lead` document in Sanity (server-side write client) before emailing.
 Must have: honeypot field, rate limiting, idempotency key (double-submit = one lead), field-level
 errors, input preserved on failure. Store: source page, UTMs, selected offer id, consent + timestamp.
 Lead statuses: NEW, CONTACTED, FARE_VERIFIED, QUOTE_SENT, BOOKED, CLOSED.
@@ -105,6 +132,12 @@ any public/CDN-readable query, and only read them with an authenticated token.
 ## Code conventions
 
 - Content arrays live in typed files under `src/data/` (not inside components) so Sanity can replace them.
+- Offers: read ONLY via `getLiveOffers()` in `src/lib/offers.ts` (cached, filters expired). `src/data/offers.ts`
+  is SAMPLE data; `OFFERS_ARE_SAMPLE = true` shows a visible notice on every fare list — set it false only
+  when real, checked offers come from Sanity. Formatting (dates, £, durations) lives in `src/lib/format.ts`;
+  search-param parsing/validation in `src/lib/search.ts`.
+- `/flights/results` reads `searchParams`, so its data sits inside `<Suspense>` (Cache Components) and the
+  page is `noindex`. After adding a route, run `npx next typegen` if `PageProps<"/route">` fails type-check.
 - Shared `cn()` helper in `src/lib/utils.ts` (clsx + tailwind-merge).
 - Site-wide constants (nav, contact placeholders, legal links) in `src/config/site.ts`.
 - Every interactive element: visible focus style, accessible name, keyboard operable.

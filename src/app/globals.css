@@ -1,15 +1,20 @@
 @import "tailwindcss";
 
 /*
- * Brand tokens (decided 18 Nov 2026). Never use raw hex in components — use these.
- * Contrast: navy on sky 6.2:1 · white on sky-strong 5.5:1 · sky-strong on white 5.5:1.
- * sky = button fill only (navy text on it); sky-strong = links/eyebrows on white and hover fills.
- * lime = highlighter/background only, never text on white.
+ * Brand tokens — client-approved scheme (18 Nov 2026): dark navy + bright blue.
+ * Never use raw hex in components — use these.
+ * Contrast: white on primary 4.9:1 · primary on white 4.9:1 · white on primary-strong 6.6:1 ·
+ * accent on navy 8.4:1. accent = text/icons on dark backgrounds only (fails on white).
+ * accent-soft = tinted backgrounds and the heading highlighter.
+ * warm = terracotta accent, ON NAVY ONLY (Why 123Flights section): warm on navy 7.6:1, navy on warm 7.6:1.
  */
 :root {
-  --brand-sky: #2aa7e0;
-  --brand-sky-strong: #0b6fa3;
-  --brand-lime: #c8ec3c;
+  --brand-primary: #1a6fd6;
+  --brand-primary-strong: #1556ad;
+  --brand-accent: #7cb7ff;
+  --brand-accent-soft: #dce9fb;
+  --brand-warm: #d99a7d;
+  --brand-warm-strong: #e6b29a;
   --brand-navy: #061d34;
   --brand-mist: #f4f8fa;
   --brand-line: #d9e3ea;
@@ -17,9 +22,12 @@
 }
 
 @theme inline {
-  --color-sky: var(--brand-sky);
-  --color-sky-strong: var(--brand-sky-strong);
-  --color-lime: var(--brand-lime);
+  --color-primary: var(--brand-primary);
+  --color-primary-strong: var(--brand-primary-strong);
+  --color-accent: var(--brand-accent);
+  --color-accent-soft: var(--brand-accent-soft);
+  --color-warm: var(--brand-warm);
+  --color-warm-strong: var(--brand-warm-strong);
   --color-navy: var(--brand-navy);
   --color-mist: var(--brand-mist);
   --color-line: var(--brand-line);
@@ -30,6 +38,28 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/*
+ * Desktop scale = the client's preferred "80% browser zoom" look, at 100% zoom.
+ * On screens ≥1280px the root size is 80% (12.8px), so every rem-based size (type, spacing,
+ * buttons, container) renders at exactly 80%. Phones and small laptops keep 16px.
+ * Media queries use the browser's initial size, so breakpoints are unaffected.
+ * Tune here only — never with CSS `zoom`.
+ */
+@media (min-width: 1280px) {
+  html { font-size: 80%; }
+}
+
+/* Site container: 80rem = 1280px on small screens, 1024px on desktop (80% scale).
+   Use on every section's inner wrapper. */
+@utility container-site {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (min-width: 40rem) { padding-inline: 1.5rem; }
+  @media (min-width: 64rem) { padding-inline: 2rem; }
 }
 
 /* Display face is used heavy and tight; components layer so utilities can still override. */
@@ -46,13 +76,17 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--brand-sky-strong);
+  outline: 3px solid var(--brand-primary);
   outline-offset: 2px;
 }
+/* On navy sections the blue ring is under 3:1, so use the light accent there. */
+.bg-navy :focus-visible {
+  outline-color: var(--brand-accent);
+}
 
-/* Lime as a highlighter behind navy text — never as text colour on white. */
+/* Soft blue highlighter behind navy heading text. */
 .highlight {
-  background-image: linear-gradient(transparent 58%, var(--brand-lime) 58%, var(--brand-lime) 92%, transparent 92%);
+  background-image: linear-gradient(transparent 58%, var(--brand-accent-soft) 58%, var(--brand-accent-soft) 92%, transparent 92%);
 }
 
 /* Plane gliding along the hero route line — transform + opacity only. */

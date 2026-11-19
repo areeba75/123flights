@@ -2,12 +2,20 @@
 
 import { useEffect, useId, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { mainNav, routes } from "@/config/site";
+import type { FlightMenuGroup } from "@/lib/flight-menu";
+import { cn } from "@/lib/utils";
 
-export default function MobileNav() {
+/**
+ * Mobile menu. "Flights" is a disclosure that expands to destinations grouped by region, each
+ * linking to its cheapest live fare's details page, plus "View all flights".
+ */
+export default function MobileNav({ flightMenu = [] }: { flightMenu?: FlightMenuGroup[] }) {
   const [open, setOpen] = useState(false);
+  const [flightsOpen, setFlightsOpen] = useState(false);
   const panelId = useId();
+  const flightsId = useId();
 
   useEffect(() => {
     if (!open) return;
@@ -15,6 +23,11 @@ export default function MobileNav() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  const close = () => {
+    setOpen(false);
+    setFlightsOpen(false);
+  };
 
   return (
     <div className="lg:hidden">
@@ -33,24 +46,60 @@ export default function MobileNav() {
         id={panelId}
         aria-label="Mobile"
         hidden={!open}
-        className="absolute inset-x-0 top-16 border-b border-line bg-white px-4 pb-6 pt-2 shadow-lg"
+        className="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-white px-4 pb-6 pt-2 shadow-lg"
       >
         <ul className="flex flex-col">
-          {mainNav.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center border-b border-line text-base font-medium"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          {mainNav.map((item) =>
+            item.href === routes.flights && flightMenu.length ? (
+              <li key={item.href} className="border-b border-line">
+                <button
+                  type="button"
+                  aria-expanded={flightsOpen}
+                  aria-controls={flightsId}
+                  onClick={() => setFlightsOpen((v) => !v)}
+                  className="flex min-h-12 w-full items-center justify-between text-base font-medium"
+                >
+                  {item.label}
+                  <ChevronDown aria-hidden className={cn("size-5 text-primary transition-transform", flightsOpen && "rotate-180")} />
+                </button>
+                <div id={flightsId} hidden={!flightsOpen} className="pb-3">
+                  {flightMenu.map((g) => (
+                    <div key={g.region} className="mt-2">
+                      <p className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-muted">{g.region}</p>
+                      <ul className="mt-1 grid grid-cols-2 gap-1">
+                        {g.items.map((it) => (
+                          <li key={it.id}>
+                            <Link
+                              href={`/flights/${it.id}`}
+                              onClick={close}
+                              className="flex min-h-11 flex-col justify-center rounded-lg bg-mist px-3 py-1.5"
+                            >
+                              <span className="text-sm font-semibold text-navy">{it.city}</span>
+                              <span className="text-xs tabular-nums text-muted">from {it.price}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  <Link href={routes.flights} onClick={close} className="mt-3 inline-flex min-h-11 items-center px-1 text-sm font-semibold text-primary">
+                    View all flights →
+                  </Link>
+                  <p className="px-1 text-xs text-muted">Indicative fares per person, recently checked.</p>
+                </div>
+              </li>
+            ) : (
+              <li key={item.href}>
+                <Link href={item.href} onClick={close} className="flex min-h-12 items-center border-b border-line text-base font-medium">
+                  {item.label}
+                </Link>
+              </li>
+            ),
+          )}
         </ul>
         <Link
           href={routes.quote}
-          onClick={() => setOpen(false)}
+          onClick={close}
           className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-primary font-semibold text-white"
         >
           Get a flight quote

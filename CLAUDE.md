@@ -145,6 +145,9 @@ any public/CDN-readable query, and only read them with an authenticated token.
   use the native `<dialog>` in `QuoteActions` and post to `/api/enquiry` with the offer id.
 - `/flights/results` reads `searchParams`, so its data sits inside `<Suspense>` (Cache Components) and the
   page is `noindex`. After adding a route, run `npx next typegen` if `PageProps<"/route">` fails type-check.
+- Header "Flights" mega menu (`FlightsMenu`, mobile in `MobileNav`) is built from `getFlightMenu()` in
+  `src/lib/flight-menu.ts`: each destination links to its cheapest LIVE fare, so it never points at an expired one.
+  Disclosure pattern (button + aria-expanded), hover-intent delays, Escape/outside-click/blur close.
 - Shared `cn()` helper in `src/lib/utils.ts` (clsx + tailwind-merge).
 - Site-wide constants (nav, contact placeholders, legal links) in `src/config/site.ts`.
 - Every interactive element: visible focus style, accessible name, keyboard operable.

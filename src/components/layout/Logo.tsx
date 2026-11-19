@@ -17,7 +17,8 @@ export default function Logo({ variant = "header", className }: { variant?: "hea
     <Link
       href="/"
       className={cn(
-        "inline-flex shrink-0 items-center",
+        // Rounded so the keyboard focus ring is a soft pill, not a hard box around the logo.
+        "inline-flex shrink-0 items-center rounded-xl focus-visible:outline-offset-4",
         variant === "footer" && "rounded-xl bg-white px-4 py-3",
         className,
       )}

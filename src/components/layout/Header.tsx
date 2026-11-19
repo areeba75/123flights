@@ -1,10 +1,16 @@
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import { mainNav, routes, siteConfig } from "@/config/site";
+import { getFlightMenu } from "@/lib/flight-menu";
+import FlightsMenu from "./FlightsMenu";
 import Logo from "./Logo";
 import MobileNav from "./MobileNav";
+import NavLink from "./NavLink";
 
-export default function Header() {
+export default async function Header() {
+  // Live fares by region for the "Flights" menu (cached; never links to an expired fare).
+  const flightMenu = await getFlightMenu();
+
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 text-navy backdrop-blur supports-[backdrop-filter]:bg-white/80">
       <div className="flex h-16 container-site items-center justify-between gap-6">
@@ -12,16 +18,15 @@ export default function Header() {
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {mainNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors hover:bg-mist"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {mainNav.map((item) =>
+              item.href === routes.flights && flightMenu.length ? (
+                <FlightsMenu key={item.href} groups={flightMenu} label={item.label} />
+              ) : (
+                <li key={item.href}>
+                  <NavLink href={item.href}>{item.label}</NavLink>
+                </li>
+              ),
+            )}
           </ul>
         </nav>
 
@@ -40,7 +45,7 @@ export default function Header() {
           >
             Get a flight quote
           </Link>
-          <MobileNav />
+          <MobileNav flightMenu={flightMenu} />
         </div>
       </div>
     </header>

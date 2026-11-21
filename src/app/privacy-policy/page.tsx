@@ -66,7 +66,7 @@ export default function PrivacyPolicyPage() {
               <h2>Who we share it with</h2>
               <p>
                 Service providers that help us run the website and reply to you: our hosting provider (Vercel), our
-                email delivery provider (Resend) and our content and enquiry storage provider (Sanity). They only
+                email provider (Resend) and our content and enquiry storage provider (Sanity). They only
                 process your data on our instructions.
               </p>
             </section>

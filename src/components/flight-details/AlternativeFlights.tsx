@@ -35,7 +35,7 @@ export default function AlternativeFlights({ offers }: { offers: Offer[] }) {
                 </p>
                 <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-4">
                   <p className="text-xs text-muted">
-                    Indicative fare
+                    Starting from
                     <span className="block font-display text-2xl tabular-nums text-navy">{formatGBP(o.priceGBP)}</span>
                     per person
                   </p>

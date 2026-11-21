@@ -1,14 +1,24 @@
 /**
- * Airline logos for the moving airline banner (homepage).
+ * Airline logos for the "Airlines we compare" banner (homepage).
  *
- * Airline logos are registered trademarks and imply a relationship with the airline, so add a logo
- * ONLY once the lead confirms 123Flights may use it (CLAUDE.md rule 4). Until then the banner shows
- * the airline's name as a styled tile.
+ * Logos supplied by the client on 19 Nov 2026 (originals in public/images/airlines/). The files used
+ * here are trimmed copies in public/images/airlines/trimmed/ so every logo can be sized evenly.
+ * Airline logos are trademarks: show them as "airlines we compare / quote", never as "partners".
  *
- * To add one: put the approved file in public/images/airlines/ (SVG preferred, or a transparent PNG,
- * roughly 160 × 48) and add an entry keyed by the airline name exactly as it appears in the fare data:
- *   "Emirates": { src: "/images/airlines/emirates.svg", width: 160, height: 48 },
+ * Key = airline name exactly as it appears in the fare data. width/height = the trimmed file's pixels.
+ * To add one: trim the transparent padding (sharp `.trim()`), save it in trimmed/ and add an entry.
  */
 export type AirlineLogo = { src: string; width: number; height: number };
 
-export const airlineLogos: Record<string, AirlineLogo> = {};
+const dir = "/images/airlines/trimmed";
+
+export const airlineLogos: Record<string, AirlineLogo> = {
+  "Air France": { src: `${dir}/air-france.webp`, width: 665, height: 59 },
+  "British Airways": { src: `${dir}/british-airways.webp`, width: 595, height: 242 },
+  "Delta Air Lines": { src: `${dir}/delta.webp`, width: 667, height: 103 },
+  Emirates: { src: `${dir}/emirates.webp`, width: 352, height: 243 },
+  Lufthansa: { src: `${dir}/lufthansa.webp`, width: 668, height: 126 },
+  "Qatar Airways": { src: `${dir}/qatar-airways.webp`, width: 663, height: 185 },
+  Saudia: { src: `${dir}/saudia.webp`, width: 660, height: 219 },
+  "Turkish Airlines": { src: `${dir}/turkish-airlines.webp`, width: 661, height: 180 },
+};

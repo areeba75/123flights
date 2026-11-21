@@ -9,6 +9,7 @@ import FareConditions from "@/components/flight-details/FareConditions";
 import FlightFaqs from "@/components/flight-details/FlightFaqs";
 import FlightOverview from "@/components/flight-details/FlightOverview";
 import Itinerary from "@/components/flight-details/Itinerary";
+import RouteInfo from "@/components/flight-details/RouteInfo";
 import QuoteActions, { MobileBarSpacer } from "@/components/flight-details/QuoteActions";
 import SampleNotice from "@/components/flights/SampleNotice";
 import { routes, siteConfig } from "@/config/site";
@@ -160,6 +161,8 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
               ))}
             </ul>
           </section>
+
+          <RouteInfo from={offer.from} to={offer.to} fromCity={fromCity} toCity={toCity} />
 
           <FlightFaqs />
         </div>

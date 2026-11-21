@@ -1,14 +1,20 @@
-import { enquirySchema, type EnquiryData, type EnquiryResponse } from "@/lib/enquiry";
-import { cabinOptions } from "@/lib/enquiry";
-import { formatDate } from "@/lib/format";
+import { siteConfig } from "@/config/site";
+import { enquirySchema, type EnquiryResponse } from "@/lib/enquiry";
+import { buildEnquiryEmail } from "@/lib/enquiry-email";
+import { ResendMailError, getResendConfig, sendResendMail } from "@/lib/resend-mail";
 
 /**
- * POST /api/enquiry — validates an enquiry and emails it to the team via Resend.
+ * POST /api/enquiry — validates an enquiry and emails it to the team via Resend
+ * (RESEND_API_KEY, ENQUIRY_TO_EMAIL, ENQUIRY_FROM_EMAIL; see src/lib/resend-mail.ts).
  *
- * Env (server-only, never NEXT_PUBLIC_):
- *   RESEND_API_KEY      Resend API key
- *   ENQUIRY_TO_EMAIL    where enquiries go (comma-separated for several)
- *   ENQUIRY_FROM_EMAIL  sender; defaults to Resend's test sender until the domain is verified
+ * Responds { ok: true } ONLY after Resend has accepted the email (HTTP 200 with an email id). The forms
+ * (EnquiryForm, FlightEnquiryForm) go to /thank-you only on ok: true.
+ *
+ * Delivery switch: ENQUIRY_EMAIL_ENABLED must be exactly "true" to send. Anything else (unset, "false")
+ * means Resend is never called: valid enquiries get a controlled 503 { ok: false, code: "EMAIL_DISABLED" }
+ * telling the visitor to call or email instead. It never pretends the enquiry was received, because
+ * there is nowhere else to store it yet. This keeps the site buildable/deployable before the sending
+ * domain is verified in Resend.
  *
  * TODO(Phase 3): also store the lead in Sanity (status NEW) before emailing.
  *
@@ -16,6 +22,16 @@ import { formatDate } from "@/lib/format";
  */
 
 const json = (body: EnquiryResponse, status = 200) => Response.json(body, { status });
+const { phone, email: teamEmail } = siteConfig.contact;
+const SEND_FAILED = `We couldn't send your enquiry. Please try again or call us on ${phone}.`;
+const EMAIL_DISABLED = `Online enquiries are paused for a short while. Please call us on ${phone} or email ${teamEmail} and we'll quote you directly.`;
+
+/** Email delivery is on only when ENQUIRY_EMAIL_ENABLED is exactly "true" (case-insensitive). */
+const emailEnabled = () => process.env.ENQUIRY_EMAIL_ENABLED?.trim().toLowerCase() === "true";
+
+// ---------- Spam protection ----------
+
+const MAX_BODY_BYTES = 20_000; // a real enquiry is ~1 KB
 
 // Best-effort in-memory rate limit: 5 enquiries per IP per 10 minutes, per server instance.
 // TODO: move to a shared store (e.g. Upstash) if spam becomes a problem — Vercel runs many instances.
@@ -32,49 +48,39 @@ function rateLimited(ip: string) {
   return recent.length > MAX_PER_WINDOW;
 }
 
-const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+// ---------- Duplicate protection ----------
+// Resend also gets an Idempotency-Key header (24 h), but remember each form submission's key (a random UUID made by the
+// form, never personal data) for 15 minutes. A double-click or a retry after a network blip then
+// waits for / reuses the first send instead of emailing the team twice. Per server instance.
+const DEDUPE_MS = 15 * 60 * 1000;
+const sends = new Map<string, { promise: Promise<void>; at: number }>();
 
-function buildEmail(d: EnquiryData) {
-  const cabin = cabinOptions.find((c) => c.value === d.cabin)?.label ?? d.cabin;
-  const dates = d.trip === "return" && d.ret ? `${formatDate(d.depart)} – ${formatDate(d.ret)}` : formatDate(d.depart);
-  const travellers = `${d.adults} adult${d.adults > 1 ? "s" : ""}${d.children ? `, ${d.children} child${d.children > 1 ? "ren" : ""}` : ""}${d.infants ? `, ${d.infants} infant${d.infants > 1 ? "s" : ""}` : ""}`;
-
-  const rows: [string, string][] = [
-    ["Name", d.fullName],
-    ["Email", d.email],
-    ["Phone / WhatsApp", d.phone],
-    ["Route", `${d.from} → ${d.to}`],
-    ["Trip", d.trip === "return" ? "Return" : "One way"],
-    ["Dates", dates],
-    ["Flexible dates", d.flexibleDates ? "Yes, nearby dates are fine" : "No"],
-    ["Travellers", travellers],
-    ["Cabin", cabin],
-    ["Selected fare", d.offerId ?? "—"],
-    ["Special requirements", d.notes || "—"],
-    ["Marketing opt-in", d.marketingOptIn ? "Yes" : "No"],
-    ["Source page", d.sourcePage ?? "—"],
-    ["UTM", d.utm && Object.keys(d.utm).length ? Object.entries(d.utm).map(([k, v]) => `${k}=${v}`).join(", ") : "—"],
-    ["Received", new Date().toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "medium", timeStyle: "short" })],
-  ];
-
-  const subject = `New enquiry: ${d.from} → ${d.to}, ${formatDate(d.depart)} (${d.fullName})`;
-  const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
-  const html = `<div style="font-family:Arial,sans-serif;color:#061d34">
-<h2 style="margin:0 0 12px">New flight enquiry</h2>
-<table cellpadding="8" style="border-collapse:collapse;font-size:14px">
-${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #d9e3ea;color:#4a5d70">${esc(k)}</td><td style="border-bottom:1px solid #d9e3ea"><strong>${esc(v)}</strong></td></tr>`).join("\n")}
-</table>
-<p style="font-size:12px;color:#4a5d70">Reply to this email to answer the customer directly.</p>
-</div>`;
-  return { subject, text, html };
+function sendOnce(key: string | undefined, send: () => Promise<void>) {
+  if (!key) return send();
+  const now = Date.now();
+  for (const [k, v] of sends) if (now - v.at > DEDUPE_MS) sends.delete(k);
+  const existing = sends.get(key);
+  if (existing) return existing.promise;
+  const promise = send().catch((err) => {
+    sends.delete(key); // failed: allow a genuine retry with the same key
+    throw err;
+  });
+  sends.set(key, { promise, at: now });
+  return promise;
 }
 
 export async function POST(request: Request) {
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) {
+    return json({ ok: false, message: "Something went wrong. Please try again." }, 413);
+  }
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();
   } catch {
+    return json({ ok: false, message: "Something went wrong. Please try again." }, 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
     return json({ ok: false, message: "Something went wrong. Please try again." }, 400);
   }
 
@@ -101,43 +107,35 @@ export async function POST(request: Request) {
     return json({ ok: false, message: "Please check the highlighted fields.", fieldErrors: { depart: ["Choose a future date"] } }, 400);
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.ENQUIRY_TO_EMAIL?.split(",").map((s) => s.trim()).filter(Boolean);
-
-  if (!apiKey || !to?.length) {
-    if (process.env.NODE_ENV !== "production") {
-      // Local development without email set up: let the flow complete so the UI can be tested.
-      console.warn("[enquiry] RESEND_API_KEY or ENQUIRY_TO_EMAIL not set: enquiry accepted but NOT emailed.");
-      return json({ ok: true, delivered: false });
-    }
-    console.error("[enquiry] Email is not configured (RESEND_API_KEY / ENQUIRY_TO_EMAIL).");
-    return json({ ok: false, message: "We couldn't send your enquiry. Please call us instead." }, 503);
+  if (!emailEnabled()) {
+    console.warn('[enquiry] Email delivery is disabled (ENQUIRY_EMAIL_ENABLED is not "true"). Valid enquiry NOT sent; visitor asked to call or email.');
+    return json({ ok: false, code: "EMAIL_DISABLED", message: EMAIL_DISABLED }, 503);
   }
 
-  const { subject, text, html } = buildEmail(data);
+  const { config, missing } = getResendConfig();
+  if (!config) {
+    console.error(
+      `[enquiry] ENQUIRY_EMAIL_ENABLED=true but Resend is not configured. Missing: ${missing.join(", ")}. ` +
+        "Add them to .env.local (restart the dev server) or to Vercel's environment variables. See .env.example.",
+    );
+    return json({ ok: false, code: "EMAIL_NOT_CONFIGURED", message: SEND_FAILED }, 503);
+  }
+
+  const { subject, html, text } = buildEnquiryEmail(data);
   const idempotencyKey = typeof body.idempotencyKey === "string" ? body.idempotencyKey.slice(0, 100) : undefined;
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-      // Same key = same email: a double-click or retry never sends the enquiry twice.
-      ...(idempotencyKey ? { "Idempotency-Key": `enquiry-${idempotencyKey}` } : {}),
-    },
-    body: JSON.stringify({
-      from: process.env.ENQUIRY_FROM_EMAIL || "123Flights Enquiries <onboarding@resend.dev>",
-      to,
-      reply_to: data.email,
-      subject,
-      text,
-      html,
-    }),
-  });
-
-  if (!res.ok) {
-    console.error(`[enquiry] Resend responded ${res.status}`);
-    return json({ ok: false, message: "We couldn't send your enquiry. Please try again or call us." }, 502);
+  try {
+    await sendOnce(idempotencyKey, async () => {
+      await sendResendMail(config, { subject, html, text, replyTo: data.email, idempotencyKey });
+    });
+  } catch (err) {
+    if (err instanceof ResendMailError) {
+      // Resend's status, error name, message and a fix hint. No personal data, no secrets.
+      console.error(`[enquiry] Resend rejected the email: ${err.toLogString()}`);
+      return json({ ok: false, code: "SEND_FAILED", message: SEND_FAILED }, err.isConfigError ? 503 : 502);
+    }
+    console.error("[enquiry] Unexpected error while sending");
+    return json({ ok: false, code: "SEND_FAILED", message: SEND_FAILED }, 500);
   }
 
   return json({ ok: true, delivered: true });

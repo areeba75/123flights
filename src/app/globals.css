@@ -170,3 +170,12 @@ html:has(dialog[open]) { overflow: hidden; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Slim branded scrollbar for in-page text panels (flight details "About this route"). */
+.scroll-panel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-primary) var(--brand-mist);
+}
+.scroll-panel::-webkit-scrollbar { width: 6px; }
+.scroll-panel::-webkit-scrollbar-track { background: var(--brand-mist); border-radius: 999px; }
+.scroll-panel::-webkit-scrollbar-thumb { background: var(--brand-primary); border-radius: 999px; }

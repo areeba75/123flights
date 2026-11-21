@@ -12,14 +12,15 @@ export const defaultHeroImage = "/images/hero-africa.png";
 
 /**
  * Homepage hero background video, hotlinked from Pexels (free Pexels licence, no credit required):
- * "Airplane on its flight" (wing view high above clouds and coast), https://www.pexels.com/video/airplane-on-its-flight-2252797/
+ * Pexels video 15063279 (aircraft wing with a red winglet above the clouds), chosen by the client 20 Nov 2026.
+ * Desktop uses the 1280×720 copy, phones the 640×360 copy.
  * The poster (a frame of the same clip, public/images/hero-poster.jpg) shows first: it is the LCP.
  * The video fades in after the page has loaded.
  * TODO before launch: self-host these files (e.g. Vercel Blob) so a Pexels URL change can't break the hero.
  */
 export const heroVideo = {
-  desktop: "https://videos.pexels.com/video-files/2252797/2252797-hd_1280_720_30fps.mp4",
-  mobile: "https://videos.pexels.com/video-files/2252797/2252797-sd_960_540_30fps.mp4",
+  desktop: "https://videos.pexels.com/video-files/15063279/15063279-hd_1280_720_60fps.mp4",
+  mobile: "https://videos.pexels.com/video-files/15063279/15063279-sd_640_360_30fps.mp4",
   poster: "/images/hero-poster.jpg",
 };
 
@@ -270,8 +271,8 @@ export const travelTips: TravelTip[] = [
 ];
 
 /**
- * Route guides (homepage): readable, semantic SEO copy that replaces long scrolling text boxes.
- * Factual and claim-free; every city links to its quote (or results for Africa).
+ * Route guides (homepage "Popular routes" index). `body` is not shown on the homepage (kept short);
+ * it is reusable copy for future destination pages. Every city links to fares or a quote.
  */
 export type RouteGuide = { id: string; title: string; body: string; cities: string[] };
 

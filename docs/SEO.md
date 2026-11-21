@@ -42,8 +42,8 @@ Johannesburg / Abuja / Cape Town*, *flights from London / Manchester / Birmingha
   ("See flights **to Lagos**").
 - `#enquiry` links are only allowed on pages that render an element with `id="enquiry"`
   (home, `/flights`, `/request-a-quote`, `/contact`).
-- No links to `noindex` results pages from site-wide navigation. Destination tiles linking to
-  `/flights/results?to=…` is a stop-gap: switch them to `/destinations/[slug]` pages when built.
+- No links to `noindex` results pages from site-wide navigation. Homepage destination tiles now link to
+  their country page (`/destinations/[slug]`); `/flights/results?to=…` is only the fallback.
 
 ## 3. Content and copy
 
@@ -108,7 +108,13 @@ Open Graph and Twitter automatically. Add a page-specific OG image for destinati
 
 ## Open SEO items
 
-- Destination landing pages `/destinations/[slug]` (one per city, with unique copy, an H1 like
+- Country landing pages `/destinations/[slug]` are BUILT (20 Nov 2026), data in `src/data/countries.ts`. Each is
+  `noindex` and out of the sitemap until `contentReady: true`. To publish one: write unique, checked copy for
+  `content` + `faqs` (replace the "Placeholder" template), then flip the flag; sitemap and robots follow
+  automatically. Each page: H1 "Flights to {Country} from the UK", breadcrumbs (+ JSON-LD), hero photo, facts,
+  recent fares, airports, travel guide (H3s), FAQs (+ FAQPage JSON-LD), related countries. Later: city pages
+  (e.g. "Flights to Lagos from the UK") linked from the airport cards, and per-country OG images.
+- (Old note) Destination landing pages (one per city, with unique copy, an H1 like
   "Flights to Lagos from the UK", breadcrumbs and a photo): the biggest SEO opportunity.
 - `/about-us`, `/terms`, `/cookie-policy` (Phase 6). Finalise `/privacy-policy`, then make it indexable.
 - Production domain plus `NEXT_PUBLIC_SITE_URL`; Google Search Console verification.

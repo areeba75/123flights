@@ -29,12 +29,13 @@ export const siteConfig = {
 export type NavItem = { label: string; href: string };
 
 // Only link to routes that exist (crawl-checked). Built: "/", "/flights", "/flights/results", "/flight-deals",
-// "/contact", "/request-a-quote", "/thank-you", "/privacy-policy" (draft, noindex).
+// "/contact", "/request-a-quote", "/thank-you", "/privacy-policy" (draft, noindex), "/destinations",
+// "/destinations/[slug]" (country pages; noindex until contentReady, see src/data/countries.ts).
 // TODO(routes): add "/about-us", "/cookie-policy", "/terms" here once those pages are built (Phase 6).
 export const mainNav: NavItem[] = [
   { label: "Flights", href: "/flights" },
   { label: "Flight deals", href: "/flight-deals" },
-  { label: "Destinations", href: "/#destinations" },
+  { label: "Destinations", href: "/destinations" },
   { label: "FAQs", href: "/#faqs" },
   { label: "Contact", href: "/contact" },
 ];
@@ -45,7 +46,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     items: [
       { label: "Flights", href: "/flights" },
       { label: "Flight deals", href: "/flight-deals" },
-      { label: "Destinations", href: "/#destinations" },
+      { label: "Destinations", href: "/destinations" },
     ],
   },
   {

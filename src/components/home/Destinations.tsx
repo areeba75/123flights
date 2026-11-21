@@ -4,6 +4,7 @@ import { ArrowRight, Globe, Plane } from "lucide-react";
 import { GH, KE, NG, ZA } from "country-flag-icons/react/1x1";
 import { destinations, worldwideImage, type Destination } from "@/data/home";
 import { routes } from "@/config/site";
+import { countryForAirport, countryPath } from "@/data/countries";
 import { cn } from "@/lib/utils";
 import { StaggerItem, StaggerList } from "@/components/motion/Reveal";
 import SectionHeading, { SectionCta } from "./SectionHeading";
@@ -40,9 +41,11 @@ function Pill({ children, large }: { children: React.ReactNode; large?: boolean 
 function DestinationTile({ d }: { d: Destination }) {
   const Flag = flags[d.countryCode];
   const large = d.size === "large";
+  // City tiles open the country page (docs/SEO.md); results page only if no country page exists.
+  const country = countryForAirport(d.code);
   return (
     <Link
-      href={`${routes.results}?to=${d.code}`}
+      href={country ? countryPath(country) : `${routes.results}?to=${d.code}`}
       className={cn(
         "group relative isolate flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-navy text-white shadow-lg shadow-navy/10",
         large ? "p-6 sm:p-7" : "p-5",
@@ -78,7 +81,7 @@ function DestinationTile({ d }: { d: Destination }) {
         </h3>
         <span className={cn("mt-2 text-white/90", large ? "text-base" : "text-xs sm:text-sm")}>{d.blurb}</span>
         <Pill large={large}>
-          See flights<span className="sr-only"> to {d.city}</span>
+          See flights<span className="sr-only"> to {d.city}, {d.country}</span>
         </Pill>
       </span>
     </Link>
@@ -104,7 +107,6 @@ export default function Destinations() {
         <StaggerList className="grid auto-rows-[minmax(13rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {destinations.map((d) => (
             <StaggerItem key={d.code} lift className={cn("relative", sizeClass[d.size])}>
-              {/* TODO: link to /destinations/[slug] once those pages exist. */}
               <DestinationTile d={d} />
             </StaggerItem>
           ))}

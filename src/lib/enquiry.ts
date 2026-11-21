@@ -56,4 +56,10 @@ export type EnquiryRequest = EnquiryInput & { website?: string; idempotencyKey?:
 
 export type EnquiryResponse =
   | { ok: true; delivered: boolean }
-  | { ok: false; message: string; fieldErrors?: Partial<Record<keyof EnquiryInput, string[]>> };
+  | {
+      ok: false;
+      message: string;
+      /** Machine-readable reason. EMAIL_DISABLED: ENQUIRY_EMAIL_ENABLED is not "true", nothing was sent. */
+      code?: "EMAIL_DISABLED" | "EMAIL_NOT_CONFIGURED" | "SEND_FAILED";
+      fieldErrors?: Partial<Record<keyof EnquiryInput, string[]>>;
+    };

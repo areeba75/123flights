@@ -32,7 +32,7 @@ using caching, `use cache` or dynamic APIs.
 
 Next.js App Router, TypeScript (strict), Tailwind CSS v4 (CSS-first in `src/app/globals.css`,
 `@theme inline`, no tailwind.config.js), shadcn/ui + Radix, Framer Motion, Lucide icons,
-React Hook Form + Zod, Sanity CMS (content + enquiry storage), Resend (email), Vercel.
+React Hook Form + Zod, Sanity CMS (content + enquiry storage), Resend (enquiry email), Vercel.
 **No Supabase** — it is not part of this project. Enquiries are stored in Sanity.
 Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with `next/image`.
 
@@ -104,7 +104,8 @@ Product rules above always win over SEO.
 
 ## Routes (target IA)
 
-`/` · `/flights` · `/flights/results` · `/flights/[offerId]` (flight details, noindex) · `/flight-deals` · `/destinations/[slug]` ·
+`/` · `/flights` · `/flights/results` · `/flights/[offerId]` (flight details, noindex) · `/flight-deals` · `/destinations` ·
+`/destinations/[slug]` (country pages, `src/data/countries.ts`; noindex until `contentReady`) ·
 `/request-a-quote` · `/thank-you` (noindex) · `/contact` · `/about-us` · `/faq` ·
 `/privacy-policy` · `/cookie-policy` · `/terms` · `not-found.tsx` · `error.tsx` / `global-error.tsx`.
 Do not link to a route that does not exist yet without a TODO in `src/config/site.ts` nav.
@@ -114,21 +115,27 @@ Do not link to a route that does not exist yet without a TODO in `src/config/sit
 Header → Hero (video) + search → Trust strip → Flight deals (region tabs, compact cards) → Destinations (photos) →
 Seasonal offers → Travel purposes → Airlines we compare → Route board (LHR ✈ LOS) → How it works → Why 123Flights →
 Route guides (SEO copy, #worldwide) → Travel tips → FAQs → Final CTA ("Need a hand?") → Footer. Emotion comes from the hero video and destination photos ONLY; every
-other section is calm (white/mist, one `SectionHeading` style, no doodles or swooshes).
+other section is calm (white/mist/light blue, one `SectionHeading` style, no doodles or swooshes). Exception: Travel purposes is a
+navy band (20 Nov 2026, client) as a section break: `SectionHeading tone="dark"`, accent text on navy.
 Header and Footer live in `layout.tsx`, not inside page sections.
 
 ## Enquiry system (Phase 3, partly built)
 
 Built: `EnquiryForm` (RHF + Zod, `src/components/enquiry/`) in every hero and on `/request-a-quote` →
-`/api/enquiry` (same schema from `src/lib/enquiry.ts`) → email via Resend REST → `/thank-you`.
-Honeypot, in-memory rate limit, Resend `Idempotency-Key` are in place. Env: `RESEND_API_KEY`,
-`ENQUIRY_TO_EMAIL` (currently areebaars1@gmail.com), `ENQUIRY_FROM_EMAIL` — see `.env.example`. Without a
-key: dev accepts but does not email; production returns 503.
+`/api/enquiry` (same schema from `src/lib/enquiry.ts`) → email via **Resend** REST API (`src/lib/resend-mail.ts`, template
+`src/lib/enquiry-email.ts`, HTML + text) → `/thank-you`. The API returns ok only after Resend accepts the email (200 + id).
+Reply-To = the customer. Honeypot, in-memory rate limit, body-size cap, in-memory dedupe plus Resend `Idempotency-Key`.
+Env: `ENQUIRY_EMAIL_ENABLED`, `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL` (see `.env.example`);
+`npm run check:mail [-- --send]` tests them. **`ENQUIRY_EMAIL_ENABLED` must be `true` to send**; otherwise Resend is never
+called and valid enquiries get 503 `{ ok:false, code:"EMAIL_DISABLED" }` asking the visitor to call/email (never a fake
+"received", since nothing stores leads yet). Currently false: raddigitalexperts.com is not yet verified in Resend (needs
+Hostinger DNS). Enabled but env missing → 503 `EMAIL_NOT_CONFIGURED`. `src/lib/graph-mail.ts` (Microsoft Graph) is old,
+unused code from 20 Nov 2026: do not wire it in; Resend is the only email provider.
 TODO: create a `lead` document in Sanity (server-side write client) before emailing.
 Must have: honeypot field, rate limiting, idempotency key (double-submit = one lead), field-level
 errors, input preserved on failure. Store: source page, UTMs, selected offer id, consent + timestamp.
 Lead statuses: NEW, CONTACTED, FARE_VERIFIED, QUOTE_SENT, BOOKED, CLOSED.
-Secrets (Sanity write token, Resend key) server-side only; never `NEXT_PUBLIC_`. Sanity project ID and
+Secrets (Sanity write token, Resend API key, Microsoft client secret) server-side only; never `NEXT_PUBLIC_`. Sanity project ID and
 dataset are not secret and may be `NEXT_PUBLIC_`. Lead documents hold personal data: keep them out of
 any public/CDN-readable query, and only read them with an authenticated token.
 

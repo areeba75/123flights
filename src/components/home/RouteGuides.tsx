@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { routes } from "@/config/site";
 import { africaAirports } from "@/data/airports";
 import { routeGuides } from "@/data/home";
@@ -10,8 +9,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import SectionHeading from "./SectionHeading";
 
 /**
- * Route guides: the long SEO text from the reference site, rewritten as short, readable,
- * semantic sections (H3 per region, a paragraph, then links per city). No scroll containers.
+ * Compact "Popular routes" index: one H3 per region with city chips (and a "from" fare when one is
+ * live). Kept short on purpose: it is a quick way in to fares and gives search engines plain links.
  * `id="worldwide"` is the target of the Destinations "Anywhere else?" tile.
  */
 export default async function RouteGuides() {
@@ -20,42 +19,46 @@ export default async function RouteGuides() {
   const isAfrica = (code: string) => africaAirports.some((a) => a.code === code);
 
   return (
-    <section id="worldwide" aria-labelledby="guides-title" className="scroll-mt-20 bg-white py-16 sm:py-24">
+    <section id="worldwide" aria-labelledby="guides-title" className="scroll-mt-20 bg-white py-14 sm:py-16">
       <div className="container-site">
         <SectionHeading
           id="guides-title"
-          eyebrow="Route guides"
+          eyebrow="Popular routes"
           title="Flights from the UK to Africa and worldwide"
-          intro="Africa is our speciality, but we quote flights to every country. Choose a city to see fares or ask for a quote."
+          className="mb-6 sm:mb-8"
         />
-        <Reveal className="grid gap-x-12 gap-y-10 md:grid-cols-2">
+        <Reveal className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {routeGuides.map((g) => (
-            <article key={g.id} className="border-t border-line pt-6">
-              <h3 className="font-display text-2xl text-navy">{g.title}</h3>
-              <p className="mt-2 max-w-prose text-base leading-7 text-muted">{g.body}</p>
-              <ul className="mt-4 grid gap-x-6 sm:grid-cols-2">
+            <div key={g.id}>
+              <h3 className="border-b border-line pb-2 font-display text-base text-navy">{g.title}</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
                 {g.cities.map((code) => {
                   const a = airportByCode(code);
                   const fare = fromPrice(code);
                   const href = isAfrica(code) ? `${routes.results}?to=${code}` : `${routes.quote}?to=${code}`;
                   return (
-                    <li key={code} className="border-b border-line/70">
-                      <Link href={href} className="group flex min-h-12 items-center justify-between gap-3 py-2 text-navy hover:text-primary">
-                        <span className="font-semibold">Flights to {a?.city ?? code}</span>
-                        <span className="flex items-center gap-2 text-sm text-muted">
-                          {fare && <span className="tabular-nums">from {formatGBP(fare.priceGBP)}*</span>}
-                          <ArrowUpRight aria-hidden className="size-4 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                        </span>
+                    <li key={code}>
+                      <Link
+                        href={href}
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm text-navy transition-colors hover:border-primary/50 hover:bg-mist"
+                      >
+                        <span className="font-semibold">{a?.city ?? code}</span>
+                        {fare && <span className="tabular-nums text-muted">{formatGBP(fare.priceGBP)}*</span>}
+                        <span className="sr-only">: flights to {a?.city ?? code}</span>
                       </Link>
                     </li>
                   );
                 })}
               </ul>
-            </article>
+            </div>
           ))}
         </Reveal>
-        <p className="mt-8 text-xs text-muted">
-          *Indicative economy fares per person, recently checked by our team. We confirm the price for your dates before you book.
+        <p className="mt-6 text-xs text-muted">
+          *Indicative economy fares per person, recently checked. Not listed?{" "}
+          <Link href={routes.quote} className="font-semibold text-primary underline-offset-4 hover:underline">
+            We quote every country
+          </Link>
+          .
         </p>
       </div>
     </section>

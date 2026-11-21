@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ArrowRight, Info, Phone, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
-import FlightEnquiryForm, { type KnownFlight } from "./FlightEnquiryForm";
+import FlightEnquiryForm, { type EnquiryPrefill, type KnownFlight } from "./FlightEnquiryForm";
 
 export type QuoteSummaryData = {
   routeLabel: string; // "London Heathrow → Lagos"
@@ -15,7 +16,16 @@ export type QuoteSummaryData = {
   taxesIncluded?: boolean;
   lastChecked: string; // formatted
   live: boolean;
+  /** Destination photo + city for the card header (optional). */
+  image?: string;
+  toCity?: string;
 };
+
+/**
+ * Other components (e.g. the hero's button) open the request dialog by dispatching this event.
+ * An optional CustomEvent detail (EnquiryPrefill) pre-fills the form.
+ */
+export const OPEN_QUOTE_EVENT = "open-quote-dialog";
 
 const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
 
@@ -30,13 +40,25 @@ const DEFAULT_PAX = { adults: 1, children: 0, infants: 0 };
 export default function QuoteActions({ summary, flight }: { summary: QuoteSummaryData; flight: KnownFlight }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [openCount, setOpenCount] = useState(0);
+  const [prefill, setPrefill] = useState<EnquiryPrefill | undefined>();
   const { phone, phoneIntl } = siteConfig.contact;
 
   const open = () => {
+    setPrefill(undefined);
     setOpenCount((n) => n + 1); // remount the form so it starts fresh each time
     dialog.current?.showModal();
   };
   const close = () => dialog.current?.close();
+
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      setPrefill(e instanceof CustomEvent ? (e.detail as EnquiryPrefill | undefined) : undefined);
+      setOpenCount((n) => n + 1);
+      dialog.current?.showModal();
+    };
+    window.addEventListener(OPEN_QUOTE_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_QUOTE_EVENT, onOpen);
+  }, []);
 
   // Fares are "starting from" prices, not live fares: show the per-person price only. No traveller
   // counter or total here (it would imply live pricing); travellers are asked in the enquiry form.
@@ -44,18 +66,24 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
 
   return (
     <>
-      {/* ---------- Desktop / tablet summary ---------- */}
-      <aside aria-labelledby="summary-title" className="rounded-3xl border border-line bg-white p-6 shadow-xl shadow-navy/5">
-        <h2 id="summary-title" className="text-xs font-bold uppercase tracking-[0.14em] text-muted">
-          Your flight summary
-        </h2>
-        <p className="mt-3 font-display text-xl leading-snug text-navy">{summary.routeLabel}</p>
-        <p className="mt-1 text-sm text-muted">
-          {summary.tripLabel} · {summary.cabinLabel} · {summary.airline}
-        </p>
+      {/* ---------- Desktop summary (below lg the sticky bar + inline enquiry section take over) ---------- */}
+      <aside aria-labelledby="summary-title" className="hidden overflow-hidden rounded-3xl lg:block border border-line bg-white shadow-xl shadow-navy/5">
+        {/* Header: destination photo with the route (one compact block instead of photo + title + route lines). */}
+        <div className="relative isolate bg-navy px-6 pb-4 pt-12 text-white">
+          {summary.image && <Image src={summary.image} alt="" fill sizes="22rem" className="-z-20 object-cover" />}
+          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/90 via-navy/45 to-navy/5" />
+          <h2 id="summary-title" className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
+            Your flight summary
+          </h2>
+          <p className="mt-1 font-display text-xl leading-snug">{summary.routeLabel}</p>
+          <p className="text-sm text-white/80">
+            {summary.tripLabel} · {summary.cabinLabel} · {summary.airline}
+          </p>
+        </div>
+        <div className="p-5">
 
         {summary.live ? (
-          <div className="mt-5 border-t border-line pt-5">
+          <div>
             <div className="rounded-2xl bg-mist px-4 py-4">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary-strong">Starting from</p>
               <p className="mt-1 flex items-baseline gap-1.5">
@@ -80,7 +108,7 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
             </ul>
           </div>
         ) : (
-          <p className="mt-5 rounded-xl bg-mist px-4 py-3 text-sm text-navy">
+          <p className="rounded-xl bg-mist px-4 py-3 text-sm text-navy">
             This fare is no longer available. Ask us for today&apos;s price on this route.
           </p>
         )}
@@ -88,7 +116,7 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
         <button
           type="button"
           onClick={open}
-          className="mt-5 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-base font-bold text-white shadow-lg shadow-primary/25 transition-colors hover:bg-primary-strong"
+          className="mt-4 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-base font-bold text-white shadow-lg shadow-primary/25 transition-colors hover:bg-primary-strong"
         >
           {ctaText} <ArrowRight aria-hidden className="size-5" />
         </button>
@@ -98,10 +126,11 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
         </p>
         <a
           href={`tel:${phoneIntl}`}
-          className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line text-sm font-semibold text-navy transition-colors hover:border-navy"
+          className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full border border-line text-sm font-semibold text-navy transition-colors hover:border-navy"
         >
           <Phone aria-hidden className="size-4 text-primary" /> Speak to a travel expert: {phone}
         </a>
+        </div>
       </aside>
 
       {/* ---------- Mobile sticky bar ---------- */}
@@ -148,7 +177,7 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
           </button>
         </div>
         <div className="px-5 py-6 sm:px-7">
-          {openCount > 0 && <FlightEnquiryForm key={openCount} flight={flight} passengers={DEFAULT_PAX} />}
+          {openCount > 0 && <FlightEnquiryForm key={openCount} flight={flight} passengers={DEFAULT_PAX} prefill={prefill} />}
         </div>
       </dialog>
     </>

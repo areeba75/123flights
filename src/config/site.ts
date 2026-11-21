@@ -30,11 +30,14 @@ export type NavItem = { label: string; href: string };
 
 // Only link to routes that exist (crawl-checked). Built: "/", "/flights", "/flights/results", "/flight-deals",
 // "/contact", "/request-a-quote", "/thank-you", "/privacy-policy" (draft, noindex), "/destinations",
-// "/destinations/[slug]" (country pages; noindex until contentReady, see src/data/countries.ts).
+// "/destinations/[slug]" (country pages; noindex until contentReady, see src/data/countries.ts),
+// "/holidays" (DEV/REVIEW ONLY: noindex, not in the sitemap, holiday enquiries not connected yet;
+// do not deploy until submitHolidayEnquiry() in src/lib/holiday-enquiry.ts is live).
 // TODO(routes): add "/about-us", "/cookie-policy", "/terms" here once those pages are built (Phase 6).
 export const mainNav: NavItem[] = [
   { label: "Flights", href: "/flights" },
-  { label: "Flight deals", href: "/flight-deals" },
+  { label: "Holidays", href: "/holidays" },
+  { label: "Airline deals", href: "/flight-deals" },
   { label: "Destinations", href: "/destinations" },
   { label: "FAQs", href: "/#faqs" },
   { label: "Contact", href: "/contact" },
@@ -45,7 +48,8 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     title: "Explore",
     items: [
       { label: "Flights", href: "/flights" },
-      { label: "Flight deals", href: "/flight-deals" },
+      { label: "Holidays", href: "/holidays" },
+      { label: "Airline deals", href: "/flight-deals" },
       { label: "Destinations", href: "/destinations" },
     ],
   },

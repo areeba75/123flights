@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type FocusEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
@@ -15,6 +15,7 @@ import {
   type EnquiryInput,
   type EnquiryResponse,
 } from "@/lib/enquiry";
+import { ENQUIRY_PREFILL_EVENT, type EnquiryPrefill } from "@/lib/enquiry-prefill";
 import { cn } from "@/lib/utils";
 
 type Tone = "dark" | "light";
@@ -59,8 +60,12 @@ function Field({
 /**
  * Lead-capture form: trip details + contact details → POST /api/enquiry → /thank-you.
  * - "dark": glass panel over hero photos. "light": white card on light pages.
+ * - layout "wide" (default): full-width rows. "compact": two columns, for a narrow side card.
+ * - dense: tighter spacing and 44 px inputs (still WCAG target size), for the Flights hero card.
  * - Input is preserved on any error; field errors come from the shared Zod schema (client + server).
  * - Honeypot field + server rate limit + idempotency key (double submit = one email).
+ * - Other sections can pre-fill From / To via prefillEnquiry() (src/lib/enquiry-prefill.ts): only
+ *   those fields change; everything else the customer typed is kept.
  */
 export default function EnquiryForm({
   defaultValues,
@@ -68,13 +73,21 @@ export default function EnquiryForm({
   tone = "dark",
   heading,
   className,
+  layout = "wide",
+  dense = false,
+  cabinHint,
 }: {
   defaultValues?: Partial<EnquiryInput>;
   offerId?: string;
   tone?: Tone;
   heading?: ReactNode;
   className?: string;
+  layout?: "wide" | "compact";
+  dense?: boolean;
+  /** Small note under Cabin class (e.g. on airline pages: cabins vary by airline and route). */
+  cabinHint?: string;
 }) {
+  const compact = layout === "compact";
   const router = useRouter();
   const uid = useId();
   const idemKey = useRef<string | null>(null);
@@ -86,6 +99,9 @@ export default function EnquiryForm({
     handleSubmit,
     control,
     setError,
+    setValue,
+    getValues,
+    setFocus,
     formState: { errors, isSubmitting },
   } = useForm<EnquiryInput, unknown, EnquiryData>({
     resolver: zodResolver(enquirySchema),
@@ -106,6 +122,22 @@ export default function EnquiryForm({
       ...defaultValues,
     },
   });
+
+  // Pre-fill from other sections (e.g. airline route cards). Sets only the fields given.
+  const [announce, setAnnounce] = useState("");
+  useEffect(() => {
+    const onPrefill = (e: Event) => {
+      const { from, to } = (e as CustomEvent<EnquiryPrefill>).detail ?? {};
+      const opts = { shouldDirty: true, shouldValidate: true } as const;
+      if (from) setValue("from", from, opts);
+      if (to) setValue("to", to, opts);
+      setAnnounce([from && `Flying from ${from}.`, to && `Destination set to ${to}.`].filter(Boolean).join(" "));
+      // Next useful field: From if still empty, otherwise the departure date.
+      setFocus(getValues("from") ? "depart" : "from");
+    };
+    window.addEventListener(ENQUIRY_PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(ENQUIRY_PREFILL_EVENT, onPrefill);
+  }, [setValue, getValues, setFocus]);
 
   const trip = useWatch({ control, name: "trip" });
   const depart = useWatch({ control, name: "depart" });
@@ -155,9 +187,26 @@ export default function EnquiryForm({
   const id = (name: string) => `${uid}-${name}`;
   const input = (invalid?: boolean) =>
     cn(
-      "h-12 w-full min-w-0 rounded-lg border bg-white px-3 text-[0.9375rem] text-navy outline-none transition-shadow placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/40",
+      (dense ? "h-11" : "h-12") + " w-full min-w-0 rounded-lg border bg-white px-3 text-[0.9375rem] text-navy outline-none transition-shadow placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/40",
       invalid ? "border-red-500" : dark ? "border-transparent" : "border-line",
     );
+
+  const cabinField = (
+        <Field tone={tone} fieldId={id} name="cabin" text="Cabin class" className={compact ? "sm:col-span-2" : undefined}>
+          <select {...register("cabin")} id={id("cabin")} aria-describedby={cabinHint ? id("cabin-hint") : undefined} className={input()}>
+            {cabinOptions.map((c) => (
+              <option key={c.value} value={c.value}>
+                {c.label}
+              </option>
+            ))}
+          </select>
+          {cabinHint && (
+            <p id={id("cabin-hint")} className={cn("text-xs", tone === "dark" ? "text-white/75" : "text-muted")}>
+              {cabinHint}
+            </p>
+          )}
+        </Field>
+  );
 
   const a11y = (name: keyof EnquiryInput) => ({
     id: id(name),
@@ -179,9 +228,12 @@ export default function EnquiryForm({
       )}
     >
       {heading}
+      <p className="sr-only" aria-live="polite">
+        {announce}
+      </p>
 
       {/* Trip type + promise */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className={cn("flex flex-wrap items-center justify-between gap-3", dense ? "mb-2" : "mb-4")}>
         <fieldset className="flex gap-1">
           <legend className="sr-only">Trip type</legend>
           {(["return", "one-way"] as const).map((t) => (
@@ -210,7 +262,8 @@ export default function EnquiryForm({
       </div>
 
       {/* Trip details */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_1.35fr]">
+      {compact && <StepLabel n={1} dark={dark}>Your trip</StepLabel>}
+      <div className={cn("grid gap-3 sm:grid-cols-2", dense && "gap-y-2.5", !compact && "lg:grid-cols-[1fr_1fr_1fr_1fr_1.35fr]")}>
         <Field tone={tone} fieldId={id} name="from" text="From" error={errors.from?.message}>
           <input {...register("from")} {...a11y("from")} list={id("from-list")} autoComplete="off" placeholder="e.g. London (LHR)" className={input(!!errors.from)} />
           <datalist id={id("from-list")}>
@@ -240,16 +293,16 @@ export default function EnquiryForm({
             className={cn(input(!!errors.ret), "disabled:cursor-not-allowed")}
           />
         </Field>
-        <Field tone={tone} fieldId={id} name="adults" text="Passengers" className="sm:col-span-2 lg:col-span-1">
+        <Field tone={tone} fieldId={id} name="adults" text="Passengers" className={cn(compact ? "sm:col-span-2" : "sm:col-span-2 lg:col-span-1")}>
           <div className={cn(input(), "flex items-center gap-1 px-1")}>
-            <select {...register("adults")} id={id("adults")} aria-label="Adults" className="h-full min-w-0 flex-1 bg-transparent px-2 outline-none">
+            <select {...register("adults")} id={id("adults")} aria-label="Adults" className={cn("h-full min-w-0 flex-1 bg-transparent outline-none", compact ? "px-1 text-sm" : "px-2")}>
               {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
                 <option key={n} value={n}>
                   {n} {n === 1 ? "adult" : "adults"}
                 </option>
               ))}
             </select>
-            <select {...register("children")} aria-label="Children (2–11)" className="h-full min-w-0 flex-1 bg-transparent px-2 text-muted outline-none">
+            <select {...register("children")} aria-label="Children (2–11)" className={cn("h-full min-w-0 flex-1 bg-transparent text-muted outline-none", compact ? "px-1 text-sm" : "px-2")}>
               {Array.from({ length: 9 }, (_, i) => i).map((n) => (
                 <option key={n} value={n}>
                   {n} {n === 1 ? "child" : "children"}
@@ -258,20 +311,14 @@ export default function EnquiryForm({
             </select>
           </div>
         </Field>
+        {compact && cabinField}
       </div>
 
       {/* Contact details */}
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Field tone={tone} fieldId={id} name="cabin" text="Cabin class">
-          <select {...register("cabin")} id={id("cabin")} className={input()}>
-            {cabinOptions.map((c) => (
-              <option key={c.value} value={c.value}>
-                {c.label}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field tone={tone} fieldId={id} name="fullName" text="Full name" error={errors.fullName?.message}>
+      {compact && <StepLabel n={2} dark={dark} className="mt-5">Your details</StepLabel>}
+      <div className={cn("grid gap-3 sm:grid-cols-2", dense && "gap-y-2.5", compact ? "" : cn(dense ? "mt-2.5" : "mt-3", "lg:grid-cols-4"))}>
+        {!compact && cabinField}
+        <Field tone={tone} fieldId={id} name="fullName" text="Full name" error={errors.fullName?.message} className={cn(compact && "sm:col-span-2")}>
           <input {...register("fullName")} {...a11y("fullName")} autoComplete="name" placeholder="Your name" className={input(!!errors.fullName)} />
         </Field>
         <Field tone={tone} fieldId={id} name="email" text="Email address" error={errors.email?.message}>
@@ -294,7 +341,7 @@ export default function EnquiryForm({
         </p>
       )}
 
-      <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className={cn("flex flex-col gap-4", dense ? "mt-3" : "mt-5", !compact && "lg:flex-row lg:items-center lg:justify-between")}>
         <div className={cn("grid gap-2 text-sm", dark ? "text-white/85" : "text-muted")}>
           {/* Marketing opt-in: separate and unticked by default (CLAUDE.md rule 5). */}
           <label className="flex cursor-pointer items-start gap-2">
@@ -312,7 +359,10 @@ export default function EnquiryForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-bold text-white transition-colors hover:bg-primary-strong disabled:cursor-wait disabled:opacity-80"
+          className={cn(
+            "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-bold text-white transition-colors hover:bg-primary-strong disabled:cursor-wait disabled:opacity-80",
+            compact && "w-full",
+          )}
         >
           {isSubmitting ? (
             <>
@@ -326,5 +376,18 @@ export default function EnquiryForm({
         </button>
       </div>
     </form>
+  );
+}
+
+/** Small numbered step heading, used by the compact layout to split trip and contact fields. */
+function StepLabel({ n, dark, className, children }: { n: number; dark: boolean; className?: string; children: ReactNode }) {
+  return (
+    <p className={cn("mb-3 flex items-center gap-2 text-sm font-bold", dark ? "text-white" : "text-navy", className)}>
+      <span className={cn("flex size-6 items-center justify-center rounded-full text-xs", dark ? "bg-white text-navy" : "bg-accent-soft text-primary")}>
+        {n}
+      </span>
+      {children}
+      <span aria-hidden className={cn("ml-1 h-px flex-1", dark ? "bg-white/20" : "bg-line")} />
+    </p>
   );
 }

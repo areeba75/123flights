@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { mainNav, routes } from "@/config/site";
 import type { FlightMenuGroup } from "@/lib/flight-menu";
@@ -12,6 +13,9 @@ import { cn } from "@/lib/utils";
  * linking to its cheapest live fare's details page, plus "View all flights".
  */
 export default function MobileNav({ flightMenu = [] }: { flightMenu?: FlightMenuGroup[] }) {
+  // Same rule as the desktop NavLink: exact page or a sub-page; hash links are never "current".
+  const pathname = usePathname();
+  const isCurrent = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
   const [open, setOpen] = useState(false);
   const [flightsOpen, setFlightsOpen] = useState(false);
   const panelId = useId();
@@ -23,7 +27,7 @@ export default function MobileNav({ flightMenu = [] }: { flightMenu?: FlightMenu
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
-
+  
   const close = () => {
     setOpen(false);
     setFlightsOpen(false);
@@ -52,16 +56,22 @@ export default function MobileNav({ flightMenu = [] }: { flightMenu?: FlightMenu
           {mainNav.map((item) =>
             item.href === routes.flights && flightMenu.length ? (
               <li key={item.href} className="border-b border-line">
-                <button
-                  type="button"
-                  aria-expanded={flightsOpen}
-                  aria-controls={flightsId}
-                  onClick={() => setFlightsOpen((v) => !v)}
-                  className="flex min-h-12 w-full items-center justify-between text-base font-medium"
-                >
-                  {item.label}
-                  <ChevronDown aria-hidden className={cn("size-5 text-primary transition-transform", flightsOpen && "rotate-180")} />
-                </button>
+                {/* Split control: "Flights" goes to /flights; the chevron expands the destinations. */}
+                <div className="flex items-center justify-between">
+                  <Link href={item.href} onClick={close} className="flex min-h-12 flex-1 items-center text-base font-medium">
+                    {item.label}
+                  </Link>
+                  <button
+                    type="button"
+                    aria-expanded={flightsOpen}
+                    aria-controls={flightsId}
+                    aria-label={`${item.label} destinations`}
+                    onClick={() => setFlightsOpen((v) => !v)}
+                    className="flex size-12 items-center justify-center"
+                  >
+                    <ChevronDown aria-hidden className={cn("size-5 text-primary transition-transform", flightsOpen && "rotate-180")} />
+                  </button>
+                </div>
                 <div id={flightsId} hidden={!flightsOpen} className="pb-3">
                   {flightMenu.map((g) => (
                     <div key={g.region} className="mt-2">
@@ -90,7 +100,15 @@ export default function MobileNav({ flightMenu = [] }: { flightMenu?: FlightMenu
               </li>
             ) : (
               <li key={item.href}>
-                <Link href={item.href} onClick={close} className="flex min-h-12 items-center border-b border-line text-base font-medium">
+                <Link
+                  href={item.href}
+                  onClick={close}
+                  aria-current={isCurrent(item.href) ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-12 items-center border-b border-line text-base font-medium",
+                    isCurrent(item.href) && "font-semibold text-primary",
+                  )}
+                >
                   {item.label}
                 </Link>
               </li>

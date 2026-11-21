@@ -1,5 +1,5 @@
 import type { Offer } from "@/data/offers";
-import { countries, countryRegion, type Country } from "@/data/countries";
+import { countries, countryForAirport, countryRegion, type Country } from "@/data/countries";
 import type { Region } from "@/data/airports";
 import { regions } from "@/data/airports";
 import { getLiveOffers } from "@/lib/offers";
@@ -19,4 +19,24 @@ export function countriesByRegion(): { region: Region; items: Country[] }[] {
   return regions
     .map((region) => ({ region, items: countries.filter((c) => countryRegion(c) === region) }))
     .filter((g) => g.items.length > 0);
+}
+
+/** City photos in public/images/destinations (Unsplash licence), keyed by airport code. */
+const cityImages: Record<string, string> = {
+  LOS: "/images/destinations/lagos.jpg",
+  ABV: "/images/destinations/abuja.jpg",
+  ACC: "/images/destinations/accra.jpg",
+  NBO: "/images/destinations/nairobi.jpg",
+  JNB: "/images/destinations/johannesburg.jpg",
+  CPT: "/images/destinations/cape-town.jpg",
+  DXB: "/images/destinations/dubai.jpg",
+  ISB: "/images/destinations/islamabad.jpg",
+  DEL: "/images/destinations/delhi.jpg",
+  JFK: "/images/destinations/new-york.jpg",
+  BKK: "/images/destinations/bangkok.jpg",
+};
+
+/** Best photo for a destination airport: the city's own, else its country's, else the worldwide one. */
+export function destinationImage(code: string): string {
+  return cityImages[code] ?? countryForAirport(code)?.image ?? "/images/destinations/worldwide.jpg";
 }

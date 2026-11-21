@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import FareList from "@/components/flights/FareList";
 import SampleNotice from "@/components/flights/SampleNotice";
 import AirlinesPanel from "@/components/flights-page/AirlinesPanel";
+import CabinClasses from "@/components/flights-page/CabinClasses";
 import ExploreDestinations from "@/components/flights-page/ExploreDestinations";
 import FeaturedFares from "@/components/flights-page/FeaturedFares";
 import FeatureStrip from "@/components/flights-page/FeatureStrip";
 import FlightsHero from "@/components/flights-page/FlightsHero";
+import JourneySplit from "@/components/flights-page/JourneySplit";
 import RegionTiles from "@/components/flights-page/RegionTiles";
+import RouteMap from "@/components/flights-page/RouteMap";
+import WindowBand from "@/components/flights-page/WindowBand";
 import NeedAHand from "@/components/home/NeedAHand";
 import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
 import { routes } from "@/config/site";
@@ -25,8 +29,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * Flights page: light hero + search → region tiles → photo fare cards → airlines → destinations
- * beyond Africa → service strip → the full, filterable fare list (#all-fares) → help CTA.
+ * Flights page: light hero + search → region tiles → photo fare cards → cabins (ticket types) →
+ * route map (navy) → airlines → visiting family + steps → destinations beyond Africa → service
+ * strip → window-seat CTA band → the full, filterable fare list (#all-fares) → help CTA.
  */
 export default async function FlightsPage() {
   const offers = await getLiveOffers(); // cheapest first
@@ -49,14 +54,18 @@ export default async function FlightsPage() {
 
       <FlightsHero />
 
-      <div className="container-site -mt-2 pb-4">
+      <div className="container-site pb-4 pt-8">
         <RegionTiles items={regionItems} />
       </div>
 
       <FeaturedFares offers={offers} />
+      <CabinClasses />
+      <RouteMap offers={offers} />
       <AirlinesPanel airlines={airlines} />
+      <JourneySplit />
       <ExploreDestinations />
       <FeatureStrip />
+      <WindowBand />
 
       {/* Full list: region / destination / stops filters and sort (FareList). */}
       <section id="all-fares" aria-labelledby="fares-title" className="scroll-mt-20 bg-mist py-14 sm:py-20">

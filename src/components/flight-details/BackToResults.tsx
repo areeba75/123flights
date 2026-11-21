@@ -8,7 +8,7 @@ import { ArrowLeft } from "lucide-react";
  * "← Back to flight results". If the visitor came from a fare list on this site, go back in history
  * so their filters and scroll position are kept; otherwise open the results for this route.
  */
-export default function BackToResults({ fallbackHref }: { fallbackHref: string }) {
+export default function BackToResults({ fallbackHref, tone = "light" }: { fallbackHref: string; tone?: "light" | "dark" }) {
   const router = useRouter();
   return (
     <Link
@@ -21,7 +21,11 @@ export default function BackToResults({ fallbackHref }: { fallbackHref: string }
           router.back();
         }
       }}
-      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:text-primary-strong"
+      className={
+        tone === "dark"
+          ? "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white hover:text-accent"
+          : "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:text-primary-strong"
+      }
     >
       <ArrowLeft aria-hidden className="size-4" /> Back to flight results
     </Link>

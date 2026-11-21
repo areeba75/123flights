@@ -50,7 +50,7 @@ const promise = [
   { icon: Zap, text: "Quick quotations" },
   { icon: Headset, text: "Expert support" },
 ];
-
+     
 function DealCard({ item, showImage, onPick }: { item: FlightMenuItem; showImage: boolean; onPick: () => void }) {
   const Icon = regionIcon[item.region];
   return (
@@ -88,7 +88,8 @@ function DealCard({ item, showImage, onPick }: { item: FlightMenuItem; showImage
 }
 
 /**
- * Desktop "Flights" mega menu (disclosure navigation pattern, not role="menu"):
+ * Desktop "Flights" mega menu (disclosure navigation pattern, not role="menu"). Split control:
+ * the "Flights" text is a link to /flights; the chevron button beside it toggles the menu.
  * blue intro panel · region tiles + deal cards (Top routes / Direct / Best fares) · help panel.
  * - Hover with intent delays; also click / Enter / Space / ArrowDown on the button.
  * - Escape closes and returns focus to the button; closes on outside click, focus leaving and navigation.
@@ -183,25 +184,37 @@ export default function FlightsMenu({ groups, label = "Flights" }: { groups: Fli
         if (!root.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
       }}
     >
-      <button
-        ref={button}
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => {
-          clear();
-          show(!open);
-        }}
-        onKeyDown={onButtonKey}
+      <span
         data-active={(!open && pathname.startsWith(routes.flights)) || undefined}
         className={cn(
-          "inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-sm font-medium transition-colors duration-200",
-          open ? "bg-primary text-white shadow-md shadow-primary/30" : "nav-link hover:text-primary data-[active]:text-primary",
+          "inline-flex min-h-11 items-center rounded-full pl-4 pr-1 text-sm font-medium transition-colors duration-200",
+          open ? "bg-primary text-white shadow-md shadow-primary/30" : "nav-link data-[active]:text-primary",
         )}
       >
-        {label}
-        <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-300", open && "rotate-180")} />
-      </button>
+        <Link
+          href={routes.flights}
+          aria-current={pathname === routes.flights ? "page" : undefined}
+          onClick={() => setOpen(false)}
+          className={cn("inline-flex min-h-11 items-center", !open && "hover:text-primary")}
+        >
+          {label}
+        </Link>
+        <button
+          ref={button}
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label={`${label} menu`}
+          onClick={() => {
+            clear();
+            show(!open);
+          }}
+          onKeyDown={onButtonKey}
+          className={cn("inline-flex size-9 items-center justify-center rounded-full", open ? "hover:bg-white/15" : "hover:text-primary")}
+        >
+          <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-300", open && "rotate-180")} />
+        </button>
+      </span>
 
       {isClient &&
         createPortal(

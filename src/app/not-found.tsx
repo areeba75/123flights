@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const links = [
   { label: "Flights to Africa & worldwide", href: routes.flights },
-  { label: "Flight deals", href: "/flight-deals" },
+  { label: "Airline deals", href: "/flight-deals" },
   { label: "Contact our team", href: "/contact" },
 ];
 

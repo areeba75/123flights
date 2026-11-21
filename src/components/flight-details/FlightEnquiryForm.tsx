@@ -62,12 +62,17 @@ export type KnownFlight = {
  * the page, so the customer only adds dates, travellers and contact details. Posts to the same
  * /api/enquiry as every other form (shared Zod schema, honeypot, rate limit, idempotency key).
  */
+/** Optional starting values (e.g. from "Flexible travel plans?"). The customer can change them. */
+export type EnquiryPrefill = { flexibleDates?: boolean; notes?: string };
+
 export default function FlightEnquiryForm({
   flight,
   passengers,
+  prefill,
 }: {
   flight: KnownFlight;
   passengers: { adults: number; children: number; infants: number };
+  prefill?: EnquiryPrefill;
 }) {
   const router = useRouter();
   const uid = useId();
@@ -95,8 +100,8 @@ export default function FlightEnquiryForm({
       adults: passengers.adults,
       children: passengers.children,
       infants: passengers.infants,
-      flexibleDates: false,
-      notes: "",
+      flexibleDates: prefill?.flexibleDates ?? false,
+      notes: prefill?.notes ?? "",
       fullName: "",
       email: "",
       phone: "",

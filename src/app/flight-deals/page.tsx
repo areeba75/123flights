@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AirlineDealsList from "@/components/airline-deals/AirlineDealsList";
 import FareList from "@/components/flights/FareList";
 import PageHero from "@/components/flights/PageHero";
 import SampleNotice from "@/components/flights/SampleNotice";
@@ -10,9 +11,9 @@ import { breadcrumbLd } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Flight Deals to Africa from the UK",
+  title: "Airline Deals from the UK to Africa & Worldwide",
   description:
-    "Flight deals from London, Manchester and Birmingham to Lagos, Accra, Nairobi, Johannesburg and more. Recently checked fares: we confirm your dates.",
+    "Airline deals from London, Manchester and Birmingham to Lagos, Accra, Nairobi and more. Airline guides plus recently checked fares: we confirm your dates.",
   alternates: { canonical: "/flight-deals" },
 };
 
@@ -29,15 +30,18 @@ export default async function FlightDealsPage() {
         dangerouslySetInnerHTML={jsonLd(
           breadcrumbLd([
             { name: "Home", path: "/" },
-            { name: "Flight deals", path: "/flight-deals" },
+            { name: "Airline deals", path: "/flight-deals" },
           ]),
         )}
       />
       <PageHero
-        crumbs={[{ label: "Home", href: "/" }, { label: "Flight deals" }]}
-        title={<>Flight deals to <span className="text-accent">Africa</span> from the UK</>}
-        intro="Fares our team has checked recently. Prices change daily, so request a fare and we'll confirm it for your dates."
+        crumbs={[{ label: "Home", href: "/" }, { label: "Airline deals" }]}
+        title={<>Airline deals from the <span className="text-accent">UK</span></>}
+        intro="Airline guides and fares our team has checked recently. Prices change daily, so request a fare and we'll confirm it for your dates."
       />
+
+      {/* Airline detail pages live under /airline-deals/[airline]; this page is the "Airline deals" hub. */}
+      <AirlineDealsList />
 
       <section aria-labelledby="deals-title" className="bg-white py-14 sm:py-16">
         <div className="container-site">

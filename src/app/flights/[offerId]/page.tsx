@@ -1,21 +1,29 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertCircle, BadgeCheck, ChevronRight, Headset, MessageSquareText, ShieldCheck } from "lucide-react";
 import AlternativeFlights from "@/components/flight-details/AlternativeFlights";
-import BackToResults from "@/components/flight-details/BackToResults";
 import Baggage from "@/components/flight-details/Baggage";
+import DestinationBand from "@/components/flight-details/DestinationBand";
+import EnquirySection from "@/components/flight-details/EnquirySection";
+import FareDetails from "@/components/flight-details/FareDetails";
+import FlexibleOptions from "@/components/flight-details/FlexibleOptions";
 import FareConditions from "@/components/flight-details/FareConditions";
 import FlightFaqs from "@/components/flight-details/FlightFaqs";
+import FlightHero from "@/components/flight-details/FlightHero";
 import FlightOverview from "@/components/flight-details/FlightOverview";
+import HowItWorks from "@/components/flight-details/HowItWorks";
+import TravelExperts from "@/components/flight-details/TravelExperts";
 import Itinerary from "@/components/flight-details/Itinerary";
 import RouteInfo from "@/components/flight-details/RouteInfo";
 import QuoteActions, { MobileBarSpacer } from "@/components/flight-details/QuoteActions";
 import SampleNotice from "@/components/flights/SampleNotice";
-import { routes, siteConfig } from "@/config/site";
+import CabinClasses from "@/components/flights-page/CabinClasses";
+import { routes } from "@/config/site";
+import { countryForAirport } from "@/data/countries";
+import { ukAirports } from "@/data/airports";
 import { airportLabel } from "@/data/airports";
 import type { Offer } from "@/data/offers";
-import { cabinLabel, formatDate, formatDayDate, formatGBP, tripLabel } from "@/lib/format";
+import { cabinLabel, formatDate, formatGBP, tripLabel } from "@/lib/format";
+import { destinationImage } from "@/lib/destinations";
 import { getAllOfferIds, getLiveOffers, getOfferById } from "@/lib/offers";
 import { airportByCode } from "@/lib/search";
 
@@ -46,12 +54,6 @@ export async function generateMetadata({ params }: PageProps<"/flights/[offerId]
   };
 }
 
-const reassurance = [
-  { icon: Headset, title: "UK-based travel team", body: `Call our London team on ${siteConfig.contact.phone}.` },
-  { icon: MessageSquareText, title: "A personal quotation", body: "A real agent checks your dates and replies, usually within hours." },
-  { icon: ShieldCheck, title: "Nothing booked until you approve", body: "An enquiry is free and never reserves or charges anything." },
-];
-
 export default async function FlightDetailsPage({ params }: PageProps<"/flights/[offerId]">) {
   const { offerId } = await params;
   const found = await getOfferById(offerId);
@@ -61,6 +63,7 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
   const fromCity = cityOf(offer.from);
   const toCity = cityOf(offer.to);
   const outboundDate = offer.itinerary?.outbound.segments[0]?.depart;
+  const image = destinationImage(offer.to);
 
   const alternatives: Offer[] = (await getLiveOffers()).filter((o) => o.to === offer.to && o.id !== offer.id).slice(0, 3);
 
@@ -73,6 +76,8 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
     taxesIncluded: offer.taxesIncluded,
     lastChecked: formatDate(offer.lastChecked),
     live,
+    image,
+    toCity,
   };
   const known = {
     offerId: offer.id,
@@ -85,98 +90,96 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
     travelWindow: `${formatDate(offer.travelFrom)} – ${formatDate(offer.travelTo)}`,
   };
 
+  const hasCountry = Boolean(countryForAirport(offer.to));
+  // Other UK airports for "Alternative departure airports" (real airport list, not a fare claim).
+  const otherAirports = ukAirports.filter((a) => a.code !== offer.from).map((a) => (a.city === "London" ? `London ${a.name}` : a.city));
+  const cabinHref = (cabin: Offer["cabin"]) => `${routes.quote}?from=${offer.from}&to=${offer.to}&trip=${offer.trip}&cabin=${cabin}`;
+
+  /*
+   * Section order (Phase 2 layout):
+   *  1 Hero + summary  2 Overview + sticky quote card  3 Fare details  4 Enquiry form
+   *  5 How it works  6 Alternatives  6b Flexible options  7 Cabin preferences  8 Route + destination
+   *  9 Travel experts (replaces the generic "Need a hand?" CTA on this page)  10 FAQs
+   * Backgrounds alternate white / mist / soft blue; every section uses container-site and py-14 sm:py-20.
+   */
   return (
-    <main className="bg-mist">
-      {/* ---------- Page header ---------- */}
-      <div className="border-b border-line bg-white">
-        <div className="container-site pb-7 pt-4 sm:pb-8">
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-            <BackToResults fallbackHref={`${routes.results}?from=${offer.from}&to=${offer.to}`} />
-            <nav aria-label="Breadcrumb">
-              <ol className="flex flex-wrap items-center gap-1 text-sm text-muted">
-                <li>
-                  <Link href="/" className="inline-flex min-h-11 items-center hover:text-navy">Home</Link>
-                </li>
-                <li aria-hidden><ChevronRight className="size-3.5" /></li>
-                <li>
-                  <Link href={routes.flights} className="inline-flex min-h-11 items-center hover:text-navy">Flights</Link>
-                </li>
-                <li aria-hidden><ChevronRight className="size-3.5" /></li>
-                <li aria-current="page" className="font-semibold text-navy">Flight details</li>
-              </ol>
-            </nav>
-          </div>
+    <main className="bg-white">
+      {/* 1. Hero and flight summary */}
+      <FlightHero offer={offer} live={live} image={image} />
 
-          <h1 className="mt-3 text-balance font-display text-3xl leading-tight text-navy sm:text-4xl lg:text-5xl">
-            {fromCity} to {toCity} <span className="text-primary">flight details</span>
-          </h1>
-          <p className="mt-2 text-base text-muted">
-            {offer.airline} · {tripLabel[offer.trip]} · {cabinLabel[offer.cabin]} ·{" "}
-            {outboundDate ? `Departs ${formatDayDate(outboundDate)}` : `Seen for travel ${known.travelWindow}`}
+      {/* 2–3. Flight overview + fare details, beside the sticky quote card */}
+      <div className="container-site pb-14 pt-8 sm:pb-20">
+        <SampleNotice />
+        {!live && (
+          <p className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-950">
+            <strong>This fare has expired.</strong> The details below are what our team saw on {formatDate(offer.lastChecked)}.
+            Request a new quote for this route, or see the alternatives below.
           </p>
-
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-            {live ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1.5 font-semibold text-primary-strong">
-                <BadgeCheck aria-hidden className="size-4" /> Indicative fare: subject to confirmation
-              </span>
-            ) : (
-              <span role="status" className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 font-semibold text-amber-900">
-                <AlertCircle aria-hidden className="size-4" /> This fare is no longer available
-              </span>
-            )}
-            <span className="text-muted">Last checked {formatDate(offer.lastChecked)}</span>
+        )}
+        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_22rem]">
+          <div className="grid min-w-0 gap-12 sm:gap-14">
+            <FlightOverview offer={offer} />
+            <FareDetails>
+              <Itinerary offer={offer} />
+              <Baggage offer={offer} />
+              <FareConditions offer={offer} />
+            </FareDetails>
           </div>
-          <div className="mt-5">
-            <SampleNotice />
+          <div id="quote-summary" className="lg:sticky lg:top-24">{/* sidebar shows from lg; the mobile bar lives here too */}
+            <QuoteActions summary={summary} flight={known} />
           </div>
         </div>
       </div>
 
-      {/* ---------- Body: details + sticky quote summary ---------- */}
-      <div className="container-site grid items-start gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="grid min-w-0 gap-6">
-          {!live && (
-            <p className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-950">
-              <strong>This fare has expired.</strong> The details below are what our team saw on {formatDate(offer.lastChecked)}.
-              Request a new quote for this route, or see the alternatives below.
-            </p>
-          )}
-          <FlightOverview offer={offer} />
-          <Itinerary offer={offer} />
-          <Baggage offer={offer} />
-          <FareConditions offer={offer} />
+      {/* 4. Prominent enquiry form */}
+      <EnquirySection flight={known} routeLabel={`${fromCity} to ${toCity}`} live={live} />
 
-          <section aria-labelledby="reassurance-title" className="rounded-3xl border border-line bg-white p-5 sm:p-7">
-            <h2 id="reassurance-title" className="sr-only">Why request through 123Flights</h2>
-            <ul className="grid gap-5 sm:grid-cols-3">
-              {reassurance.map(({ icon: Icon, title, body }) => (
-                <li key={title} className="flex gap-3">
-                  <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
-                  <p className="text-sm">
-                    <span className="block font-semibold text-navy">{title}</span>
-                    <span className="text-muted">{body}</span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </section>
+      {/* 5. How your enquiry works */}
+      <HowItWorks />
 
-          <RouteInfo from={offer.from} to={offer.to} fromCity={fromCity} toCity={toCity} />
-
-          <FlightFaqs />
-        </div>
-
-        <div className="lg:sticky lg:top-24">
-          <QuoteActions summary={summary} flight={known} />
-        </div>
-      </div>
-
+      {/* 6. Alternative flights */}
       {alternatives.length > 0 && (
-        <div className="container-site pb-14">
-          <AlternativeFlights offers={alternatives} />
+        <div className="bg-mist py-14 sm:py-20">
+          <div className="container-site">
+            <AlternativeFlights offers={alternatives} />
+          </div>
         </div>
       )}
+
+      {/* 6b. Flexible travel plans: pre-fills the enquiry dialog with what the customer is flexible on */}
+      <FlexibleOptions otherAirports={otherAirports} />
+
+      {/* 7. Cabin class preferences (the fare's own cabin is left out) */}
+      <CabinClasses
+        eyebrow="Cabin preferences"
+        title="Prefer a different cabin?"
+        intro={`Tell us and we'll check ${fromCity} to ${toCity} in that cabin for your dates.`}
+        exclude={offer.cabin}
+        hrefFor={cabinHref}
+        showAction={false}
+        className="bg-white"
+      />
+
+      {/* 8. Route and destination information */}
+      <div className="bg-mist py-14 sm:py-20">
+        <div className={`container-site grid items-stretch gap-6 ${hasCountry ? "lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" : ""}`}>
+          <RouteInfo from={offer.from} to={offer.to} fromCity={fromCity} toCity={toCity} />
+          <DestinationBand code={offer.to} city={toCity} image={image} className="min-h-80" />
+        </div>
+      </div>
+
+      {/* 9. Meet your travel experts (replaces the final "Need a hand?" CTA: same purpose, no extra length) */}
+      <TravelExperts route={`${fromCity} to ${toCity}`} />
+
+      {/* 10. FAQs */}
+      <div className="bg-white pb-14 sm:pb-20">
+        <div className="container-site">
+          <div className="mx-auto max-w-4xl">
+            <FlightFaqs />
+          </div>
+        </div>
+      </div>
+
       <MobileBarSpacer />
     </main>
   );

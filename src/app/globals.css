@@ -129,6 +129,45 @@ body {
   animation: route-fly 4s cubic-bezier(0.45, 0, 0.55, 1) 0.6s infinite;
 }
 
+/* Flight details boarding pass: punched notches where the price stub tears off (lg+, stub = 17rem). */
+@media (min-width: 64rem) {
+  .ticket-notch {
+    --notch-x: calc(100% - 17rem);
+    -webkit-mask:
+      radial-gradient(circle at var(--notch-x) 0, #0000 0.75rem, #000 calc(0.75rem + 0.5px)),
+      radial-gradient(circle at var(--notch-x) 100%, #0000 0.75rem, #000 calc(0.75rem + 0.5px));
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(circle at var(--notch-x) 0, #0000 0.75rem, #000 calc(0.75rem + 0.5px)),
+      radial-gradient(circle at var(--notch-x) 100%, #0000 0.75rem, #000 calc(0.75rem + 0.5px));
+    mask-composite: intersect;
+  }
+}
+
+/* Holiday FAQs: answer fades in when its <details> opens (transform + opacity; none for reduced motion). */
+@keyframes faq-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+details[open] > .faq-answer { animation: faq-in 0.25s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  details[open] > .faq-answer { animation: none; }
+}
+
+/* Route map (/flights): airport dots pulse outwards. transform + opacity only; still for reduced motion. */
+@keyframes map-pulse {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+.map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-pulse 2.4s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-pulse { animation: none; opacity: 0; }
+}
+
 /* Enquiry dialog: gentle entrance (transform + opacity), and no page scroll behind it. */
 @keyframes dialog-in {
   from { opacity: 0; transform: translateY(12px) scale(0.98); }

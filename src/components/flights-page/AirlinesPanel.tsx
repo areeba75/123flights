@@ -3,10 +3,20 @@ import Link from "next/link";
 import { ArrowRight, Plane } from "lucide-react";
 import { routes } from "@/config/site";
 import { Reveal, StaggerItem, StaggerList } from "@/components/motion/Reveal";
+import { airlineLogos, type AirlineLogo } from "@/data/airlines";
+
+/** Same visual area for every logo (rem), so wordmarks and emblems look equally weighted. */
+function logoBox({ width, height }: AirlineLogo) {
+  const ratio = width / height;
+  let h = Math.min(2.75, Math.sqrt(9 / ratio));
+  let w = h * ratio;
+  if (w > 8) [w, h] = [8, 8 / ratio];
+  return { width: `${w.toFixed(2)}rem`, height: `${h.toFixed(2)}rem` };
+}
 
 /**
- * Airlines on our checked fares, as plain name tiles beside a photo panel.
- * NOT "partners" and NOT logos: partnerships and logo licences are unverified (CLAUDE.md rule 4).
+ * Airlines on our checked fares, beside a photo panel. Client-supplied logos (src/data/airlines.ts)
+ * where we have one, the name otherwise. Never call them "partners" (CLAUDE.md rule 4).
  */
 export default function AirlinesPanel({ airlines }: { airlines: string[] }) {
   if (!airlines.length) return null;
@@ -33,13 +43,20 @@ export default function AirlinesPanel({ airlines }: { airlines: string[] }) {
           </Link>
         </Reveal>
         <StaggerList className="grid grid-cols-2 content-center gap-3 rounded-3xl bg-white p-4 ring-1 ring-line sm:grid-cols-3 sm:p-5">
-          {airlines.map((name) => (
-            <StaggerItem key={name}>
-              <p className="flex min-h-20 items-center justify-center rounded-2xl border border-line px-3 text-center font-display text-base leading-tight text-navy">
-                {name}
-              </p>
-            </StaggerItem>
-          ))}
+          {airlines.map((name) => {
+            const logo = airlineLogos[name];
+            return (
+              <StaggerItem key={name}>
+                <p className="flex min-h-20 items-center justify-center rounded-2xl border border-line px-3 text-center font-display text-base leading-tight text-navy transition-colors hover:border-primary/40">
+                  {logo ? (
+                    <Image src={logo.src} alt={name} width={logo.width} height={logo.height} sizes="8rem" style={logoBox(logo)} className="object-contain" />
+                  ) : (
+                    name
+                  )}
+                </p>
+              </StaggerItem>
+            );
+          })}
         </StaggerList>
       </div>
     </section>

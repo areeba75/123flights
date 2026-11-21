@@ -1,14 +1,17 @@
 import { Plane } from "lucide-react";
 import type { Journey, Offer } from "@/data/offers";
 import { airportByCode } from "@/lib/search";
-import { cabinLabel, formatDayDate, formatDuration, formatTime, stopsLabel, tripLabel } from "@/lib/format";
+import { formatDayDate, formatDuration, formatTime, stopsLabel } from "@/lib/format";
 import { summariseJourney } from "@/lib/itinerary";
 import { cn } from "@/lib/utils";
 
 const cityOf = (code: string) => airportByCode(code)?.city ?? code;
 const airportName = (code: string) => {
   const a = airportByCode(code);
-  return a ? (a.name && a.name !== a.city ? `${a.city} ${a.name}` : a.city) : code;
+  if (!a) return code;
+  // "Dubai International" already names the city; "Heathrow" needs it ("London Heathrow").
+  if (!a.name || a.name === a.city) return a.city;
+  return a.name.startsWith(a.city) ? a.name : `${a.city} ${a.name}`;
 };
 
 /** One direction: [time · code · airport] —— duration / stops —— [time · code · airport]. */
@@ -40,7 +43,7 @@ function JourneyRow({ label, journey, fromCode, toCode, typicalMins, stops, via 
   ].join(" ");
 
   const time = (t?: string) =>
-    t ? <span className="font-display text-xl tabular-nums text-navy sm:text-3xl">{formatTime(t)}</span> : <span className="text-sm font-semibold text-muted">Time on request</span>;
+    t ? <span className="font-display text-xl tabular-nums text-navy sm:text-3xl">{formatTime(t)}</span> : <span className="text-xs font-semibold text-muted sm:text-sm">Time on request</span>;
 
   return (
     <div className="py-5 first:pt-0 last:pb-0">
@@ -53,12 +56,12 @@ function JourneyRow({ label, journey, fromCode, toCode, typicalMins, stops, via 
         <div className="grid grid-cols-[auto_minmax(4.5rem,1fr)_auto] items-center gap-2 sm:gap-6">
           <div>
             {time(depart)}
-            <p className="mt-1 font-display text-lg leading-none text-navy">{fromCode}</p>
+            <p className="mt-1 font-display text-2xl leading-none text-navy sm:text-3xl">{fromCode}</p>
             <p className="mt-1 max-w-[9rem] text-xs text-muted sm:max-w-none sm:text-sm">{airportName(fromCode)}</p>
           </div>
 
           <div className="flex min-w-0 flex-col items-center gap-1.5 text-center">
-            <span className="whitespace-nowrap text-xs font-semibold tabular-nums text-navy sm:text-sm">{durationText}</span>
+            <span className="text-balance text-xs font-semibold tabular-nums leading-tight text-navy sm:whitespace-nowrap sm:text-sm">{durationText}</span>
             <span className="relative flex w-full items-center">
               <span className="size-2 shrink-0 rounded-full border-2 border-primary bg-white" />
               <span className="h-0.5 flex-1 bg-line" />
@@ -81,7 +84,7 @@ function JourneyRow({ label, journey, fromCode, toCode, typicalMins, stops, via 
               )}
               {time(arrive)}
             </span>
-            <p className="mt-1 font-display text-lg leading-none text-navy">{toCode}</p>
+            <p className="mt-1 font-display text-2xl leading-none text-navy sm:text-3xl">{toCode}</p>
             <p className="mt-1 ml-auto max-w-[9rem] text-xs text-muted sm:max-w-none sm:text-sm">{airportName(toCode)}</p>
           </div>
         </div>
@@ -93,37 +96,24 @@ function JourneyRow({ label, journey, fromCode, toCode, typicalMins, stops, via 
   );
 }
 
-/** The at-a-glance card: airline, cabin, trip, stops, and each direction's times and duration. */
+/** Flight schedule: each direction's times and duration, separated by a tear line. */
 export default function FlightOverview({ offer }: { offer: Offer }) {
   const it = offer.itinerary;
   const flightNos = [...new Set((it?.outbound.segments ?? []).map((s) => s.flightNo).filter(Boolean))];
-  const initials = offer.airline.split(" ").map((w) => w[0]).join("").slice(0, 2);
-  const chip = "rounded-full px-3 py-1 text-xs font-semibold";
 
+  // Airline, cabin, trip and stops are in the hero's boarding pass: this card only adds the schedule.
   return (
-    <section aria-labelledby="overview-title" className="rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-7">
-      <h2 id="overview-title" className="sr-only">Flight overview</h2>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
-        <div className="flex items-center gap-3">
-          {/* TODO: licensed airline logo if the lead approves; initials until then. */}
-          <span aria-hidden className="flex size-12 items-center justify-center rounded-2xl bg-accent-soft font-display text-base text-primary-strong">
-            {initials}
-          </span>
-          <div>
-            <p className="font-display text-lg leading-tight text-navy">{offer.airline}</p>
-            <p className="text-sm text-muted">{flightNos.length ? `Flight ${flightNos.join(" + ")}` : "Flight numbers confirmed with your quote"}</p>
-          </div>
-        </div>
-        <ul className="flex flex-wrap gap-2" aria-label="Fare type">
-          <li className={cn(chip, "bg-mist text-navy")}>{cabinLabel[offer.cabin]}</li>
-          <li className={cn(chip, "bg-mist text-navy")}>{tripLabel[offer.trip]}</li>
-          <li className={cn(chip, offer.stops === 0 ? "bg-accent-soft text-primary-strong" : "bg-mist text-navy")}>
-            {offer.stops === 0 ? "Direct" : "Connecting"}
-          </li>
-        </ul>
+    <section aria-labelledby="overview-title" className="overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line px-5 py-4 sm:px-7">
+        <h2 id="overview-title" className="font-display text-xl text-navy">
+          Flight schedule
+        </h2>
+        <p className="text-sm text-muted">
+          {offer.airline} · {flightNos.length ? `Flight ${flightNos.join(" + ")}` : "Flight numbers confirmed with your quote"}
+        </p>
       </div>
 
-      <div className="divide-y divide-line pt-5">
+      <div className={cn("px-5 pt-6 sm:px-7", it && "pb-6 sm:pb-7")}>
         <JourneyRow
           label="Outbound"
           journey={it?.outbound}
@@ -134,12 +124,19 @@ export default function FlightOverview({ offer }: { offer: Offer }) {
           via={offer.via}
         />
         {offer.trip === "return" && (
-          <JourneyRow label="Return" journey={it?.inbound} fromCode={offer.to} toCode={offer.from} stops={offer.stops} via={offer.via} />
+          <>
+            {/* Tear line with punched notches (the page background shows through). */}
+            <div aria-hidden className="relative -mx-5 my-1 border-t-2 border-dashed border-line sm:-mx-7">
+              <span className="absolute -left-3 -top-3 size-6 rounded-full bg-mist ring-1 ring-line" />
+              <span className="absolute -right-3 -top-3 size-6 rounded-full bg-mist ring-1 ring-line" />
+            </div>
+            <JourneyRow label="Return" journey={it?.inbound} fromCode={offer.to} toCode={offer.from} stops={offer.stops} via={offer.via} />
+          </>
         )}
       </div>
 
       {!it && (
-        <p className="mt-5 rounded-xl bg-mist px-4 py-3 text-sm text-muted">
+        <p className="mx-5 mb-5 mt-5 rounded-xl bg-mist px-4 py-3 text-sm text-muted sm:mx-7 sm:mb-7">
           Exact flight times and numbers are available on request and confirmed with your quotation.
         </p>
       )}

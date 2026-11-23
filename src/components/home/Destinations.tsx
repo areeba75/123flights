@@ -57,12 +57,12 @@ function DestinationTile({ d }: { d: Destination }) {
           alt=""
           fill
           sizes={sizesAttr[d.size]}
-          className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105"
+          className="-z-20 object-cover transition-transform duration-500 ease-out group-hover:scale-103 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       )}
       {/* Darken the left/bottom for legible text, keep the photo bright on the right. */}
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/75 via-navy/35 to-navy/5" />
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/60 via-transparent to-navy/20" />
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/75 via-navy/10 to-navy/25" />
 
       <span className="flex items-start justify-between gap-3">
         <span className={cn("inline-flex items-center gap-2 font-medium", large ? "text-sm" : "text-xs")}>
@@ -100,8 +100,8 @@ export default function Destinations() {
           id="destinations-title"
           eyebrow="Destinations"
           title="Where are you flying to?"
-          intro="Explore our African destinations, compare fares and plan your next journey."
-          action={<SectionCta href={routes.flights}>View all flights</SectionCta>}
+          intro="Explore popular destinations across Africa and beyond."
+          action={<SectionCta href={routes.flights} variant="outline">View all flights</SectionCta>}
         />
 
         <StaggerList className="grid auto-rows-[minmax(13rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -122,7 +122,7 @@ export default function Destinations() {
                 alt=""
                 fill
                 sizes="(min-width: 1280px) 32rem, (min-width: 640px) 100vw, 100vw"
-                className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105"
+                className="-z-20 object-cover transition-transform duration-500 ease-out group-hover:scale-103 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
               <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-primary via-primary/80 to-primary/10" />
 

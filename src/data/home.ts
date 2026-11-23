@@ -11,16 +11,19 @@ export type HeroSlide = { code: string; city: string; country: string; image?: s
 export const defaultHeroImage = "/images/hero-africa.png";
 
 /**
- * Homepage hero background video, hotlinked from Pexels (free Pexels licence, no credit required):
- * Pexels video 15063279 (aircraft wing with a red winglet above the clouds), chosen by the client 20 Nov 2026.
- * Desktop uses the 1280×720 copy, phones the 640×360 copy.
- * The poster (a frame of the same clip, public/images/hero-poster.jpg) shows first: it is the LCP.
- * The video fades in after the page has loaded.
+ * Homepage hero background video, hotlinked from Pexels (free Pexels licence, commercial use, no credit
+ * required): Pexels video 11385039 "Sunset and airplane wing" (wing above golden clouds at sunset), chosen
+ * 23 Nov 2026 as a free alternative to an iStock clip that was only available as a watermarked preview.
+ * Desktop uses the 960×540 copy (13 MB), phones the 640×360 copy (6.5 MB); it sits under a navy wash, so
+ * the 1280×720 (22 MB) copy is not worth the data.
+ * The poster (a 1280×720 frame of the same clip, public/images/hero-poster.jpg) shows first: it is the LCP.
+ * The video fades in after the page has loaded. Both are cropped towards the sun (object-[75%_center]) so
+ * the tall phone hero shows the sunset rather than plain cloud.
  * TODO before launch: self-host these files (e.g. Vercel Blob) so a Pexels URL change can't break the hero.
  */
 export const heroVideo = {
-  desktop: "https://videos.pexels.com/video-files/15063279/15063279-hd_1280_720_60fps.mp4",
-  mobile: "https://videos.pexels.com/video-files/15063279/15063279-sd_640_360_30fps.mp4",
+  desktop: "https://videos.pexels.com/video-files/11385039/11385039-sd_960_540_30fps.mp4",
+  mobile: "https://videos.pexels.com/video-files/11385039/11385039-sd_640_360_30fps.mp4",
   poster: "/images/hero-poster.jpg",
 };
 
@@ -135,17 +138,17 @@ export const worldwideImage = "/images/destinations/worldwide.jpg";
 
 // Copy is deliberately short: one line per card.
 
+/**
+ * How an enquiry works (shown inside "More than just a flight booking"). Factual only: no 24/7,
+ * price-match, flexible-payment or protection claims until verified (CLAUDE.md rule 4).
+ */
 export const steps = [
-  { title: "Tell us your trip", body: "Share your travel details: route, dates and passengers." },
-  { title: "We check the fares", body: "Our travel agents find the best options and prices for you." },
-  { title: "Get your quote", body: "Receive a personal flight quote, usually within hours." },
-];
-
-export const reasons = [
-  { title: "Real people, real help", body: "Every enquiry is handled by a travel agent." },
-  { title: "Africa is our speciality", body: "We focus on UK–Africa journeys, alongside worldwide flights." },
-  { title: "Clear, honest pricing", body: "Know your confirmed fare before making payment." },
-  { title: "No pressure to book", body: "Request a quote without committing to a booking." },
+  { title: "Tell us your trip", body: "Share your route, dates and passengers using the form at the top of the page." },
+  { title: "We check the fares", body: "Our travel team compares direct and connecting options for your dates." },
+  {
+    title: "Get your quote",
+    body: "A personal quote with the confirmed fare and conditions, usually within hours. Nothing is booked until you say yes.",
+  },
 ];
 
 export const faqs = [

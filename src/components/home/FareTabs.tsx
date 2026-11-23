@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, CalendarDays, Plane } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Pre-formatted, serialisable fare for the homepage cards (formatting happens on the server). */
@@ -10,16 +10,20 @@ export type FareCardData = {
   id: string;
   fromCity: string;
   toCity: string;
-  codes: string; // "LHR–LOS"
+  fromCode: string;
+  toCode: string;
   airline: string;
   stops: string; // "Direct" / "1 stop via Istanbul"
+  trip: string; // "Return" / "One way"
+  travel: string; // "Jan – Mar 2027"
   price: string; // "£548"
-  terms: string; // "per person, return · checked 17 Nov 2026"
+  checked: string; // "17 Nov 2026"
 };
 
 /**
  * Region tabs over compact fare cards (WAI-ARIA tabs: arrow keys / Home / End move between tabs).
- * Cards stay photo-free and calm; phones show three per region.
+ * Cards stay photo-free and calm, styled like an agency offer: route on top, the fare as the focal
+ * point, then the facts (indicative, per person, trip type, last checked). Phones show three per region.
  */
 export default function FareTabs({ groups }: { groups: { region: string; fares: FareCardData[] }[] }) {
   const uid = useId();
@@ -83,36 +87,48 @@ export default function FareTabs({ groups }: { groups: { region: string; fares: 
             <article
               key={f.id}
               className={cn(
-                "group relative flex flex-col rounded-2xl border border-line bg-white p-5 transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-lg hover:shadow-navy/5",
+                "group relative flex flex-col rounded-2xl border border-line bg-white transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-navy/5 has-[a:focus-visible]:border-primary motion-reduce:hover:translate-y-0",
                 n >= 3 && "max-sm:hidden",
               )}
             >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="font-display text-xl leading-tight text-navy">
-                    {f.fromCity} <span className="text-muted">to</span> {f.toCity}
-                  </h3>
-                  <p className="mt-1 text-sm text-muted">
-                    {f.airline} · {f.stops}
-                  </p>
-                </div>
-                <span aria-hidden className="shrink-0 rounded-lg bg-mist px-2 py-1 font-display text-xs tracking-wider text-navy">
-                  {f.codes}
-                </span>
+              {/* Route: codes as the visual anchor, city names as the heading. */}
+              <div className="flex items-center justify-between gap-3 px-5 pt-5">
+                <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-bold text-primary-strong">{f.trip}</span>
+                <span className="truncate text-xs font-medium text-muted">{f.airline}</span>
               </div>
-              <div className="mt-6 flex items-end justify-between gap-4 border-t border-line pt-4">
-                <p className="text-xs leading-5 text-muted">
-                  Indicative fare from
-                  <span className="block font-display text-2xl tabular-nums leading-tight text-navy">{f.price}</span>
-                  {f.terms}
-                </p>
+              <div aria-hidden className="mt-4 flex items-center gap-3 px-5 font-display text-2xl tracking-wide text-navy">
+                {f.fromCode}
+                <span className="relative h-px flex-1 border-t border-dashed border-navy/25">
+                  <Plane className="absolute -top-2 left-1/2 size-4 -translate-x-1/2 rotate-45 fill-primary text-primary" />
+                </span>
+                {f.toCode}
+              </div>
+              <h3 className="mt-1 px-5 text-sm font-semibold text-navy">
+                {f.fromCity} to {f.toCity}
+                <span className="font-normal text-muted"> · {f.stops}</span>
+              </h3>
+
+              <div className="mt-5 flex flex-1 items-end justify-between gap-4 border-t border-dashed border-line px-5 pb-5 pt-4">
+                <div>
+                  <p className="text-xs font-medium text-muted">Indicative fare from</p>
+                  <p className="font-display text-3xl tabular-nums leading-tight text-navy">
+                    {f.price}
+                    <span className="ml-1 font-sans text-xs font-medium tracking-normal text-muted">per person</span>
+                  </p>
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
+                    <CalendarDays aria-hidden className="size-3.5 shrink-0" />
+                    Travel {f.travel}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted">Last checked {f.checked}</p>
+                </div>
                 <Link
                   href={`/flights/${f.id}`}
-                  className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line text-primary transition-colors after:absolute after:inset-0 after:rounded-2xl group-hover:border-primary group-hover:bg-primary group-hover:text-white"
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-primary px-4 text-sm font-bold text-primary transition-colors after:absolute after:inset-0 after:rounded-2xl group-hover:bg-primary group-hover:text-white"
                 >
-                  <ArrowUpRight aria-hidden className="size-5" />
+                  View fare
+                  <ArrowRight aria-hidden className="size-4" />
                   <span className="sr-only">
-                    View flight details: {f.airline}, {f.fromCity} to {f.toCity}, {f.price} per person
+                    : {f.airline}, {f.fromCity} to {f.toCity}, {f.trip.toLowerCase()}, {f.price} per person
                   </span>
                 </Link>
               </div>

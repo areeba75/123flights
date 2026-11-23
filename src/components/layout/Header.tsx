@@ -35,10 +35,10 @@ export default async function Header() {
           <a
             href={`tel:${siteConfig.contact.phoneIntl}`}
             aria-label={`${siteConfig.contact.phoneLabel}: ${siteConfig.contact.phone}`}
-            className="hidden min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors hover:bg-aqua hover:text-primary xl:inline-flex"
+            className="hidden min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors hover:bg-aqua hover:text-primary lg:inline-flex"
           >
-            <Phone size={16} aria-hidden className="text-primary" />
-            {siteConfig.contact.phone}
+            <Phone aria-hidden className="size-4 text-primary" />
+            <span className="hidden xl:inline">{siteConfig.contact.phone}</span>
           </a>
           <Link
             href={routes.quote}
@@ -52,3 +52,4 @@ export default async function Header() {
     </header>
   );
 }
+ 

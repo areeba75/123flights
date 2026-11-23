@@ -77,7 +77,7 @@ export default function HeroVideo({
   return (
     <section aria-labelledby={labelledBy} className="relative isolate overflow-hidden bg-navy text-white">
       <div aria-hidden className="absolute inset-0 -z-20">
-        <Image src={poster} alt="" fill sizes="100vw" preload fetchPriority="high" className="object-cover" />
+        <Image src={poster} alt="" fill sizes="100vw" preload fetchPriority="high" className="object-cover object-[75%_center]" />
         {src && (
           <video
             ref={video}
@@ -89,15 +89,16 @@ export default function HeroVideo({
             preload="auto"
             onPlaying={() => setPlaying(true)}
             className={cn(
-              "absolute inset-0 size-full object-cover transition-opacity duration-1000",
+              "absolute inset-0 size-full object-cover object-[75%_center] transition-opacity duration-1000",
               playing ? "opacity-100" : "opacity-0",
             )}
           />
         )}
       </div>
-      {/* Readability: navy wash, darker behind the copy and at the bottom edge. */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/75 via-navy/45 to-navy/90" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/60 via-transparent to-transparent" />
+      {/* Readability without burying the footage: shade behind the copy (left/top) and the bottom edge,
+          lighter on the right so the sky and aircraft stay visible. The form has its own solid panel. */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/75 via-navy/35 to-navy/80 sm:from-navy/55 sm:via-navy/20" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/70 via-navy/25 to-transparent" />
 
       <div className={contentClassName}>{children}</div>
 

@@ -1,15 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, Headset, Mail, Phone, Send, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, Headset, Mail, Phone, Search, Send } from "lucide-react";
 import { routes, siteConfig } from "@/config/site";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
-
-const perks = [
-  { icon: Zap, label: "Quick response" },
-  { icon: ShieldCheck, label: "Expert advice" },
-  { icon: Clock, label: "Flexible travel options" },
-];
 
 /** One contact row. The whole row is the link; the pill on the right is its visual button. */
 function ContactRow({
@@ -88,43 +82,36 @@ export default function NeedAHand() {
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md">
                 <Headset aria-hidden className="size-4" />
-                Talk to our travel experts
+                Talk to our travel team
               </p>
-              <h2 id="help-title" className="mt-6 text-balance font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-                Need a hand with <span className="underline decoration-green decoration-4 underline-offset-8">your flight?</span>
+              <h2 id="help-title" className="mt-6 text-balance font-display text-4xl leading-[1.05] sm:text-5xl">
+                Need help finding the <span className="underline decoration-green decoration-4 underline-offset-8">right flight?</span>
               </h2>
               <p className="mt-6 max-w-md text-base leading-7 text-white/90 sm:text-lg">
-                Multi-city, group travel or flexible dates? Our travel experts are here to help you find the best
-                options and fares.
+                Our travel team can help you explore flight options for your next journey, from a simple return to
+                multi-city or group trips.
               </p>
 
-              <ul className="mt-8 grid grid-cols-3 border-t border-white/20 pt-6">
-                {perks.map(({ icon: Icon, label }, i) => (
-                  <li
-                    key={label}
-                    className={cn(
-                      "flex flex-col items-start gap-2 text-sm font-semibold leading-snug sm:flex-row sm:items-center sm:gap-3",
-                      i > 0 && "border-l border-white/20 pl-3 sm:pl-5",
-                      i < perks.length - 1 && "pr-3 sm:pr-5",
-                    )}
-                  >
-                    <Icon aria-hidden strokeWidth={1.75} className="size-6 shrink-0 sm:size-7" />
-                    {label}
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-8">
+                <Link
+                  href={routes.flights}
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-white/80 px-6 text-sm font-bold text-white transition-colors hover:bg-white/10"
+                >
+                  <Search aria-hidden className="size-4" /> Search flights
+                </Link>
+              </div>
             </div>
 
             <div className="rounded-3xl bg-white/95 p-2 shadow-2xl shadow-navy/30 backdrop-blur-md sm:p-3">
               <ul className="divide-y divide-line">
                 <li>
-                  <ContactRow href={`tel:${phoneIntl}`} icon={Phone} title={phone} note={phoneLabel} action="Call now" variant="solid" external />
+                  <ContactRow href={`tel:${phoneIntl}`} icon={Phone} title={phone} note={phoneLabel} action="Speak to our team" variant="solid" external />
                 </li>
                 <li>
                   <ContactRow href={`mailto:${email}`} icon={Mail} title={email} note={emailLabel} action="Send email" variant="outline" external />
                 </li>
                 <li>
-                  <ContactRow href={routes.quote} icon={Send} title={quoteLabel} note={quoteNote} action="Request quote" variant="solid" />
+                  <ContactRow href={routes.quote} icon={Send} title={quoteLabel} note={quoteNote} action="Get a flight quote" variant="outline" />
                 </li>
               </ul>
             </div>

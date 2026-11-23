@@ -13,18 +13,8 @@ export default function Footer() {
 
   return (
     <footer className="relative isolate overflow-hidden bg-gradient-to-b from-navy to-navy-deep text-white">
-      {/* Subtle travel details: teal/green top line, a dotted flight path and a faint palm leaf. Decorative. */}
+      {/* Brand line along the top edge. Decorative. */}
       <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-primary to-green" />
-      <svg aria-hidden viewBox="0 0 900 260" fill="none" className="absolute -top-6 right-0 -z-10 h-56 w-[56rem] max-w-none opacity-40">
-        <path d="M0 230 C 220 120, 420 220, 620 110 S 860 30, 900 40" stroke="var(--color-accent)" strokeOpacity=".5" strokeWidth="1.5" strokeDasharray="2 10" strokeLinecap="round" />
-      </svg>
-      <svg aria-hidden viewBox="0 0 200 200" fill="none" className="absolute -bottom-10 -right-10 -z-10 size-72 text-white opacity-[0.05]">
-        <path fill="currentColor" d="M100 190c-4-46-2-90 8-126 3 39 2 83-8 126Z" />
-        <path fill="currentColor" d="M108 64c-26-30-60-38-96-28 34 2 62 14 96 28Z" />
-        <path fill="currentColor" d="M108 64c18-34 48-50 86-48-32 10-58 26-86 48Z" />
-        <path fill="currentColor" d="M108 64c-34-6-64 6-88 34 30-18 58-26 88-34Z" />
-        <path fill="currentColor" d="M108 64c30 0 56 16 74 46-24-24-48-38-74-46Z" />
-      </svg>
       <div className="container-site pb-8 pt-14 sm:pt-16">
         <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
@@ -77,11 +67,21 @@ export default function Footer() {
           ))}
         </div>
 
+        {/* Plain-English service note. No ATOL/ABTA/IATA or protection claims until verified (CLAUDE.md "Open"). */}
+        <div className="border-b border-white/10 py-6">
+          <p className="max-w-3xl text-sm leading-6 text-white/75">
+            <span className="font-semibold text-white">Important information: </span>
+            {siteConfig.name} is a flight enquiry and quotation service. Fares shown on this website are indicative,
+            per person and in GBP. Our team confirms the price, availability, baggage and fare conditions with you
+            before anything is booked.
+          </p>
+        </div>
+
         <div className="flex flex-col gap-2 pt-6 text-xs text-white/65 sm:flex-row sm:justify-between">
           <p>
             © <CopyrightYear /> {siteConfig.name}. All rights reserved.
           </p>
-          <p>Fares shown are indicative and are confirmed by our team before booking.</p>
+          <p>{siteConfig.tagline}</p>
         </div>
       </div>
     </footer>

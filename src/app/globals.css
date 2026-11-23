@@ -75,6 +75,20 @@ html {
   html { font-size: 80%; }
 }
 
+/*
+ * Readability floor for the 80% desktop scale (23 Nov 2026): layout, spacing and headings keep the
+ * 80% look, but the three smallest text steps are lifted so small print never drops below ~11px at
+ * 100% browser zoom (text-xs 9.6px → 11.2px, text-sm 11.2px → 12px, text-base 12.8px → 13.6px).
+ * Line heights in Tailwind v4 are ratios, so they follow automatically.
+ */
+@media (min-width: 1280px) {
+  :root {
+    --text-xs: 0.875rem;
+    --text-sm: 0.9375rem;
+    --text-base: 1.0625rem;
+  }
+}
+
 /* Site container: 80rem = 1280px on small screens, 1024px on desktop (80% scale).
    Use on every section's inner wrapper. */
 @utility container-site {
@@ -233,7 +247,11 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .marquee { mask-image: none; }
   .marquee-track { animation: none; width: auto; justify-content: center; }
-  .marquee-track > ul:first-child { flex-wrap: wrap; justify-content: center; row-gap: 1rem; }
+  /* Static grid instead of a one-per-row stack on phones: 2 columns, 4 from 40rem. */
+  .marquee-track { width: 100%; }
+  .marquee-track > ul:first-child { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .marquee-track > ul:first-child > li { width: auto; margin-right: 0; padding-inline: 1rem; }
+  @media (min-width: 40rem) { .marquee-track > ul:first-child { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
   .marquee-dupe, .marquee-controls { display: none; }
 }
 

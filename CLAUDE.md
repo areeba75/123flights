@@ -95,7 +95,9 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
 - Scale + container: the client wants the desktop site to look exactly like the original design at
   80% browser zoom. So at ≥1280px the root font is 80% (12.8px), and every section's inner wrapper uses
   the `container-site` utility (max 80rem = 1024px on desktop; defined in `globals.css`). Verified
-  against a headless-Chrome render of the old design at 80% zoom. Use rem-based Tailwind sizes —
+  against a headless-Chrome render of the old design at 80% zoom. Readability floor (23 Nov 2026): at ≥1280px
+  `--text-xs/sm/base` are lifted in `globals.css` (11.2 / 12 / 13.6px) so small print stays readable at 100% zoom;
+  layout, spacing and headings keep the 80% scale. Use rem-based Tailwind sizes —
   never `[NNpx]` arbitrary values, `max-w-[1280px]`, or Lucide `size={n}` where an icon sits in text
   (use `className="size-5"`) — so everything scales together. Never use CSS `zoom`.
 - Motion components (`src/components/motion/`): `HeroVideo` (homepage hero: poster photo is the LCP,
@@ -137,8 +139,8 @@ Do not link to a route that does not exist yet without a TODO in `src/config/sit
 ## Homepage order
 
 Header → Hero (video) + search → Trust strip → Flight deals (region tabs, compact cards) → Destinations (photos) →
-Seasonal offers → Travel purposes → Airlines we compare → Route board (LHR ✈ LOS) → How it works → Why 123Flights →
-Route guides (SEO copy, #worldwide) → Travel tips → FAQs → Final CTA ("Need a hand?") → Footer. Emotion comes from the hero video and destination photos ONLY; every
+Seasonal offers → Travel purposes → Airlines we compare → Route board (LHR ✈ LOS) → Why 123Flights ("More than just a flight booking": family-gate photo + the 3 How it works steps; the separate How it works band was merged in on 23 Nov 2026 to shorten the page; service points live only in the Trust strip) →
+Route guides (SEO copy, #worldwide) → Travel tips → FAQs → Final CTA ("Need help finding the right flight?": "Speak to our team" call row + "Search flights") → Footer. Emotion comes from the hero video and destination photos ONLY; every
 other section is calm (white/mist/light blue, one `SectionHeading` style, no doodles or swooshes). Exception: Travel purposes is a
 navy band (20 Nov 2026, client) as a section break: `SectionHeading tone="dark"`, accent text on navy.
 Header and Footer live in `layout.tsx`, not inside page sections.

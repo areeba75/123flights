@@ -75,7 +75,7 @@ export default async function Seasons() {
                       <span className="sr-only">Destinations: </span>
                       {places.join(" · ")}
                     </p>
-                    <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-4">
+                    <div className="mt-auto flex flex-col items-start gap-1 border-t border-line pt-4">
                       {fare ? (
                         <p className="text-xs leading-5 text-muted">
                           {fareCity} from
@@ -92,7 +92,7 @@ export default async function Seasons() {
                         href={fare ? `/flights/${fare.id}` : routes.quote}
                         className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-bold text-primary after:absolute after:inset-0 after:rounded-2xl"
                       >
-                        {fare ? "View" : "Get a quote"} <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+                        {fare ? "View fare" : "Get a flight quote"} <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
                         <span className="sr-only">: {s.title}</span>
                       </Link>
                     </div>

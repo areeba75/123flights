@@ -4,7 +4,6 @@ import Destinations from "@/components/home/Destinations";
 import FareHighlights from "@/components/home/FareHighlights";
 import Faqs from "@/components/home/Faqs";
 import Hero from "@/components/home/Hero";
-import HowItWorks from "@/components/home/HowItWorks";
 import NeedAHand from "@/components/home/NeedAHand";
 import RouteBoard from "@/components/home/RouteBoard";
 import RouteGuides from "@/components/home/RouteGuides";
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
 /**
  * Homepage order (CLAUDE.md "Homepage order"). Rhythm: emotion comes from the hero video and the
  * destination photos only; everything else is calm white / mist sections with one shared header
- * style. Backgrounds alternate white ↔ mist, with two navy bands (route board, why us) as pauses.
+ * style. How it works lives inside WhyUs ("More than just a flight booking") to keep the page shorter.
  */
 export default function Home() {
   return (
@@ -36,7 +35,6 @@ export default function Home() {
       <TravelPurposes />
       <Airlines />
       <RouteBoard items={popularRoutes.filter((r) => r.from.code === "LHR")} />
-      <HowItWorks />
       <WhyUs />
       <RouteGuides />
       <TravelTips />

@@ -3,7 +3,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { routes } from "@/config/site";
 import { regionOf, regions } from "@/data/airports";
 import type { Offer } from "@/data/offers";
-import { formatDate, formatGBP, stopsLabel, tripLabel } from "@/lib/format";
+import { formatDate, formatGBP, formatMonth, stopsLabel, tripLabel } from "@/lib/format";
 import { getLiveOffers } from "@/lib/offers";
 import { airportByCode } from "@/lib/search";
 import FareTabs, { type FareCardData } from "./FareTabs";
@@ -27,15 +27,21 @@ function pick(offers: Offer[]) {
 
 function toCard(o: Offer): FareCardData {
   const via = o.via ? (airportByCode(o.via)?.city ?? o.via) : undefined;
+  const start = formatMonth(o.travelFrom);
+  const end = formatMonth(o.travelTo);
   return {
     id: o.id,
     fromCity: airportByCode(o.from)?.city ?? o.from,
     toCity: airportByCode(o.to)?.city ?? o.to,
-    codes: `${o.from}–${o.to}`,
+    fromCode: o.from,
+    toCode: o.to,
     airline: o.airline,
     stops: stopsLabel(o.stops, via),
+    trip: tripLabel[o.trip],
+    // "Jan – Mar 2027" within one year, "Nov 2026 – Feb 2027" across years.
+    travel: start === end ? start : start.slice(-4) === end.slice(-4) ? `${start.slice(0, -5)} – ${end}` : `${start} – ${end}`,
     price: formatGBP(o.priceGBP),
-    terms: `per person, ${tripLabel[o.trip].toLowerCase()} · checked ${formatDate(o.lastChecked)}`,
+    checked: formatDate(o.lastChecked),
   };
 }
 
@@ -58,7 +64,7 @@ export default async function FareHighlights() {
           id="fares-title"
           eyebrow="Recently checked fares"
           title="Flight deals from the UK"
-          intro="Indicative fares our team has checked, Africa first and worldwide. Pick one for the details, or ask us for your dates."
+          intro="Indicative fares our team has recently checked, Africa first and worldwide. Prices are per person and confirmed before you pay."
           action={<SectionCta href={routes.flights} variant="outline">See all fares</SectionCta>}
         />
         <div className="mb-6">

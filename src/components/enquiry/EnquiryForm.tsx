@@ -44,7 +44,7 @@ function Field({
   const dark = tone === "dark";
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
-      <label htmlFor={fieldId(name)} className={cn("text-xs font-semibold uppercase tracking-wide", dark ? "text-white/85" : "text-muted")}>
+      <label htmlFor={fieldId(name)} className={cn("text-sm font-semibold", dark ? "text-white/90" : "text-navy")}>
         {text}
       </label>
       {children}
@@ -192,7 +192,7 @@ export default function EnquiryForm({
     );
 
   const cabinField = (
-        <Field tone={tone} fieldId={id} name="cabin" text="Cabin class" className={compact ? "sm:col-span-2" : undefined}>
+        <Field tone={tone} fieldId={id} name="cabin" text="Cabin class" className={compact ? "col-span-full" : undefined}>
           <select {...register("cabin")} id={id("cabin")} aria-describedby={cabinHint ? id("cabin-hint") : undefined} className={input()}>
             {cabinOptions.map((c) => (
               <option key={c.value} value={c.value}>
@@ -222,7 +222,7 @@ export default function EnquiryForm({
       className={cn(
         "relative rounded-2xl p-4 sm:p-6",
         dark
-          ? "border border-white/15 bg-navy/55 text-white shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-md"
+          ? "border border-white/15 bg-navy/70 text-white shadow-2xl shadow-black/30 backdrop-blur-md"
           : "border border-line bg-white text-navy shadow-sm",
         className,
       )}
@@ -263,9 +263,10 @@ export default function EnquiryForm({
 
       {/* Trip details */}
       {compact && <StepLabel n={1} dark={dark}>Your trip</StepLabel>}
-      <div className={cn("grid gap-3 sm:grid-cols-2", dense && "gap-y-2.5", !compact && "lg:grid-cols-[1fr_1fr_1fr_1fr_1.35fr]")}>
+      {/* Two columns from 352px (From/To, dates side by side) to shorten the form on phones; one column below. */}
+      <div className={cn("grid gap-3 min-[22rem]:grid-cols-2", dense && "gap-y-2.5", !compact && "lg:grid-cols-[1fr_1fr_1fr_1fr_1.35fr]")}>
         <Field tone={tone} fieldId={id} name="from" text="From" error={errors.from?.message}>
-          <input {...register("from")} {...a11y("from")} list={id("from-list")} autoComplete="off" placeholder="e.g. London (LHR)" className={input(!!errors.from)} />
+          <input {...register("from")} {...a11y("from")} list={id("from-list")} autoComplete="off" placeholder="e.g. London" className={input(!!errors.from)} />
           <datalist id={id("from-list")}>
             {fromSuggestions.map((a) => (
               <option key={a.code} value={airportLabel(a)} />
@@ -273,7 +274,7 @@ export default function EnquiryForm({
           </datalist>
         </Field>
         <Field tone={tone} fieldId={id} name="to" text="To" error={errors.to?.message}>
-          <input {...register("to")} {...a11y("to")} list={id("to-list")} autoComplete="off" placeholder="e.g. Lagos (LOS)" className={input(!!errors.to)} />
+          <input {...register("to")} {...a11y("to")} list={id("to-list")} autoComplete="off" placeholder="e.g. Lagos" className={input(!!errors.to)} />
           <datalist id={id("to-list")}>
             {toSuggestions.map((a) => (
               <option key={a.code} value={airportLabel(a)} />
@@ -293,7 +294,7 @@ export default function EnquiryForm({
             className={cn(input(!!errors.ret), "disabled:cursor-not-allowed")}
           />
         </Field>
-        <Field tone={tone} fieldId={id} name="adults" text="Passengers" className={cn(compact ? "sm:col-span-2" : "sm:col-span-2 lg:col-span-1")}>
+        <Field tone={tone} fieldId={id} name="adults" text="Passengers" className={cn(compact ? "col-span-full" : "col-span-full lg:col-span-1")}>
           <div className={cn(input(), "flex items-center gap-1 px-1")}>
             <select {...register("adults")} id={id("adults")} aria-label="Adults" className={cn("h-full min-w-0 flex-1 bg-transparent outline-none", compact ? "px-1 text-sm" : "px-2")}>
               {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (

@@ -1,5 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ExternalLink, Mail, Phone } from "lucide-react";
 import { footerNav, routes, siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 import Logo from "./Logo";
 
 // With cacheComponents, `new Date()` must be captured inside a cache scope.
@@ -8,80 +11,154 @@ async function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
+/** Small-caps column title (a <p>: footer group titles are not part of the heading outline, docs/SEO.md). */
+function ColumnTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
+      <span aria-hidden className="size-1.5 rounded-full bg-green" />
+      {children}
+    </p>
+  );
+}
+
+/**
+ * Site footer: compact four-column top (brand · Explore · Help & Support · Get in Touch), a legal row with
+ * two SEPARATE accreditation cards, then the copyright bar.
+ * - Mobile order: brand → contact + quote → Explore / Help side by side → legal → cards → copyright.
+ *   (`lg:contents` lets the two link columns become their own grid columns on desktop.)
+ * - Accreditation cards come ONLY from siteConfig.accreditations (confirmed by the lead; CLAUDE.md rule 4).
+ * - Links keep 44px touch targets on phones and tighten on desktop.
+ */
 export default function Footer() {
-  const { email, emailLabel, phone, phoneIntl, phoneLabel, quoteLabel, quoteNote } = siteConfig.contact;
+  const { email, phone, phoneIntl, quoteLabel } = siteConfig.contact;
+  const { accreditations } = siteConfig;
+  const [explore, help, legal] = footerNav;
+  const linkClass = "inline-flex min-h-11 items-center text-sm text-white/85 transition-colors hover:text-accent lg:min-h-0 lg:py-0.5";
 
   return (
-    <footer className="relative isolate overflow-hidden bg-gradient-to-b from-navy to-navy-deep text-white">
+    <footer className="relative isolate bg-navy-deep text-white">
       {/* Brand line along the top edge. Decorative. */}
       <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-primary to-green" />
-      <div className="container-site pb-8 pt-14 sm:pt-16">
-        <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div className="max-w-sm">
-            <Logo variant="footer" />
-            <p className="mt-4 text-sm leading-6 text-white/75">
-              Flights from the UK to Africa and worldwide. Tell us your trip and a real travel agent sends your best fare.
-            </p>
 
-            <ul className="mt-6 space-y-3 text-sm">
+      <div className="container-site pb-6 pt-10 lg:pt-12">
+        {/* Top: four columns on desktop (35 / 18 / 18 / 29) */}
+        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-[35fr_18fr_18fr_29fr] lg:gap-x-8">
+          {/* 1 · Brand */}
+          <div className="order-1">
+            <Logo variant="footer" />
+            <p className="mt-3 max-w-xs text-sm leading-6 text-white/75">Flights from the UK to Africa and worldwide.</p>
+          </div>
+
+          {/* 2 & 3 · Explore + Help: two compact columns on phones/tablets, separate grid columns on desktop */}
+          <div className="order-3 grid grid-cols-2 gap-x-6 sm:col-span-2 lg:contents">
+            {[explore, help].map((group) => (
+              <nav key={group.title} aria-label={group.title} className="lg:order-2">
+                <ColumnTitle>{group.title}</ColumnTitle>
+                <ul className="mt-2 lg:mt-3 lg:space-y-2">
+                  {group.items.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className={linkClass}>
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+
+          {/* 4 · Get in Touch */}
+          <div className="order-2 lg:order-4">
+            <ColumnTitle>Get in Touch</ColumnTitle>
+            <ul className="mt-2 lg:mt-3 lg:space-y-2">
               <li>
-                <span className="block text-white/60">{phoneLabel}</span>
-                <a href={`tel:${phoneIntl}`} className="inline-flex min-h-11 items-center text-lg font-bold hover:text-accent">
+                <a href={`tel:${phoneIntl}`} className="inline-flex min-h-11 items-center gap-2.5 text-base font-bold hover:text-accent lg:min-h-0 lg:py-0.5">
+                  <Phone aria-hidden className="size-4 text-accent" />
                   {phone}
                 </a>
               </li>
               <li>
-                <span className="block text-white/60">{emailLabel}</span>
-                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-accent">
+                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center gap-2.5 text-sm font-semibold hover:text-accent lg:min-h-0 lg:py-0.5">
+                  <Mail aria-hidden className="size-4 text-accent" />
                   {email}
                 </a>
               </li>
-              <li>
-                <span className="block text-white/60">{quoteNote}</span>
-                <Link href={routes.quote} className="mt-1 inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-bold text-white transition-colors hover:bg-primary-strong">
-                  {quoteLabel}
-                </Link>
-              </li>
             </ul>
+            <Link
+              href={routes.quote}
+              className="group mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-white transition-colors hover:bg-primary-strong"
+            >
+              {quoteLabel}
+              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+            </Link>
           </div>
-
-          {footerNav.map((group) => (
-            <nav key={group.title} aria-label={group.title}>
-              <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
-                <span aria-hidden className="size-1.5 rounded-full bg-green" />
-                {group.title}
-              </p>
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="inline-flex min-h-11 items-center text-sm text-white/85 transition-colors hover:text-accent"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
         </div>
 
-        {/* Plain-English service note. No ATOL/ABTA/IATA or protection claims until verified (CLAUDE.md "Open"). */}
-        <div className="border-b border-white/10 py-6">
-          <p className="max-w-3xl text-sm leading-6 text-white/75">
+        {/* Legal information + accreditation cards */}
+        <div className="mt-8 flex flex-col gap-5 border-t border-white/10 pt-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <p className="max-w-xl text-xs leading-5 text-white/70">
             <span className="font-semibold text-white">Important information: </span>
-            {siteConfig.name} is a flight enquiry and quotation service. Fares shown on this website are indicative,
-            per person and in GBP. Our team confirms the price, availability, baggage and fare conditions with you
-            before anything is booked.
+            {siteConfig.name} is a flight enquiry and quotation service. Fares shown on this website are indicative, per person and in GBP.
+            Our team confirms the price, availability, baggage and fare conditions with you before anything is booked. ATOL protection
+            applies only to bookings that come with an ATOL Certificate; we tell you whether yours does.
           </p>
+
+          {accreditations.length > 0 && (
+            <ul aria-label="Accreditations" className="grid shrink-0 gap-3 min-[26rem]:grid-cols-2">
+              {accreditations.map((a) => {
+                const card = "flex h-full items-center gap-3 rounded-xl border border-line bg-white py-2.5 pl-2.5 pr-4 text-navy";
+                const body = (
+                  <>
+                    <Image
+                      src={a.logo.src}
+                      alt={`${a.name} logo`}
+                      width={a.logo.width}
+                      height={a.logo.height}
+                      sizes="3.5rem"
+                      className="size-14 shrink-0 object-contain"
+                    />
+                    <span className="min-w-0 leading-tight">
+                      <span className="block text-sm font-bold">{a.label}</span>
+                      {a.number && <span className="mt-0.5 block text-xs text-muted">{a.number}</span>}
+                      {a.href && (
+                        <span className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                          Verify <ExternalLink aria-hidden className="size-3" />
+                        </span>
+                      )}
+                    </span>
+                  </>
+                );
+                return (
+                  <li key={a.name}>
+                    {a.href ? (
+                      <a href={a.href} target="_blank" rel="noopener noreferrer" className={cn(card, "transition-colors hover:border-primary/50")}>
+                        {body}
+                        <span className="sr-only"> (opens the {a.name} check page in a new tab)</span>
+                      </a>
+                    ) : (
+                      <div className={card}>{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
 
-        <div className="flex flex-col gap-2 pt-6 text-xs text-white/65 sm:flex-row sm:justify-between">
+        {/* Copyright bar */}
+        <div className="mt-6 flex flex-col gap-1 border-t border-white/10 pt-4 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <CopyrightYear /> {siteConfig.name}. All rights reserved.
           </p>
-          <p>{siteConfig.tagline}</p>
+          <div className="flex items-center gap-4">
+            {legal?.items.map((item) => (
+              <Link key={item.href} href={item.href} className="inline-flex min-h-11 items-center hover:text-accent sm:min-h-0">
+                {item.label}
+              </Link>
+            ))}
+            <span aria-hidden className="h-3 w-px bg-white/20" />
+            <span>{siteConfig.tagline}</span>
+          </div>
         </div>
       </div>
     </footer>

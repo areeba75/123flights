@@ -22,6 +22,19 @@ export const siteConfig = {
     quoteNote: "Fares sent within hours",
     address: null as string | null,
   },
+  /**
+   * Accreditation badges shown in the footer. Only entries confirmed by the lead/client (CLAUDE.md rule 4):
+   * showing an ATOL logo without a valid ATOL licence is an offence under UK law, and the IATA logo may only
+   * be used by accredited agents. Add an entry only with the real licence number / agent code and the
+   * official artwork supplied by the scheme (save it in public/images/accreditation/).
+   * Example: { name: "ATOL", label: "ATOL protected", number: "ATOL 12345", logo: { src: "/images/accreditation/atol.png", width: 120, height: 120 } }
+   */
+  // Supplied by the client on 23 Nov 2026 (artwork in public/images/). ATOL number taken from the supplied ATOL artwork.
+  // TODO(lead): add the IATA agency code as `number` once supplied.
+  accreditations: [
+    { name: "ATOL", label: "ATOL Protected", number: "ATOL 74904", logo: { src: "/images/ATOL.jpeg", width: 500, height: 500 }, href: "https://www.caa.co.uk/atol-protection/check-an-atol/" },
+    { name: "IATA", label: "IATA Accredited Agent", logo: { src: "/images/IATA.jpeg", width: 500, height: 500 } },
+  ] as { name: string; label: string; number?: string; logo: { src: string; width: number; height: number }; href?: string }[],
   // PLACEHOLDER: real profile URLs not yet supplied.
   social: [] as { label: string; href: string }[],
 } as const;
@@ -54,7 +67,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     ],
   },
   {
-    title: "Help",
+    title: "Help & Support",
     items: [
       { label: "Get a flight quote", href: "/request-a-quote" },
       { label: "FAQs", href: "/#faqs" },

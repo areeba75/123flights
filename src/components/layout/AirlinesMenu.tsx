@@ -98,12 +98,12 @@ export default function AirlinesMenu({ groups, label = "Airlines" }: { groups: A
                   </p>
                   <ul className="mt-2 grid gap-0.5">
                     {g.items.map((a) => (
-                      <li key={a.slug}>
+                      <li key={a.slug} className="min-w-0">
                         <Link
                           href={a.href}
                           onClick={close}
                           aria-current={pathname === a.href ? "page" : undefined}
-                          className="group flex min-h-12 items-center gap-2.5 rounded-xl px-2 py-1.5 transition-colors hover:bg-accent-soft aria-[current=page]:bg-accent-soft"
+                          className="group flex min-h-12 min-w-0 items-center gap-2.5 rounded-xl px-2 py-1.5 transition-colors hover:bg-accent-soft aria-[current=page]:bg-accent-soft"
                         >
                           <span aria-hidden className="flex h-7 w-12 shrink-0 items-center justify-center rounded-md bg-white ring-1 ring-line">
                             {a.logo && everOpened ? (
@@ -114,7 +114,7 @@ export default function AirlinesMenu({ groups, label = "Airlines" }: { groups: A
                           </span>
                           <span className="min-w-0 leading-tight">
                             <span className="block text-sm font-semibold text-navy group-hover:text-primary">{a.name}</span>
-                            <span className="block truncate text-xs text-muted">{a.line}</span>
+                            <span className="hidden truncate text-xs text-muted xl:block">{a.line}</span>
                           </span>
                         </Link>
                       </li>

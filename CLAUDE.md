@@ -176,13 +176,18 @@ any public/CDN-readable query, and only read them with an authenticated token.
   fields `itinerary` (local times per airport), `baggageDetail`, `conditions`, `taxesIncluded` come ONLY from the fare;
   anything missing renders as "on request" / "to be confirmed". Never fill from generic airline policy. Quote requests
   use the native `<dialog>` in `QuoteActions` and post to `/api/enquiry` with the offer id.
-- Airline deals page (`/flight-deals`, redesigned 23 Nov 2026, `src/components/flight-deals/`): hero → searchable airline
-  directory → "Where can we take you?" destination explorer → inspiration → featured fares (shared `FareCard`, Africa first) →
-  choosing guidance → FAQs (+ FAQPage JSON-LD) → final CTA. ALL airline data lives in `src/data/airline-directory.ts`
-  (hubs/markets marked `verified: false` until the lead confirms; markets = options to check, never "flies direct").
-  Logos only from client files (`src/data/airlines.ts`); missing logo = IATA-code plate, never a recreated logo. A card links
-  to `/airline-deals/[slug]` only when that guide exists in `src/data/airline-deals.ts`; otherwise to
-  `/request-a-quote?airline=<slug>`, which notes "Preferred airline: …" on the enquiry. Copy: `src/data/flight-deals.ts`.
+- Airlines (23 Nov 2026): ONE source, `src/data/airline-guides/` (one typed file per airline, `types.ts`, `index.ts` with
+  `airlineGuides`, `menuGroups`, `getAirlineMenu()`). It feeds the 18 guide pages (`/airline-deals/[airline]`,
+  components in `src/components/airline-deals/`), the `/flight-deals` directory (`src/data/airline-directory.ts` derives
+  cards + destination markets from it), the header "Airlines" mega menu (`AirlinesMenu`, same behaviour hook `useNavMenu`
+  as `FlightsMenu`) and the mobile accordion. Facts only from the airline/airport (`sources`, `lastVerified`); no
+  frequencies, prices, fleet/destination counts; route `kind` = direct | connecting | confirm. Logos only from files in
+  `src/data/airlines.ts` (client-supplied, or Wikimedia public-domain text logos); none = IATA-code plate. Photos must show
+  THAT airline (or its destination city if no free photo exists). Unknown slugs get a real 404 from `src/proxy.ts`
+  (Cache Components streams a 200 shell otherwise). Guide forms carry "Preferred airline: X" in `notes`; `/request-a-quote?airline=<slug>` does the same.
+- Footer accreditation badges render ONLY from `siteConfig.accreditations`. 23 Nov 2026: client supplied ATOL (ATOL 74904,
+  number from the artwork) and IATA artwork (`public/images/ATOL.jpeg`, `IATA.jpeg`); IATA agency code still to come.
+  Never add other scheme logos (e.g. ABTA) without the lead's confirmation and official artwork.
 - `/flights/results` reads `searchParams`, so its data sits inside `<Suspense>` (Cache Components) and the
   page is `noindex`. After adding a route, run `npx next typegen` if `PageProps<"/route">` fails type-check.
 - Header "Flights" mega menu (`FlightsMenu`, mobile in `MobileNav`) is built from `getFlightMenu()` in

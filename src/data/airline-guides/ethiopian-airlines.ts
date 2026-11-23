@@ -41,7 +41,7 @@ const ethiopian: AirlineGuide = {
     { code: "AFRICA", label: "Onward" },
   ],
   overview: [
-    "Ethiopian Airlines connects the UK with dozens of African cities through one hub, Addis Ababa Bole. That makes it a natural choice for journeys to West, East and Central Africa where there's no direct flight from the UK.",
+    "Ethiopian Airlines connects the UK with many African cities through one hub, Addis Ababa Bole. That makes it a natural choice for journeys to West, East and Central Africa where there's no direct flight from the UK.",
     "It flies from London Heathrow Terminal 2 and from Manchester, and it is a Star Alliance member, so ShebaMiles and partner frequent flyer programmes can both be used.",
   ],
   glance: [

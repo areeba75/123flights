@@ -23,7 +23,7 @@ export default function HolidayPlanning() {
         <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
           <div className="max-w-2xl">
             <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
-              <span aria-hidden className="h-0.5 w-6 rounded-full bg-primary" />
+              <span aria-hidden className="h-0.5 w-6 rounded-full bg-gradient-to-r from-primary to-green" />
               How it works
             </p>
             <h2 id="holiday-planning-title" className="mt-3 text-balance font-display text-3xl leading-tight text-navy sm:text-4xl lg:text-5xl">

@@ -49,7 +49,7 @@ export default async function DestinationsPage() {
             </ol>
           </nav>
           <p className="mt-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
-            <span aria-hidden className="h-0.5 w-6 rounded-full bg-primary" />
+            <span aria-hidden className="h-0.5 w-6 rounded-full bg-gradient-to-r from-primary to-green" />
             Destinations
           </p>
           <h1 className="mt-3 max-w-3xl text-balance font-display text-4xl leading-tight text-navy sm:text-5xl lg:text-6xl">

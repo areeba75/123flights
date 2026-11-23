@@ -19,7 +19,7 @@ export default function WindowBand() {
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/60 to-navy/10" />
       <Reveal className="container-site">
         <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-          <span aria-hidden className="h-0.5 w-6 rounded-full bg-accent" />
+          <span aria-hidden className="h-0.5 w-6 rounded-full bg-green" />
           Every country
         </p>
         <h2 id="window-title" className="mt-3 max-w-xl text-balance font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">

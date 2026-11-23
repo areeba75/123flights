@@ -31,7 +31,7 @@ export default function SectionHeading({
     <Reveal className={cn("mb-8 flex flex-col gap-5 sm:mb-10 md:flex-row md:items-end md:justify-between md:gap-10", className)}>
       <div className="max-w-2xl">
         <p className={cn("flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em]", dark ? "text-accent" : "text-primary")}>
-          <span aria-hidden className={cn("h-0.5 w-6 rounded-full", dark ? "bg-accent" : "bg-primary")} />
+          <span aria-hidden className={cn("h-0.5 w-6 rounded-full", dark ? "bg-green" : "bg-gradient-to-r from-primary to-green")} />
           {eyebrow}
         </p>
         <h2 id={id} className={cn("mt-3 text-balance font-display text-3xl leading-tight sm:text-4xl lg:text-5xl", dark ? "text-white" : "text-navy")}>
@@ -60,12 +60,12 @@ export function SectionCta({
     <Link
       href={href}
       className={cn(
-        "group inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-bold transition-colors",
-        variant === "solid" && "bg-primary text-white hover:bg-primary-strong",
+        "group inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-bold transition-[color,background-color,border-color,box-shadow,transform] duration-200",
+        variant === "solid" && "bg-primary text-white shadow-md shadow-primary/25 hover:-translate-y-0.5 hover:bg-primary-strong hover:shadow-lg motion-reduce:hover:translate-y-0",
         variant === "outline" &&
           (tone === "dark"
-            ? "border border-white/40 text-white hover:border-white hover:bg-white/10"
-            : "border border-navy/20 bg-white text-navy hover:border-navy"),
+            ? "border-2 border-accent text-accent hover:bg-white/10"
+            : "border-2 border-primary bg-white text-primary hover:bg-accent-soft"),
       )}
     >
       {children}

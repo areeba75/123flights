@@ -78,7 +78,7 @@ export default function JourneySplit() {
         <div>
           <Reveal>
             <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
-              <span aria-hidden className="h-0.5 w-6 rounded-full bg-primary" />
+              <span aria-hidden className="h-0.5 w-6 rounded-full bg-gradient-to-r from-primary to-green" />
               Visiting family
             </p>
             <h2 id="journey-title" className="mt-3 text-balance font-display text-3xl leading-tight text-navy sm:text-4xl lg:text-5xl">

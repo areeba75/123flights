@@ -67,14 +67,14 @@ export default function CabinClasses({
                   Space
                   <span aria-hidden className="flex gap-1">
                     {[0, 1, 2, 3].map((n) => (
-                      <span key={n} className={n <= c.level ? "h-1.5 w-4 rounded-full bg-accent" : "h-1.5 w-4 rounded-full bg-white/25"} />
+                      <span key={n} className={n <= c.level ? "h-1.5 w-4 rounded-full bg-green" : "h-1.5 w-4 rounded-full bg-white/25"} />
                     ))}
                   </span>
                   <span className="sr-only">{c.level + 1} of 4</span>
                 </span>
                 <span className="mt-2 block font-display text-2xl leading-tight">{c.label}</span>
                 <span className="mt-1.5 block text-sm leading-6 text-white/85">{c.line}</span>
-                <span className="mt-4 inline-flex items-center gap-2 self-start rounded-full bg-white px-4 py-2 text-sm font-bold text-navy transition-colors group-hover:bg-primary group-hover:text-white">
+                <span className="mt-4 inline-flex items-center gap-2 self-start rounded-full bg-primary px-4 py-2 text-sm font-bold text-white shadow-md shadow-primary/30 transition-colors group-hover:bg-primary-strong">
                   Get a quote<span className="sr-only"> for {c.label.toLowerCase()}</span> <ArrowRight aria-hidden className="size-4" />
                 </span>
               </Link>

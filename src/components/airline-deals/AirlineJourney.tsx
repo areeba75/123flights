@@ -71,7 +71,7 @@ export default function AirlineJourney({ airline, formId }: { airline: AirlineDe
         {/* Useful travel information */}
         <div>
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
-            <span aria-hidden className="h-0.5 w-6 rounded-full bg-primary" />
+            <span aria-hidden className="h-0.5 w-6 rounded-full bg-gradient-to-r from-primary to-green" />
             Your journey with {airline.name}
           </p>
           <h2 id="airline-journey-title" className="mt-2 text-balance font-display text-[1.75rem] leading-tight text-navy sm:mt-3 sm:text-4xl">

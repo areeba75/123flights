@@ -24,7 +24,7 @@ export default function TrustStrip() {
         </ul>
         <a
           href={`tel:${phoneIntl}`}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-navy px-5 text-sm font-bold text-white transition-colors hover:bg-primary"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-navy px-5 text-sm font-bold text-white transition-colors hover:bg-primary hover:text-white"
         >
           <Phone aria-hidden className="size-4" /> Call {phone}
         </a>

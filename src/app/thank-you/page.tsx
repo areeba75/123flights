@@ -40,7 +40,7 @@ export default function ThankYouPage() {
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href={`tel:${phoneIntl}`}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-navy px-6 text-sm font-bold text-white transition-colors hover:bg-primary"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-navy px-6 text-sm font-bold text-white transition-colors hover:bg-primary hover:text-white"
             >
               <Phone aria-hidden className="size-4" /> Need it sooner? Call {phone}
             </a>

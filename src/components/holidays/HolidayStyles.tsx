@@ -35,7 +35,7 @@ export default function HolidayStyles({ styles = holidayStyles }: { styles?: Hol
       <div className="container-site grid items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
         <div className="min-w-0">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
-            <span aria-hidden className="h-0.5 w-6 rounded-full bg-primary" />
+            <span aria-hidden className="h-0.5 w-6 rounded-full bg-gradient-to-r from-primary to-green" />
             Holiday styles
           </p>
           <h2 id="holiday-styles-title" className="mt-3 text-balance font-display text-3xl leading-tight text-navy sm:text-4xl lg:text-5xl">
@@ -114,9 +114,9 @@ export default function HolidayStyles({ styles = holidayStyles }: { styles?: Hol
               <button
                 type="button"
                 onClick={() => planHoliday({ holidayStyle: current.label })}
-                className="group mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-navy shadow-lg transition-colors hover:bg-accent-soft"
+                className="group mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-primary-strong"
               >
-                <Check aria-hidden className="size-4 text-primary" /> Plan this holiday
+                <Check aria-hidden className="size-4" /> Plan this holiday
                 <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
               </button>
             </div>

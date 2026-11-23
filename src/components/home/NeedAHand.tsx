@@ -91,7 +91,7 @@ export default function NeedAHand() {
                 Talk to our travel experts
               </p>
               <h2 id="help-title" className="mt-6 text-balance font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-                Need a hand with <span className="text-[#C4E12E]">your flight?</span>
+                Need a hand with <span className="underline decoration-green decoration-4 underline-offset-8">your flight?</span>
               </h2>
               <p className="mt-6 max-w-md text-base leading-7 text-white/90 sm:text-lg">
                 Multi-city, group travel or flexible dates? Our travel experts are here to help you find the best

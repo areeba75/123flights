@@ -97,7 +97,7 @@ export default function HeroSlideshow({
             <span
               className={cn(
                 "block h-1.5 w-5 origin-center rounded-full transition-transform duration-300",
-                i === active ? "scale-x-100 bg-accent" : "scale-x-[0.3] bg-white/60",
+                i === active ? "scale-x-100 bg-green" : "scale-x-[0.3] bg-white/60",
               )}
             />
           </button>

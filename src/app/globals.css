@@ -1,27 +1,44 @@
 @import "tailwindcss";
 
 /*
- * Brand tokens — client-approved scheme (18 Nov 2026): dark navy + bright blue.
- * Never use raw hex in components — use these.
- * Contrast: white on primary 4.9:1 · primary on white 4.9:1 · white on primary-strong 6.6:1 ·
- * accent on navy 8.4:1. accent = text/icons on dark backgrounds only (fails on white).
- * accent-soft = tinted backgrounds and the heading highlighter.
- * warm = terracotta accent, ON NAVY ONLY (Why 123Flights section): warm on navy 7.6:1, navy on warm 7.6:1.
+ * Brand tokens: palette taken from the 123Flights logo (23 Nov 2026). Logo unchanged.
+ *   cyan          #08a9df  LOGO CYAN: primary buttons, chips, selected states WITH NAVY TEXT (navy on it 5.2:1).
+ *                          Never white text on it (2.7:1). On dark navy it is fine as text/icons (5.2:1).
+ *   cyan-hover    #3dbfe9  button hover (navy on it 6.5:1)
+ *   primary       #0975a8  deeper cyan (same hue) for links, icons, active text, borders on light backgrounds
+ *                          (on white 5.1:1, on mist 4.7:1, white text on it 5.1:1)
+ *   primary-strong #065c85 text emphasis, deep cyan panels (white on it 7.3:1)
+ *   accent        #08a9df  logo cyan as text/icons ON DARK navy only (5.2:1)
+ *   green         #b6d92b  LOGO LIME: sparingly, small highlights/decoration (on navy 8.7:1; fails as text on white)
+ *   green-strong  #5b6e12  olive for green TEXT on light (5.7:1)
+ *   accent-soft   #e3f4fb  pale cyan tint (icon tiles, chips, highlighter)
+ *   mist          #f3f7fa  light grey section background
+ *   navy          #102d46  headings, primary text, selected dark sections (on white 13.6:1)
+ *   navy-deep     #0b2236  footer gradient end
+ * Mostly white / #f3f7fa sections; navy backgrounds only where emphasis is needed. Never raw hex in components.
  */
 :root {
-  --brand-primary: #1a6fd6;
-  --brand-primary-strong: #1556ad;
-  --brand-accent: #7cb7ff;
-  --brand-accent-soft: #dce9fb;
+  --brand-cyan: #08a9df;
+  --brand-cyan-hover: #3dbfe9;
+  --brand-primary: #0975a8;
+  --brand-primary-strong: #065c85;
+  --brand-accent: #08a9df;
+  --brand-green: #b6d92b;
+  --brand-accent-soft: #e3f4fb;
+  --brand-green-strong: #5b6e12;
   --brand-warm: #d99a7d;
   --brand-warm-strong: #e6b29a;
-  --brand-navy: #061d34;
-  --brand-mist: #f4f8fa;
-  --brand-line: #d9e3ea;
+  --brand-navy: #102d46;
+  --brand-navy-deep: #0b2236;
+  --brand-mist: #f3f7fa;
+  --brand-paper: #ffffff;
+  --brand-line: #dce6ee;
   --brand-muted: #4a5d70;
 }
 
 @theme inline {
+  --color-cyan: var(--brand-cyan);
+  --color-cyan-hover: var(--brand-cyan-hover);
   --color-primary: var(--brand-primary);
   --color-primary-strong: var(--brand-primary-strong);
   --color-accent: var(--brand-accent);
@@ -29,6 +46,13 @@
   --color-warm: var(--brand-warm);
   --color-warm-strong: var(--brand-warm-strong);
   --color-navy: var(--brand-navy);
+  --color-navy-deep: var(--brand-navy-deep);
+  --color-green: var(--brand-green);
+  --color-green-strong: var(--brand-green-strong);
+  /* Readable aliases for the travel palette */
+  --color-ivory: var(--brand-mist);
+  --color-paper: var(--brand-paper);
+  --color-aqua: var(--brand-accent-soft);
   --color-mist: var(--brand-mist);
   --color-line: var(--brand-line);
   --color-muted: var(--brand-muted);
@@ -73,6 +97,23 @@ html {
 body {
   background: #ffffff;
   color: var(--brand-navy);
+}
+
+/*
+ * Primary CTAs: every link/button filled with the primary cyan gets the same depth and hover lift
+ * (transform + shadow only; no lift for reduced motion). Colours come from the utilities on each button.
+ */
+:where(a, button).bg-primary,
+:where(a, button) > .bg-primary {
+  box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--brand-primary) 75%, transparent);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+:where(a, button).bg-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px -10px color-mix(in srgb, var(--brand-primary) 85%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button).bg-primary:hover:not(:disabled) { transform: none; }
 }
 
 /* Keyboard focus only: a slim rounded ring (outlines follow border-radius). Never shown after a

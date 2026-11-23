@@ -37,7 +37,7 @@ export default function AirlinesPanel({ airlines }: { airlines: string[] }) {
           </p>
           <Link
             href={routes.quote}
-            className="mt-6 inline-flex min-h-12 items-center gap-2 self-start rounded-full bg-white px-6 text-sm font-bold text-navy transition-colors hover:bg-accent-soft"
+            className="mt-6 inline-flex min-h-12 items-center gap-2 self-start rounded-full bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-primary-strong"
           >
             Ask about an airline <ArrowRight aria-hidden className="size-4" />
           </Link>

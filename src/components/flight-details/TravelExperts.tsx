@@ -40,7 +40,7 @@ export default function TravelExperts({ route }: { route: string }) {
 
           <div className="flex flex-col justify-center p-6 sm:p-10">
             <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
-              <span aria-hidden className="h-0.5 w-6 rounded-full bg-primary" />
+              <span aria-hidden className="h-0.5 w-6 rounded-full bg-gradient-to-r from-primary to-green" />
               Meet your travel experts
             </p>
             <h2 id="experts-title" className="mt-3 text-balance font-display text-3xl leading-tight text-navy sm:text-4xl">
@@ -50,15 +50,15 @@ export default function TravelExperts({ route }: { route: string }) {
               Our London travel team checks {route} across airlines for your dates, then talks you through the options. {quoteNote}.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
+              <OpenQuoteButton className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-primary-strong">
+                Get my free quote
+              </OpenQuoteButton>
               <a
                 href={`tel:${phoneIntl}`}
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white shadow-lg shadow-primary/25 transition-colors hover:bg-primary-strong"
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-primary bg-white text-primary hover:bg-accent-soft px-6 text-sm font-bold transition-colors"
               >
                 <Phone aria-hidden className="size-4" /> Speak to an expert
               </a>
-              <OpenQuoteButton className="inline-flex min-h-12 items-center gap-2 rounded-full border border-navy/15 bg-white px-6 text-sm font-bold text-navy transition-colors hover:border-navy">
-                Get my free quote
-              </OpenQuoteButton>
             </div>
           </div>
         </div>

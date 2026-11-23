@@ -31,7 +31,7 @@ export default function HolidayFinalCta() {
               <PlanHolidayButton />
               <a
                 href={`tel:${phoneIntl}`}
-                className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full border border-navy/15 bg-white px-6 text-sm font-bold text-navy transition-colors hover:border-navy"
+                className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full border-2 border-primary bg-white text-primary hover:bg-accent-soft px-6 text-sm font-bold transition-colors"
               >
                 <Phone aria-hidden className="size-4 text-primary" /> Speak to an expert
               </a>

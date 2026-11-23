@@ -33,7 +33,7 @@ export default function FaqSection({
       <div className="container-site grid gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-14">
         <div>
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
-            <span aria-hidden className="h-0.5 w-6 rounded-full bg-primary" />
+            <span aria-hidden className="h-0.5 w-6 rounded-full bg-gradient-to-r from-primary to-green" />
             {eyebrow}
           </p>
           <h2 id={id} className="mt-3 text-balance font-display text-3xl leading-tight text-navy sm:text-4xl">

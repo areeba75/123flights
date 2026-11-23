@@ -19,7 +19,7 @@ export default function EnquirySection({ flight, routeLabel, live }: { flight: K
       <div className="container-site grid items-start gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
         <div className="lg:sticky lg:top-24">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
-            <span aria-hidden className="h-0.5 w-6 rounded-full bg-primary" />
+            <span aria-hidden className="h-0.5 w-6 rounded-full bg-gradient-to-r from-primary to-green" />
             {live ? "Request this fare" : "Request a new quote"}
           </p>
           <h2 id="enquire-title" className="mt-3 text-balance font-display text-3xl leading-tight text-navy sm:text-4xl">

@@ -54,17 +54,41 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
 
 ## Brand & design rules
 
-- Colours (client-approved 18 Nov 2026: dark navy + bright blue; tokens in `globals.css`, never raw hex):
-  `primary` #1A6FD6 (buttons/links, white text on it) · `primary-strong` #1556AD (hover) · `accent` #7CB7FF
-  (text/icons on navy ONLY) · `accent-soft` #DCE9FB (tints, heading highlighter) · `navy` #061D34 · `mist`
-  #F4F8FA · `warm` #D99A7D terracotta (token kept but currently unused: the Why 123Flights section moved to
-  light blue on 19 Nov 2026; only ever use it on navy). The old sky/lime scheme was not approved — do not reintroduce it (the logo keeps its own colours).
-- Fonts (decided): Plus Jakarta Sans (UI, `font-sans`) + Bricolage Grotesque (display, `font-display`,
+- **Design freedom (client, 23 Nov 2026):** the client has given us a free hand on design, UI, fonts, colours
+  and the logo. Goal: everything should look polished and give a strong, welcoming travel-agency impression
+  (warm, fresh, premium, trustworthy; not a corporate airline dashboard). We may refine or replace the
+  palette, fonts and logo when it clearly improves the result: update the tokens/files centrally, keep
+  WCAG 2.2 AA contrast, keep it consistent site-wide, and record the decision in this file. This freedom is
+  visual only: the product rules above (indicative pricing, CTA wording, no invented trust, privacy, British
+  English), SEO rules, content accuracy and existing functionality still apply.
+- Colours (23 Nov 2026: palette taken FROM THE LOGO, logo unchanged; replaces the teal/lime travel theme of
+  21 Nov; tokens in `globals.css`, never raw hex). Most sections white or `mist` #F3F7FA; navy backgrounds only
+  where emphasis is needed (hero, route map, travel purposes, footer); lime sparingly.
+  CTAs (23 Nov 2026, client chose the accessible option): PRIMARY = filled `bg-primary` #0975A8 + white bold
+  text, pill, hover `bg-primary-strong` #065C85 (white 5.1:1 / 7.3:1); shadow + 1px hover lift come from the
+  shared rule in globals.css for any a/button with `.bg-primary`. Never white-filled primary actions.
+  SECONDARY = `border-2 border-primary bg-white text-primary hover:bg-accent-soft` on light,
+  `border-2 border-accent text-accent hover:bg-white/10` on dark (SectionCta variant="outline").
+  `cyan` #08A9DF = LOGO CYAN token: decoration / text on dark only; never white text on it (2.7:1) ·
+  `cyan-hover` #3DBFE9 (spare) · `primary` #0975A8 (deeper cyan, same hue: CTAs, links, icons, active text,
+  borders on light; 5.1:1 on white, 4.7:1 on mist; white text on it 5.1:1) ·
+  `primary-strong` #065C85 (emphasis, deep cyan panels with white text 7.3:1) · `accent` #08A9DF (logo cyan as
+  text/icons ON DARK navy only, 5.2:1) · `green` #B6D92B LOGO LIME (small highlights: eyebrow rule tips, footer
+  dots/line, underline, selected indicators; decoration on light, text only on dark 8.7:1; never white text on
+  it) · `green-strong` #5B6E12 (olive, green text on light) · `accent-soft` #E3F4FB (pale cyan tint) · `mist`
+  #F3F7FA (light grey sections) · `navy` #102D46 (headings, primary text, dark sections) · `navy-deep` #0B2236
+  (footer) · `paper` #FFFFFF (header: solid white, also when scrolling) · `warm` #D99A7D (unused).
+  Decorative eyebrow rule = primary→green gradient. Old colours remain only in the enquiry email template and
+  the share image (opengraph-image.tsx).
+- Fonts (current): Plus Jakarta Sans (UI, `font-sans`) + Bricolage Grotesque (display, `font-display`,
   bold, used for headings and airport codes). Loaded once in `layout.tsx` via `next/font/local` from `src/fonts/`
-  (self-hosted latin woff2, OFL) so dev/builds never depend on Google Fonts downloads.
-- Never redraw, retype or recolour the logo — use the supplied SVG/PNG files only.
-  `Logo.tsx` uses `public/images/logo-trimmed.png`, a cropped copy of the supplied `logo.png` (which has a
-  large empty canvas). If `logo.png` is replaced, regenerate it:
+  (self-hosted latin woff2, OFL) so dev/builds never depend on Google Fonts downloads. May be changed under the
+  design-freedom rule: keep one UI family + at most one display face, self-hosted, licence-checked.
+- Logo: currently UNCHANGED, and the site palette is derived from it ("12" cyan #08A9DF, "3" lime #B6D92B,
+  "FLIGHTS" navy #102D46). Design freedom still allows a refinement later: work from a vector source, keep the
+  supplied `logo.png` as the original reference, never stretch or distort it. Current: `Logo.tsx` uses `public/images/logo-trimmed.png`,
+  a cropped copy of the supplied `logo.png` (which has a large empty canvas). If `logo.png` is replaced,
+  regenerate it (and the favicon/icons in `src/app/`):
   `node -e "const s=require('sharp');s('public/images/logo.png').trim({threshold:10}).toBuffer().then(b=>s(b).extend({top:8,bottom:8,left:8,right:8,background:{r:0,g:0,b:0,alpha:0}}).png().toFile('public/images/logo-trimmed.png'))"`
 - Original look; do not imitate Times Travel. Reference sites are for study only.
 - 8 px spacing rhythm; buttons 44–52 px tall; usable at 320 px.

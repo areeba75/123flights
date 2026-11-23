@@ -1,61 +1,81 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import AirlineFares from "@/components/airline-deals/AirlineFares";
 import AirlineFinalCta from "@/components/airline-deals/AirlineFinalCta";
+import AirlineGlance from "@/components/airline-deals/AirlineGlance";
 import AirlineHero, { AIRLINE_QUOTE_ID } from "@/components/airline-deals/AirlineHero";
-import AirlineJourney from "@/components/airline-deals/AirlineJourney";
+import AirlineOffers from "@/components/airline-deals/AirlineOffers";
+import AirlineOnboard from "@/components/airline-deals/AirlineOnboard";
 import AirlineRoutes from "@/components/airline-deals/AirlineRoutes";
+import AirlineTravelGuide from "@/components/airline-deals/AirlineTravelGuide";
 import FaqSection from "@/components/faq/FaqSection";
-import { airlineDealBySlug, airlineDealPath, airlineDeals } from "@/data/airline-deals";
-import { getLiveOffers } from "@/lib/offers";
+import { routes, siteConfig } from "@/config/site";
+import { airlineGuideBySlug, airlineGuidePath, airlineGuides } from "@/data/airline-guides";
 import { breadcrumbLd } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
 /**
- * Airline landing pages, e.g. /airline-deals/ethiopian-airlines. Content comes from
- * src/data/airline-deals.ts. Pages with `ready: false` are noindex, not in the sitemap and not in the
- * navigation. There is no /airline-deals index page yet, so nothing links to one.
+ * Airline guide pages, e.g. /airline-deals/emirates. All content comes from src/data/airline-guides/
+ * (one file per airline). Order: hero + quote form → at a glance → routes → on board → fares & baggage →
+ * airline-specific guide → recently checked fares → FAQs → final CTA + related airlines.
  */
 export function generateStaticParams() {
-  return airlineDeals.map((a) => ({ airline: a.slug }));
+  return airlineGuides.map((a) => ({ airline: a.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/airline-deals/[airline]">): Promise<Metadata> {
   const { airline: slug } = await params;
-  const a = airlineDealBySlug(slug);
+  const a = airlineGuideBySlug(slug);
   if (!a) return { title: "Airline not found", robots: { index: false, follow: true } };
   return {
     title: a.seo.title,
     description: a.seo.description,
-    alternates: { canonical: airlineDealPath(a) },
-    robots: a.ready ? undefined : { index: false, follow: true },
+    alternates: { canonical: airlineGuidePath(a) },
+    openGraph: { title: `${a.seo.title} | ${siteConfig.name}`, description: a.seo.description, images: [{ url: a.hero.image.src, alt: a.hero.image.alt }] },
   };
 }
 
-export default async function AirlineDealPage({ params }: PageProps<"/airline-deals/[airline]">) {
+export default async function AirlineGuidePage({ params }: PageProps<"/airline-deals/[airline]">) {
   const { airline: slug } = await params;
-  const airline = airlineDealBySlug(slug);
+  const airline = airlineGuideBySlug(slug);
   if (!airline) notFound();
-  const offers = await getLiveOffers(); // prices appear only for fares that name this airline
+
+  // FAQPage mirrors this page's visible FAQs exactly (docs/SEO.md §4).
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: airline.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
 
   return (
     <main>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: airline.name, path: airlineDealPath(airline) }]))}
+        dangerouslySetInnerHTML={jsonLd(
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Airlines", path: routes.deals },
+            { name: airline.name, path: airlineGuidePath(airline) },
+          ]),
+        )}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd)} />
+
       <AirlineHero airline={airline} />
-      <AirlineRoutes airline={airline} offers={offers} formId={AIRLINE_QUOTE_ID} />
-      <AirlineJourney airline={airline} formId={AIRLINE_QUOTE_ID} />
-      {/* No FAQPage JSON-LD while the page is noindex (add it when `ready`, matching these questions). */}
+      <AirlineGlance airline={airline} />
+      <AirlineRoutes airline={airline} formId={AIRLINE_QUOTE_ID} />
+      <AirlineOnboard airline={airline} />
+      <AirlineFares airline={airline} formId={AIRLINE_QUOTE_ID} />
+      <AirlineTravelGuide airline={airline} />
+      <AirlineOffers airline={airline} formId={AIRLINE_QUOTE_ID} />
       <FaqSection
         id="airline-faqs-title"
-        eyebrow={`${airline.name} FAQs`}
-        title={`Your ${airline.name} questions, answered`}
+        eyebrow={`${airline.shortName} FAQs`}
+        title={`Your ${airline.shortName} questions, answered`}
         faqs={airline.faqs}
         group={`${airline.slug}-faqs`}
-        className="bg-white"
       />
-      <AirlineFinalCta formId={AIRLINE_QUOTE_ID} />
+      <AirlineFinalCta airline={airline} formId={AIRLINE_QUOTE_ID} />
     </main>
   );
 }

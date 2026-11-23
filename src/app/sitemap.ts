@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { airlineGuidePath, airlineGuides } from "@/data/airline-guides";
 import { countries, countryPath } from "@/data/countries";
 
 // TODO: add each route here as it is built (see CLAUDE.md "Routes").
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteConfig.url, changeFrequency: "weekly", priority: 1 },
     { url: `${siteConfig.url}/flights`, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteConfig.url}/flight-deals`, changeFrequency: "daily", priority: 0.8 },
+    ...airlineGuides.map((a) => ({ url: `${siteConfig.url}${airlineGuidePath(a)}`, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${siteConfig.url}/destinations`, changeFrequency: "weekly", priority: 0.8 },
     ...countries
       .filter((c) => c.contentReady)

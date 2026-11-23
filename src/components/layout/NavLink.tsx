@@ -12,7 +12,7 @@ export default function NavLink({ href, children }: { href: string; children: Re
       href={href}
       aria-current={active ? "page" : undefined}
       data-active={active || undefined}
-      className="nav-link inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors hover:text-primary data-[active]:text-primary"
+      className="nav-link inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2.5 text-sm xl:px-3 font-medium transition-colors hover:text-primary data-[active]:text-primary"
     >
       {children}
     </Link>

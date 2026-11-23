@@ -67,6 +67,56 @@ export const hubAirports: Airport[] = [
   { code: "FRA", city: "Frankfurt", name: "Frankfurt", country: "Germany" },
 ];
 
+
+/**
+ * Airline guide lookups (src/data/airline-guides): hubs and destinations shown on route cards. Lookup
+ * only: not searchable and not in the enquiry autocomplete.
+ */
+export const guideAirports: Airport[] = [
+  { code: "AUH", city: "Abu Dhabi", name: "Zayed International", country: "United Arab Emirates" },
+  { code: "MCT", city: "Muscat", name: "Muscat International", country: "Oman" },
+  { code: "AMM", city: "Amman", name: "Queen Alia International", country: "Jordan" },
+  { code: "KWI", city: "Kuwait City", name: "Kuwait International", country: "Kuwait" },
+  { code: "JED", city: "Jeddah", name: "King Abdulaziz International", country: "Saudi Arabia" },
+  { code: "RUH", city: "Riyadh", name: "King Khalid International", country: "Saudi Arabia" },
+  { code: "DMM", city: "Dammam", name: "King Fahd International", country: "Saudi Arabia" },
+  { code: "SAW", city: "Istanbul", name: "Sabiha Gökçen", country: "Türkiye" },
+  { code: "AYT", city: "Antalya", name: "Antalya", country: "Türkiye" },
+  { code: "ADB", city: "Izmir", name: "Adnan Menderes", country: "Türkiye" },
+  { code: "ESB", city: "Ankara", name: "Esenboğa", country: "Türkiye" },
+  { code: "KHI", city: "Karachi", name: "Jinnah International", country: "Pakistan" },
+  { code: "DAC", city: "Dhaka", name: "Hazrat Shahjalal", country: "Bangladesh" },
+  { code: "COK", city: "Kochi", name: "Cochin International", country: "India" },
+  { code: "CMB", city: "Colombo", name: "Bandaranaike", country: "Sri Lanka" },
+  { code: "MNL", city: "Manila", name: "Ninoy Aquino", country: "Philippines" },
+  { code: "HKT", city: "Phuket", name: "Phuket", country: "Thailand" },
+  { code: "CNX", city: "Chiang Mai", name: "Chiang Mai", country: "Thailand" },
+  { code: "DPS", city: "Bali (Denpasar)", name: "Ngurah Rai", country: "Indonesia" },
+  { code: "SYD", city: "Sydney", name: "Kingsford Smith", country: "Australia" },
+  { code: "MEL", city: "Melbourne", name: "Tullamarine", country: "Australia" },
+  { code: "ZNZ", city: "Zanzibar", name: "Abeid Amani Karume", country: "Tanzania" },
+  { code: "FIH", city: "Kinshasa", name: "N'djili", country: "DR Congo" },
+  { code: "KGL", city: "Kigali", name: "Kigali International", country: "Rwanda" },
+  { code: "LXR", city: "Luxor", name: "Luxor", country: "Egypt" },
+  { code: "HRG", city: "Hurghada", name: "Hurghada", country: "Egypt" },
+  { code: "ATL", city: "Atlanta", name: "Hartsfield-Jackson", country: "United States" },
+  { code: "DFW", city: "Dallas/Fort Worth", name: "DFW", country: "United States" },
+  { code: "CLT", city: "Charlotte", name: "Charlotte Douglas", country: "United States" },
+  { code: "MIA", city: "Miami", name: "Miami International", country: "United States" },
+  { code: "LAX", city: "Los Angeles", name: "LAX", country: "United States" },
+  { code: "ORD", city: "Chicago", name: "O'Hare", country: "United States" },
+  { code: "PHL", city: "Philadelphia", name: "Philadelphia International", country: "United States" },
+  { code: "BOS", city: "Boston", name: "Logan", country: "United States" },
+  { code: "DTW", city: "Detroit", name: "Detroit Metropolitan", country: "United States" },
+  { code: "MSP", city: "Minneapolis", name: "Minneapolis–St Paul", country: "United States" },
+  { code: "SLC", city: "Salt Lake City", name: "Salt Lake City", country: "United States" },
+  { code: "SEA", city: "Seattle", name: "Seattle–Tacoma", country: "United States" },
+  { code: "MCO", city: "Orlando", name: "Orlando International", country: "United States" },
+  { code: "BGI", city: "Barbados", name: "Grantley Adams", country: "Barbados" },
+  { code: "ANU", city: "Antigua", name: "V. C. Bird", country: "Antigua and Barbuda" },
+  { code: "MBJ", city: "Montego Bay", name: "Sangster", country: "Jamaica" },
+];
+
 /** Regions used to group fares on the homepage (by country). */
 export type Region = "Africa" | "Middle East" | "South Asia" | "Americas" | "Asia Pacific";
 export const regions: Region[] = ["Africa", "Middle East", "South Asia", "Americas", "Asia Pacific"];
@@ -92,7 +142,7 @@ export function regionOf(a?: Airport): Region | undefined {
 }
 
 /** Every airport the site knows about, for lookups by code. */
-export const allAirports: Airport[] = [...ukAirports, ...moreUkAirports, ...africaAirports, ...africaExtra, ...worldAirports, ...hubAirports];
+export const allAirports: Airport[] = [...ukAirports, ...moreUkAirports, ...africaAirports, ...africaExtra, ...worldAirports, ...hubAirports, ...guideAirports];
 
 /** Autocomplete lists for the enquiry form: Africa first, then worldwide. */
 export const fromSuggestions = [...ukAirports, ...moreUkAirports];

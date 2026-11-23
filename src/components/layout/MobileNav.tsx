@@ -5,21 +5,25 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { mainNav, routes } from "@/config/site";
+import type { AirlineMenuGroup } from "@/data/airline-guides";
 import type { FlightMenuGroup } from "@/lib/flight-menu";
 import { cn } from "@/lib/utils";
 
 /**
  * Mobile menu. "Flights" is a disclosure that expands to destinations grouped by region, each
- * linking to its cheapest live fare's details page, plus "View all flights".
+ * linking to its cheapest live fare's details page, plus "View all flights". "Airlines" expands to
+ * every airline guide in the same groups as the desktop menu, plus "View all airlines". Tap only.
  */
-export default function MobileNav({ flightMenu = [] }: { flightMenu?: FlightMenuGroup[] }) {
+export default function MobileNav({ flightMenu = [], airlineMenu = [] }: { flightMenu?: FlightMenuGroup[]; airlineMenu?: AirlineMenuGroup[] }) {
   // Same rule as the desktop NavLink: exact page or a sub-page; hash links are never "current".
   const pathname = usePathname();
   const isCurrent = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
   const [open, setOpen] = useState(false);
   const [flightsOpen, setFlightsOpen] = useState(false);
+  const [airlinesOpen, setAirlinesOpen] = useState(false);
   const panelId = useId();
   const flightsId = useId();
+  const airlinesId = useId();
 
   useEffect(() => {
     if (!open) return;
@@ -31,6 +35,7 @@ export default function MobileNav({ flightMenu = [] }: { flightMenu?: FlightMenu
   const close = () => {
     setOpen(false);
     setFlightsOpen(false);
+    setAirlinesOpen(false);
   };
 
   return (
@@ -98,6 +103,55 @@ export default function MobileNav({ flightMenu = [] }: { flightMenu?: FlightMenu
                   <p className="px-1 text-xs text-muted">Indicative fares per person, recently checked.</p>
                 </div>
               </li>
+            ) : item.href === routes.deals && airlineMenu.length ? (
+              <li key={item.href} className="border-b border-line">
+                {/* Split control: "Airlines" goes to the directory; the chevron expands every airline guide. */}
+                <div className="flex items-center justify-between">
+                  <Link
+                    href={item.href}
+                    onClick={close}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={cn("flex min-h-12 flex-1 items-center text-base font-medium", pathname === item.href && "font-semibold text-primary")}
+                  >
+                    {item.label}
+                  </Link>
+                  <button
+                    type="button"
+                    aria-expanded={airlinesOpen}
+                    aria-controls={airlinesId}
+                    aria-label={`${item.label}: all airline guides`}
+                    onClick={() => setAirlinesOpen((v) => !v)}
+                    className="flex size-12 items-center justify-center"
+                  >
+                    <ChevronDown aria-hidden className={cn("size-5 text-primary transition-transform", airlinesOpen && "rotate-180")} />
+                  </button>
+                </div>
+                <div id={airlinesId} hidden={!airlinesOpen} className="pb-3">
+                  {airlineMenu.map((g) => (
+                    <div key={g.id} className="mt-2">
+                      <p className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-muted">{g.label}</p>
+                      <ul className="mt-1 grid gap-1 min-[26rem]:grid-cols-2">
+                        {g.items.map((a) => (
+                          <li key={a.slug}>
+                            <Link
+                              href={a.href}
+                              onClick={close}
+                              aria-current={pathname === a.href ? "page" : undefined}
+                              className="flex min-h-11 flex-col justify-center rounded-lg bg-mist px-3 py-1.5 aria-[current=page]:bg-accent-soft"
+                            >
+                              <span className="text-sm font-semibold text-navy">{a.name}</span>
+                              <span className="text-xs text-muted">{a.line}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  <Link href={routes.deals} onClick={close} className="mt-3 inline-flex min-h-11 items-center px-1 text-sm font-semibold text-primary">
+                    View all airlines →
+                  </Link>
+                </div>
+              </li>
             ) : (
               <li key={item.href}>
                 <Link
@@ -108,7 +162,7 @@ export default function MobileNav({ flightMenu = [] }: { flightMenu?: FlightMenu
                     "flex min-h-12 items-center border-b border-line text-base font-medium",
                     isCurrent(item.href) && "font-semibold text-primary",
                   )}
-                >
+                > 
                   {item.label}
                 </Link>
               </li>
@@ -122,7 +176,9 @@ export default function MobileNav({ flightMenu = [] }: { flightMenu?: FlightMenu
         >
           Get a flight quote
         </Link>
+        
       </nav>
     </div>
   );
-}
+}  
+

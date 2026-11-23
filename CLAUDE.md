@@ -176,6 +176,13 @@ any public/CDN-readable query, and only read them with an authenticated token.
   fields `itinerary` (local times per airport), `baggageDetail`, `conditions`, `taxesIncluded` come ONLY from the fare;
   anything missing renders as "on request" / "to be confirmed". Never fill from generic airline policy. Quote requests
   use the native `<dialog>` in `QuoteActions` and post to `/api/enquiry` with the offer id.
+- Airline deals page (`/flight-deals`, redesigned 23 Nov 2026, `src/components/flight-deals/`): hero → searchable airline
+  directory → "Where can we take you?" destination explorer → inspiration → featured fares (shared `FareCard`, Africa first) →
+  choosing guidance → FAQs (+ FAQPage JSON-LD) → final CTA. ALL airline data lives in `src/data/airline-directory.ts`
+  (hubs/markets marked `verified: false` until the lead confirms; markets = options to check, never "flies direct").
+  Logos only from client files (`src/data/airlines.ts`); missing logo = IATA-code plate, never a recreated logo. A card links
+  to `/airline-deals/[slug]` only when that guide exists in `src/data/airline-deals.ts`; otherwise to
+  `/request-a-quote?airline=<slug>`, which notes "Preferred airline: …" on the enquiry. Copy: `src/data/flight-deals.ts`.
 - `/flights/results` reads `searchParams`, so its data sits inside `<Suspense>` (Cache Components) and the
   page is `noindex`. After adding a route, run `npx next typegen` if `PageProps<"/route">` fails type-check.
 - Header "Flights" mega menu (`FlightsMenu`, mobile in `MobileNav`) is built from `getFlightMenu()` in

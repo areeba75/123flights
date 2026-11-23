@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useId, useMemo, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   Building2,
@@ -25,9 +24,8 @@ import { routes, siteConfig } from "@/config/site";
 import type { Region } from "@/data/airports";
 import type { FlightMenuGroup, FlightMenuItem } from "@/lib/flight-menu";
 import { cn } from "@/lib/utils";
+import { useNavMenu } from "./useNavMenu";
 
-const OPEN_DELAY = 120; // hover intent: ignore a cursor just passing over
-const CLOSE_DELAY = 220; // grace period to move from the button into the panel
 const CARDS = 4;
 
 const regionIcon: Record<Region, typeof TreePalm> = {
@@ -98,46 +96,11 @@ function DealCard({ item, showImage, onPick }: { item: FlightMenuItem; showImage
  *   the menu is first opened, so the menu adds no image requests to normal page loads.
  */
 export default function FlightsMenu({ groups, label = "Flights" }: { groups: FlightMenuGroup[]; label?: string }) {
-  const [open, setOpen] = useState(false);
-  const [everOpened, setEverOpened] = useState(false);
   const [region, setRegion] = useState<Region | "all">("all");
   const [tab, setTab] = useState<Tab>("top");
   const panelId = useId();
-  const root = useRef<HTMLLIElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const pathname = usePathname();
+  const { open, setOpen, everOpened, pathname, rootProps, buttonProps } = useNavMenu(panelId);
   const isClient = useSyncExternalStore(() => () => {}, () => true, () => false);
-
-  const show = (v: boolean) => {
-    setOpen(v);
-    if (v) setEverOpened(true);
-  };
-  const clear = () => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
-  };
-  const later = (fn: () => void, ms: number) => {
-    clear();
-    timer.current = setTimeout(fn, ms);
-  };
-
-  // Close after navigating to another page (adjust state during render, no effect needed).
-  const [lastPath, setLastPath] = useState(pathname);
-  if (pathname !== lastPath) {
-    setLastPath(pathname);
-    setOpen(false);
-  }
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", onDown);
-    return () => document.removeEventListener("pointerdown", onDown);
-  }, [open]);
-  useEffect(() => clear, []);
 
   const all = useMemo(() => groups.flatMap((g) => g.items), [groups]);
   const deals = useMemo(() => {
@@ -154,40 +117,17 @@ export default function FlightsMenu({ groups, label = "Flights" }: { groups: Fli
     return list.slice(0, CARDS);
   }, [all, groups, region, tab]);
 
-  const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === "Escape" && open) {
-      e.preventDefault();
-      setOpen(false);
-      button.current?.focus();
-    }
-  };
-  const onButtonKey = (e: KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      show(true);
-      requestAnimationFrame(() => document.getElementById(panelId)?.querySelector<HTMLElement>("a, button")?.focus());
-    }
-  };
-
   const regionTiles: { key: Region | "all"; label: string; icon: typeof TreePalm }[] = [
     { key: "all", label: "All regions", icon: LayoutGrid },
     ...groups.map((g) => ({ key: g.region, label: g.region, icon: regionIcon[g.region] })),
   ];
 
   return (
-    <li
-      ref={root}
-      onMouseEnter={() => later(() => show(true), OPEN_DELAY)}
-      onMouseLeave={() => later(() => setOpen(false), CLOSE_DELAY)}
-      onKeyDown={onKeyDown}
-      onBlur={(e) => {
-        if (!root.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
-      }}
-    >
+    <li {...rootProps}>
       <span
         data-active={(!open && pathname.startsWith(routes.flights)) || undefined}
         className={cn(
-          "inline-flex min-h-11 items-center rounded-full pl-4 pr-1 text-sm font-medium transition-colors duration-200",
+          "inline-flex min-h-11 items-center whitespace-nowrap rounded-full pl-3 pr-1 text-sm xl:pl-4 font-medium transition-colors duration-200",
           open ? "bg-primary text-white shadow-md shadow-primary/30" : "nav-link data-[active]:text-primary",
         )}
       >
@@ -200,16 +140,8 @@ export default function FlightsMenu({ groups, label = "Flights" }: { groups: Fli
           {label}
         </Link>
         <button
-          ref={button}
-          type="button"
-          aria-expanded={open}
-          aria-controls={panelId}
+          {...buttonProps}
           aria-label={`${label} menu`}
-          onClick={() => {
-            clear();
-            show(!open);
-          }}
-          onKeyDown={onButtonKey}
           className={cn("inline-flex size-9 items-center justify-center rounded-full", open ? "hover:bg-white/15" : "hover:text-primary")}
         >
           <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-300", open && "rotate-180")} />

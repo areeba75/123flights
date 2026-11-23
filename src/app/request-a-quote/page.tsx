@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { BadgeCheck, Clock, Headset } from "lucide-react";
 import EnquiryForm from "@/components/enquiry/EnquiryForm";
 import PageHero from "@/components/flights/PageHero";
+import { airlineBySlug } from "@/data/airline-directory";
 import { airportLabel } from "@/data/airports";
 import { heroSlides, popularRoutes, travelPurposes } from "@/data/home";
 import type { EnquiryInput } from "@/lib/enquiry";
@@ -53,7 +54,7 @@ export default function RequestAQuotePage({ searchParams }: PageProps<"/request-
 
 /**
  * Prefills from links around the site: ?offer=<id> (fare cards), ?route=<id> (popular routes),
- * or ?from=&to=&depart=&return=&trip=&cabin=&travellers= (search results). Never personal data.
+ * ?airline=<slug> (airline directory), or ?from=&to=&depart=&return=&trip=&cabin=&travellers= (search results). Never personal data.
  */
 async function PrefilledForm({ searchParams }: Pick<PageProps<"/request-a-quote">, "searchParams">) {
   const params = await searchParams;
@@ -84,6 +85,10 @@ async function PrefilledForm({ searchParams }: Pick<PageProps<"/request-a-quote"
   const purpose = typeof params.purpose === "string" ? travelPurposes.find((p) => p.id === params.purpose) : undefined;
   if (purpose) defaults.notes = purpose.note;
 
+  // ?airline=<slug> (Airline deals directory): preferred airline noted on the enquiry for the team.
+  const airline = !offer && typeof params.airline === "string" ? airlineBySlug(params.airline) : undefined;
+  if (airline) defaults.notes = [`Preferred airline: ${airline.name}`, defaults.notes].filter(Boolean).join(". ");
+
   // Drop undefined keys so the form's own defaults apply.
   const clean = Object.fromEntries(Object.entries(defaults).filter(([, v]) => v !== undefined)) as Partial<EnquiryInput>;
 
@@ -97,6 +102,11 @@ async function PrefilledForm({ searchParams }: Pick<PageProps<"/request-a-quote"
             Requesting: <strong>{offer.from} → {offer.to}</strong> with {offer.airline}, indicative fare{" "}
             <strong>{formatGBP(offer.priceGBP)}</strong> per person (last checked {formatDate(offer.lastChecked)}). Add
             your dates and we&apos;ll confirm the price.
+          </p>
+        ) : airline ? (
+          <p className="mb-4 rounded-xl bg-white/10 px-4 py-3 text-sm">
+            Preferred airline: <strong>{airline.name}</strong>. Add your route and dates and we&apos;ll check {airline.name} first, with
+            alternatives if it doesn&apos;t suit.
           </p>
         ) : purpose ? (
           <p className="mb-4 rounded-xl bg-white/10 px-4 py-3 text-sm">

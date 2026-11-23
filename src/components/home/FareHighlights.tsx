@@ -2,48 +2,13 @@ import SampleNotice from "@/components/flights/SampleNotice";
 import { Reveal } from "@/components/motion/Reveal";
 import { routes } from "@/config/site";
 import { regionOf, regions } from "@/data/airports";
-import type { Offer } from "@/data/offers";
-import { formatDate, formatGBP, formatMonth, stopsLabel, tripLabel } from "@/lib/format";
+import { pickFares, toFareCard } from "@/lib/fare-card";
 import { getLiveOffers } from "@/lib/offers";
 import { airportByCode } from "@/lib/search";
-import FareTabs, { type FareCardData } from "./FareTabs";
+import FareTabs from "./FareTabs";
 import SectionHeading, { SectionCta } from "./SectionHeading";
 
 const PER_REGION = 6;
-
-/** Featured fares first, then the cheapest others, one per route (economy only). */
-function pick(offers: Offer[]) {
-  const seen = new Set<string>();
-  const out: Offer[] = [];
-  for (const o of [...offers.filter((x) => x.featured), ...offers]) {
-    const key = `${o.from}-${o.to}`;
-    if (seen.has(key) || o.cabin !== "economy") continue;
-    seen.add(key);
-    out.push(o);
-    if (out.length === PER_REGION) break;
-  }
-  return out;
-}
-
-function toCard(o: Offer): FareCardData {
-  const via = o.via ? (airportByCode(o.via)?.city ?? o.via) : undefined;
-  const start = formatMonth(o.travelFrom);
-  const end = formatMonth(o.travelTo);
-  return {
-    id: o.id,
-    fromCity: airportByCode(o.from)?.city ?? o.from,
-    toCity: airportByCode(o.to)?.city ?? o.to,
-    fromCode: o.from,
-    toCode: o.to,
-    airline: o.airline,
-    stops: stopsLabel(o.stops, via),
-    trip: tripLabel[o.trip],
-    // "Jan – Mar 2027" within one year, "Nov 2026 – Feb 2027" across years.
-    travel: start === end ? start : start.slice(-4) === end.slice(-4) ? `${start.slice(0, -5)} – ${end}` : `${start} – ${end}`,
-    price: formatGBP(o.priceGBP),
-    checked: formatDate(o.lastChecked),
-  };
-}
 
 /**
  * Homepage fare preview grouped by region (tabs). Compact, photo-free cards, deliberately different
@@ -53,7 +18,7 @@ function toCard(o: Offer): FareCardData {
 export default async function FareHighlights() {
   const offers = await getLiveOffers();
   const groups = regions
-    .map((region) => ({ region, fares: pick(offers.filter((o) => regionOf(airportByCode(o.to)) === region)).map(toCard) }))
+    .map((region) => ({ region, fares: pickFares(offers.filter((o) => regionOf(airportByCode(o.to)) === region), PER_REGION).map(toFareCard) }))
     .filter((g) => g.fares.length > 0);
   if (!groups.length) return null;
 

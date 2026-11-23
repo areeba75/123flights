@@ -1,59 +1,78 @@
-import { Mail, Phone, Plane } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import Link from "next/link";
+import { ArrowRight, Phone } from "lucide-react";
+import AirlineMark from "@/components/flight-deals/AirlineMark";
+import { routes, siteConfig } from "@/config/site";
+import { airlineGuideBySlug, airlineGuideLogo, airlineGuidePath, type AirlineGuide } from "@/data/airline-guides";
+import { AccentRule } from "./AirlineHero";
 import QuoteScrollButton from "./QuoteScrollButton";
 
 /**
- * Closing banner for airline pages: light, aviation-styled (flight path + plane), no photo, no form.
- * "Get my flight quote" scrolls to the hero's flight form without changing it; "Speak to an expert"
- * calls the configured number. Phone and email stay visible because online enquiries may be paused
- * (ENQUIRY_EMAIL_ENABLED): nothing here says a request was sent.
+ * Closing CTA: "Ready to fly with <airline>?" (scrolls to the hero form, keeping its values; the form is
+ * already noted with the preferred airline) + call. Below it, related airline guides for onward browsing.
  */
-export default function AirlineFinalCta({ formId }: { formId: string }) {
-  const { phone, phoneIntl, email } = siteConfig.contact;
-  return (
-    <section aria-labelledby="airline-cta-title" className="bg-white py-10 sm:py-14">
-      <div className="container-site">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-accent-soft via-white to-mist px-6 py-8 ring-1 ring-line sm:px-10 sm:py-10">
-          {/* Flight path with a plane: decorative */}
-          <svg aria-hidden viewBox="0 0 800 240" fill="none" className="absolute inset-y-0 right-0 -z-10 h-full w-2/3 opacity-80">
-            <path d="M40 220 C 260 200, 380 40, 760 30" stroke="var(--color-primary)" strokeOpacity=".22" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" />
-            <circle cx="40" cy="220" r="5" fill="var(--color-primary)" fillOpacity=".35" />
-            <circle cx="760" cy="30" r="5" fill="var(--color-primary)" fillOpacity=".35" />
-          </svg>
-          <span aria-hidden className="absolute right-[12%] top-6 -z-10 hidden size-11 -rotate-12 items-center justify-center rounded-full bg-white text-primary shadow-lg shadow-primary/20 sm:flex">
-            <Plane className="size-5 fill-primary" />
-          </span>
-          <span aria-hidden className="absolute -bottom-20 -left-16 -z-10 size-56 rounded-full bg-white/70 blur-2xl" />
+export default function AirlineFinalCta({ airline, formId }: { airline: AirlineGuide; formId: string }) {
+  const { phone, phoneIntl } = siteConfig.contact;
+  const related = airline.related.map((s) => airlineGuideBySlug(s)).filter((a): a is AirlineGuide => !!a);
 
+  return (
+    <section aria-labelledby="airline-cta-title" className="bg-white py-14 sm:py-20">
+      <div className="container-site">
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-9 text-white sm:px-10 sm:py-12">
+          <span aria-hidden className="pointer-events-none absolute -bottom-10 -right-2 -z-10 font-display text-[9rem] leading-none text-white/[0.05] sm:text-[12rem]">
+            {airline.hub.code}
+          </span>
           <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-10">
             <div>
-              <h2 id="airline-cta-title" className="max-w-xl text-balance font-display text-3xl leading-tight text-navy sm:text-4xl">
-                Your next journey starts with the right flight.
+              <AccentRule colours={airline.accent} className="w-16" />
+              <h2 id="airline-cta-title" className="mt-4 max-w-xl text-balance font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
+                Ready to fly with {airline.name}?
               </h2>
-              <p className="mt-3 max-w-lg text-base leading-7 text-muted">
-                Tell us where you want to travel, and our flight specialists can help you explore suitable options.
+              <p className="mt-3 max-w-lg text-base leading-7 text-white/80">
+                Share your travel dates and destination, and our team can help you explore available {airline.shortName} flight options.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
-              <QuoteScrollButton targetId={formId} className="text-sm" />
+              <QuoteScrollButton targetId={formId} className="text-sm">
+                Get my flight quote
+              </QuoteScrollButton>
               <a
                 href={`tel:${phoneIntl}`}
-                className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-primary bg-white text-primary hover:bg-accent-soft px-6 text-sm font-bold transition-colors"
+                className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-accent px-6 text-sm font-bold text-accent transition-colors hover:bg-white/10"
               >
-                <Phone aria-hidden className="size-4 text-primary" /> Speak to an expert
+                <Phone aria-hidden className="size-4" /> Speak to our team<span className="sr-only"> on {phone}</span>
               </a>
             </div>
           </div>
-
-          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 border-t border-navy/10 pt-4 text-sm text-navy">
-            <a href={`tel:${phoneIntl}`} className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-primary">
-              <Phone aria-hidden className="size-4 text-primary" /> {phone}
-            </a>
-            <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-primary">
-              <Mail aria-hidden className="size-4 text-primary" /> {email}
-            </a>
-          </p>
         </div>
+
+        {related.length > 0 && (
+          <nav aria-labelledby="related-title" className="mt-10">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 id="related-title" className="font-display text-2xl text-navy">
+                Compare other airlines
+              </h2>
+              <Link href={routes.deals} className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary hover:text-primary-strong">
+                View all airlines <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {related.map((r) => (
+                <li key={r.slug}>
+                  <Link
+                    href={airlineGuidePath(r)}
+                    className="group flex min-h-16 items-center gap-3 rounded-2xl border border-line p-3 transition-colors hover:border-primary/40 hover:bg-mist"
+                  >
+                    <AirlineMark logo={airlineGuideLogo(r)} iata={r.iata} size="sm" />
+                    <span className="min-w-0">
+                      <span className="block truncate font-semibold text-navy group-hover:text-primary">{r.name}</span>
+                      <span className="block truncate text-xs text-muted">{r.menuLine}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </section>
   );

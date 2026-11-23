@@ -1,27 +1,40 @@
 import type { Metadata } from "next";
-import AirlineDealsList from "@/components/airline-deals/AirlineDealsList";
-import FareList from "@/components/flights/FareList";
-import PageHero from "@/components/flights/PageHero";
-import SampleNotice from "@/components/flights/SampleNotice";
-import NeedAHand from "@/components/home/NeedAHand";
-import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
-import { routes } from "@/config/site";
-import { getLiveOffers } from "@/lib/offers";
+import FaqSection from "@/components/faq/FaqSection";
+import AirlineDirectory from "@/components/flight-deals/AirlineDirectory";
+import ChoosingAirline from "@/components/flight-deals/ChoosingAirline";
+import DealsFinalCta from "@/components/flight-deals/DealsFinalCta";
+import DealsHero from "@/components/flight-deals/DealsHero";
+import DestinationExplorer from "@/components/flight-deals/DestinationExplorer";
+import FeaturedDeals from "@/components/flight-deals/FeaturedDeals";
+import TravelInspiration from "@/components/flight-deals/TravelInspiration";
+import SectionHeading from "@/components/home/SectionHeading";
+import { siteConfig } from "@/config/site";
+import { airlineCard, markets, sortedAirlines } from "@/data/airline-directory";
+import { dealsFaqs } from "@/data/flight-deals";
 import { breadcrumbLd } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Airline Deals from the UK to Africa & Worldwide",
+  title: "Airlines & Flight Deals from the UK",
   description:
-    "Airline deals from London, Manchester and Birmingham to Lagos, Accra, Nairobi and more. Airline guides plus recently checked fares: we confirm your dates.",
+    "Explore airlines flying from the UK to Africa and worldwide. Compare airline options, discover routes and request a personalised flight quote with 123Flights.",
   alternates: { canonical: "/flight-deals" },
 };
 
-export default async function FlightDealsPage() {
-  const offers = await getLiveOffers();
-  // Deals = offers the team has flagged as featured; fall back to all live offers.
-  const featured = offers.filter((o) => o.featured);
-  const deals = featured.length ? featured : offers;
+// FAQPage mirrors the visible FAQ set on this page exactly (docs/SEO.md §4; a different set from the homepage).
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: dealsFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
+/**
+ * Airline deals hub (/flight-deals): hero → airline directory → destination explorer → inspiration →
+ * featured fares → choosing guidance → FAQs → final CTA. Airline data: src/data/airline-directory.ts;
+ * copy: src/data/flight-deals.ts. Airline guide pages (/airline-deals/[airline]) are linked only when built.
+ */
+export default function FlightDealsPage() {
+  const cards = sortedAirlines().map(airlineCard);
 
   return (
     <main>
@@ -34,36 +47,57 @@ export default async function FlightDealsPage() {
           ]),
         )}
       />
-      <PageHero
-        crumbs={[{ label: "Home", href: "/" }, { label: "Airline deals" }]}
-        title={<>Airline deals from the <span className="text-accent">UK</span></>}
-        intro="Airline guides and fares our team has checked recently. Prices change daily, so request a fare and we'll confirm it for your dates."
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd)} />
 
-      {/* Airline detail pages live under /airline-deals/[airline]; this page is the "Airline deals" hub. */}
-      <AirlineDealsList />
+      <DealsHero logoAirlines={cards.filter((a) => a.logo).slice(0, 6)} airlineCount={cards.length} />
 
-      <section aria-labelledby="deals-title" className="bg-white py-14 sm:py-16">
+      <section id="airlines" aria-labelledby="airlines-title" className="scroll-mt-24 bg-white py-16 sm:py-20">
         <div className="container-site">
           <SectionHeading
-            id="deals-title"
-            eyebrow="Indicative fares"
-            title="Recently checked deals"
-            action={<SectionCta href={routes.quote}>Get a free quote</SectionCta>}
+            id="airlines-title"
+            eyebrow="Airline directory"
+            title="Find your airline"
+            intro="From direct services to worldwide connections, explore airlines for your next journey."
           />
-          <div className="mb-6">
-            <SampleNotice />
-          </div>
-          <FareList offers={deals} destinationFilter />
-          <div className="mt-10 flex justify-center">
-            <SectionCta href={routes.flights} variant="outline">
-              See all flights
-            </SectionCta>
-          </div>
+          <AirlineDirectory airlines={cards} />
         </div>
       </section>
 
-      <NeedAHand />
+      <section aria-labelledby="explorer-title" className="bg-navy py-16 text-white sm:py-20">
+        <div className="container-site">
+          <SectionHeading
+            id="explorer-title"
+            tone="dark"
+            eyebrow="Explore by destination"
+            title="Where can we take you?"
+            intro="Choose a destination and explore the airlines that may suit your journey."
+          />
+          <DestinationExplorer markets={markets} airlines={cards} />
+        </div>
+      </section>
+
+      <TravelInspiration />
+      <FeaturedDeals />
+      <ChoosingAirline />
+
+      <FaqSection
+        id="deals-faqs-title"
+        eyebrow="Airline FAQs"
+        title="Questions about airlines and fares"
+        faqs={dealsFaqs}
+        group="deals-faqs"
+        aside={
+          <p className="mt-4 text-sm leading-6 text-muted">
+            Still deciding? Call{" "}
+            <a href={`tel:${siteConfig.contact.phoneIntl}`} className="font-semibold text-primary underline-offset-4 hover:underline">
+              {siteConfig.contact.phone}
+            </a>{" "}
+            and we&apos;ll talk it through.
+          </p>
+        }
+      />
+
+      <DealsFinalCta />
     </main>
   );
 }

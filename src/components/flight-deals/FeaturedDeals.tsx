@@ -1,5 +1,4 @@
 import FareCard from "@/components/flights/FareCard";
-import SampleNotice from "@/components/flights/SampleNotice";
 import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
 import { routes } from "@/config/site";
 import { regionOf } from "@/data/airports";
@@ -35,9 +34,6 @@ export default async function FeaturedDeals() {
             </SectionCta>
           }
         />
-        <div className="mb-6">
-          <SampleNotice />
-        </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {fares.map((f, i) => (
             <FareCard key={f.id} fare={f} as="li" className={i >= 3 ? "max-sm:hidden" : undefined} />

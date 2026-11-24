@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { ArrowRight, CalendarDays, Pencil, Users } from "lucide-react";
 import FareList from "@/components/flights/FareList";
 import PageHero from "@/components/flights/PageHero";
-import SampleNotice from "@/components/flights/SampleNotice";
 import SearchForm from "@/components/search/SearchForm";
 import { routes } from "@/config/site";
 import { cabinLabel, formatDate } from "@/lib/format";
@@ -85,7 +84,6 @@ async function Results({ searchParams }: Pick<PageProps<"/flights/results">, "se
       </aside>
 
       <div className="grid gap-5">
-        <SampleNotice />
         {search.depart && (
           <p className="rounded-xl bg-mist px-4 py-3 text-sm">
             These fares were seen for similar dates. We&apos;ll check your exact dates

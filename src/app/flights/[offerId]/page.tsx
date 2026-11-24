@@ -15,7 +15,6 @@ import TravelExperts from "@/components/flight-details/TravelExperts";
 import Itinerary from "@/components/flight-details/Itinerary";
 import RouteInfo from "@/components/flight-details/RouteInfo";
 import QuoteActions, { MobileBarSpacer } from "@/components/flight-details/QuoteActions";
-import SampleNotice from "@/components/flights/SampleNotice";
 import CabinClasses from "@/components/flights-page/CabinClasses";
 import { routes } from "@/config/site";
 import { countryForAirport } from "@/data/countries";
@@ -109,7 +108,6 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
 
       {/* 2–3. Flight overview + fare details, beside the sticky quote card */}
       <div className="container-site pb-14 pt-8 sm:pb-20">
-        <SampleNotice />
         {!live && (
           <p className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-950">
             <strong>This fare has expired.</strong> The details below are what our team saw on {formatDate(offer.lastChecked)}.

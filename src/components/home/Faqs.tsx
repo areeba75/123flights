@@ -17,7 +17,7 @@ const faqLd = {
 };
 
 /**
- * FAQs: a clean two-column layout (heading + contact on the left, accordion on the right).
+ * FAQs: a clean two-column layout (heading + contact on the left, vertically centred; accordion on the right).
  * Native <details>: accessible and keyboard-operable with zero JavaScript. First one open.
  */
 export default function Faqs() {
@@ -26,7 +26,8 @@ export default function Faqs() {
     <section id="faqs" aria-labelledby="faqs-title" className="scroll-mt-20 bg-white py-16 sm:py-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd)} />
       <div className="container-site grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div>
+        {/* Vertically centred against the accordion on desktop (client, 24 Nov 2026). */}
+        <div className="lg:self-center">
           <SectionHeading
             id="faqs-title"
             eyebrow="FAQs"

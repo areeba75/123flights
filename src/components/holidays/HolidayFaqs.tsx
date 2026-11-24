@@ -3,7 +3,11 @@ import FaqSection, { type Faq } from "@/components/faq/FaqSection";
 import { siteConfig } from "@/config/site";
 import { holidayFaqs } from "@/data/holidays";
 
-/** Holiday FAQs (shared FaqSection). No FAQPage JSON-LD while /holidays is noindex. */
+/**
+ * Holiday FAQs (shared FaqSection). No FAQPage JSON-LD while /holidays is noindex.
+ * Shares the mist background with HolidayFinalCta and keeps a short bottom padding, so the FAQs flow
+ * straight into the closing CTA card (one connected ending, no background break).
+ */
 export default function HolidayFaqs({ faqs = holidayFaqs }: { faqs?: Faq[] }) {
   const { phone, phoneIntl } = siteConfig.contact;
   return (
@@ -13,6 +17,7 @@ export default function HolidayFaqs({ faqs = holidayFaqs }: { faqs?: Faq[] }) {
       title="Your holiday questions, answered."
       faqs={faqs}
       group="holiday-faqs"
+      className="bg-mist pb-6 pt-12 sm:pb-8 sm:pt-16"
       aside={
         <a
           href={`tel:${phoneIntl}`}

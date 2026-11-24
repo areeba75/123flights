@@ -1,4 +1,3 @@
-import SampleNotice from "@/components/flights/SampleNotice";
 import { Reveal } from "@/components/motion/Reveal";
 import { routes } from "@/config/site";
 import { regionOf, regions } from "@/data/airports";
@@ -32,9 +31,6 @@ export default async function FareHighlights() {
           intro="Indicative fares our team has recently checked, Africa first and worldwide. Prices are per person and confirmed before you pay."
           action={<SectionCta href={routes.flights} variant="outline">See all fares</SectionCta>}
         />
-        <div className="mb-6">
-          <SampleNotice />
-        </div>
         <Reveal>
           <FareTabs groups={groups} />
         </Reveal>

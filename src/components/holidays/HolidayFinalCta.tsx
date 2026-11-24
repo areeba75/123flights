@@ -5,41 +5,49 @@ import { holidayCta } from "@/data/holidays";
 import PlanHolidayButton from "./PlanHolidayButton";
 
 /**
- * Closing banner: light-blue panel with a framed holiday photo. "Plan my holiday" scrolls back to the
- * existing holiday form (no reset); "Speak to an expert" calls the configured number. It never says a
- * request was sent: the form keeps its own honest "not switched on yet" message.
+ * Closing CTA, continuing straight on from HolidayFaqs on the same mist background and container
+ * (FAQs answer the doubts → this card invites the enquiry). A white card: copy on the left, the photo
+ * filling the right edge on desktop, stacked below the copy on phones so the primary CTA comes first.
+ * "Plan My Holiday" scrolls back to the holiday form (nothing reset); "Speak to Our Team" calls the
+ * configured number. It never says a request was sent: the form keeps its own honest status message.
  */
 export default function HolidayFinalCta() {
   const { phoneIntl } = siteConfig.contact;
   return (
-    <section aria-labelledby="holiday-cta-title" className="bg-white py-10 sm:py-16">
+    <section aria-labelledby="holiday-cta-title" className="bg-mist pb-12 sm:pb-16">
       <div className="container-site">
-        <div className="relative isolate grid items-center gap-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-accent-soft via-white to-mist p-5 ring-1 ring-line sm:p-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-10 lg:p-10">
-          <span aria-hidden className="absolute -left-20 -top-24 -z-10 size-72 rounded-full bg-white/70 blur-2xl" />
-          <svg aria-hidden viewBox="0 0 600 200" fill="none" className="absolute inset-x-0 bottom-0 -z-10 h-24 w-full opacity-70">
-            <path d="M-10 170 C 140 110, 260 190, 400 120 S 560 40, 620 60" stroke="var(--color-primary)" strokeOpacity=".18" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" />
-          </svg>
-
-          <div className="order-2 md:order-1">
-            <h2 id="holiday-cta-title" className="text-balance font-display text-3xl leading-tight text-navy sm:text-4xl">
+        <div className="grid overflow-hidden rounded-3xl bg-white ring-1 ring-line md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <div className="p-6 sm:p-8 lg:p-10">
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
+              <span aria-hidden className="h-0.5 w-6 rounded-full bg-gradient-to-r from-primary to-green" />
+              Your next adventure
+            </p>
+            <h2 id="holiday-cta-title" className="mt-3 max-w-lg text-balance font-display text-3xl leading-tight text-navy lg:text-4xl">
               Your next unforgettable holiday starts here.
             </h2>
             <p className="mt-3 max-w-md text-base leading-7 text-muted">
-              Tell us what you have in mind, and our travel team can help you explore your options.
+              Got a destination in mind? Tell us your plans and we&apos;ll help you explore the possibilities.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <PlanHolidayButton />
+            <div className="mt-6 flex flex-col gap-3 min-[26rem]:flex-row min-[26rem]:flex-wrap">
+              <PlanHolidayButton className="shadow-none">Plan My Holiday</PlanHolidayButton>
               <a
                 href={`tel:${phoneIntl}`}
-                className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full border-2 border-primary bg-white text-primary hover:bg-accent-soft px-6 text-sm font-bold transition-colors"
+                className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-primary bg-white px-7 text-sm font-bold text-primary transition-colors hover:bg-accent-soft"
               >
-                <Phone aria-hidden className="size-4 text-primary" /> Speak to an expert
+                <Phone aria-hidden className="size-4" /> Speak to Our Team
               </a>
             </div>
           </div>
 
-          <div className="relative order-1 aspect-[5/2] overflow-hidden rounded-3xl sm:aspect-[16/9] shadow-xl shadow-navy/10 ring-[6px] ring-white md:order-2 md:aspect-[4/3]">
-            <Image src={holidayCta.image} alt={holidayCta.alt} fill sizes="(min-width: 768px) 26rem, 100vw" className="object-cover" />
+          <div className="relative aspect-[16/9] min-h-48 md:aspect-auto md:min-h-80">
+            <Image
+              src={holidayCta.image}
+              alt={holidayCta.alt}
+              fill
+              sizes="(min-width: 1280px) 28rem, (min-width: 768px) 45vw, 100vw"
+              className="object-cover"
+              style={{ objectPosition: holidayCta.position }}
+            />
           </div>
         </div>
       </div>

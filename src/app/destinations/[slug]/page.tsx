@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Banknote, ChevronDown, ChevronRight, Landmark, Languages, Phone, PlaneLanding } from "lucide-react";
 import CountryCard, { CountryFlag } from "@/components/destinations/CountryCard";
 import OfferCard from "@/components/flights/OfferCard";
-import SampleNotice from "@/components/flights/SampleNotice";
 import NeedAHand from "@/components/home/NeedAHand";
 import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
 import { routes, siteConfig } from "@/config/site";
@@ -213,7 +212,6 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
             intro="Indicative fares our team checked recently, per person. Prices change daily, so we confirm yours in a free quote."
             action={<SectionCta href={quoteHref} variant="outline">Quote my dates</SectionCta>}
           />
-          <SampleNotice />
           {fares.length > 0 ? (
             <ul className="mt-5 grid gap-3">
               {fares.slice(0, 6).map((o, i) => (

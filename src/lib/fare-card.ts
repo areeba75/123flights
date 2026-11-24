@@ -1,3 +1,4 @@
+import { airlineLogos, type AirlineLogo } from "@/data/airlines";
 import type { Offer } from "@/data/offers";
 import { cabinLabel, formatDate, formatGBP, formatMonth, stopsLabel, tripLabel } from "@/lib/format";
 import { airportByCode } from "@/lib/search";
@@ -10,6 +11,8 @@ export type FareCardData = {
   fromCode: string;
   toCode: string;
   airline: string;
+  /** Airline logo when we have a file for it (src/data/airlines.ts); the card falls back to the name. */
+  logo?: AirlineLogo;
   stops: string; // "Direct" / "1 stop via Istanbul"
   trip: string; // "Return" / "One way"
   cabin: string; // "Economy"
@@ -29,6 +32,7 @@ export function toFareCard(o: Offer): FareCardData {
     fromCode: o.from,
     toCode: o.to,
     airline: o.airline,
+    logo: airlineLogos[o.airline],
     stops: stopsLabel(o.stops, via),
     trip: tripLabel[o.trip],
     cabin: cabinLabel[o.cabin],

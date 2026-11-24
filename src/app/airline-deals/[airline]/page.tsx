@@ -6,6 +6,7 @@ import AirlineGlance from "@/components/airline-deals/AirlineGlance";
 import AirlineHero, { AIRLINE_QUOTE_ID } from "@/components/airline-deals/AirlineHero";
 import AirlineOffers from "@/components/airline-deals/AirlineOffers";
 import AirlineOnboard from "@/components/airline-deals/AirlineOnboard";
+import AirlineFaqHelp from "@/components/airline-deals/AirlineFaqHelp";
 import AirlineRoutes from "@/components/airline-deals/AirlineRoutes";
 import AirlineTravelGuide from "@/components/airline-deals/AirlineTravelGuide";
 import FaqSection from "@/components/faq/FaqSection";
@@ -74,6 +75,8 @@ export default async function AirlineGuidePage({ params }: PageProps<"/airline-d
         title={`Your ${airline.shortName} questions, answered`}
         faqs={airline.faqs}
         group={`${airline.slug}-faqs`}
+        aside={<AirlineFaqHelp airline={airline} formId={AIRLINE_QUOTE_ID} />}
+        asideAfterOnMobile
       />
       <AirlineFinalCta airline={airline} formId={AIRLINE_QUOTE_ID} />
     </main>

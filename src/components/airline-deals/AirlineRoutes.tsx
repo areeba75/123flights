@@ -1,6 +1,7 @@
 import { Info } from "lucide-react";
+import AirlineMark from "@/components/flight-deals/AirlineMark";
 import SectionHeading from "@/components/home/SectionHeading";
-import type { AirlineGuide, RouteKind } from "@/data/airline-guides";
+import { airlineGuideLogo, type AirlineGuide, type RouteKind } from "@/data/airline-guides";
 import { airportLabel } from "@/data/airports";
 import { airportByCode } from "@/lib/search";
 import { cn } from "@/lib/utils";
@@ -10,11 +11,13 @@ const kindLabel = (kind: RouteKind, via?: string) =>
   kind === "direct" ? "Direct flight" : kind === "connecting" ? `1 stop via ${airportByCode(via)?.city ?? via}` : "Ask us about this route";
 
 /**
- * Popular routes from the UK. Each card states only what was verified: a direct (nonstop) service the
+ * Popular routes from the UK. Each card carries the airline's logo plate (AirlineMark: supplied logo, or an
+ * IATA-code plate when we have none) and states only what was verified: a direct (nonstop) service the
  * airline operates, a one-stop connection through its hub, or "ask us" when it depends on dates.
  * No schedules, frequencies, durations or prices. The CTA fills the hero form (from + to) and scrolls there.
  */
 export default function AirlineRoutes({ airline, formId }: { airline: AirlineGuide; formId: string }) {
+  const logo = airlineGuideLogo(airline);
   return (
     <section id="routes" aria-labelledby="routes-title" className="scroll-mt-20 bg-white py-14 sm:py-20">
       <div className="container-site">
@@ -29,18 +32,21 @@ export default function AirlineRoutes({ airline, formId }: { airline: AirlineGui
                 key={`${r.from}-${r.to}`}
                 className="flex flex-col rounded-2xl border border-line bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-primary/40 hover:shadow-lg hover:shadow-navy/5"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <span
-                    className={cn(
-                      "rounded-full px-2.5 py-1 text-xs font-bold",
-                      r.kind === "direct" && "bg-green/25 text-green-strong",
-                      r.kind === "connecting" && "bg-accent-soft text-primary-strong",
-                      r.kind === "confirm" && "bg-mist text-muted",
-                    )}
-                  >
-                    {kindLabel(r.kind, r.via)}
-                  </span>
-                  <span className="text-xs font-medium text-muted">{r.country}</span>
+                <div className="flex items-start justify-between gap-3">
+                  <AirlineMark logo={logo} iata={airline.iata} size="sm" className="h-12 w-36 px-2.5" />
+                  <div className="flex flex-col items-end gap-1.5 text-right">
+                    <span
+                      className={cn(
+                        "rounded-full px-2.5 py-1 text-xs font-bold",
+                        r.kind === "direct" && "bg-green/25 text-green-strong",
+                        r.kind === "connecting" && "bg-accent-soft text-primary-strong",
+                        r.kind === "confirm" && "bg-mist text-muted",
+                      )}
+                    >
+                      {kindLabel(r.kind, r.via)}
+                    </span>
+                    <span className="text-xs font-medium text-muted">{r.country}</span>
+                  </div>
                 </div>
                 <p aria-hidden className="mt-4 flex items-center gap-2 font-display text-2xl tracking-wide text-navy">
                   {r.from}

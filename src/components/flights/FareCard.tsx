@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Plane } from "lucide-react";
 import type { FareCardData } from "@/lib/fare-card";
 import { cn } from "@/lib/utils";
 
 /**
- * Compact, photo-free fare card (homepage region tabs, Airline deals page). Route on top, the fare as
+ * Compact, photo-free fare card (homepage region tabs, Airline deals page). Trip type + airline logo (or the airline name when we have no logo file) on top, then the route, the fare as
  * the focal point, then the facts: indicative, per person, trip type, cabin, travel period, last checked
  * (CLAUDE.md rule 1). The whole card is clickable through the "View fare" link (::after overlay).
  */
@@ -16,11 +17,22 @@ export default function FareCard({ fare: f, className, as: Tag = "article" }: { 
         className,
       )}
     >
-      <div className="flex items-center justify-between gap-3 px-5 pt-5">
+      <div className="flex min-h-14 items-center justify-between gap-3 px-5 pt-5">
         <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-bold text-primary-strong">
           {f.trip} · {f.cabin}
         </span>
-        <span className="truncate text-xs font-medium text-muted">{f.airline}</span>
+        {f.logo ? (
+          <Image
+            src={f.logo.src}
+            alt={f.airline}
+            width={f.logo.width}
+            height={f.logo.height}
+            sizes="8rem"
+            className="h-auto max-h-9 w-auto max-w-32 shrink-0 object-contain"
+          />
+        ) : (
+          <span className="truncate text-xs font-semibold text-navy">{f.airline}</span>
+        )}
       </div>
       <div aria-hidden className="mt-4 flex items-center gap-3 px-5 font-display text-2xl tracking-wide text-navy">
         {f.fromCode}

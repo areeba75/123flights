@@ -1,6 +1,5 @@
 import { SearchX } from "lucide-react";
 import FareCard from "@/components/flights/FareCard";
-import SampleNotice from "@/components/flights/SampleNotice";
 import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
 import { routes } from "@/config/site";
 import type { AirlineGuide } from "@/data/airline-guides";
@@ -42,9 +41,6 @@ export default async function AirlineOffers({ airline, formId }: { airline: Airl
         />
         {fares.length > 0 ? (
           <>
-            <div className="mb-6">
-              <SampleNotice />
-            </div>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {fares.map((f) => (
                 <FareCard key={f.id} fare={f} as="li" />

@@ -9,7 +9,7 @@ import { moreUkAirports, ukAirports } from "@/data/airports";
  *     thailand TejFa7VW5e4 · caribbean 7TP-kYL5y9o (dubai reuses /images/destinations/dubai.jpg)
  *   styles/: beach VHjY9XrkIEo · family yalGpCauYls · luxury 9jv7xfb8cbM · honeymoon 6N2mSJsKTtA ·
  *     all-inclusive GidX127WUXE · city-breaks LLRENtzIo34
- *   cta-sailboat kfEoN57dgM8
+ *   cta-coastal-walk: Pexels 5937250 (Kampus Production, Pexels Licence), see holidayCta below
  * No prices, packages, hotel names or availability: 123Flights quotes holidays through an agent.
  */
 
@@ -207,7 +207,17 @@ export const holidayFaqs: { q: string; a: string }[] = [
   },
 ];
 
+/**
+ * Closing CTA photo. TEMPORARY free stock image until the designers supply a custom visual: to replace it,
+ * drop a new file in public/images/holidays/ and update src, alt and credit here (nothing else changes).
+ * Source: https://www.pexels.com/photo/couple-walking-near-sea-5937250/ (Cabo da Roca, Portugal),
+ * photographer Kampus Production (https://www.pexels.com/@kampus/), Pexels Licence (free to use, no
+ * attribution required). Saved 1800px wide, mozjpeg q80.
+ */
 export const holidayCta = {
-  image: "/images/holidays/cta-sailboat.jpg",
-  alt: "A sailboat anchored off a palm-fringed beach with turquoise water",
+  image: "/images/holidays/cta-coastal-walk.jpg",
+  alt: "A couple walking a clifftop coastal path towards the sea on a sunny day",
+  credit: "Kampus Production on Pexels (Pexels Licence)",
+  /** Focal point for object-position: keeps the couple and the sea stacks in frame at every crop. */
+  position: "50% 60%",
 };

@@ -1,12 +1,11 @@
 /**
  * ⚠️ SAMPLE DATA — for building the UI only. Prices, airlines and dates are made up.
  * Replace with real, checked offers from Sanity (Phase 5) before launch.
- * While `OFFERS_ARE_SAMPLE` is true, every fare list shows a visible "sample fares" notice.
+ * (The on-page "sample fares" notice was removed at the client's request, 24 Nov 2026: these must be
+ * replaced with real, checked fares before the site goes live.)
  *
  * Shape mirrors the planned Sanity `offer` document so the swap only touches `src/lib/offers.ts`.
  */
-
-export const OFFERS_ARE_SAMPLE = true;
 
 export type Cabin = "economy" | "premium-economy" | "business" | "first";
 export type TripType = "return" | "one-way";

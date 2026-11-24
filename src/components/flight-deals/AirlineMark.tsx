@@ -33,7 +33,7 @@ export default function AirlineMark({
           alt=""
           width={logo.width}
           height={logo.height}
-          sizes={size === "md" ? "6.5rem" : "4rem"}
+          sizes={size === "md" ? "6.5rem" : "8rem"}
           className={cn("h-auto max-w-full object-contain", size === "md" ? "max-h-9" : "max-h-7")}
         />
       ) : (

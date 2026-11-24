@@ -7,8 +7,12 @@
  *
  * Logos added 23 Nov 2026 for the airline guides (Ethiopian, Etihad, Kenya Airways, Pegasus, PIA, Thai, Virgin
  * Atlantic) come from Wikimedia (files tagged public domain as text logos; still trademarks), via
- * scratchpad tooling: rasterised, trimmed, saved as <slug>.webp. Airlines without a free logo file
- * (American, EgyptAir, Kuwait Airways, Oman Air, Royal Jordanian) show an IATA-code plate until the client supplies one.
+ * scratchpad tooling: rasterised, trimmed, saved as <slug>.webp.
+ *
+ * Logos supplied by the client on 24 Nov 2026 (originals in public/images/: american-airlines.png,
+ * EgyptAir-Logo.wine.svg, Kuwait_Airways-Logo.wine.png, Oman_Air-Logo.wine.png, royal-jordanian.png),
+ * trimmed and saved as <slug>.webp. royal-jordanian has a white (not transparent) background: show it on white.
+ * Any airline missing from this map shows an IATA-code plate (AirlineMark).
  *
  * Key = airline name exactly as it appears in the fare data and src/data/airline-guides. width/height = the trimmed file's pixels.
  * To add one: trim the transparent padding (sharp `.trim()`), save it in trimmed/ and add an entry.
@@ -33,4 +37,9 @@ export const airlineLogos: Record<string, AirlineLogo> = {
   "Pegasus Airlines": { src: `${dir}/pegasus-airlines.webp`, width: 670, height: 110 },
   "Thai Airways": { src: `${dir}/thai-airways.webp`, width: 670, height: 197 },
   "Virgin Atlantic": { src: `${dir}/virgin-atlantic.webp`, width: 670, height: 160 },
+  "American Airlines": { src: `${dir}/american-airlines.webp`, width: 357, height: 133 },
+  EgyptAir: { src: `${dir}/egyptair.webp`, width: 670, height: 98 },
+  "Kuwait Airways": { src: `${dir}/kuwait-airways.webp`, width: 670, height: 243 },
+  "Oman Air": { src: `${dir}/oman-air.webp`, width: 670, height: 165 },
+  "Royal Jordanian": { src: `${dir}/royal-jordanian.webp`, width: 421, height: 98 },
 };

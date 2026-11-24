@@ -1,5 +1,4 @@
 import { ChevronDown } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 export type Faq = { q: string; a: string };
 
@@ -16,7 +15,8 @@ export default function FaqSection({
   faqs,
   group,
   aside,
-  className = "bg-mist",
+  asideAfterOnMobile = false,
+  className = "bg-mist py-12 sm:py-16",
 }: {
   id: string;
   eyebrow: string;
@@ -26,10 +26,13 @@ export default function FaqSection({
   group: string;
   /** Optional content under the heading (e.g. a phone link). */
   aside?: React.ReactNode;
+  /** Below lg, show the aside AFTER the accordion (questions first, then the call to action). */
+  asideAfterOnMobile?: boolean;
+  /** Background + vertical padding (replaces the default, so a page can join it to the next section). */
   className?: string;
 }) {
   return (
-    <section aria-labelledby={id} className={cn("py-12 sm:py-16", className)}>
+    <section aria-labelledby={id} className={className}>
       <div className="container-site grid gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-14">
         <div>
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
@@ -39,10 +42,10 @@ export default function FaqSection({
           <h2 id={id} className="mt-3 text-balance font-display text-3xl leading-tight text-navy sm:text-4xl">
             {title}
           </h2>
-          {aside}
+          {asideAfterOnMobile ? <div className="hidden lg:block">{aside}</div> : aside}
         </div>
 
-        <div className="divide-y divide-line rounded-3xl bg-white px-5 shadow-sm ring-1 ring-line sm:px-6">
+        <div className="divide-y divide-line self-start rounded-3xl bg-white px-5 shadow-sm ring-1 ring-line sm:px-6">
           {faqs.map((f, i) => (
             <details key={f.q} name={group} open={i === 0} className="group">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-navy transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
@@ -58,6 +61,7 @@ export default function FaqSection({
             </details>
           ))}
         </div>
+        {asideAfterOnMobile && <div className="-mt-2 lg:hidden">{aside}</div>}
       </div>
     </section>
   );

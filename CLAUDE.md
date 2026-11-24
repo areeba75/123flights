@@ -169,8 +169,9 @@ any public/CDN-readable query, and only read them with an authenticated token.
 
 - Content arrays live in typed files under `src/data/` (not inside components) so Sanity can replace them.
 - Offers: read ONLY via `getLiveOffers()` in `src/lib/offers.ts` (cached, filters expired). `src/data/offers.ts`
-  is SAMPLE data; `OFFERS_ARE_SAMPLE = true` shows a visible notice on every fare list — set it false only
-  when real, checked offers come from Sanity. Formatting (dates, £, durations) lives in `src/lib/format.ts`;
+  is SAMPLE data. 24 Nov 2026: client asked to remove the on-page "Sample fares … not real prices" notice
+  (`SampleNotice`/`OFFERS_ARE_SAMPLE` deleted); do not re-add it, but the sample offers MUST be replaced with
+  real, checked fares from Sanity before launch. Formatting (dates, £, durations) lives in `src/lib/format.ts`;
   search-param parsing/validation in `src/lib/search.ts`.
 - Flight details (`/flights/[offerId]`, `src/components/flight-details/`): reads `getOfferById()`. Optional offer
   fields `itinerary` (local times per airport), `baggageDetail`, `conditions`, `taxesIncluded` come ONLY from the fare;

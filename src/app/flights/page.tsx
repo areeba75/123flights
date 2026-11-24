@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import FareList from "@/components/flights/FareList";
-import SampleNotice from "@/components/flights/SampleNotice";
 import AirlinesPanel from "@/components/flights-page/AirlinesPanel";
 import CabinClasses from "@/components/flights-page/CabinClasses";
 import ExploreDestinations from "@/components/flights-page/ExploreDestinations";
@@ -77,9 +76,6 @@ export default async function FlightsPage() {
             intro="Filter by region, destination or stops. Every price is indicative: we confirm it for your dates."
             action={<SectionCta href={routes.quote}>Get a free quote</SectionCta>}
           />
-          <div className="mb-6">
-            <SampleNotice />
-          </div>
           <FareList offers={offers} destinationFilter />
         </div>
       </section>

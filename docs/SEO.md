@@ -15,7 +15,7 @@ Johannesburg / Abuja / Cape Town*, *flights from London / Manchester / Birmingha
   - `title`: unique, ≤ 60 characters **including** the " | 123Flights" suffix the layout adds.
     Lead with the keyword ("Flight Deals to Africa from the UK"), not the brand.
   - `description`: unique, 120–160 characters, plain British English, includes the page's main
-    keyword and a reason to click ("fares sent within hours").
+    keyword and a reason to click ("free, no-obligation quote").
   - `alternates.canonical`: the page's own path without query strings (`/request-a-quote`, not
     `/request-a-quote?offer=…`).
 - **Exactly one `<h1>`**, unique across the site and keyword-led. Do not reuse the homepage H1

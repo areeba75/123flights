@@ -5,7 +5,7 @@ import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
 import { StaggerItem, StaggerList } from "@/components/motion/Reveal";
 import { destinations } from "@/data/home";
 import type { Offer } from "@/data/offers";
-import { formatDate, formatGBP, stopsLabel, tripLabel } from "@/lib/format";
+import { formatGBP, stopsLabel, tripLabel } from "@/lib/format";
 import { airportByCode } from "@/lib/search";
 
 const FEATURED = ["LOS", "ACC", "NBO", "JNB"];
@@ -76,7 +76,7 @@ export default function FeaturedFares({ offers }: { offers: Offer[] }) {
                       <p className="text-xs leading-5 text-muted">
                         From
                         <span className="block font-display text-2xl tabular-nums leading-tight text-navy">{formatGBP(fare.priceGBP)}</span>
-                        per person, {tripLabel[fare.trip].toLowerCase()} · {formatDate(fare.lastChecked)}
+                        per person, {tripLabel[fare.trip].toLowerCase()} · indicative
                       </p>
                       <Link
                         href={`/flights/${fare.id}`}

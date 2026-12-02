@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AlertCircle, BadgeCheck, CalendarRange, ChevronRight, Luggage, Plane } from "lucide-react";
+import { AlertCircle, CalendarRange, ChevronRight, Luggage, Plane } from "lucide-react";
 import { routes } from "@/config/site";
 import { airlineLogos } from "@/data/airlines";
 import type { Offer } from "@/data/offers";
-import { cabinLabel, formatDate, formatDayDate, formatDuration, formatGBP, formatMonth, stopsLabel, tripLabel } from "@/lib/format";
+import { cabinLabel, formatDayDate, formatDuration, formatGBP, formatMonth, stopsLabel, tripLabel } from "@/lib/format";
 import { summariseJourney } from "@/lib/itinerary";
 import { airportByCode } from "@/lib/search";
 import { cn } from "@/lib/utils";
@@ -23,7 +23,7 @@ const airportName = (code: string) => {
 /**
  * Flight details hero: destination photo with the H1, and a white boarding pass overlapping its
  * bottom edge that carries the whole fare summary: airline · route with duration and stops ·
- * baggage and travel dates · starting-from price (indicative, per person, last checked: rule 1)
+ * baggage and travel dates · starting-from price (indicative, per person; no last-checked date on cards, client 25 Nov 2026)
  * and the main "Request this fare" CTA. Built ONLY from the fare's own data; missing values say
  * "on request". H1 and pass are static server content (visible on first paint); the photo is the LCP.
  */
@@ -88,19 +88,16 @@ export default function FlightHero({ offer, live, image }: { offer: Offer; live:
           </div>
 
           <div className="mt-5 max-w-2xl sm:mt-8">
-            <p className="flex flex-wrap items-center gap-2 text-sm">
-              {live ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 font-semibold text-primary-strong">
-                  <BadgeCheck aria-hidden className="size-4" /> Indicative fare: subject to confirmation
-                </span>
-              ) : (
+            {/* Client, 25 Nov 2026: no "Indicative fare: subject to confirmation" / "Last checked" badge in the hero.
+                The price box below keeps its small "Indicative fare · checked …" line (CLAUDE.md rule 1). */}
+            {!live && (
+              <p className="mb-4 text-sm">
                 <span role="status" className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 font-semibold text-amber-900">
                   <AlertCircle aria-hidden className="size-4" /> This fare is no longer available
                 </span>
-              )}
-              <span className="text-white/75">Last checked {formatDate(offer.lastChecked)}</span>
-            </p>
-            <h1 id="flight-title" className="mt-4 text-balance font-display text-4xl leading-[1.02] sm:text-6xl">
+              </p>
+            )}
+            <h1 id="flight-title" className="text-balance font-display text-4xl leading-[1.02] sm:text-6xl">
               {fromCity} to {toCity} <span className="text-accent">flight details</span>
             </h1>
             <p className="mt-4 max-w-lg text-base leading-7 text-white/85">
@@ -193,7 +190,7 @@ export default function FlightHero({ offer, live, image }: { offer: Offer; live:
                       <span className="font-display text-4xl tabular-nums sm:text-5xl">{formatGBP(offer.priceGBP)}</span>
                       <span className="text-sm text-muted">per person</span>
                     </p>
-                    <p className="mt-1 text-xs text-muted">Indicative fare · checked {formatDate(offer.lastChecked)}</p>
+                    <p className="mt-1 text-xs text-muted">Indicative fare</p>
                   </div>
                   <OpenQuoteButton className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-colors hover:bg-primary-strong">
                     Request this fare

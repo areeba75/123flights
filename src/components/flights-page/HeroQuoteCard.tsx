@@ -22,7 +22,7 @@ type Tab = (typeof tabs)[number]["key"];
 export default function HeroQuoteCard() {
   const uid = useId();
   const [active, setActive] = useState<Tab>("enquiry");
-  const { phone, phoneIntl, phoneLabel, email, emailLabel, quoteNote } = siteConfig.contact;
+  const { phone, phoneIntl, phoneLabel, email, emailLabel } = siteConfig.contact;
 
   const onKey = (e: KeyboardEvent) => {
     const i = tabs.findIndex((t) => t.key === active);
@@ -119,7 +119,7 @@ export default function HeroQuoteCard() {
             >
               Send an enquiry
             </button>{" "}
-            and we&apos;ll be in touch. {quoteNote}.
+            and we&apos;ll be in touch.
           </span>
         </p>
       </div>

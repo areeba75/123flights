@@ -1,4 +1,4 @@
-import { Clock, Mail, Phone, ShieldCheck } from "lucide-react";
+import { Mail, Phone, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import FlightEnquiryForm, { type KnownFlight } from "./FlightEnquiryForm";
 
@@ -9,7 +9,7 @@ const DEFAULT_PAX = { adults: 1, children: 0, infants: 0 };
  * on the right (same fields, validation and /api/enquiry). Soft-blue band, light UI.
  */
 export default function EnquirySection({ flight, routeLabel, live }: { flight: KnownFlight; routeLabel: string; live: boolean }) {
-  const { phone, phoneIntl, phoneLabel, email, emailLabel, quoteNote } = siteConfig.contact;
+  const { phone, phoneIntl, phoneLabel, email, emailLabel } = siteConfig.contact;
   return (
     <section
       id="enquire"
@@ -59,9 +59,6 @@ export default function EnquirySection({ flight, routeLabel, live }: { flight: K
             </li>
           </ul>
           <ul className="mt-6 grid gap-2 text-sm text-navy">
-            <li className="flex items-center gap-2">
-              <Clock aria-hidden className="size-4 text-primary" /> {quoteNote}
-            </li>
             <li className="flex items-center gap-2">
               <ShieldCheck aria-hidden className="size-4 text-primary" /> Nothing is booked or charged until you approve
             </li>

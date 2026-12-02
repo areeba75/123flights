@@ -96,11 +96,22 @@ export default function Footer() {
 
         {/* Legal information + accreditation cards */}
         <div className="mt-8 flex flex-col gap-5 border-t border-white/10 pt-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          {/* ATOL statement: client-supplied wording (25 Nov 2026), keep verbatim. The printed address
+              (www.atol.org.uk/ATOLCertificate) now 404s, so the link goes to the CAA's live ATOL Certificate page. */}
           <p className="max-w-xl text-xs leading-5 text-white/70">
-            <span className="font-semibold text-white">Important information: </span>
-            {siteConfig.name} is a flight enquiry and quotation service. Fares shown on this website are indicative, per person and in GBP.
-            Our team confirms the price, availability, baggage and fare conditions with you before anything is booked. ATOL protection
-            applies only to bookings that come with an ATOL Certificate; we tell you whether yours does.
+            Some of the flights and flight-inclusive holidays on this website are financially protected by the ATOL scheme. ATOL
+            protection does not apply to all holiday and travel services listed. Please ask us to confirm what protection may apply to
+            your booking. For more information about financial protection and the ATOL Certificate go to{" "}
+            <a
+              href="https://www.atol.org/about-atol/atol-certificates/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white underline underline-offset-2 hover:text-accent"
+            >
+              www.atol.org.uk/ATOLCertificate
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            .
           </p>
 
           {accreditations.length > 0 && (

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Banknote, ChevronDown, ChevronRight, Landmark, Languages, Phone, PlaneLanding } from "lucide-react";
+import { ArrowRight, Banknote, ChevronRight, Landmark, Languages, Phone, PlaneLanding } from "lucide-react";
 import CountryCard, { CountryFlag } from "@/components/destinations/CountryCard";
+import FaqSection from "@/components/faq/FaqSection";
 import OfferCard from "@/components/flights/OfferCard";
 import NeedAHand from "@/components/home/NeedAHand";
 import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
@@ -20,7 +21,7 @@ import {
 } from "@/data/countries";
 import { worldwideImage } from "@/data/home";
 import { countriesByRegion, fromFare, getCountryFares } from "@/lib/destinations";
-import { formatDate, formatGBP } from "@/lib/format";
+import { formatGBP } from "@/lib/format";
 import { breadcrumbLd } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[slu
     title: `Flights to ${c.name} from the UK`,
     // Keep within 160 characters (docs/SEO.md): drop "from our UK team" for long country names.
     description: [" from our UK team", ""]
-      .map((team) => `Flights from the UK to ${c.name}: compare ${price}, airports and travel tips, then get a free quote${team} within hours.`)
+      .map((team) => `Flights from the UK to ${c.name}: compare ${price}, airports and travel tips, then get a free quote${team}.`)
       .find((d) => d.length <= 160),
     alternates: { canonical: countryPath(c) },
     // Indexed only once real content is in place (see src/data/countries.ts).
@@ -78,7 +79,7 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
 
   const crumbs = [
     { name: "Home", path: "/" },
-    { name: "Destinations", path: "/destinations" },
+    { name: "Holidays & Destinations", path: "/holidays" },
     { name: c.name, path: countryPath(c) },
   ];
   const faqLd = {
@@ -127,7 +128,7 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
               </li>
               <li aria-hidden><ChevronRight className="size-3.5" /></li>
               <li>
-                <Link href="/destinations" className="inline-flex min-h-11 items-center hover:text-white">Destinations</Link>
+                <Link href="/holidays" className="inline-flex min-h-11 items-center hover:text-white">Holidays &amp; Destinations</Link>
               </li>
               <li aria-hidden><ChevronRight className="size-3.5" /></li>
               <li aria-current="page" className="font-semibold text-white">{c.name}</li>
@@ -148,7 +149,7 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
               <p className="mt-5 inline-flex flex-wrap items-baseline gap-x-2 rounded-2xl bg-white/10 px-4 py-2.5 text-sm backdrop-blur-md">
                 <span className="text-white/80">Indicative fares from</span>
                 <span className="font-display text-2xl tabular-nums">{formatGBP(from.priceGBP)}</span>
-                <span className="text-white/80">per person · last checked {formatDate(from.lastChecked)}</span>
+                <span className="text-white/80">per person</span>
               </p>
             )}
 
@@ -225,7 +226,7 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
               <p className="font-display text-xl text-navy">No recent fares listed for {c.name} yet</p>
               <p className="mt-2 max-w-xl text-muted">
                 We still quote flights to {listCities(c)} and anywhere else in {c.name}. Tell us your dates and a UK
-                agent will send you fares, usually within hours.
+                agent will send you fares.
               </p>
               <Link href={quoteHref} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white hover:bg-primary-strong">
                 Get a flight quote <ArrowRight aria-hidden className="size-4" />
@@ -329,29 +330,21 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
       </section>
 
       {/* ---------- FAQs ---------- */}
-      <section id="country-faqs" aria-labelledby="country-faqs-title" className="scroll-mt-20 bg-mist py-14 sm:py-20">
-        <div className="container-site grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <SectionHeading
-            id="country-faqs-title"
-            eyebrow="FAQs"
-            title={`Flights to ${c.name}: your questions`}
-            intro="Can't see your question? Our London team is happy to help."
-            action={<SectionCta href={quoteHref}>Ask our team</SectionCta>}
-            className="md:flex-col md:items-start"
-          />
-          <div className="divide-y divide-line self-start rounded-2xl border border-line bg-white">
-            {faqs.map((f, i) => (
-              <details key={f.q} open={i === 0} className="group px-5 sm:px-6">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-base text-navy sm:text-lg [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <ChevronDown aria-hidden className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="pb-5 text-base leading-7 text-muted">{f.a}</p>
-              </details>
-            ))}
+      <FaqSection
+        sectionId="country-faqs"
+        id="country-faqs-title"
+        eyebrow="FAQs"
+        title={`Flights to ${c.name}: your questions`}
+        intro="Can't see your question? Our London team is happy to help."
+        faqs={faqs}
+        group={`${c.slug}-faqs`}
+        className="bg-mist py-14 sm:py-20"
+        aside={
+          <div className="mt-4">
+            <SectionCta href={quoteHref}>Ask our team</SectionCta>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* ---------- Related destinations ---------- */}
       <section aria-labelledby="related-title" className="bg-white py-14 sm:py-20">
@@ -360,7 +353,7 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
             id="related-title"
             eyebrow="More destinations"
             title={region === "Africa" ? "More flights to Africa" : "More destinations worldwide"}
-            action={<SectionCta href="/destinations" variant="outline">All destinations</SectionCta>}
+            action={<SectionCta href="/holidays#destinations" variant="outline">All destinations</SectionCta>}
           />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((r) => (

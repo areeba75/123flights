@@ -1,22 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, Clock, Headset, MapPin, Palmtree, Plane } from "lucide-react";
+import { ChevronRight, Clock, Headset, Palmtree, Plane } from "lucide-react";
 import { heroCollage, type CollageImage } from "@/data/holidays";
 import { cn } from "@/lib/utils";
 import HolidayEnquiryForm from "./HolidayEnquiryForm";
-
-function PlaceTag({ place, className }: { place: string; className?: string }) {
-  return (
-    <span
-      className={cn(
-        "absolute inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-navy shadow-md backdrop-blur",
-        className,
-      )}
-    >
-      <MapPin aria-hidden className="size-3.5 text-primary" /> {place}
-    </span>
-  );
-}
 
 function Photo({ img, sizes, className, priority }: { img: CollageImage; sizes: string; className?: string; priority?: boolean }) {
   return (
@@ -47,13 +34,10 @@ function Collage() {
       <span aria-hidden className="absolute -right-4 bottom-6 size-48 rounded-full bg-primary/10 blur-2xl" />
 
       <Photo img={main} priority sizes="(min-width: 1024px) 24rem, 60vw" className="left-0 top-[4%] h-[86%] w-[60%] rounded-[2.5rem] shadow-2xl shadow-navy/20" />
-      <PlaceTag place={main.place} className="left-4 top-[8%]" />
 
       <Photo img={top} sizes="(min-width: 1024px) 18rem, 45vw" className="right-0 top-0 aspect-[4/3] w-[46%] rounded-3xl shadow-xl shadow-navy/15 ring-[6px] ring-white" />
-      <PlaceTag place={top.place} className="right-3 top-[26%]" />
 
       <Photo img={bottom} sizes="(min-width: 1024px) 15rem, 40vw" className="bottom-0 right-[4%] aspect-[4/5] w-[40%] rounded-3xl shadow-xl shadow-navy/15 ring-[6px] ring-white" />
-      <PlaceTag place={bottom.place} className="right-[7%] top-[58%]" />
 
       <Photo img={inset} sizes="8rem" className="bottom-[6%] left-[44%] size-24 rounded-full shadow-lg ring-[6px] ring-white sm:size-28" />
 
@@ -92,7 +76,7 @@ export default function HolidayHero() {
               <ChevronRight className="size-3.5" />
             </li>
             <li aria-current="page" className="font-semibold text-navy">
-              Holidays
+              Holidays &amp; Destinations
             </li>
           </ol>
         </nav>
@@ -101,14 +85,13 @@ export default function HolidayHero() {
           {/* Headline + form (first on mobile) */}
           <div className="min-w-0 lg:order-2">
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-primary shadow-sm ring-1 ring-line">
-              <Palmtree aria-hidden className="size-4" /> Holidays from the UK
+              <Palmtree aria-hidden className="size-4" /> Holidays &amp; destinations from the UK
             </p>
             <h1 id="holidays-title" className="mt-5 text-balance font-display text-4xl leading-[1.04] text-navy sm:text-5xl lg:text-6xl">
               Your next <span className="relative whitespace-nowrap text-primary">escape</span> starts here.
             </h1>
             <p className="mt-4 max-w-lg text-base leading-7 text-muted sm:text-lg">
-              From relaxing beach getaways to unforgettable family adventures, let our travel specialists help you plan your ideal
-              holiday.
+              From sun-soaked beaches to unforgettable adventures, discover places worth travelling for.
             </p>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-navy">
               <li className="flex items-center gap-2">

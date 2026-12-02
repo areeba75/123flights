@@ -10,7 +10,7 @@ const listAirports = (names: string[]) => (names.length < 2 ? names.join("") : `
 /**
  * Compact support card under the airline FAQ heading (FaqSection `aside`), so the left column follows
  * on from the questions: reassurance → action. Facts come only from the guide data (UK airports); the
- * rest are statements about our own service. On phones FaqSection shows it after the accordion (asideAfterOnMobile).
+ * rest are statements about our own service. FaqSection asidePlacement="side": beside the questions on desktop, after them on phones.
  */
 export default function AirlineFaqHelp({ airline, formId }: { airline: AirlineGuide; formId: string }) {
   const { phone, phoneIntl } = siteConfig.contact;
@@ -21,7 +21,7 @@ export default function AirlineFaqHelp({ airline, formId }: { airline: AirlineGu
   ];
 
   return (
-    <div className="mt-6 rounded-2xl border border-line bg-white p-5 max-lg:mt-0 sm:p-6">
+    <div className="rounded-2xl border border-line bg-white p-5 sm:p-6">
       <div className="flex items-center gap-3">
         <AirlineMark logo={airlineGuideLogo(airline)} iata={airline.iata} size="sm" className="h-12 w-28" />
         <p className="text-sm font-semibold leading-5 text-navy">Still unsure?</p>

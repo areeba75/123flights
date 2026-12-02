@@ -9,7 +9,7 @@ import { enquirySteps as steps } from "@/data/flights-page";
 const BARS = [2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 2, 3, 1, 1, 2, 1, 3, 2, 1, 2];
 
 /**
- * "Visiting family": photo of a parent and child at the gate with a decorative ticket graphic over
+ * "Visiting family": photo of a travel agent on a call with a decorative ticket graphic over
  * it, beside the three-step enquiry process. The ticket is illustration only (aria-hidden): it is
  * not a booking and shows no price, flight number or name.
  */
@@ -19,12 +19,15 @@ export default function JourneySplit() {
       <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-navy shadow-2xl shadow-navy/20">
+            {/* Client photo (public/images/agentcall.png, optimised copy). Landscape in a portrait frame:
+                object-position keeps the agent in the foreground in view. */}
             <Image
-              src="/images/flights/family-gate.jpg"
-              alt="A father and his young daughter look out at an aircraft from the airport gate"
+              src="/images/flights/agent-call.jpg"
+              alt="A travel agent wearing a headset takes a call, with colleagues on calls behind him"
               fill
-              sizes="(min-width: 1024px) 30rem, (min-width: 640px) 28rem, 100vw"
-              className="object-cover"
+              // A 3:2 photo filling a 4:5 frame is cropped, so it needs ~1.9x the frame width to stay sharp.
+              sizes="(min-width: 1024px) 56rem, (min-width: 640px) 53rem, 188vw"
+              className="object-cover object-[36%_50%]"
             />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent" />
           </div>

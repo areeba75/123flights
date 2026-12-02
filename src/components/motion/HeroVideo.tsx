@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  * - Muted, inline, looping; a visible pause button (WCAG 2.2.2) and it pauses when the tab is hidden.
  * - Server-rendered children (H1, form) stay static and visible on first paint.
  */
-export default function HeroVideo({
+export default function HeroVideo({ 
   desktopSrc,
   mobileSrc,
   poster,

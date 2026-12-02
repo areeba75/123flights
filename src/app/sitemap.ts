@@ -12,7 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteConfig.url}/flights`, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteConfig.url}/flight-deals`, changeFrequency: "daily", priority: 0.8 },
     ...airlineGuides.map((a) => ({ url: `${siteConfig.url}${airlineGuidePath(a)}`, changeFrequency: "monthly" as const, priority: 0.7 })),
-    { url: `${siteConfig.url}/destinations`, changeFrequency: "weekly", priority: 0.8 },
+    // /destinations redirects to /holidays (Holidays & Destinations); country pages stay at /destinations/[slug].
+    { url: `${siteConfig.url}/holidays`, changeFrequency: "weekly", priority: 0.8 },
     ...countries
       .filter((c) => c.contentReady)
       .map((c) => ({ url: `${siteConfig.url}${countryPath(c)}`, changeFrequency: "weekly" as const, priority: 0.8 })),

@@ -5,24 +5,35 @@ import HolidayFinalCta from "@/components/holidays/HolidayFinalCta";
 import HolidayHero from "@/components/holidays/HolidayHero";
 import HolidayPlanning from "@/components/holidays/HolidayPlanning";
 import HolidayStyles from "@/components/holidays/HolidayStyles";
+import WorldDestinations from "@/components/holidays/WorldDestinations";
+import { breadcrumbLd } from "@/lib/seo";
+import { jsonLd } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Holiday Quotes from the UK",
+  // Layout appends " | 123Flights".
+  title: "Holidays & Destinations from the UK",
   description:
-    "Plan beach, family and luxury holidays from UK airports with a real travel specialist. Tell us your destination and dates for a free, no-obligation quote.",
+    "Explore worldwide destinations, beach holidays, family escapes and city breaks from the UK. Request a personalised flight or holiday quote with 123Flights.",
   alternates: { canonical: "/holidays" },
-  // All sections built; holiday enquiries NOT connected yet. Keep out of search and the
-  // sitemap until the page is complete and holiday enquiries are live. Not linked from the nav yet.
-  robots: { index: false, follow: true },
 };
 
-/** /holidays: agent-assisted holiday enquiries (no packages, prices or availability). */
+/**
+ * /holidays: Holidays & Destinations (25 Nov 2026: the old /destinations page merged in; /destinations
+ * permanently redirects here, country pages stay at /destinations/[slug]). Agent-assisted enquiries only:
+ * no packages, availability or booking. Sections: hero + holiday form → destination mosaic (Africa,
+ * worldwide) → holiday styles → popular escapes → how it works → FAQs → closing CTA.
+ */
 export default function HolidaysPage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Holidays & Destinations", path: "/holidays" }]))}
+      />
       <HolidayHero />
-      <HolidayDestinations />
+      <WorldDestinations />
       <HolidayStyles />
+      <HolidayDestinations />
       <HolidayPlanning />
       <HolidayFaqs />
       <HolidayFinalCta />

@@ -6,7 +6,6 @@ import Faqs from "@/components/home/Faqs";
 import Hero from "@/components/home/Hero";
 import NeedAHand from "@/components/home/NeedAHand";
 import RouteBoard from "@/components/home/RouteBoard";
-import RouteGuides from "@/components/home/RouteGuides";
 import Seasons from "@/components/home/Seasons";
 import TravelPurposes from "@/components/home/TravelPurposes";
 import TravelTips from "@/components/home/TravelTips";
@@ -36,7 +35,6 @@ export default function Home() {
       <Airlines />
       <RouteBoard items={popularRoutes.filter((r) => r.from.code === "LHR")} />
       <WhyUs />
-      <RouteGuides />
       <TravelTips />
       <Faqs />
       <NeedAHand />

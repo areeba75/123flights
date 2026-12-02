@@ -1,21 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarRange, Luggage, Plane } from "lucide-react";
+import { ArrowRight, Armchair, CalendarRange, Luggage, Plane } from "lucide-react";
+import { airlineLogos } from "@/data/airlines";
 import type { Offer } from "@/data/offers";
 import { routes } from "@/config/site";
 import { airportByCode } from "@/lib/search";
-import { cabinLabel, formatDate, formatDuration, formatGBP, formatMonth, stopsLabel, tripLabel } from "@/lib/format";
+import { cabinLabel, formatDuration, formatGBP, formatMonth, stopsLabel, tripLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 /**
  * Compact fare ROW for result lists (/flights, /flight-deals, /flights/results). Deliberately a
  * different layout from the homepage's grid cards. One scan line: airline · route · price · action.
- * Every price shows indicative, £, per person and last checked (CLAUDE.md rule 1). No hooks.
+ * Every price shows indicative, £ and per person (no last-checked date: client, 25 Nov 2026). No hooks.
  * `tag` (e.g. "Lowest fare") is a factual label computed by the list, never a sales claim.
  */
 export default function OfferCard({ offer, tag }: { offer: Offer; tag?: string }) {
   const from = airportByCode(offer.from);
   const to = airportByCode(offer.to);
   const via = offer.via ? (airportByCode(offer.via)?.city ?? offer.via) : undefined;
+  const logo = airlineLogos[offer.airline];
   const initials = offer.airline.split(" ").map((w) => w[0]).join("").slice(0, 2);
   const route = `${from?.city ?? offer.from} to ${to?.city ?? offer.to}`;
   const direct = offer.stops === 0;
@@ -36,18 +39,20 @@ export default function OfferCard({ offer, tag }: { offer: Offer; tag?: string }
       )}
 
       {/* Airline */}
-      <div className="flex items-center gap-3">
-        {/* TODO: licensed airline logos if the lead approves. */}
-        <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-soft font-display text-sm text-primary-strong ring-4 ring-accent-soft/40">
-          {initials}
+      {/* Airline logo only (client, 25 Nov 2026): no name or cabin/trip under it; the logo's alt text names the airline.
+          Without a logo file: initials + the airline name. Cabin is a pill below the route; trip type is under the price. */}
+      {logo ? (
+        <span className="flex h-12 w-28 shrink-0 items-center justify-center rounded-xl bg-white px-2.5 ring-1 ring-line">
+          <Image src={logo.src} alt={offer.airline} width={logo.width} height={logo.height} sizes="7rem" className="h-auto max-h-8 w-auto max-w-full object-contain" />
         </span>
-        <div className="min-w-0">
-          <p className="truncate font-semibold text-navy">{offer.airline}</p>
-          <p className="text-xs text-muted">
-            {cabinLabel[offer.cabin]} · {tripLabel[offer.trip]}
-          </p>
+      ) : (
+        <div className="flex items-center gap-3">
+          <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-soft font-display text-sm text-primary-strong ring-4 ring-accent-soft/40">
+            {initials}
+          </span>
+          <p className="min-w-0 truncate font-semibold text-navy">{offer.airline}</p>
         </div>
-      </div>
+      )}
 
       {/* Route */}
       <div className="min-w-0">
@@ -81,6 +86,9 @@ export default function OfferCard({ offer, tag }: { offer: Offer; tag?: string }
         </div>
         <p className="mt-3 flex flex-wrap gap-2">
           <span className={pill}>
+            <Armchair aria-hidden className="size-3.5 text-primary" /> {cabinLabel[offer.cabin]}
+          </span>
+          <span className={pill}>
             <Luggage aria-hidden className="size-3.5 text-primary" /> {offer.baggage}
           </span>
           <span className={pill}>
@@ -94,7 +102,7 @@ export default function OfferCard({ offer, tag }: { offer: Offer; tag?: string }
         <p className="text-xs leading-5 text-muted md:text-right">
           <span className="block font-display text-3xl tabular-nums leading-tight text-navy">{formatGBP(offer.priceGBP)}</span>
           <span className="block">per person, {tripLabel[offer.trip].toLowerCase()}</span>
-          <span className="block">Indicative · checked {formatDate(offer.lastChecked)}</span>
+          <span className="block">Indicative fare</span>
         </p>
         <div className="flex shrink-0 flex-col items-stretch gap-1 text-center">
           <Link

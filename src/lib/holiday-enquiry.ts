@@ -2,8 +2,10 @@ import { z } from "zod";
 
 /**
  * Holiday enquiry: its own schema, separate from the flight-only `enquirySchema` (src/lib/enquiry.ts),
- * so holiday fields are never sent through the flight path. Personal data (name, email, phone) is
- * only ever in the POST body: never in URLs, logs or analytics (CLAUDE.md rule 5).
+ * so holiday fields are never sent through the flight path. Shared by HolidayEnquiryForm (client) and
+ * POST /api/holiday-enquiry (server; Resend email via the shared pipeline in src/lib/enquiry-delivery.ts).
+ * Personal data (name, email, phone) is only ever in the POST body: never in URLs, logs or analytics
+ * (CLAUDE.md rule 5).
  */
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date");
@@ -27,6 +29,9 @@ export const holidayEnquirySchema = z.object({
     .trim()
     .regex(/^\+?[0-9\s()-]{7,20}$/, "Enter a valid phone or WhatsApp number"),
   marketingOptIn: z.boolean().default(false),
+  // Context (never personal data)
+  sourcePage: z.string().max(200).optional(),
+  utm: z.record(z.string(), z.string().max(100)).optional(),
 });
 
 export type HolidayEnquiryInput = z.input<typeof holidayEnquirySchema>;
@@ -35,23 +40,15 @@ export type HolidayEnquiryData = z.output<typeof holidayEnquirySchema>;
 /** Fields validated before moving from step 1 to step 2. */
 export const holidayTripFields = ["destination", "departureAirport", "depart", "duration", "adults", "children"] as const;
 
-/** Flip to true in the next phase, once submitHolidayEnquiry() really sends the request. */
-export const HOLIDAY_ENQUIRY_CONNECTED = false;
+/** Body the form POSTs: the enquiry plus anti-spam / dedupe fields that are not part of the lead. */
+export type HolidayEnquiryRequest = HolidayEnquiryInput & { website?: string; idempotencyKey?: string };
 
-export type HolidaySubmitResult = { ok: true } | { ok: false; reason: "not-connected" | "failed"; message: string };
-
-/**
- * INTEGRATION POINT (next phase): send the validated holiday enquiry to the server.
- * Not connected yet: holiday requests are NOT sent anywhere. This returns "not-connected" so the
- * form can tell the visitor to call or email instead. It never pretends the request was received.
- * When the backend exists, POST `data` (plus sourcePage, utm, idempotencyKey, honeypot) to the
- * holiday enquiry endpoint and return { ok: true } only after the server confirms delivery.
- */
-export async function submitHolidayEnquiry(data: HolidayEnquiryData): Promise<HolidaySubmitResult> {
-  void data;
-  return {
-    ok: false,
-    reason: "not-connected",
-    message: "Online holiday requests are being set up. Please call or email us and a travel specialist will plan it with you.",
-  };
-}
+export type HolidayEnquiryResponse =
+  | { ok: true; delivered: boolean }
+  | {
+      ok: false;
+      message: string;
+      /** EMAIL_DISABLED: ENQUIRY_EMAIL_ENABLED is not "true", nothing was sent (visitor is asked to call or email). */
+      code?: "EMAIL_DISABLED" | "EMAIL_NOT_CONFIGURED" | "SEND_FAILED";
+      fieldErrors?: Partial<Record<keyof HolidayEnquiryInput, string[]>>;
+    };

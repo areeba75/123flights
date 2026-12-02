@@ -23,7 +23,7 @@ import { jsonLd } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "UK Flights to Africa & Worldwide: Compare Fares",
   description:
-    "Compare indicative fares from UK airports to Lagos, Accra, Nairobi, Johannesburg, Dubai and worldwide. Get a free quote: fares sent within hours.",
+    "Compare indicative fares from UK airports to Lagos, Accra, Nairobi, Johannesburg, Dubai and worldwide. Get a free, no-obligation quote.",
   alternates: { canonical: "/flights" },
 };
 

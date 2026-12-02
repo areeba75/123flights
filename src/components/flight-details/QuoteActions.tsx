@@ -14,7 +14,6 @@ export type QuoteSummaryData = {
   airline: string;
   priceGBP: number;
   taxesIncluded?: boolean;
-  lastChecked: string; // formatted
   live: boolean;
   /** Destination photo + city for the card header (optional). */
   image?: string;
@@ -100,10 +99,6 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
               <li className="flex gap-1.5">
                 <Info aria-hidden className="mt-px size-3.5 shrink-0" />
                 {summary.taxesIncluded ? "Includes taxes and fees seen on this fare." : "Taxes and fees are confirmed with your quote."}
-              </li>
-              <li className="flex gap-1.5">
-                <Info aria-hidden className="mt-px size-3.5 shrink-0" />
-                Last checked {summary.lastChecked}.
               </li>
             </ul>
           </div>

@@ -21,7 +21,7 @@ export const inspiration = [
     title: "Discover Africa",
     text: "Explore connections across West, East and Southern Africa.",
     image: { src: "/images/faqs-savanna.jpg", alt: "An acacia tree on the African savanna at sunset" },
-    cta: { label: "Explore destinations", href: "/destinations" },
+    cta: { label: "Explore destinations", href: "/holidays#destinations" },
   },
   {
     title: "Explore the Middle East",

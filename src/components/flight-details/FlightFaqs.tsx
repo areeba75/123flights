@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import FaqPanel from "@/components/faq/FaqPanel";
 
 /**
  * Questions about THIS page's fare. Answers describe the real process: indicative fares, a person
@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: "How do I receive my quotation?",
-    a: "A travel agent emails or calls you, usually within hours. You decide whether to go ahead; nothing is booked until you approve.",
+    a: "A travel agent emails or calls you with your options. You decide whether to go ahead; nothing is booked until you approve.",
   },
   {
     q: "Can I request flights with fewer stopovers?",
@@ -34,19 +34,14 @@ const faqs = [
 
 export default function FlightFaqs() {
   return (
-    <section aria-labelledby="flight-faqs-title" className="rounded-3xl border border-line bg-white p-5 sm:p-7">
-      <h2 id="flight-faqs-title" className="font-display text-2xl text-navy">Questions about this fare</h2>
-      <div className="mt-4 divide-y divide-line">
-        {faqs.map((f, i) => (
-          <details key={f.q} open={i === 0} className="group">
-            <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-navy [&::-webkit-details-marker]:hidden">
-              {f.q}
-              <ChevronDown aria-hidden className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
-            </summary>
-            <p className="pb-4 text-sm leading-6 text-muted">{f.a}</p>
-          </details>
-        ))}
-      </div>
+    <section aria-labelledby="flight-faqs-title">
+      <FaqPanel
+        id="flight-faqs-title"
+        title="Questions about this fare"
+        intro="Quick answers to common questions about this flight price, booking and travel options."
+        faqs={faqs}
+        group="flight-faqs"
+      />
     </section>
   );
 }

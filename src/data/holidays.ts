@@ -86,12 +86,6 @@ export const holidayDestinations: HolidayDestination[] = [
     alt: "The Dubai skyline at sunset",
   },
   {
-    name: "Egypt",
-    line: "Ancient wonders, Nile cruises and Red Sea beaches.",
-    image: "/images/holidays/destinations/egypt.jpg",
-    alt: "The pyramids of Giza in the desert under a blue sky",
-  },
-  {
     name: "Turkey",
     line: "Istanbul's bazaars, the Aegean coast and Cappadocia.",
     image: "/images/holidays/destinations/turkey.jpg",
@@ -186,20 +180,24 @@ const { phone, email } = siteConfig.contact;
 
 export const holidayFaqs: { q: string; a: string }[] = [
   {
+    q: "Can I ask for flights only, or a complete holiday?",
+    a: "Either. Use the form at the top of this page for a holiday (flights plus hotel), or ask for a flight-only quote to any destination. Our team quotes both.",
+  },
+  {
     q: "Can I request a personalised holiday quote?",
     a: "Yes. Tell us where you'd like to go, when, who's travelling and the style of holiday you have in mind, and a travel agent will put together options for you to review. It's free to ask and there's no obligation.",
   },
   {
     q: "Can I enquire if my destination or dates are flexible?",
-    a: "Yes. Tick \"My dates are flexible\", or choose \"Not sure yet\" for your airport or length of stay. Being flexible can open up more options to compare.",
+    a: 'Yes. Tick "My dates are flexible", or choose "Not sure yet" for your airport or length of stay. Being flexible can open up more options to compare.',
   },
   {
-    q: "Can I request family or all-inclusive holidays?",
-    a: "Yes. Choose Family holidays or All-inclusive holidays as your holiday style, and your agent will talk you through hotel and board options that suit you.",
+    q: "Can you plan family or group trips?",
+    a: "Yes. Add everyone who's travelling, choose Family holidays if it suits, and your agent will look for flights, rooms and board options that work for the whole group.",
   },
   {
-    q: "Can I choose my preferred UK departure airport?",
-    a: "Yes. Pick the UK airport you'd like to fly from, choose \"Any London airport\", or select \"Not sure yet\" if you're happy to compare.",
+    q: "Are the fares shown confirmed?",
+    a: "No. Fares on this page are indicative and change daily. We check availability and the exact price for your dates before anything is booked.",
   },
   {
     q: "How can I speak to a travel agent?",

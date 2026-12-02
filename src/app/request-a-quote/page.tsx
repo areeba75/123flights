@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { BadgeCheck, Clock, Headset } from "lucide-react";
+import { BadgeCheck, Headset } from "lucide-react";
 import EnquiryForm from "@/components/enquiry/EnquiryForm";
 import PageHero from "@/components/flights/PageHero";
 import { airlineBySlug } from "@/data/airline-directory";
 import { airportLabel } from "@/data/airports";
-import { heroSlides, popularRoutes, travelPurposes } from "@/data/home";
+import { heroSlides, popularRoutes, seasons, travelPurposes } from "@/data/home";
 import type { EnquiryInput } from "@/lib/enquiry";
-import { formatDate, formatGBP } from "@/lib/format";
+import { formatGBP } from "@/lib/format";
 import { getLiveOffers } from "@/lib/offers";
 import { airportByCode, parseSearch } from "@/lib/search";
 
 export const metadata: Metadata = {
   title: "Get a Free Flight Quote",
   description:
-    "Request a free flight quote to Africa or anywhere in the world. Tell us your route and dates and a real UK travel agent sends fares within hours. No obligation.",
+    "Request a free flight quote to Africa or anywhere in the world. Tell us your route and dates and a real UK travel agent sends you fares. No obligation.",
   alternates: { canonical: "/request-a-quote" },
 };
 
 const promises = [
-  { icon: Clock, text: "Fares sent within hours" },
   { icon: Headset, text: "A real travel agent" },
   { icon: BadgeCheck, text: "Free, no obligation" },
 ];
@@ -54,7 +53,7 @@ export default function RequestAQuotePage({ searchParams }: PageProps<"/request-
 
 /**
  * Prefills from links around the site: ?offer=<id> (fare cards), ?route=<id> (popular routes),
- * ?airline=<slug> (airline directory), or ?from=&to=&depart=&return=&trip=&cabin=&travellers= (search results). Never personal data.
+ * ?airline=<slug> (airline directory), ?season=<id> (homepage seasonal offers), or ?from=&to=&depart=&return=&trip=&cabin=&travellers= (search results). Never personal data.
  */
 async function PrefilledForm({ searchParams }: Pick<PageProps<"/request-a-quote">, "searchParams">) {
   const params = await searchParams;
@@ -85,6 +84,9 @@ async function PrefilledForm({ searchParams }: Pick<PageProps<"/request-a-quote"
   const purpose = typeof params.purpose === "string" ? travelPurposes.find((p) => p.id === params.purpose) : undefined;
   if (purpose) defaults.notes = purpose.note;
 
+  // ?season=<id> (homepage "Plan around the holidays"): the season is noted on the enquiry for the team.
+  const season = typeof params.season === "string" ? seasons.find((s) => s.id === params.season) : undefined;
+  if (season) defaults.notes = [`Travel season: ${season.title} (${season.months})`, defaults.notes].filter(Boolean).join(". ");
   // ?airline=<slug> (Airline deals directory): preferred airline noted on the enquiry for the team.
   const airline = !offer && typeof params.airline === "string" ? airlineBySlug(params.airline) : undefined;
   if (airline) defaults.notes = [`Preferred airline: ${airline.name}`, defaults.notes].filter(Boolean).join(". ");
@@ -100,13 +102,19 @@ async function PrefilledForm({ searchParams }: Pick<PageProps<"/request-a-quote"
         offer ? (
           <p className="mb-4 rounded-xl bg-white/10 px-4 py-3 text-sm">
             Requesting: <strong>{offer.from} → {offer.to}</strong> with {offer.airline}, indicative fare{" "}
-            <strong>{formatGBP(offer.priceGBP)}</strong> per person (last checked {formatDate(offer.lastChecked)}). Add
+            <strong>{formatGBP(offer.priceGBP)}</strong> per person. Add
             your dates and we&apos;ll confirm the price.
           </p>
         ) : airline ? (
           <p className="mb-4 rounded-xl bg-white/10 px-4 py-3 text-sm">
             Preferred airline: <strong>{airline.name}</strong>. Add your route and dates and we&apos;ll check {airline.name} first, with
             alternatives if it doesn&apos;t suit.
+          </p>
+        ) : season ? (
+          <p className="mb-4 rounded-xl bg-white/10 px-4 py-3 text-sm">
+            Planning: <strong>{season.title}</strong> ({season.months}). Popular with our customers:{" "}
+            {season.destinations.map((c) => airportByCode(c)?.city ?? c).join(", ")}. Tell us your route and dates and we&apos;ll
+            find the best options.
           </p>
         ) : purpose ? (
           <p className="mb-4 rounded-xl bg-white/10 px-4 py-3 text-sm">

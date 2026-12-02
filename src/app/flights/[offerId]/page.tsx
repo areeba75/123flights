@@ -64,7 +64,8 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
   const outboundDate = offer.itinerary?.outbound.segments[0]?.depart;
   const image = destinationImage(offer.to);
 
-  const alternatives: Offer[] = (await getLiveOffers()).filter((o) => o.to === offer.to && o.id !== offer.id).slice(0, 3);
+  // Other live fares to the same place: only for an EXPIRED fare (client, 25 Nov 2026), as its way forward.
+  const alternatives: Offer[] = live ? [] : (await getLiveOffers()).filter((o) => o.to === offer.to && o.id !== offer.id).slice(0, 3);
 
   const summary = {
     routeLabel: `${labelOf(offer.from).replace(/ \([A-Z]{3}\)$/, "")} → ${toCity}`,
@@ -73,7 +74,6 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
     airline: offer.airline,
     priceGBP: offer.priceGBP,
     taxesIncluded: offer.taxesIncluded,
-    lastChecked: formatDate(offer.lastChecked),
     live,
     image,
     toCity,
@@ -111,7 +111,7 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
         {!live && (
           <p className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-950">
             <strong>This fare has expired.</strong> The details below are what our team saw on {formatDate(offer.lastChecked)}.
-            Request a new quote for this route, or see the alternatives below.
+            {alternatives.length ? "Request a new quote for this route, or see the other fares below." : "Request a new quote for this route."}
           </p>
         )}
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_22rem]">
@@ -135,11 +135,11 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
       {/* 5. How your enquiry works */}
       <HowItWorks />
 
-      {/* 6. Alternative flights */}
+      {/* 6. Other fares to the same destination (expired fares only) */}
       {alternatives.length > 0 && (
         <div className="bg-mist py-14 sm:py-20">
           <div className="container-site">
-            <AlternativeFlights offers={alternatives} />
+            <AlternativeFlights offers={alternatives} toCity={toCity} />
           </div>
         </div>
       )}

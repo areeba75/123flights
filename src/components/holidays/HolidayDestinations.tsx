@@ -8,16 +8,15 @@ import { planHoliday } from "@/lib/holiday-prefill";
 import { cn } from "@/lib/utils";
 
 /**
- * Tile shapes for the editorial grid, in order (7 destinations). Desktop: a 4-column mosaic with one
- * big, one tall and one wide tile. Mobile: 2 columns, first and last tiles full width.
+ * Tile shapes for the editorial grid, in order (6 escapes). Desktop: a 4-column mosaic
+ * (row1 MV MV DXB TR · row2 MV MV MA TR · row3 TH TH CB CB). Mobile: 2 columns with full-width rows.
  */
 const shapes = [
   "col-span-2 row-span-2", // big
   "",
   "lg:row-span-2", // tall
-  "",
-  "",
   "col-span-2 lg:col-span-1",
+  "col-span-2", // wide
   "col-span-2", // wide
 ];
 
@@ -28,9 +27,9 @@ const shapes = [
  */
 export default function HolidayDestinations({
   destinations = holidayDestinations,
-  eyebrow = "Holiday destinations",
-  title = "Where will you go next?",
-  intro = "A few places our travellers love. Tap one to start planning, or tell us anywhere else in the form.",
+  eyebrow = "Popular escapes",
+  title = "Beaches, resorts and culture worth the trip.",
+  intro = "Escapes our travellers love. Tap one to start planning it, or tell us anywhere else in the form.",
 }: {
   destinations?: HolidayDestination[];
   eyebrow?: string;

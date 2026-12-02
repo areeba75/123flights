@@ -39,7 +39,7 @@ export default function HolidayStyles({ styles = holidayStyles }: { styles?: Hol
             Holiday styles
           </p>
           <h2 id="holiday-styles-title" className="mt-3 text-balance font-display text-3xl leading-tight text-navy sm:text-4xl lg:text-5xl">
-            Find your perfect holiday style
+            Travel your way.
           </h2>
           <p className="mt-4 max-w-md text-base leading-7 text-muted">Choose what matters most and we&apos;ll shape the trip around it.</p>
 

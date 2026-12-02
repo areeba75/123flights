@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "123Flights",
   tagline: "Travel Made Easy.",
   description:
-    "Cheap flights from the UK to Africa and worldwide. Tell us your trip and a real travel agent sends your best fare within hours. Free, no-obligation quotes.",
+    "Cheap flights from the UK to Africa and worldwide. Tell us your trip and a real travel agent sends you fares for your dates. Free, no-obligation quotes.",
   // TODO: set NEXT_PUBLIC_SITE_URL to the production domain once confirmed.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_GB",
@@ -19,7 +19,7 @@ export const siteConfig = {
     email: "sales@123flights.co.uk",
     emailLabel: "Email us anytime",
     quoteLabel: "Get a free quote",
-    quoteNote: "Fares sent within hours",
+    quoteNote: "Free, no-obligation quote",
     address: null as string | null,
   },
   /**
@@ -42,17 +42,14 @@ export const siteConfig = {
 export type NavItem = { label: string; href: string };
 
 // Only link to routes that exist (crawl-checked). Built: "/", "/flights", "/flights/results", "/flight-deals",
-// "/airline-deals/[slug]" (airline guides, src/data/airline-guides), "/contact", "/request-a-quote", "/thank-you", "/privacy-policy" (draft, noindex), "/destinations",
-// "/destinations/[slug]" (country pages; noindex until contentReady, see src/data/countries.ts),
-// "/holidays" (DEV/REVIEW ONLY: noindex, not in the sitemap, holiday enquiries not connected yet;
-// do not deploy until submitHolidayEnquiry() in src/lib/holiday-enquiry.ts is live).
+// "/airline-deals/[slug]" (airline guides, src/data/airline-guides), "/contact", "/request-a-quote", "/thank-you", "/privacy-policy" (draft, noindex),
+// "/holidays" (Holidays & Destinations; holiday form emails the team via /api/holiday-enquiry; "/destinations" 308s here, next.config.ts),
+// "/destinations/[slug]" (country pages; noindex until contentReady, see src/data/countries.ts).
 // TODO(routes): add "/about-us", "/cookie-policy", "/terms" here once those pages are built (Phase 6).
 export const mainNav: NavItem[] = [
   { label: "Flights", href: "/flights" },
   { label: "Airlines", href: "/flight-deals" },
-  { label: "Holidays", href: "/holidays" },
-  { label: "Destinations", href: "/destinations" },
-  { label: "FAQs", href: "/#faqs" },
+  { label: "Holidays & Destinations", href: "/holidays" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -62,8 +59,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     items: [
       { label: "Flights", href: "/flights" },
       { label: "Airlines", href: "/flight-deals" },
-      { label: "Holidays", href: "/holidays" },
-      { label: "Destinations", href: "/destinations" },
+      { label: "Holidays & Destinations", href: "/holidays" },
     ],
   },
   {

@@ -1,6 +1,6 @@
 import { airlineLogos, type AirlineLogo } from "@/data/airlines";
 import type { Offer } from "@/data/offers";
-import { cabinLabel, formatDate, formatGBP, formatMonth, stopsLabel, tripLabel } from "@/lib/format";
+import { cabinLabel, formatGBP, formatMonth, stopsLabel, tripLabel } from "@/lib/format";
 import { airportByCode } from "@/lib/search";
 
 /** Pre-formatted, serialisable fare for the compact fare cards (formatting happens on the server). */
@@ -18,7 +18,6 @@ export type FareCardData = {
   cabin: string; // "Economy"
   travel: string; // "Jan – Mar 2027"
   price: string; // "£548"
-  checked: string; // "17 Nov 2026"
 };
 
 export function toFareCard(o: Offer): FareCardData {
@@ -39,7 +38,6 @@ export function toFareCard(o: Offer): FareCardData {
     // "Jan – Mar 2027" within one year, "Nov 2026 – Feb 2027" across years.
     travel: start === end ? start : start.slice(-4) === end.slice(-4) ? `${start.slice(0, -5)} – ${end}` : `${start} – ${end}`,
     price: formatGBP(o.priceGBP),
-    checked: formatDate(o.lastChecked),
   };
 }
 

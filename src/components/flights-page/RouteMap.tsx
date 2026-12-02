@@ -6,7 +6,7 @@ import { routes } from "@/config/site";
 import { ukAirports } from "@/data/airports";
 import { MAP_BOUNDS, mapAirports, project } from "@/data/flights-page";
 import type { Offer } from "@/data/offers";
-import { formatDate, formatGBP } from "@/lib/format";
+import { formatGBP } from "@/lib/format";
 import { cheapestByDestination } from "@/lib/offers";
 import { airportByCode } from "@/lib/search";
 import { cn } from "@/lib/utils";
@@ -37,8 +37,6 @@ export default function RouteMap({ offers }: { offers: Offer[] }) {
   const london = project(mapAirports.LHR);
   const { width: W, height: H } = MAP_BOUNDS;
   const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
-  const checked = dests.map((o) => o.lastChecked).sort();
-  const checkedText = checked[0] === checked.at(-1) ? formatDate(checked[0]) : `between ${formatDate(checked[0])} and ${formatDate(checked.at(-1)!)}`;
 
   return (
     <section aria-labelledby="map-title" className="relative isolate overflow-hidden bg-navy py-14 text-white sm:py-20">
@@ -143,7 +141,7 @@ export default function RouteMap({ offers }: { offers: Offer[] }) {
           ))}
         </ul>
         <p className="mt-4 text-center text-xs text-white/60">
-          Indicative economy fares per person from UK airports, last checked {checkedText}. We confirm the price for your dates.
+          Indicative economy fares per person from UK airports. We confirm the price for your dates.
         </p>
       </div>
     </section>

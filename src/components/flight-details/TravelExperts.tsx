@@ -10,7 +10,7 @@ import OpenQuoteButton from "./OpenQuoteButton";
  * Buttons: phone (tel:) and the flight's enquiry dialog (OpenQuoteButton, same form and API).
  */
 export default function TravelExperts({ route }: { route: string }) {
-  const { phone, phoneIntl, phoneLabel, quoteNote } = siteConfig.contact;
+  const { phone, phoneIntl, phoneLabel } = siteConfig.contact;
   return (
     <section aria-labelledby="experts-title" className="bg-white py-12 sm:py-16">
       <div className="container-site">
@@ -47,7 +47,7 @@ export default function TravelExperts({ route }: { route: string }) {
               Real people. Real travel assistance.
             </h2>
             <p className="mt-4 max-w-md text-base leading-7 text-muted">
-              Our London travel team checks {route} across airlines for your dates, then talks you through the options. {quoteNote}.
+              Our London travel team checks {route} across airlines for your dates, then talks you through the options.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <OpenQuoteButton className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-primary-strong">

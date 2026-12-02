@@ -6,7 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { routes } from "@/config/site";
 import { seasons, type Season } from "@/data/home";
 import type { Offer } from "@/data/offers";
-import { formatDate, formatGBP } from "@/lib/format";
+import { formatGBP } from "@/lib/format";
 import { getLiveOffers } from "@/lib/offers";
 import { airportByCode } from "@/lib/search";
 import SectionHeading, { SectionCta } from "./SectionHeading";
@@ -28,7 +28,11 @@ function seasonFare(s: Season, offers: Offer[]) {
   return offers.find((o) => s.destinations.includes(o.to) && o.cabin === "economy" && overlapDays(o, s) >= MIN_OVERLAP_DAYS);
 }
 
-/** Seasonal offers: photo-led cards with an honest "from" fare when one matches the dates. */
+/**
+ * Seasonal offers: photo-led cards with an honest "from" fare when one matches the dates. The card links to the
+ * quote form with the season noted (?season=<id>), not to one fare's page (client, 25 Nov 2026): a season card
+ * covers several destinations, so the visitor plans the trip rather than landing on a single flight.
+ */
 export default async function Seasons() {
   const offers = await getLiveOffers(); // sorted cheapest first
 
@@ -80,7 +84,7 @@ export default async function Seasons() {
                         <p className="text-xs leading-5 text-muted">
                           {fareCity} from
                           <span className="block font-display text-xl tabular-nums leading-tight text-navy">{formatGBP(fare.priceGBP)}</span>
-                          indicative, per person · checked {formatDate(fare.lastChecked)}
+                          indicative, per person
                         </p>
                       ) : (
                         <p className="text-xs leading-5 text-muted">
@@ -89,10 +93,10 @@ export default async function Seasons() {
                         </p>
                       )}
                       <Link
-                        href={fare ? `/flights/${fare.id}` : routes.quote}
+                        href={`${routes.quote}?season=${s.id}`}
                         className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-bold text-primary after:absolute after:inset-0 after:rounded-2xl"
                       >
-                        {fare ? "View fare" : "Get a flight quote"} <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+                        Get a quote for these dates <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
                         <span className="sr-only">: {s.title}</span>
                       </Link>
                     </div>

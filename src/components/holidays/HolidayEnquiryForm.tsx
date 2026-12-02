@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, ArrowRight, Info, Loader2, Mail, Phone } from "lucide-react";
@@ -9,12 +10,11 @@ import { routes, siteConfig } from "@/config/site";
 import { holidayDepartureAirports, holidayDestinationSuggestions, holidayDurations, holidayStyles } from "@/data/holidays";
 import { HOLIDAY_PREFILL_EVENT, type HolidayPrefill } from "@/lib/holiday-prefill";
 import {
-  HOLIDAY_ENQUIRY_CONNECTED,
   holidayEnquirySchema,
   holidayTripFields,
-  submitHolidayEnquiry,
   type HolidayEnquiryData,
   type HolidayEnquiryInput,
+  type HolidayEnquiryResponse,
 } from "@/lib/holiday-enquiry";
 import { cn } from "@/lib/utils";
 
@@ -52,8 +52,10 @@ function Field({
  * Two-step holiday enquiry (trip → contact). One react-hook-form instance across both steps, so
  * values are kept when moving back and forth (step 2 is hidden, not unmounted).
  * Uses its OWN schema (src/lib/holiday-enquiry.ts), never the flight-only enquirySchema.
- * Submitting validates, then calls submitHolidayEnquiry(), which is NOT connected yet: the form shows
- * an honest "call or email us" notice and nothing is sent.
+ * Submitting validates, then POSTs to /api/holiday-enquiry (Resend email to the team, same pipeline as
+ * flight enquiries: honeypot, rate limit, idempotency key). /thank-you only after the server confirms the
+ * email was accepted; otherwise the server's honest message is shown with call / email buttons and every
+ * value is kept. Server field errors are shown on their fields (and step 1 reopens if one is there).
  * Other sections pre-fill it via planHoliday() (src/lib/holiday-prefill.ts): only the given fields are
  * set; all other entered values are kept.
  */
@@ -65,6 +67,9 @@ export default function HolidayEnquiryForm() {
   const [flash, setFlash] = useState<"destination" | "holidayStyle" | "summary" | null>(null);
   const [announce, setAnnounce] = useState("");
   const stepHeading = useRef<HTMLHeadingElement>(null);
+  const router = useRouter();
+  const idemKey = useRef<string | null>(null);
+  const honeypot = useRef<HTMLInputElement>(null);
   const { phone, phoneIntl, email } = siteConfig.contact;
 
   const {
@@ -74,6 +79,7 @@ export default function HolidayEnquiryForm() {
     control,
     setValue,
     setFocus,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<HolidayEnquiryInput, unknown, HolidayEnquiryData>({
     resolver: zodResolver(holidayEnquirySchema),
@@ -134,9 +140,37 @@ export default function HolidayEnquiryForm() {
     if (await trigger([...holidayTripFields])) goTo(2);
   };
   const onSubmit = async (data: HolidayEnquiryData) => {
-    const result = await submitHolidayEnquiry(data);
-    // TODO(next phase): on { ok: true } go to /thank-you. Until then this is always "not connected".
-    if (!result.ok) setNotice(result.message);
+    setNotice(null);
+    idemKey.current ??= crypto.randomUUID();
+    const search = new URLSearchParams(window.location.search);
+    const utm = Object.fromEntries([...search].filter(([k]) => k.startsWith("utm_")).map(([k, v]) => [k, v.slice(0, 100)]));
+
+    try {
+      const res = await fetch("/api/holiday-enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...data,
+          sourcePage: window.location.pathname,
+          utm,
+          website: honeypot.current?.value ?? "",
+          idempotencyKey: idemKey.current,
+        }),
+      });
+      const result = (await res.json()) as HolidayEnquiryResponse;
+      if (result.ok) {
+        router.push(routes.thankYou);
+        return;
+      }
+      idemKey.current = null; // rejected before sending: a corrected resubmit is a new enquiry
+      const fields = Object.entries(result.fieldErrors ?? {}).filter(([, m]) => m?.[0]);
+      for (const [field, messages] of fields) setError(field as keyof HolidayEnquiryInput, { message: messages![0] });
+      if (fields.some(([field]) => (holidayTripFields as readonly string[]).includes(field))) goTo(1);
+      setNotice(result.message);
+    } catch {
+      // Network failure: keep the idempotency key so a retry can't send a duplicate.
+      setNotice(`We couldn't reach our server. Check your connection and try again, or call ${phone}.`);
+    }
   };
 
   const input = (invalid?: boolean) =>
@@ -155,7 +189,12 @@ export default function HolidayEnquiryForm() {
   const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
   return (
-    <form noValidate onSubmit={handleSubmit(onSubmit)} aria-label="Plan your holiday" className="relative">
+    <form noValidate onSubmit={(e) => handleSubmit(onSubmit)(e)} aria-label="Plan your holiday" className="relative">
+      {/* Honeypot: hidden from people and screen readers; bots that fill it are ignored by the server. */}
+      <div aria-hidden className="absolute -left-[9999px] top-0 h-px w-px overflow-hidden">
+        <label htmlFor={id("website")}>Website</label>
+        <input ref={honeypot} id={id("website")} name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <p className="sr-only" aria-live="polite">
         {announce}
       </p>
@@ -328,13 +367,6 @@ export default function HolidayEnquiryForm() {
           </div>
         )}
 
-        {!HOLIDAY_ENQUIRY_CONNECTED && !notice && (
-          <p className="mt-4 flex gap-2 text-xs text-muted">
-            <Info aria-hidden className="size-4 shrink-0 text-primary" />
-            Online holiday requests are not switched on yet. For now, call {phone} or email {email}.
-          </p>
-        )}
-
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button
             type="button"
@@ -350,7 +382,7 @@ export default function HolidayEnquiryForm() {
           >
             {isSubmitting ? (
               <>
-                <Loader2 aria-hidden className="size-5 animate-spin" /> Checking…
+                <Loader2 aria-hidden className="size-5 animate-spin" /> Sending…
               </>
             ) : (
               <>

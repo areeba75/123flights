@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const next = [
   "A travel agent checks fares for your route and dates.",
-  "We email or call you with options, usually within hours.",
+  "We email or call you with your options.",
   "You decide. Nothing is booked until you approve.",
 ];
 

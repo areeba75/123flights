@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, Clock, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { airportLabel, fromSuggestions, toSuggestions } from "@/data/airports";
 import { routes, siteConfig } from "@/config/site";
 import {
@@ -255,10 +255,6 @@ export default function EnquiryForm({
             </label>
           ))}
         </fieldset>
-        <p className={cn("flex items-center gap-1.5 text-sm font-medium", dark ? "text-accent" : "text-primary")}>
-          <Clock aria-hidden className="size-4" />
-          {siteConfig.contact.quoteNote}
-        </p>
       </div>
 
       {/* Trip details */}

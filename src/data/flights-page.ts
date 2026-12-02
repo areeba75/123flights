@@ -5,7 +5,7 @@ import type { Cabin } from "@/data/offers";
 export const enquirySteps = [
   { icon: MessageSquareText, title: "Tell us where and when", text: "Send your route, dates and travellers in one short form." },
   { icon: SearchCheck, title: "We check the airlines", text: "A real travel agent compares fares and routes for your dates." },
-  { icon: Clock, title: "Fares sent within hours", text: "We email or call you with the options. No payment to enquire." },
+  { icon: Clock, title: "We send your options", text: "We email or call you with the options. No payment to enquire." },
 ];
 
 /**

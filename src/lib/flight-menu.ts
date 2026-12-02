@@ -17,6 +17,7 @@ const destinationImages: Record<string, string> = {
   DEL: "/images/destinations/delhi.jpg",
   JFK: "/images/destinations/new-york.jpg",
   BKK: "/images/destinations/bangkok.jpg",
+  YYZ: "/images/destinations/toronto.jpg", // client-supplied, 25 Nov 2026
 };
 
 export type FlightMenuItem = {

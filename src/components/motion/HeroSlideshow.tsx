@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState, type FocusEvent } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { MapPin, Pause, Play, Plane } from "lucide-react";
+import { Pause, Play, Plane } from "lucide-react";
 import { defaultHeroImage, type HeroSlide } from "@/data/home";
 import { cn } from "@/lib/utils";
 
@@ -65,55 +65,38 @@ export default function HeroSlideshow({
     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
   };
 
-  // Slide caption + dots + pause.
-  const controlsRow = (
-  <div className="mb-2 flex items-center justify-between gap-3 text-sm">
-    <p aria-hidden className="flex min-w-0 items-center gap-1.5 text-white/85">
-      <MapPin size={14} className="shrink-0 text-accent" />
-      <AnimatePresence mode="wait" initial={false}>
-        <m.span
-          key={slide.code}
-          className="truncate"
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.3 }}
+  // Dots + pause. No place caption (client, 25 Nov 2026: no location names on hero photos).
+  const controlsRow = slides.length > 1 && (
+  <div className="mb-2 flex items-center justify-end gap-3 text-sm">
+    <div className="flex shrink-0 items-center" role="group" aria-label="Background photos">
+      {slides.map((s, i) => (
+        <button
+          key={s.code}
+          type="button"
+          aria-label={`Show ${s.city}`}
+          aria-pressed={i === active}
+          onClick={() => setActive(i)}
+          className="flex h-11 w-7 items-center justify-center"
         >
-          {slide.city}, {slide.country}
-        </m.span>
-      </AnimatePresence>
-    </p>
-    {slides.length > 1 && (
-      <div className="flex shrink-0 items-center" role="group" aria-label="Background photos">
-        {slides.map((s, i) => (
-          <button
-            key={s.code}
-            type="button"
-            aria-label={`Show ${s.city}`}
-            aria-pressed={i === active}
-            onClick={() => setActive(i)}
-            className="flex h-11 w-7 items-center justify-center"
-          >
-            <span
-              className={cn(
-                "block h-1.5 w-5 origin-center rounded-full transition-transform duration-300",
-                i === active ? "scale-x-100 bg-green" : "scale-x-[0.3] bg-white/60",
-              )}
-            />
-          </button>
-        ))}
-        {!reduce && (
-          <button
-            type="button"
-            aria-label={userPaused ? "Play background slideshow" : "Pause background slideshow"}
-            onClick={() => setUserPaused((p) => !p)}
-            className="ml-1 flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10"
-          >
-            {userPaused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
-          </button>
-        )}
-      </div>
-    )}
+          <span
+            className={cn(
+              "block h-1.5 w-5 origin-center rounded-full transition-transform duration-300",
+              i === active ? "scale-x-100 bg-green" : "scale-x-[0.3] bg-white/60",
+            )}
+          />
+        </button>
+      ))}
+      {!reduce && (
+        <button
+          type="button"
+          aria-label={userPaused ? "Play background slideshow" : "Pause background slideshow"}
+          onClick={() => setUserPaused((p) => !p)}
+          className="ml-1 flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10"
+        >
+          {userPaused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
+        </button>
+      )}
+    </div>
   </div>
   );
 

@@ -39,7 +39,8 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
 ## Non-negotiable product rules
 
 1. **Search mode B (indicative).** Offers come from curated JSON (later Sanity). Every price shows:
-   "Indicative fare", GBP (£), "per person", and "Last checked 17 Nov 2026" style date.
+   "Indicative fare", GBP (£) and "per person". (25 Nov 2026, client: NO "Last checked" date on cards/prices and no
+   big "subject to confirmation" badge; keep one small "Indicative" note per price. `lastChecked` stays in the data.)
    Offers past `expiresAt` are filtered out at build/request time. Never present fares as live.
 2. **CTA wording:** "Request this fare", "Get a flight quote". NEVER "Book now", "Buy",
    "Confirmed", "Instant booking", "Reserve".
@@ -130,7 +131,9 @@ Product rules above always win over SEO.
 
 ## Routes (target IA)
 
-`/` · `/flights` · `/flights/results` · `/flights/[offerId]` (flight details, noindex) · `/flight-deals` · `/destinations` ·
+`/` · `/flights` · `/flights/results` · `/flights/[offerId]` (flight details, noindex) · `/flight-deals` ·
+`/holidays` (Holidays & Destinations, 25 Nov 2026: hero + holiday form, `WorldDestinations` mosaic, styles, escapes, FAQs;
+`/destinations` permanently redirects here via next.config.ts; nav label "Holidays & Destinations") ·
 `/destinations/[slug]` (country pages, `src/data/countries.ts`; noindex until `contentReady`) ·
 `/request-a-quote` · `/thank-you` (noindex) · `/contact` · `/about-us` · `/faq` ·
 `/privacy-policy` · `/cookie-policy` · `/terms` · `not-found.tsx` · `error.tsx` / `global-error.tsx`.
@@ -140,17 +143,21 @@ Do not link to a route that does not exist yet without a TODO in `src/config/sit
 
 Header → Hero (video) + search → Trust strip → Flight deals (region tabs, compact cards) → Destinations (photos) →
 Seasonal offers → Travel purposes → Airlines we compare → Route board (LHR ✈ LOS) → Why 123Flights ("More than just a flight booking": family-gate photo + the 3 How it works steps; the separate How it works band was merged in on 23 Nov 2026 to shorten the page; service points live only in the Trust strip) →
-Route guides (SEO copy, #worldwide) → Travel tips → FAQs → Final CTA ("Need help finding the right flight?": "Speak to our team" call row + "Search flights") → Footer. Emotion comes from the hero video and destination photos ONLY; every
+Travel tips (Route guides "Popular routes" removed 25 Nov 2026, client; the Worldwide destination tile links to /destinations) → FAQs → Final CTA ("Need help finding the right flight?": "Speak to our team" call row + "Search flights") → Footer. Emotion comes from the hero video and destination photos ONLY; every
 other section is calm (white/mist/light blue, one `SectionHeading` style, no doodles or swooshes). Exception: Travel purposes is a
 navy band (20 Nov 2026, client) as a section break: `SectionHeading tone="dark"`, accent text on navy.
 Header and Footer live in `layout.tsx`, not inside page sections.
 
 ## Enquiry system (Phase 3, partly built)
 
-Built: `EnquiryForm` (RHF + Zod, `src/components/enquiry/`) in every hero and on `/request-a-quote` →
+Built: `EnquiryForm` (RHF + Zod, `src/components/enquiry/`) in every hero and on `/request-a-quote`, plus
+`FlightEnquiryForm` (flight details) →
 `/api/enquiry` (same schema from `src/lib/enquiry.ts`) → email via **Resend** REST API (`src/lib/resend-mail.ts`, template
 `src/lib/enquiry-email.ts`, HTML + text) → `/thank-you`. The API returns ok only after Resend accepts the email (200 + id).
-Reply-To = the customer. Honeypot, in-memory rate limit, body-size cap, in-memory dedupe plus Resend `Idempotency-Key`.
+Reply-To = the customer. Holidays (25 Nov 2026): `HolidayEnquiryForm` → `/api/holiday-enquiry` (own schema
+`src/lib/holiday-enquiry.ts`, email `buildHolidayEnquiryEmail`). Both routes share ONE pipeline,
+`src/lib/enquiry-delivery.ts` (`handleEnquiryPost`): any new form gets its own schema + email builder and a thin
+route that calls it, never a copy of the checks. Honeypot, in-memory rate limit, body-size cap, in-memory dedupe plus Resend `Idempotency-Key`.
 Env: `ENQUIRY_EMAIL_ENABLED`, `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL` (see `.env.example`);
 `npm run check:mail [-- --send]` tests them. **`ENQUIRY_EMAIL_ENABLED` must be `true` to send**; otherwise Resend is never
 called and valid enquiries get 503 `{ ok:false, code:"EMAIL_DISABLED" }` asking the visitor to call/email (never a fake
@@ -194,6 +201,12 @@ any public/CDN-readable query, and only read them with an authenticated token.
 - Header "Flights" mega menu (`FlightsMenu`, mobile in `MobileNav`) is built from `getFlightMenu()` in
   `src/lib/flight-menu.ts`: each destination links to its cheapest LIVE fare, so it never points at an expired one.
   Disclosure pattern (button + aria-expanded), hover-intent delays, Escape/outside-click/blur close.
+  "Holidays & Destinations" (2 Dec 2026, client) has the same kind of menu, `DestinationsMenu` (+ MobileNav accordion): every
+  country page from `src/data/countries.ts` (Africa, then worldwide) built in `Header.tsx`; flags render on the server and are passed in.
+- FAQs (25 Nov 2026): ONE design, `src/components/faq/FaqPanel.tsx` (sky-wash panel, one rounded row per question with an
+  auto-picked icon, native `<details name>` accordion); full-width sections use `FaqSection` (aside "header" or "side").
+  Every FAQ (home, airline guides, /flight-deals, holidays, country pages, flight details) uses it; never hand-roll one.
+  FAQs are page sections only: no FAQs item in the header nav (footer keeps a link to /#faqs).
 - Shared `cn()` helper in `src/lib/utils.ts` (clsx + tailwind-merge).
 - Site-wide constants (nav, contact placeholders, legal links) in `src/config/site.ts`.
 - Every interactive element: visible focus style, accessible name, keyboard operable.
@@ -209,7 +222,7 @@ Finish and verify one phase before starting the next.
 ## Contact (confirmed)
 
 Phone 020 7112 9093 ("Call our London team"), email sales@123flights.co.uk ("Email us anytime"),
-"Get a free quote — Fares sent within hours". Single source: `siteConfig.contact` in `src/config/site.ts`.
+"Get a free quote" (25 Nov 2026: client asked to remove every "within hours" turnaround promise; do not re-add one). Single source: `siteConfig.contact` in `src/config/site.ts`.
 
 ## Hosting
 

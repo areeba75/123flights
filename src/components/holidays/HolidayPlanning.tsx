@@ -4,9 +4,9 @@ import { Reveal, StaggerItem, StaggerList } from "@/components/motion/Reveal";
 import PlanHolidayButton from "./PlanHolidayButton";
 
 const steps = [
-  { icon: MapPinned, title: "Tell us your plans", text: "Choose your destination, dates and preferences." },
-  { icon: Compass, title: "We explore your options", text: "Our travel agents help find suitable holiday options." },
-  { icon: FileCheck2, title: "Receive your personalised quote", text: "Review the options and decide what works for you." },
+  { icon: MapPinned, title: "Tell us your plans", text: "Share your destination, dates and preferences." },
+  { icon: Compass, title: "We explore your options", text: "Our travel team helps identify suitable flights and holiday options." },
+  { icon: FileCheck2, title: "Receive your quote", text: "Review the details before deciding." },
 ];
 
 /**
@@ -27,7 +27,7 @@ export default function HolidayPlanning() {
               How it works
             </p>
             <h2 id="holiday-planning-title" className="mt-3 text-balance font-display text-3xl leading-tight text-navy sm:text-4xl lg:text-5xl">
-              Your holiday, planned around you.
+              Your holiday, made simple.
             </h2>
             <p className="mt-3 max-w-xl text-base leading-7 text-muted sm:mt-4">
               Share what you&apos;d love from your trip and our travel agents help you explore the options that suit you. It&apos;s

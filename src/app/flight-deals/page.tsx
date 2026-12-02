@@ -84,10 +84,11 @@ export default function FlightDealsPage() {
         id="deals-faqs-title"
         eyebrow="Airline FAQs"
         title="Questions about airlines and fares"
+        intro="Quick answers about choosing an airline, indicative fares and how our quotes work."
         faqs={dealsFaqs}
         group="deals-faqs"
         aside={
-          <p className="mt-4 text-sm leading-6 text-muted">
+          <p className="mt-3 text-sm leading-6 text-muted">
             Still deciding? Call{" "}
             <a href={`tel:${siteConfig.contact.phoneIntl}`} className="font-semibold text-primary underline-offset-4 hover:underline">
               {siteConfig.contact.phone}

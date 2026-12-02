@@ -1,3 +1,5 @@
+import { siteConfig } from "@/config/site";
+
 // Homepage content. Kept out of components so Sanity can replace it (Phase 5).
 
 /**
@@ -147,7 +149,7 @@ export const steps = [
   { title: "We check the fares", body: "Our travel team compares direct and connecting options for your dates." },
   {
     title: "Get your quote",
-    body: "A personal quote with the confirmed fare and conditions, usually within hours. Nothing is booked until you say yes.",
+    body: "A personal quote with the confirmed fare and conditions. Nothing is booked until you say yes.",
   },
 ];
 
@@ -162,7 +164,7 @@ export const faqs = [
   },
   {
     q: "Are the prices on the site live?",
-    a: "No. Fares are indicative and show when we last checked them. We confirm the price before you book.",
+    a: "No. Fares are indicative: our team saw them recently, and prices change daily. We confirm the price before you book.",
   },
   {
     q: "Does an enquiry cost anything?",
@@ -170,7 +172,7 @@ export const faqs = [
   },
   {
     q: "How quickly will I hear back?",
-    a: "Fares are usually sent within hours of your enquiry.",
+    a: `As soon as our team has checked fares for your dates, by email or phone. Need an answer sooner? Call ${siteConfig.contact.phone}.`,
   },
 ];
 
@@ -273,35 +275,3 @@ export const travelTips: TravelTip[] = [
   },
 ];
 
-/**
- * Route guides (homepage "Popular routes" index). `body` is not shown on the homepage (kept short);
- * it is reusable copy for future destination pages. Every city links to fares or a quote.
- */
-export type RouteGuide = { id: string; title: string; body: string; cities: string[] };
-
-export const routeGuides: RouteGuide[] = [
-  {
-    id: "africa",
-    title: "Flights to Africa",
-    body: "Our speciality. We quote flights from London Heathrow, Gatwick, Manchester and Birmingham to West, East and Southern Africa, with direct and connecting options compared for you.",
-    cities: ["LOS", "ABV", "ACC", "NBO", "JNB", "CPT"],
-  },
-  {
-    id: "south-asia",
-    title: "Flights to Pakistan and India",
-    body: "For family visits, weddings and holidays. Tell us your dates and baggage needs and we'll compare direct and one-stop routes.",
-    cities: ["ISB", "LHE", "DEL", "BOM"],
-  },
-  {
-    id: "middle-east",
-    title: "Flights to the Middle East",
-    body: "Dubai is a short break in its own right and a popular place to connect onwards to Africa and Asia.",
-    cities: ["DXB"],
-  },
-  {
-    id: "americas-asia",
-    title: "Flights to the Americas and Asia",
-    body: "From city breaks in New York to long-haul trips to Toronto and Bangkok. Not listed? We quote every country.",
-    cities: ["JFK", "YYZ", "BKK"],
-  },
-];

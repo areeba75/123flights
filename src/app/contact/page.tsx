@@ -9,7 +9,7 @@ import { jsonLd } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Contact Us: Call, Email or Request a Flight Quote",
-  description: `Talk to our London travel team about flights to Africa and worldwide. Call ${siteConfig.contact.phone}, email us or send an enquiry. Fares sent within hours.`,
+  description: `Talk to our London travel team about flights to Africa and worldwide. Call ${siteConfig.contact.phone}, email us or send an enquiry for a free, no-obligation quote.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -49,7 +49,7 @@ export default function ContactPage() {
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
         title={<>Contact our <span className="text-accent">travel team</span></>}
-        intro="Call, email or send your trip details. A real travel agent replies, usually within hours."
+        intro="Call, email or send your trip details. A real travel agent replies with your options."
       >
         <ul className="grid gap-3 sm:grid-cols-3">
           {ways.map(({ icon: Icon, title, note, href }) => (

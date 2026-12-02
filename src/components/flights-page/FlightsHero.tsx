@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, CalendarRange, ChevronRight, Clock, Globe2, Headset, Phone, Plane, Tag } from "lucide-react";
+import { ArrowDown, ArrowRight, BadgeCheck, CalendarRange, ChevronRight, Globe2, Headset, Phone, Plane, Tag } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import HeroQuoteCard from "./HeroQuoteCard";
 
@@ -21,7 +21,7 @@ export default function FlightsHero() {
   const { phone, phoneIntl, phoneLabel } = siteConfig.contact;
   const facts = [
     { icon: Headset, title: "Real UK travel agents", body: "Our team is in London" },
-    { icon: Clock, title: "Fares within hours", body: "Free, no-obligation quote" },
+    { icon: BadgeCheck, title: "Free quotes", body: "No obligation to book" },
     { icon: Globe2, title: "Every country", body: "Africa is our focus" },
     { icon: Phone, title: phone, body: phoneLabel, href: `tel:${phoneIntl}` },
   ];

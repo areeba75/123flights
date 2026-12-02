@@ -114,7 +114,7 @@ export default function Destinations() {
           {/* Worldwide: Africa is the focus, but we quote anywhere. Fills the last two grid cells. */}
           <StaggerItem lift className="relative min-h-52 sm:col-span-2">
             <Link
-              href="#worldwide"
+              href="/holidays#destinations"
               className="group relative isolate flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-primary p-6 text-white shadow-lg shadow-primary/20 sm:p-7"
             >
               <Image

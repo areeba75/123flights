@@ -11,6 +11,7 @@
  *   accent        #08a9df  logo cyan as text/icons ON DARK navy only (5.2:1)
  *   green         #b6d92b  LOGO LIME: sparingly, small highlights/decoration (on navy 8.7:1; fails as text on white)
  *   green-strong  #5b6e12  olive for green TEXT on light (5.7:1)
+ *   lime          #c3e12e  bright lime: homepage hero "& worldwide" only (client, 2 Dec 2026); text on dark only
  *   accent-soft   #e3f4fb  pale cyan tint (icon tiles, chips, highlighter)
  *   mist          #f3f7fa  light grey section background
  *   navy          #102d46  headings, primary text, selected dark sections (on white 13.6:1)
@@ -26,6 +27,7 @@
   --brand-green: #b6d92b;
   --brand-accent-soft: #e3f4fb;
   --brand-green-strong: #5b6e12;
+  --brand-lime: #c3e12e;
   --brand-warm: #d99a7d;
   --brand-warm-strong: #e6b29a;
   --brand-navy: #102d46;
@@ -49,6 +51,7 @@
   --color-navy-deep: var(--brand-navy-deep);
   --color-green: var(--brand-green);
   --color-green-strong: var(--brand-green-strong);
+  --color-lime: var(--brand-lime);
   /* Readable aliases for the travel palette */
   --color-ivory: var(--brand-mist);
   --color-paper: var(--brand-paper);

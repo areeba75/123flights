@@ -76,7 +76,7 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
   `primary-strong` #065C85 (emphasis, deep cyan panels with white text 7.3:1) · `accent` #08A9DF (logo cyan as
   text/icons ON DARK navy only, 5.2:1) · `green` #B6D92B LOGO LIME (small highlights: eyebrow rule tips, footer
   dots/line, underline, selected indicators; decoration on light, text only on dark 8.7:1; never white text on
-  it) · `green-strong` #5B6E12 (olive, green text on light) · `accent-soft` #E3F4FB (pale cyan tint) · `mist`
+  it) · `green-strong` #5B6E12 (olive, green text on light) · `lime` #C3E12E (2 Dec 2026, client: homepage hero "& worldwide" only; text on dark) · `accent-soft` #E3F4FB (pale cyan tint) · `mist`
   #F3F7FA (light grey sections) · `navy` #102D46 (headings, primary text, dark sections) · `navy-deep` #0B2236
   (footer) · `paper` #FFFFFF (header: solid white, also when scrolling) · `warm` #D99A7D (unused).
   Decorative eyebrow rule = primary→green gradient. Old colours remain only in the enquiry email template and

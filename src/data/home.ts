@@ -24,6 +24,13 @@ export const defaultHeroImage = "/images/hero-africa.png";
  * TODO before launch: self-host these files (e.g. Vercel Blob) so a Pexels URL change can't break the hero.
  */
 export const heroVideo = {
+  /**
+   * 2 Dec 2026, client: the hero now plays the client's own Vimeo upload (video 1252100649, "airplane wing
+   * flying above clouds at golden sunset", a stock clip licensed by the client) as a background-mode embed.
+   * The Pexels files below stay as the fallback when vimeoId is removed.
+   * TODO before launch: self-host the original MP4 instead (faster, no third-party player).
+   */
+  vimeoId: "1252100649",
   desktop: "https://videos.pexels.com/video-files/11385039/11385039-sd_960_540_30fps.mp4",
   mobile: "https://videos.pexels.com/video-files/11385039/11385039-sd_640_360_30fps.mp4",
   poster: "/images/hero-poster.jpg",

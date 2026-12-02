@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, Armchair, CalendarDays, Loader2, Mail, MapPin, Phone, User, type LucideIcon } from "lucide-react";
 import { airportLabel, fromSuggestions, toSuggestions } from "@/data/airports";
 import { routes, siteConfig } from "@/config/site";
 import {
@@ -31,6 +31,7 @@ function Field({
   text,
   error,
   className,
+  icon: Icon,
   children,
 }: {
   tone: Tone;
@@ -39,6 +40,8 @@ function Field({
   text: string;
   error?: string;
   className?: string;
+  /** Leading icon inside the input (decorative; the label names the field). */
+  icon?: LucideIcon;
   children: ReactNode;
 }) {
   const dark = tone === "dark";
@@ -47,7 +50,14 @@ function Field({
       <label htmlFor={fieldId(name)} className={cn("text-sm font-semibold", dark ? "text-white/90" : "text-navy")}>
         {text}
       </label>
-      {children}
+      {Icon ? (
+        <div className="relative [&>input]:pl-9 [&>select]:pl-9 sm:[&>input]:pl-10 sm:[&>select]:pl-10">
+          {children}
+          <Icon aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-[1.125rem] -translate-y-1/2 text-navy/70 sm:left-3.5" />
+        </div>
+      ) : (
+        children
+      )}
       {error && (
         <p id={fieldId(`${name}-error`)} className={cn("text-xs font-medium", dark ? "text-red-200" : "text-red-700")}>
           {error}
@@ -187,12 +197,12 @@ export default function EnquiryForm({
   const id = (name: string) => `${uid}-${name}`;
   const input = (invalid?: boolean) =>
     cn(
-      (dense ? "h-11" : "h-12") + " w-full min-w-0 rounded-lg border bg-white px-3 text-[0.9375rem] text-navy outline-none transition-shadow placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/40",
+      (dense ? "h-11" : "h-12") + " w-full min-w-0 rounded-xl border bg-white px-3 text-[0.9375rem] text-navy outline-none transition-shadow placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/40",
       invalid ? "border-red-500" : dark ? "border-transparent" : "border-line",
     );
 
   const cabinField = (
-        <Field tone={tone} fieldId={id} name="cabin" text="Cabin class" className={compact ? "col-span-full" : undefined}>
+        <Field tone={tone} fieldId={id} name="cabin" text="Cabin class" icon={Armchair} className={compact ? "col-span-full" : undefined}>
           <select {...register("cabin")} id={id("cabin")} aria-describedby={cabinHint ? id("cabin-hint") : undefined} className={input()}>
             {cabinOptions.map((c) => (
               <option key={c.value} value={c.value}>
@@ -222,7 +232,7 @@ export default function EnquiryForm({
       className={cn(
         "relative rounded-2xl p-4 sm:p-6",
         dark
-          ? "border border-white/15 bg-navy/70 text-white shadow-2xl shadow-black/30 backdrop-blur-md"
+          ? "rounded-3xl border border-white/30 bg-gradient-to-b from-white/10 to-navy/25 text-white shadow-[0_0_40px_-8px_rgba(8,169,223,0.35),0_30px_80px_-20px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-lg sm:p-7"
           : "border border-line bg-white text-navy shadow-sm",
         className,
       )}
@@ -234,23 +244,24 @@ export default function EnquiryForm({
 
       {/* Trip type + promise */}
       <div className={cn("flex flex-wrap items-center justify-between gap-3", dense ? "mb-2" : "mb-4")}>
-        <fieldset className="flex gap-1">
+        <fieldset className={cn("flex gap-1 rounded-full p-1", dark ? "border border-white/25 bg-navy/30" : "bg-mist")}>
           <legend className="sr-only">Trip type</legend>
           {(["return", "one-way"] as const).map((t) => (
             <label
               key={t}
               className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-sm font-semibold transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2",
+                "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-semibold sm:text-base transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2",
                 trip === t
                   ? dark
-                    ? "bg-white text-navy"
-                    : "bg-navy text-white"
+                    ? "bg-white text-navy shadow-md shadow-black/20"
+                    : "bg-navy text-white shadow-sm"
                   : dark
                     ? "text-white/85 hover:bg-white/10"
-                    : "text-muted hover:bg-mist",
+                    : "text-muted hover:bg-white",
               )}
             >
               <input type="radio" value={t} {...register("trip")} className="sr-only" />
+              {t === "return" ? <ArrowLeftRight aria-hidden className="size-5" /> : <ArrowRight aria-hidden className="size-5" />}
               {t === "return" ? "Return" : "One way"}
             </label>
           ))}
@@ -261,7 +272,7 @@ export default function EnquiryForm({
       {compact && <StepLabel n={1} dark={dark}>Your trip</StepLabel>}
       {/* Two columns from 352px (From/To, dates side by side) to shorten the form on phones; one column below. */}
       <div className={cn("grid gap-3 min-[22rem]:grid-cols-2", dense && "gap-y-2.5", !compact && "lg:grid-cols-[1fr_1fr_1fr_1fr_1.35fr]")}>
-        <Field tone={tone} fieldId={id} name="from" text="From" error={errors.from?.message}>
+        <Field tone={tone} fieldId={id} name="from" text="From" icon={MapPin} error={errors.from?.message}>
           <input {...register("from")} {...a11y("from")} list={id("from-list")} autoComplete="off" placeholder="e.g. London" className={input(!!errors.from)} />
           <datalist id={id("from-list")}>
             {fromSuggestions.map((a) => (
@@ -269,7 +280,7 @@ export default function EnquiryForm({
             ))}
           </datalist>
         </Field>
-        <Field tone={tone} fieldId={id} name="to" text="To" error={errors.to?.message}>
+        <Field tone={tone} fieldId={id} name="to" text="To" icon={MapPin} error={errors.to?.message}>
           <input {...register("to")} {...a11y("to")} list={id("to-list")} autoComplete="off" placeholder="e.g. Lagos" className={input(!!errors.to)} />
           <datalist id={id("to-list")}>
             {toSuggestions.map((a) => (
@@ -277,10 +288,10 @@ export default function EnquiryForm({
             ))}
           </datalist>
         </Field>
-        <Field tone={tone} fieldId={id} name="depart" text="Departure date" error={errors.depart?.message}>
+        <Field tone={tone} fieldId={id} name="depart" text="Departure date" icon={CalendarDays} error={errors.depart?.message}>
           <input type="date" {...register("depart")} {...a11y("depart")} onFocus={(e) => setMinDate(e)} className={input(!!errors.depart)} />
         </Field>
-        <Field tone={tone} fieldId={id} name="ret" text="Return date" error={errors.ret?.message} className={cn(trip === "one-way" && "opacity-50")}>
+        <Field tone={tone} fieldId={id} name="ret" text="Return date" icon={CalendarDays} error={errors.ret?.message} className={cn(trip === "one-way" && "opacity-50")}>
           <input
             type="date"
             {...register("ret")}
@@ -292,6 +303,7 @@ export default function EnquiryForm({
         </Field>
         <Field tone={tone} fieldId={id} name="adults" text="Passengers" className={cn(compact ? "col-span-full" : "col-span-full lg:col-span-1")}>
           <div className={cn(input(), "flex items-center gap-1 px-1")}>
+            <User aria-hidden className="ml-2.5 size-[1.125rem] shrink-0 text-navy/70" />
             <select {...register("adults")} id={id("adults")} aria-label="Adults" className={cn("h-full min-w-0 flex-1 bg-transparent outline-none", compact ? "px-1 text-sm" : "px-2")}>
               {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
                 <option key={n} value={n}>
@@ -315,13 +327,13 @@ export default function EnquiryForm({
       {compact && <StepLabel n={2} dark={dark} className="mt-5">Your details</StepLabel>}
       <div className={cn("grid gap-3 sm:grid-cols-2", dense && "gap-y-2.5", compact ? "" : cn(dense ? "mt-2.5" : "mt-3", "lg:grid-cols-4"))}>
         {!compact && cabinField}
-        <Field tone={tone} fieldId={id} name="fullName" text="Full name" error={errors.fullName?.message} className={cn(compact && "sm:col-span-2")}>
+        <Field tone={tone} fieldId={id} name="fullName" text="Full name" icon={User} error={errors.fullName?.message} className={cn(compact && "sm:col-span-2")}>
           <input {...register("fullName")} {...a11y("fullName")} autoComplete="name" placeholder="Your name" className={input(!!errors.fullName)} />
         </Field>
-        <Field tone={tone} fieldId={id} name="email" text="Email address" error={errors.email?.message}>
+        <Field tone={tone} fieldId={id} name="email" text="Email address" icon={Mail} error={errors.email?.message}>
           <input type="email" {...register("email")} {...a11y("email")} autoComplete="email" placeholder="you@example.com" className={input(!!errors.email)} />
         </Field>
-        <Field tone={tone} fieldId={id} name="phone" text="Phone / WhatsApp" error={errors.phone?.message}>
+        <Field tone={tone} fieldId={id} name="phone" text="Phone / WhatsApp" icon={Phone} error={errors.phone?.message}>
           <input type="tel" {...register("phone")} {...a11y("phone")} autoComplete="tel" placeholder="+44 7700 900000" className={input(!!errors.phone)} />
         </Field>
       </div>
@@ -341,8 +353,8 @@ export default function EnquiryForm({
       <div className={cn("flex flex-col gap-4", dense ? "mt-3" : "mt-5", !compact && "lg:flex-row lg:items-center lg:justify-between")}>
         <div className={cn("grid gap-2 text-sm", dark ? "text-white/85" : "text-muted")}>
           {/* Marketing opt-in: separate and unticked by default (CLAUDE.md rule 5). */}
-          <label className="flex cursor-pointer items-start gap-2">
-            <input type="checkbox" {...register("marketingOptIn")} className="mt-0.5 size-4 accent-primary" />
+          <label className={cn("flex cursor-pointer items-center gap-2.5", dark && "text-base text-white")}>
+            <input type="checkbox" {...register("marketingOptIn")} className="size-5 shrink-0 accent-primary" />
             Email me fare deals (optional)
           </label>
           <p className="text-xs">
@@ -358,6 +370,7 @@ export default function EnquiryForm({
           disabled={isSubmitting}
           className={cn(
             "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-bold text-white transition-colors hover:bg-primary-strong disabled:cursor-wait disabled:opacity-80",
+            dark && !compact && "min-h-14 bg-gradient-to-r from-primary via-primary to-accent px-10 text-lg shadow-[0_10px_30px_-6px_rgba(8,169,223,0.7)] ring-1 ring-white/25 hover:from-primary-strong hover:via-primary",
             compact && "w-full",
           )}
         >

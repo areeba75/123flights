@@ -254,7 +254,7 @@ export default function EnquiryForm({
                 trip === t
                   ? dark
                     ? "bg-white text-navy shadow-md shadow-black/20"
-                    : "bg-navy text-white shadow-sm"
+                    : "bg-primary-strong text-white shadow-sm"
                   : dark
                     ? "text-white/85 hover:bg-white/10"
                     : "text-muted hover:bg-white",

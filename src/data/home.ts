@@ -13,28 +13,106 @@ export type HeroSlide = { code: string; city: string; country: string; image?: s
 export const defaultHeroImage = "/images/hero-africa.png";
 
 /**
- * Homepage hero background video, hotlinked from Pexels (free Pexels licence, commercial use, no credit
- * required): Pexels video 11385039 "Sunset and airplane wing" (wing above golden clouds at sunset), chosen
- * 23 Nov 2026 as a free alternative to an iStock clip that was only available as a watermarked preview.
- * Desktop uses the 960×540 copy (13 MB), phones the 640×360 copy (6.5 MB); it sits under a navy wash, so
- * the 1280×720 (22 MB) copy is not worth the data.
- * The poster (a 1280×720 frame of the same clip, public/images/hero-poster.jpg) shows first: it is the LCP.
- * The video fades in after the page has loaded. Both are cropped towards the sun (object-[75%_center]) so
- * the tall phone hero shows the sunset rather than plain cloud.
- * TODO before launch: self-host these files (e.g. Vercel Blob) so a Pexels URL change can't break the hero.
+ * Homepage hero promotional banners (4 Dec 2026, client: replaces the background video). Rendered by
+ * HeroBanners (src/components/home/HeroBanners.tsx); add, reorder or switch off campaigns here only.
+ *
+ * Images: public/images/hero/<name>-desktop.webp (wide, ~1600 px, ≤ 250 KB) and <name>-mobile.webp
+ * (portrait 3:4 crop). Sources supplied by the client in public/bg/. To replace a campaign photo, overwrite
+ * both files (same names) or point `desktop`/`mobile` at new ones and update width/height. Never use a
+ * screenshot of a finished banner: headline, price and button are real HTML.
+ *
+ * Prices: `offer.priceGBP` is shown ONLY when `offer.verified` is true (CLAUDE.md rule 1 and 4: never
+ * publish an unchecked fare). The figures below are the client's DESIGN PLACEHOLDERS from the 4 Dec 2026
+ * brief; set `verified: true` only once a real, bookable price has been checked. Until then the card shows
+ * its label with "Ask for today's price".
  */
-export const heroVideo = {
-  /**
-   * 2 Dec 2026, client: the hero now plays the client's own Vimeo upload (video 1252100649, "airplane wing
-   * flying above clouds at golden sunset", a stock clip licensed by the client) as a background-mode embed.
-   * The Pexels files below stay as the fallback when vimeoId is removed.
-   * TODO before launch: self-host the original MP4 instead (faster, no third-party player).
-   */
-  vimeoId: "1252100649",
-  desktop: "https://videos.pexels.com/video-files/11385039/11385039-sd_960_540_30fps.mp4",
-  mobile: "https://videos.pexels.com/video-files/11385039/11385039-sd_640_360_30fps.mp4",
-  poster: "/images/hero-poster.jpg",
+export type HeroBanner = {
+  id: string;
+  active: boolean;
+  image: {
+    desktop: { src: string; width: number; height: number };
+    mobile: { src: string; width: number; height: number };
+    alt: string;
+    /** CSS object-position for the desktop crop (keeps the subject right of the headline). */
+    position?: string;
+  };
+  label: string;
+  /** Headline: first line white, `highlight` on the second line in lime. */
+  headline: string;
+  highlight: string;
+  description: string;
+  offer?: { label: string; priceGBP?: number; verified: boolean };
+  cta: { label: string; href: string };
 };
+
+export const heroBanners: HeroBanner[] = [
+  {
+    id: "europe",
+    active: true,
+    image: {
+      desktop: { src: "/images/hero/europe-desktop.webp", width: 1584, height: 672 },
+      mobile: { src: "/images/hero/europe-mobile.webp", width: 504, height: 672 },
+      alt: "A collage of European scenes: a Paris riverside with the Eiffel Tower, a market square, Alpine meadows and a Venice canal",
+      position: "center",
+    },
+    label: "Trending European escapes",
+    headline: "Explore Europe",
+    highlight: "in style",
+    description: "City breaks, scenic getaways and unforgettable holidays from the UK.",
+    offer: { label: "European city breaks", priceGBP: 129, verified: false },
+    cta: { label: "View holiday deals", href: "/holidays" },
+  },
+  {
+    id: "honeymoon",
+    active: true,
+    image: {
+      desktop: { src: "/images/hero/honeymoon-desktop.webp", width: 1584, height: 672 },
+      mobile: { src: "/images/hero/honeymoon-mobile.webp", width: 504, height: 672 },
+      alt: "A couple watching the sunset from a resort terrace above a turquoise pool and the sea",
+      position: "center",
+    },
+    label: "Romantic honeymoon escapes",
+    headline: "Fall in love",
+    highlight: "with your next escape",
+    description: "Luxury honeymoon breaks, sunset stays and unforgettable romantic holidays from the UK.",
+    offer: { label: "Honeymoon packages", priceGBP: 499, verified: false },
+    cta: { label: "Plan your honeymoon", href: "/holidays#holiday-form" },
+  },
+  {
+    id: "north-america",
+    active: true,
+    image: {
+      desktop: { src: "/images/hero/north-america-desktop.webp", width: 1536, height: 1024 },
+      mobile: { src: "/images/hero/north-america-mobile.webp", width: 750, height: 1000 },
+      alt: "Two people canoeing on a turquoise mountain lake surrounded by pine forest and snowy peaks",
+      position: "center 60%",
+    },
+    label: "North American adventures",
+    headline: "Discover USA",
+    highlight: "& Canada holidays",
+    description: "Big-city breaks, family escapes and unforgettable trips across North America from the UK.",
+    offer: { label: "North America deals", priceGBP: 459, verified: false },
+    cta: { label: "Explore holiday deals", href: "/holidays" },
+  },
+  {
+    id: "africa",
+    active: true,
+    image: {
+      desktop: { src: "/images/hero/africa-desktop.webp", width: 1672, height: 941 },
+      mobile: { src: "/images/hero/africa-mobile.webp", width: 706, height: 941 },
+      alt: "A traveller resting on rocks watching elephants, giraffes and zebras on the savannah below Mount Kilimanjaro at sunset",
+      position: "center 65%",
+    },
+    label: "Your gateway to Africa",
+    headline: "Closer to home.",
+    highlight: "Further to explore.",
+    description: "Discover great-value flights from the UK to your favourite African destinations.",
+    offer: { label: "Our latest Africa flight deals", verified: false },
+    cta: { label: "Explore Africa flights", href: "/flights" },
+  },
+];
+
+export const activeHeroBanners = () => heroBanners.filter((b) => b.active);
 
 export const heroSlides: HeroSlide[] = [
   { code: "LOS", city: "Lagos", country: "Nigeria" },

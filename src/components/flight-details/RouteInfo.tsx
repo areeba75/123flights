@@ -3,7 +3,7 @@ import ScrollPanel from "./ScrollPanel";
 
 /**
  * "About this route": long-form text in a fixed-height scroll area so it never pushes the rest of
- * the page down. Content comes from src/data/route-content.ts (dummy for now).
+ * the page down. Content comes from src/data/route-content.ts (the destination country guide).
  */
 export default function RouteInfo({ from, to, fromCity, toCity }: { from: string; to: string; fromCity: string; toCity: string }) {
   const blocks = getRouteContent(from, to, fromCity, toCity);

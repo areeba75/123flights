@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Banknote, ChevronRight, Landmark, Languages, Phone, PlaneLanding } from "lucide-react";
-import CountryCard, { CountryFlag } from "@/components/destinations/CountryCard";
+import { ArrowRight, Banknote, Landmark, Languages, PlaneLanding } from "lucide-react";
+import CountryCard from "@/components/destinations/CountryCard";
+import CountryHero from "@/components/destinations/CountryHero";
 import FaqSection from "@/components/faq/FaqSection";
 import OfferCard from "@/components/flights/OfferCard";
 import NeedAHand from "@/components/home/NeedAHand";
 import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
-import { routes, siteConfig } from "@/config/site";
+import { routes } from "@/config/site";
 import {
   countries,
   countryAirports,
   countryBySlug,
   countryPath,
   countryRegion,
+  descriptionFor,
   faqsFor,
   guideFor,
+  isIndexable,
   type Country,
 } from "@/data/countries";
-import { worldwideImage } from "@/data/home";
 import { countriesByRegion, fromFare, getCountryFares } from "@/lib/destinations";
 import { formatGBP } from "@/lib/format";
 import { breadcrumbLd } from "@/lib/seo";
@@ -39,17 +40,14 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[slu
   const { slug } = await params;
   const c = countryBySlug(slug);
   if (!c) return { title: "Destination not found", robots: { index: false, follow: true } };
-  const from = fromFare(await getCountryFares(c));
-  const price = from ? `recent fares from ${formatGBP(from.priceGBP)} per person` : "recent fares";
   return {
     title: `Flights to ${c.name} from the UK`,
-    // Keep within 160 characters (docs/SEO.md): drop "from our UK team" for long country names.
-    description: [" from our UK team", ""]
-      .map((team) => `Flights from the UK to ${c.name}: compare ${price}, airports and travel tips, then get a free quote${team}.`)
-      .find((d) => d.length <= 160),
+    // Unique, hand-written per country (src/data/country-guides.ts); no prices, so it never goes stale.
+    description:
+      descriptionFor(c) ?? `Flights from the UK to ${c.name}: airports, travel tips and a free quote from our UK team.`,
     alternates: { canonical: countryPath(c) },
-    // Indexed only once real content is in place (see src/data/countries.ts).
-    robots: c.contentReady ? undefined : { index: false, follow: true },
+    // Indexed only when the country is marked ready and has a written guide (src/data/countries.ts).
+    robots: isIndexable(c) ? undefined : { index: false, follow: true },
     openGraph: c.image ? { images: [{ url: c.image, alt: c.imageAlt ?? "" }] } : undefined,
   };
 }
@@ -67,7 +65,6 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
   const faqs = faqsFor(c);
   const mainCode = c.airports[0];
   const quoteHref = `${routes.quote}?to=${mainCode}`;
-  const { phone, phoneIntl } = siteConfig.contact;
 
   // Related countries: same region first, then the rest (internal links for users and crawlers).
   const groups = countriesByRegion();
@@ -106,71 +103,8 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd(crumbs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd)} />
 
-      {/* ---------- Hero ---------- */}
-      <section className="relative isolate overflow-hidden bg-navy pb-24 pt-6 text-white sm:pb-28 lg:pb-32">
-        <Image
-          src={c.image ?? worldwideImage}
-          alt={c.image ? (c.imageAlt ?? "") : ""}
-          fill
-          preload
-          fetchPriority="high"
-          sizes="100vw"
-          className="-z-20 object-cover"
-        />
-        <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/65 to-navy/20" />
-        <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/70 via-transparent to-navy/30" />
-
-        <div className="container-site">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-1 text-sm text-white/80">
-              <li>
-                <Link href="/" className="inline-flex min-h-11 items-center hover:text-white">Home</Link>
-              </li>
-              <li aria-hidden><ChevronRight className="size-3.5" /></li>
-              <li>
-                <Link href="/holidays" className="inline-flex min-h-11 items-center hover:text-white">Holidays &amp; Destinations</Link>
-              </li>
-              <li aria-hidden><ChevronRight className="size-3.5" /></li>
-              <li aria-current="page" className="font-semibold text-white">{c.name}</li>
-            </ol>
-          </nav>
-
-          <div className="mt-8 max-w-2xl sm:mt-14">
-            <p className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-              <CountryFlag iso={c.iso} className="size-5 rounded-full ring-2 ring-white/80" />
-              {region === "Africa" ? "Flights to Africa" : "Flights worldwide"}
-            </p>
-            <h1 className="mt-4 text-balance font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-              Flights to {c.name} from the UK
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-7 text-white/85 sm:text-lg">{c.intro}</p>
-
-            {from && (
-              <p className="mt-5 inline-flex flex-wrap items-baseline gap-x-2 rounded-2xl bg-white/10 px-4 py-2.5 text-sm backdrop-blur-md">
-                <span className="text-white/80">Indicative fares from</span>
-                <span className="font-display text-2xl tabular-nums">{formatGBP(from.priceGBP)}</span>
-                <span className="text-white/80">per person</span>
-              </p>
-            )}
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href={quoteHref}
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-colors hover:bg-primary-strong"
-              >
-                Get a flight quote
-                <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              <a
-                href={`tel:${phoneIntl}`}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 px-6 text-sm font-bold text-white transition-colors hover:border-white hover:bg-white/10"
-              >
-                <Phone aria-hidden className="size-4" /> {phone}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ---------- Hero (shared component; motion + route card) ---------- */}
+      <CountryHero country={c} isAfrica={region === "Africa"} airports={airports} fromPrice={from?.priceGBP} quoteHref={quoteHref} />
 
       {/* ---------- Quick facts (overlaps the hero) + in-page links ---------- */}
       <div className="container-site relative z-10 -mt-14 sm:-mt-16">

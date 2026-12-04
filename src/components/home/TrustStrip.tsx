@@ -1,48 +1,36 @@
-import { Globe2, Headset, Phone, ReceiptText } from "lucide-react";
+import { Award, Globe2, Headset, ShieldCheck, type LucideIcon } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 /**
- * Reassurance strip under the hero. Factual service statements only: no ratings, review counts,
- * years trading or ATOL/ABTA/IATA badges until verified by the lead (CLAUDE.md rule 4).
+ * Trust strip directly under the hero enquiry card (4 Dec 2026, client). Factual statements only
+ * (CLAUDE.md rule 4): the ATOL and IATA items render only while that scheme is listed in
+ * `siteConfig.accreditations` (supplied and verified by the lead); the ATOL line names the licence and
+ * says "eligible" bookings, since not every product sold is ATOL-protected.
  */
-const points = [
-  { icon: Headset, title: "UK-based travel team", body: "Real people in London handle every enquiry." },
-  { icon: Globe2, title: "Africa & worldwide", body: "UK–Africa routes are our focus, and we quote anywhere." },
-  { icon: ReceiptText, title: "Clear fare details", body: "Price and conditions confirmed before you pay." },
-];
-
-const iconTile = "flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-primary";
-
 export default function TrustStrip() {
-  const { phone, phoneIntl } = siteConfig.contact;
+  const accredited = (name: string) => siteConfig.accreditations.find((a) => a.name === name);
+  const atol = accredited("ATOL");
+
+  const points: { icon: LucideIcon; title: string; body: string }[] = [
+    ...(atol ? [{ icon: ShieldCheck, title: "ATOL Protected", body: `${atol.number ?? "ATOL"}: protection on eligible bookings.` }] : []),
+    ...(accredited("IATA") ? [{ icon: Globe2, title: "IATA Affiliated", body: "Book with a trusted travel partner." }] : []),
+    { icon: Award, title: "UK Travel Experts", body: "Specialist advice and great-value fares." },
+    { icon: Headset, title: "Personal Service", body: "Real people, here to help." },
+  ];
+
   return (
-    <section aria-label="Why enquire with us" className="border-b border-line bg-white">
-      <ul className="container-site grid gap-x-8 gap-y-5 py-7 sm:grid-cols-2 lg:grid-cols-4">
-        {points.map(({ icon: Icon, title, body }) => (
-          <li key={title} className="flex items-start gap-3">
-            <span aria-hidden className={iconTile}>
-              <Icon className="size-5" />
-            </span>
+    <section aria-label="Why book with 123Flights" className="border-b border-line bg-white">
+      <ul className={cn("container-site grid grid-cols-2 gap-x-4 gap-y-5 py-7 sm:gap-x-6 sm:py-8", points.length === 4 && "lg:grid-cols-4", points.length === 3 && "lg:grid-cols-3")}>
+        {points.map(({ icon: Icon, title, body }, i) => (
+          <li key={title} className={cn("flex items-start gap-3", i > 0 && "lg:border-l lg:border-line lg:pl-6")}>
+            <Icon aria-hidden strokeWidth={1.6} className="mt-0.5 size-8 shrink-0 text-primary sm:size-9" />
             <span>
-              <span className="block text-sm font-bold text-navy">{title}</span>
-              <span className="mt-0.5 block text-sm leading-5 text-muted">{body}</span>
+              <span className="block text-sm font-bold text-navy sm:text-base">{title}</span>
+              <span className="mt-0.5 block text-xs leading-5 text-muted sm:text-sm">{body}</span>
             </span>
           </li>
         ))}
-        <li className="flex items-start gap-3">
-          <span aria-hidden className={iconTile}>
-            <Phone className="size-5" />
-          </span>
-          <span>
-            <span className="block text-sm font-bold text-navy">Speak to our team</span>
-            <a
-              href={`tel:${phoneIntl}`}
-              className="mt-0.5 inline-flex min-h-6 items-center text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary-strong hover:decoration-primary"
-            >
-              Call {phone}
-            </a>
-          </span>
-        </li>
       </ul>
     </section>
   );

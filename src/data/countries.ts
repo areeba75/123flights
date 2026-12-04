@@ -1,13 +1,14 @@
 import { allAirports, regionOf, type Airport, type Region } from "@/data/airports";
+import { countryGuides } from "@/data/country-guides";
 
 /**
  * Country landing pages: /destinations/[slug] ("Flights to Nigeria from the UK").
  * Typed here so Sanity can replace it later (CLAUDE.md "Code conventions").
  *
- * SEO: a page is only indexed (and listed in sitemap.ts) once `contentReady: true`. Until then it is
- * `noindex`, because placeholder or near-duplicate text across 16 pages would hurt rankings. To publish
- * a country: replace `content` and `faqs` with real, checked copy (no invented facts, no "cheapest"
- * claims, CLAUDE.md rule 4), check the `intro`, then set `contentReady: true`.
+ * SEO: a page is only indexed (and listed in sitemap.ts) once `contentReady: true`. The travel guide,
+ * FAQs and meta description for each country live in src/data/country-guides.ts (3 Dec 2026: written for
+ * all 16 countries, placeholder copy removed). A new country needs its own guide there before it is set
+ * `contentReady: true`; without one the page shows no guide or FAQs and stays noindex.
  *
  * Facts (capital, currency, language) are general reference facts; re-check them before launch.
  */
@@ -30,10 +31,6 @@ export type Country = {
   /** One or two sentences under the H1. Unique per country. */
   intro: string;
   facts: { capital: string; currency: string; language: string };
-  /** Long-form travel guide (H3 per section). TODO(content): dummy until the client supplies copy. */
-  content?: ContentSection[];
-  /** TODO(content): dummy until real Q&As are written. Shown as FAQ accordion + FAQPage JSON-LD. */
-  faqs?: Faq[];
   /** true = real content in place: page is indexed and listed in the sitemap. */
   contentReady: boolean;
 };
@@ -50,7 +47,7 @@ export const countries: Country[] = [
     imageAlt: "The Lekki-Ikoyi Link Bridge in Lagos lit up at night",
     intro: "Flights from the UK to Lagos, Abuja and Port Harcourt, for trips home, weddings, business and holidays.",
     facts: { capital: "Abuja", currency: "Nigerian naira (NGN)", language: "English" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "ghana",
@@ -62,7 +59,7 @@ export const countries: Country[] = [
     imageAlt: "Independence Arch in Accra under a blue sky",
     intro: "Flights from the UK to Accra, whether you are visiting family, celebrating or exploring Ghana's coast.",
     facts: { capital: "Accra", currency: "Ghanaian cedi (GHS)", language: "English" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "kenya",
@@ -74,7 +71,7 @@ export const countries: Country[] = [
     imageAlt: "Nairobi skyline with the Kenyatta International Convention Centre",
     intro: "Flights from the UK to Nairobi, the gateway to Kenya's cities, coast and safari country.",
     facts: { capital: "Nairobi", currency: "Kenyan shilling (KES)", language: "English and Swahili" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "south-africa",
@@ -86,7 +83,7 @@ export const countries: Country[] = [
     imageAlt: "Table Mountain above Cape Town in golden light",
     intro: "Flights from the UK to Johannesburg and Cape Town, for family visits, city breaks and safaris.",
     facts: { capital: "Pretoria, Cape Town and Bloemfontein", currency: "South African rand (ZAR)", language: "12 official languages, including English" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "ethiopia",
@@ -94,10 +91,11 @@ export const countries: Country[] = [
     iso: "ET",
     airports: ["ADD"],
     image: "/images/destinations/ethiopia.jpg",
+    imageAlt: "Evening traffic on a wide boulevard lined with hotels and office towers in Addis Ababa",
     tagline: "Addis Ababa, highlands and ancient history",
     intro: "Flights from the UK to Addis Ababa, for visits home, business trips and journeys across East Africa.",
     facts: { capital: "Addis Ababa", currency: "Ethiopian birr (ETB)", language: "Amharic" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "uganda",
@@ -105,10 +103,11 @@ export const countries: Country[] = [
     iso: "UG",
     airports: ["EBB"],
     image: "/images/destinations/uganda.jpg",
+    imageAlt: "Acacia trees and flooded grassland on the Ugandan savannah",
     tagline: "Kampala, the Nile and national parks",
     intro: "Flights from the UK to Entebbe, the international airport for Kampala and the rest of Uganda.",
     facts: { capital: "Kampala", currency: "Ugandan shilling (UGX)", language: "English and Swahili" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "tanzania",
@@ -116,10 +115,11 @@ export const countries: Country[] = [
     iso: "TZ",
     airports: ["DAR"],
     image: "/images/destinations/tanzania.jpg",
+    imageAlt: "Trekkers on the slopes of Mount Kilimanjaro with the snow-capped summit behind",
     tagline: "Kilimanjaro, Zanzibar and the Serengeti",
     intro: "Flights from the UK to Dar es Salaam, for family visits, business and onward trips across Tanzania.",
     facts: { capital: "Dodoma", currency: "Tanzanian shilling (TZS)", language: "Swahili and English" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "zimbabwe",
@@ -127,10 +127,11 @@ export const countries: Country[] = [
     iso: "ZW",
     airports: ["HRE"],
     image: "/images/destinations/zimbabwe.jpg",
+    imageAlt: "Aerial view of Victoria Falls plunging into the Zambezi gorge",
     tagline: "Harare and the mighty Victoria Falls",
     intro: "Flights from the UK to Harare, for trips home, family occasions and travel across Zimbabwe.",
     facts: { capital: "Harare", currency: "Zimbabwe Gold (ZiG) and US dollar", language: "English, Shona and Ndebele, among others" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "egypt",
@@ -138,10 +139,11 @@ export const countries: Country[] = [
     iso: "EG",
     airports: ["CAI"],
     image: "/images/holidays/destinations/egypt.jpg",
+    imageAlt: "The Pyramids of Giza under a clear blue sky",
     tagline: "Cairo, the pyramids and the Nile",
     intro: "Flights from the UK to Cairo, for history, family visits and connections across North Africa.",
     facts: { capital: "Cairo", currency: "Egyptian pound (EGP)", language: "Arabic" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "morocco",
@@ -149,10 +151,11 @@ export const countries: Country[] = [
     iso: "MA",
     airports: ["CMN"],
     image: "/images/holidays/destinations/morocco.jpg",
+    imageAlt: "Blue-washed houses of Chefchaouen climbing a green hillside in Morocco",
     tagline: "Casablanca, souks and the Atlas Mountains",
     intro: "Flights from the UK to Casablanca, for city breaks, family visits and travel across Morocco.",
     facts: { capital: "Rabat", currency: "Moroccan dirham (MAD)", language: "Arabic and Tamazight" },
-    contentReady: false,
+    contentReady: true,
   },
   // ---------- Worldwide ----------
   {
@@ -165,7 +168,7 @@ export const countries: Country[] = [
     imageAlt: "The Dubai skyline and Burj Khalifa silhouetted at sunset over the water",
     intro: "Flights from the UK to Dubai, for winter sun, family visits and stopovers on longer journeys.",
     facts: { capital: "Abu Dhabi", currency: "UAE dirham (AED)", language: "Arabic" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "pakistan",
@@ -177,7 +180,7 @@ export const countries: Country[] = [
     imageAlt: "The Faisal Mosque and one of its minarets in Islamabad",
     intro: "Flights from the UK to Islamabad and Lahore, for Eid, weddings and visiting family.",
     facts: { capital: "Islamabad", currency: "Pakistani rupee (PKR)", language: "Urdu and English" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "india",
@@ -189,7 +192,7 @@ export const countries: Country[] = [
     imageAlt: "India Gate in New Delhi under a pink evening sky",
     intro: "Flights from the UK to Delhi and Mumbai, for family visits, festivals, business and holidays.",
     facts: { capital: "New Delhi", currency: "Indian rupee (INR)", language: "Hindi and English" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "united-states",
@@ -201,7 +204,7 @@ export const countries: Country[] = [
     imageAlt: "Lower Manhattan and the Brooklyn Bridge in New York",
     intro: "Flights from the UK to New York, for city breaks, business trips and visiting friends and family.",
     facts: { capital: "Washington, D.C.", currency: "US dollar (USD)", language: "English" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "canada",
@@ -210,9 +213,10 @@ export const countries: Country[] = [
     airports: ["YYZ"],
     tagline: "Toronto, family visits and big-city life",
     image: "/images/destinations/toronto.jpg",
+    imageAlt: "The Toronto skyline and CN Tower across Lake Ontario at sunset",
     intro: "Flights from the UK to Toronto, for family visits, study and travel across Canada.",
     facts: { capital: "Ottawa", currency: "Canadian dollar (CAD)", language: "English and French" },
-    contentReady: false,
+    contentReady: true,
   },
   {
     slug: "thailand",
@@ -224,7 +228,7 @@ export const countries: Country[] = [
     imageAlt: "Wat Arun temple on the Chao Phraya River in Bangkok",
     intro: "Flights from the UK to Bangkok, for beaches, city breaks and onward trips across South East Asia.",
     facts: { capital: "Bangkok", currency: "Thai baht (THB)", language: "Thai" },
-    contentReady: false,
+    contentReady: true,
   },
 ];
 
@@ -240,76 +244,14 @@ export const countryRegion = (c: Country): Region | undefined => regionOf(countr
 
 export const countryPath = (c: Country) => `/destinations/${c.slug}`;
 
-// ---------------------------------------------------------------------------------------------
-// TODO(content): DUMMY guide and FAQs, used until a country has its own `content` / `faqs`.
-// Every line says "Placeholder" so it can never be mistaken for real advice.
-// ---------------------------------------------------------------------------------------------
+/** Travel guide sections (H3 each) for a country page, from src/data/country-guides.ts. */
+export const guideFor = (c: Country): ContentSection[] => countryGuides[c.slug]?.sections ?? [];
 
-export function guideFor(c: Country): ContentSection[] {
-  if (c.content?.length) return c.content;
-  const cities = countryAirports(c).map((a) => a.city);
-  const cityList = cities.length > 1 ? `${cities.slice(0, -1).join(", ")} and ${cities.at(-1)}` : cities[0];
-  return [
-    {
-      heading: `Flights from the UK to ${c.name}`,
-      paragraphs: [
-        `Placeholder: an overview of flying from the UK to ${c.name}: which UK airports have flights to ${cityList}, whether routes are direct or connect through a hub, and how long the journey usually takes.`,
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet.",
-      ],
-    },
-    {
-      heading: `Best time to fly to ${c.name}`,
-      paragraphs: [
-        `Placeholder: weather and seasons in ${c.name}, festivals and holidays, and the busy periods (such as Christmas and school holidays) when fares from the UK tend to rise.`,
-        "Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.",
-      ],
-    },
-    {
-      heading: `Visiting family in ${c.name}`,
-      paragraphs: [
-        "Placeholder: tips for travellers going home or visiting relatives: booking early for peak dates, travelling with children, and longer stays.",
-      ],
-      points: [
-        "Placeholder point: plan peak-season trips early.",
-        "Placeholder point: check baggage allowances if you are taking gifts.",
-        "Placeholder point: tell us the ages of any children travelling.",
-      ],
-    },
-    {
-      heading: "Passports, visas and travel advice",
-      paragraphs: [
-        `Placeholder: a reminder to check entry requirements and travel advice for ${c.name} on GOV.UK before travelling, and that passport validity rules vary.`,
-      ],
-    },
-    {
-      heading: `Getting around ${c.name}`,
-      paragraphs: [
-        `Placeholder: getting from the airport to the city, domestic connections within ${c.name}, and local transport tips.`,
-        "Cras mattis consectetur purus sit amet fermentum. Maecenas faucibus mollis interdum.",
-      ],
-    },
-  ];
-}
+/** Country FAQs (accordion + FAQPage JSON-LD), from src/data/country-guides.ts. */
+export const faqsFor = (c: Country): Faq[] => countryGuides[c.slug]?.faqs ?? [];
 
-export function faqsFor(c: Country): Faq[] {
-  if (c.faqs?.length) return c.faqs;
-  const main = countryAirports(c)[0]?.city ?? c.name;
-  return [
-    {
-      q: `How long is the flight from London to ${main}?`,
-      a: "Placeholder answer: typical journey times for direct and connecting flights, confirmed with your quote.",
-    },
-    {
-      q: `Are there direct flights from the UK to ${c.name}?`,
-      a: "Placeholder answer: which routes are usually direct and which connect, and which UK airports they leave from.",
-    },
-    {
-      q: `When are flights to ${c.name} usually cheapest?`,
-      a: "Placeholder answer: quieter travel months versus peak periods. Fares change daily, so we check prices for your dates.",
-    },
-    {
-      q: `Can 123Flights quote flights to anywhere in ${c.name}?`,
-      a: `Placeholder answer: yes, tell us where you are going and our UK team will quote flights to ${c.name}, including connections.`,
-    },
-  ];
-}
+/** Unique meta description for a country page (120–160 characters). */
+export const descriptionFor = (c: Country): string | undefined => countryGuides[c.slug]?.description;
+
+/** Indexed only when it is marked ready AND has a written guide (never a page without content). */
+export const isIndexable = (c: Country) => c.contentReady && Boolean(countryGuides[c.slug]?.sections.length);

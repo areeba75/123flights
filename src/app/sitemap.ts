@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { airlineGuidePath, airlineGuides } from "@/data/airline-guides";
-import { countries, countryPath } from "@/data/countries";
+import { countries, countryPath, isIndexable } from "@/data/countries";
 
 // TODO: add each route here as it is built (see CLAUDE.md "Routes").
 // Never list noindex pages: /thank-you, /flights/results, /flights/[offerId], /privacy-policy (draft), and
@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // /destinations redirects to /holidays (Holidays & Destinations); country pages stay at /destinations/[slug].
     { url: `${siteConfig.url}/holidays`, changeFrequency: "weekly", priority: 0.8 },
     ...countries
-      .filter((c) => c.contentReady)
+      .filter(isIndexable)
       .map((c) => ({ url: `${siteConfig.url}${countryPath(c)}`, changeFrequency: "weekly" as const, priority: 0.8 })),
     { url: `${siteConfig.url}/request-a-quote`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteConfig.url}/contact`, changeFrequency: "yearly", priority: 0.5 },

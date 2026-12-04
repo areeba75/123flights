@@ -302,3 +302,50 @@ html:has(dialog[open]) { overflow: hidden; }
 .scroll-panel::-webkit-scrollbar { width: 6px; }
 .scroll-panel::-webkit-scrollbar-track { background: var(--brand-mist); border-radius: 999px; }
 .scroll-panel::-webkit-scrollbar-thumb { background: var(--brand-primary); border-radius: 999px; }
+
+/* ---------- Country page hero (CountryHero) ----------
+   Transform + opacity only. The H1 rises with transform only (never starts invisible: it can be the LCP).
+   The slow photo drift runs on tablet/desktop only; phones get a single gentle settle. */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-rise {
+  from { transform: translateY(18px); }
+  to { transform: none; }
+}
+@keyframes hero-settle {
+  from { transform: scale(1.08); }
+  to { transform: scale(1.02); }
+}
+@keyframes hero-drift {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+}
+@keyframes hero-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.hero-in { animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-rise { animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-photo { animation: hero-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (min-width: 48rem) {
+  .hero-photo { animation: hero-drift 26s ease-in-out infinite alternate; }
+}
+.hero-draw { stroke-dasharray: 0.012 0.018; }
+.hero-draw-mask { stroke-dasharray: 1; animation: hero-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.5s both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-in, .hero-rise, .hero-photo, .hero-draw-mask { animation: none; }
+}
+
+/* ---------- Homepage banner slider (HeroBanners) ----------
+   Crossfade is a CSS opacity transition on each slide; the active photo slowly scales (transform only).
+   Text re-uses .hero-in after the first slide change (the first slide is static on first paint). */
+@keyframes banner-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+.banner-zoom { animation: banner-zoom 7.5s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .banner-zoom { animation: none; }
+}

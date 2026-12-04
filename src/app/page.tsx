@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Homepage order (CLAUDE.md "Homepage order"). Rhythm: emotion comes from the hero video and the
+ * Homepage order (CLAUDE.md "Homepage order"). Rhythm: emotion comes from the hero banners and the
  * destination photos only; everything else is calm white / mist sections with one shared header
  * style. How it works lives inside WhyUs ("More than just a flight booking") to keep the page shorter.
  */

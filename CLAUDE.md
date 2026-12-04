@@ -101,9 +101,15 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
   layout, spacing and headings keep the 80% scale. Use rem-based Tailwind sizes —
   never `[NNpx]` arbitrary values, `max-w-[1280px]`, or Lucide `size={n}` where an icon sits in text
   (use `className="size-5"`) — so everything scales together. Never use CSS `zoom`.
-- Motion components (`src/components/motion/`): `HeroVideo` (homepage hero: poster photo is the LCP,
-  Pexels video from `heroVideo` in `src/data/home.ts` attaches after `load`, none for reduced motion /
-  Data Saver, pause button; self-host the files before launch), `HeroSlideshow` (inner-page heroes; slides
+- Homepage hero (4 Dec 2026, client; replaces the hero video, `HeroVideo` deleted): `HeroBanners`
+  (`src/components/home/`) = promotional banner slider from `heroBanners` in `src/data/home.ts` (images
+  `public/images/hero/<id>-desktop|mobile.webp`, ≤ 250 KB, client sources in `public/bg/`). 2 s auto-advance, crossfade, slow
+  zoom, arrows/dots/swipe, pause/play, pauses on hover/focus/hidden tab, reduced-motion starts paused. First photo
+  is the LCP; others attach after `load`. Static H1 above the slides (slide headlines are H2). Banner prices show
+  only when `offer.verified` is true (current figures are design placeholders). Banner CTA = lime pill with navy
+  text (on dark photos only). The `EnquiryForm` (tone light, white card) overlaps the banner and sits outside the
+  slider, so it never resets. Trust strip below: ATOL/IATA items render only from `siteConfig.accreditations`.
+- Motion components (`src/components/motion/`): `HeroSlideshow` (inner-page heroes; slides
   in `heroSlides` in `src/data/home.ts`, add `image` when photos arrive), `Carousel` (scroll-snap card
   row with arrows + auto-advance), `Reveal`/`StaggerList`. All pause on hover/focus/hidden tab and
   respect reduced motion; keep it that way.
@@ -134,16 +140,16 @@ Product rules above always win over SEO.
 `/` · `/flights` · `/flights/results` · `/flights/[offerId]` (flight details, noindex) · `/flight-deals` ·
 `/holidays` (Holidays & Destinations, 25 Nov 2026: hero + holiday form, `WorldDestinations` mosaic, styles, escapes, FAQs;
 `/destinations` permanently redirects here via next.config.ts; nav label "Holidays & Destinations") ·
-`/destinations/[slug]` (country pages, `src/data/countries.ts`; noindex until `contentReady`) ·
+`/destinations/[slug]` (country pages, `src/data/countries.ts`; guide, FAQs and meta description per country in `src/data/country-guides.ts`; indexed only via `isIndexable` = `contentReady` + a written guide) ·
 `/request-a-quote` · `/thank-you` (noindex) · `/contact` · `/about-us` · `/faq` ·
 `/privacy-policy` · `/cookie-policy` · `/terms` · `not-found.tsx` · `error.tsx` / `global-error.tsx`.
 Do not link to a route that does not exist yet without a TODO in `src/config/site.ts` nav.
 
 ## Homepage order
 
-Header → Hero (video) + search → Trust strip → Flight deals (region tabs, compact cards) → Destinations (photos) →
+Header → Hero (banner slider) + search → Trust strip → Flight deals (region tabs, compact cards) → Destinations (photos) →
 Seasonal offers → Travel purposes → Airlines we compare → Route board (LHR ✈ LOS) → Why 123Flights ("More than just a flight booking": family-gate photo + the 3 How it works steps; the separate How it works band was merged in on 23 Nov 2026 to shorten the page; service points live only in the Trust strip) →
-Travel tips (Route guides "Popular routes" removed 25 Nov 2026, client; the Worldwide destination tile links to /destinations) → FAQs → Final CTA ("Need help finding the right flight?": "Speak to our team" call row + "Search flights") → Footer. Emotion comes from the hero video and destination photos ONLY; every
+Travel tips (Route guides "Popular routes" removed 25 Nov 2026, client; the Worldwide destination tile links to /destinations) → FAQs → Final CTA ("Need help finding the right flight?": "Speak to our team" call row + "Search flights") → Footer. Emotion comes from the hero banners and destination photos ONLY; every
 other section is calm (white/mist/light blue, one `SectionHeading` style, no doodles or swooshes). Exception: Travel purposes is a
 navy band (20 Nov 2026, client) as a section break: `SectionHeading tone="dark"`, accent text on navy.
 Header and Footer live in `layout.tsx`, not inside page sections.
@@ -207,6 +213,11 @@ any public/CDN-readable query, and only read them with an authenticated token.
   auto-picked icon, native `<details name>` accordion); full-width sections use `FaqSection` (aside "header" or "side").
   Every FAQ (home, airline guides, /flight-deals, holidays, country pages, flight details) uses it; never hand-roll one.
   FAQs are page sections only: no FAQs item in the header nav (footer keeps a link to /#faqs).
+- Country guides (3 Dec 2026): ONE source, `src/data/country-guides.ts` (6 sections, 4 FAQs, meta description per country,
+  British English). No fares, schedules, baggage or visa entitlements stated as fact; entry rules point to GOV.UK; route
+  claims verified (sources noted in the review) and worded "usually". Re-check route and entry wording at each content review.
+  Flight details "About this route" (`src/data/route-content.ts`) reuses only the destination's best-time and entry sections,
+  plus per-airport arrival notes; never the country-wide "Flights from the UK" text (it may not match the fare).
 - Shared `cn()` helper in `src/lib/utils.ts` (clsx + tailwind-merge).
 - Site-wide constants (nav, contact placeholders, legal links) in `src/config/site.ts`.
 - Every interactive element: visible focus style, accessible name, keyboard operable.

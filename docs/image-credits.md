@@ -39,6 +39,8 @@ versions are shared under the same licence. Each photo was checked to show the n
 | ghana/w-jamestown | `/images/destinations/explore/ghana-why-jamestown.jpg` | Livinba | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Jamestown_Light_House,_Accra.jpg |
 | ghana/w-kente | `/images/destinations/explore/ghana-why-kente.jpg` | Warmglow | CC0 | https://commons.wikimedia.org/wiki/File:Kente_patterns,_Tafi,_Volta_region.jpg |
 | ghana/wli | `/images/destinations/explore/ghana-wli-waterfalls.jpg` | Jdjdiwla | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Spirit_of_Ghana_Wli_Waterfalls_02.jpg |
+| home/amsterdam | `/images/destinations/explore/home-amsterdam.jpg` | Basile Morin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Colorful_windows_and_canal_houses_at_blue_hour_with_water_reflection_in_Damrak_Amsterdam_Netherlands.jpg |
+| home/paris | `/images/destinations/explore/home-paris.jpg` | Pedro Szekely from Los Angeles, USA | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Eiffel_Tower_(41283517675).jpg |
 | india/golden | `/images/destinations/explore/india-golden-temple.jpg` | Oleg Yunakov | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Hamandir_Sahib_(Golden_Temple).jpg |
 | india/jaipur | `/images/destinations/explore/india-jaipur-hawa-mahal.jpg` | Jakub Hałun | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:20191218_Pa%C5%82ac_Wiatr%C3%B3w_w_Jaipurze_1129_9124.jpg |
 | india/kerala | `/images/destinations/explore/india-kerala-backwaters.jpg` | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Kerala_backwaters,_Houseboat_2,_India.jpg |

@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { Phone } from "lucide-react";
-import { mainNav, routes, siteConfig } from "@/config/site";
+import { mainNav, routes } from "@/config/site";
 import { getAirlineMenu } from "@/data/airline-guides";
 import { getFlightMenu } from "@/lib/flight-menu";
 import { CountryFlag } from "@/components/destinations/CountryCard";
@@ -12,6 +11,7 @@ import FlightsMenu from "./FlightsMenu";
 import Logo from "./Logo";
 import MobileNav from "./MobileNav";
 import NavLink from "./NavLink";
+import TopBar from "./TopBar";
 
 export default async function Header() {
   // Live fares by region for the "Flights" menu (cached; never links to an expired fare). 
@@ -32,6 +32,9 @@ export default async function Header() {
     }));
 
   return (
+    <>
+    {/* Navy utility bar: scrolls away; the white header below stays sticky. */}
+    <TopBar />
     <header className="sticky top-0 z-40 border-b border-line bg-white text-navy">
       <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-green/40" />
       <div className="flex h-16 container-site items-center justify-between gap-3 xl:gap-6">
@@ -56,14 +59,7 @@ export default async function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={`tel:${siteConfig.contact.phoneIntl}`}
-            aria-label={`${siteConfig.contact.phoneLabel}: ${siteConfig.contact.phone}`}
-            className="hidden min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors hover:bg-aqua hover:text-primary lg:inline-flex"
-          >
-            <Phone aria-hidden className="size-4 text-primary" />
-            <span className="hidden xl:inline">{siteConfig.contact.phone}</span>
-          </a>
+          {/* Phone number now lives in the top bar (TopBar.tsx); not repeated here. */}
           <Link
             href={routes.quote}
             className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-primary px-5 text-sm font-semibold text-white shadow-md shadow-primary/25 transition-[background-color,box-shadow,transform] hover:-translate-y-0.5 hover:bg-primary-strong hover:shadow-lg motion-reduce:hover:translate-y-0 sm:inline-flex"
@@ -74,6 +70,7 @@ export default async function Header() {
         </div>
       </div>
     </header>
+    </>
   );
 }
  

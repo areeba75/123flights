@@ -3,20 +3,22 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import Link from "next/link";
 import { getImageProps } from "next/image";
-import { useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Plane, Tag } from "lucide-react";
-import type { HeroBanner } from "@/data/home";
-import { formatGBP } from "@/lib/format";
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Plane } from "lucide-react";
+import type { HeroBannerWithPromo } from "@/lib/hero-promo";
+import { HeroPromoCard, HeroPromoRow } from "./HeroPromoCard";
 import { cn } from "@/lib/utils";
 
-const INTERVAL = 2000;
+/** One clock for both levels: every STEP_MS the promo card shows its next offer; after TICKS_PER_SLIDE steps
+ *  the main slide advances (≈ 12 s per slide, 4 s per offer). */
+const STEP_MS = 4000;
+const TICKS_PER_SLIDE = 3;
 
 /**
  * Homepage promotional banner slider (4 Dec 2026, replaces the hero video). Slides come from
  * `heroBanners` in src/data/home.ts.
  * - Crossfade (CSS opacity), slow zoom on the active photo (.banner-zoom), text fades up on change
  *   (.hero-in). Transform/opacity only; none of it for prefers-reduced-motion.
- * - Auto-advances every 2 s (client, 4 Dec 2026), loops; pauses on hover, keyboard focus and hidden tab. The pause/play button
+ * - One ticker: promo offer every 4 s, hero slide every ~12 s (client, 4 Dec 2026; see STEP_MS), loops; pauses on hover, keyboard focus and hidden tab. The pause/play button
  *   is the user's choice (WCAG 2.2.2); reduced-motion visitors start paused.
  * - Arrows, dots, swipe on touch. Inactive slides are `inert` + aria-hidden; the live region speaks only
  *   when not auto-rotating.
@@ -25,21 +27,28 @@ const INTERVAL = 2000;
  * - Static `title` (the page H1) sits above the slides so it never rotates; slide headlines are H2s.
  * The enquiry form is NOT inside this component, so a slide change can never reset it.
  */
-export default function HeroBanners({ banners, title }: { banners: HeroBanner[]; title: React.ReactNode }) {
+export default function HeroBanners({ banners, title }: { banners: HeroBannerWithPromo[]; title: React.ReactNode }) {
   const count = banners.length;
-  const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
+  /** Step within the current slide (0 … TICKS_PER_SLIDE-1); the promo card shows offer tick % offers. */
+  const [tick, setTick] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [changed, setChanged] = useState(false);
   const [playChoice, setPlayChoice] = useState<boolean | null>(null);
-  const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
   const [loadAll, setLoadAll] = useState(false);
   const touch = useRef<{ x: number; y: number } | null>(null);
 
-  const playing = playChoice ?? !reduce;
-  const rotating = playing && !hovered && !focused && !tabHidden && count > 1;
+  // Auto-swipes by default for everyone (client, 4 Dec 2026). The pause button stops it (WCAG 2.2.2);
+  // reduced-motion visitors still advance, just without zoom / slide motion (CSS handles that).
+  const playing = playChoice ?? true;
+  const current = banners[index];
+  const offerCount = current?.promos.length ?? 0;
+  const ticks = Math.max(TICKS_PER_SLIDE, offerCount);
+  const offerIndex = offerCount ? tick % offerCount : 0;
+  // Pauses only for keyboard users working inside the hero (focus-visible), a hidden tab, or the pause button.
+  const rotating = playing && !focused && !tabHidden && (count > 1 || offerCount > 1);
 
   const go = useCallback(
     (to: number) => {
@@ -48,18 +57,24 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
         if (next !== cur) setPrev(cur);
         return next;
       });
+      setTick(0); // a new main slide always starts at its first offer (manual or automatic)
       setChanged(true);
       setLoadAll(true);
     },
     [count],
   );
 
-  // Auto-advance; restarts after every change (manual or automatic).
+  // The ONLY timer: one step every STEP_MS. Steps the promo offer; the last step of a slide advances the hero.
+  // It restarts after every change (manual or automatic), so the two levels can never drift apart.
   useEffect(() => {
     if (!rotating) return;
-    const t = window.setTimeout(() => go(index + 1), INTERVAL);
+    const t = window.setTimeout(() => {
+      if (tick + 1 < ticks) setTick(tick + 1);
+      else if (count > 1) go(index + 1);
+      else setTick(0);
+    }, STEP_MS);
     return () => window.clearTimeout(t);
-  }, [rotating, index, go]);
+  }, [rotating, index, tick, ticks, count, go]);
 
   // Other slide photos only after the page has loaded (the first photo is the LCP).
   useEffect(() => {
@@ -101,9 +116,7 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
       aria-roledescription="carousel"
       aria-label="Featured holidays and flights"
       className="relative isolate overflow-hidden bg-navy pb-14 text-white sm:pb-20 lg:pb-[7.75rem]"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
+      onFocus={(e) => setFocused((e.target as HTMLElement).matches(":focus-visible"))}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
       }}
@@ -137,11 +150,12 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
         <div className="container-site pt-6 sm:pt-8">
           {title}
 
+          <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0 flex-1">
           {/* Slides share one grid cell, so the banner is as tall as the tallest slide (no layout shift). */}
-          <div className="mt-5 grid" aria-live={rotating ? "off" : "polite"}>
+          <div className="grid" aria-live={rotating ? "off" : "polite"}>
             {banners.map((b, i) => {
               const active = i === index;
-              const price = b.offer?.verified && b.offer.priceGBP != null ? b.offer.priceGBP : null;
               return (
                 <div
                   key={b.id}
@@ -151,7 +165,7 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
                   aria-hidden={!active}
                   inert={!active}
                   className={cn(
-                    "col-start-1 row-start-1 flex flex-col gap-6 transition-opacity duration-500 motion-reduce:duration-200 lg:flex-row lg:items-start lg:justify-between",
+                    "col-start-1 row-start-1 transition-opacity duration-500 motion-reduce:duration-200",
                     active ? "opacity-100" : "pointer-events-none opacity-0",
                   )}
                 >
@@ -197,48 +211,28 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
                         {b.cta.label}
                         <ArrowRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
                       </Link>
-                      {/* Phones/tablets: compact price line, only for a verified price (the card sits top-right on desktop). */}
-                      {b.offer && price != null && (
-                        <p className="rounded-full bg-navy/45 px-4 py-2 text-sm font-semibold backdrop-blur-md lg:hidden">
-                          {b.offer.label} from <span className="text-lime">{formatGBP(price)} pp</span>
-                        </p>
-                      )}
                     </div>
                   </div>
-
-                  {b.offer && (
-                    <div
-                      style={active ? delay(220) : undefined}
-                      className={cn(
-                        active && enter,
-                        "hidden shrink-0 rounded-3xl border border-white/50 bg-navy/45 px-6 py-4 shadow-xl shadow-black/15 backdrop-blur-md lg:mr-12 lg:mt-4 lg:flex lg:items-center lg:gap-4",
-                      )}
-                    >
-                      <span aria-hidden className="flex size-10 items-center justify-center rounded-full border-2 border-lime/80 text-lime">
-                        <Tag className="size-5" />
-                      </span>
-                      <div>
-                        <p className="max-w-40 text-sm font-semibold leading-5">
-                          {b.offer.label}
-                          {price != null && " from"}
-                        </p>
-                        {price != null ? (
-                          <>
-                            <p className="font-sans text-5xl font-extrabold leading-tight tracking-tight">
-                              {formatGBP(price)}
-                              <span className="ml-1 text-xl font-bold">pp</span>
-                            </p>
-                            <p className="text-xs text-white/85">Starting price, per person</p>
-                          </>
-                        ) : (
-                          <p className="mt-1 text-lg font-bold text-lime">Ask for today&apos;s price</p>
-                        )}
-                      </div>
-                    </div>
-                  )}
                 </div>
               );
             })}
+          </div>
+          {/* Phones/tablets: the promo offers as one compact row under the copy (same active offer). */}
+          {current && <HeroPromoRow key={current.id} promos={current.promos} active={offerIndex} className="mt-5 sm:px-10 lg:hidden" />}
+          </div>
+
+          {/* ONE stationary promo card (desktop). Its content follows the active slide + offer index. */}
+          {current && current.promos.length > 0 && (
+            <HeroPromoCard
+              slideId={current.id}
+              promos={current.promos}
+              active={offerIndex}
+              rotating={rotating}
+              stepMs={STEP_MS}
+              onSelect={setTick}
+              className="hidden shrink-0 lg:mr-12 lg:mt-2 lg:block"
+            />
+          )}
           </div>
 
           {/* Dots + pause, above the enquiry card. */}
@@ -302,7 +296,7 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
 }
 
 /** Art-directed photo: portrait crop on phones, wide banner from 40rem. */
-function BannerPhoto({ banner, first, alt, zoom }: { banner: HeroBanner; first: boolean; alt: string; zoom: boolean }) {
+function BannerPhoto({ banner, first, alt, zoom }: { banner: HeroBannerWithPromo; first: boolean; alt: string; zoom: boolean }) {
   const { desktop, mobile, position } = banner.image;
   const common = { alt: "", sizes: "100vw", quality: 75 };
   const {

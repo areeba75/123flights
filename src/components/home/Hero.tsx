@@ -1,6 +1,6 @@
 import EnquiryForm from "@/components/enquiry/EnquiryForm";
 import HeroBanners from "@/components/home/HeroBanners";
-import { activeHeroBanners } from "@/data/home";
+import { heroBannersWithPromos } from "@/lib/hero-promo";
 
 /**
  * Homepage hero (4 Dec 2026): rotating promotional banners (HeroBanners, data in src/data/home.ts)
@@ -8,11 +8,13 @@ import { activeHeroBanners } from "@/data/home";
  * never moves or resets when a banner changes. The page H1 is static (never rotates) and visible on
  * first paint; each banner headline is an H2.
  */
-export default function Hero() {
+export default async function Hero() {
+  // Each slide carries its promo card, resolved from live fares on the server (src/lib/hero-promo.ts).
+  const banners = await heroBannersWithPromos();
   return (
     <section aria-labelledby="hero-title" className="relative bg-white">
       <HeroBanners
-        banners={activeHeroBanners()}
+        banners={banners}
         title={
           <h1 id="hero-title" className="flex items-center gap-2.5 text-sm font-semibold text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] sm:px-10 sm:text-base lg:px-12">
             <span aria-hidden className="h-0.5 w-6 rounded-full bg-lime" />

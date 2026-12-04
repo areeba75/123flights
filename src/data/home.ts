@@ -1,4 +1,6 @@
 import { siteConfig } from "@/config/site";
+import { explorePhotos } from "@/data/explore-photos";
+import type { ExplorePhoto } from "@/data/country-explore";
 
 // Homepage content. Kept out of components so Sanity can replace it (Phase 5).
 
@@ -21,10 +23,7 @@ export const defaultHeroImage = "/images/hero-africa.png";
  * both files (same names) or point `desktop`/`mobile` at new ones and update width/height. Never use a
  * screenshot of a finished banner: headline, price and button are real HTML.
  *
- * Prices: `offer.priceGBP` is shown ONLY when `offer.verified` is true (CLAUDE.md rule 1 and 4: never
- * publish an unchecked fare). The figures below are the client's DESIGN PLACEHOLDERS from the 4 Dec 2026
- * brief; set `verified: true` only once a real, bookable price has been checked. Until then the card shows
- * its label with "Ask for today's price".
+ * Promo card: see HeroPromo below (live fares only; never a typed price).
  */
 export type HeroBanner = {
   id: string;
@@ -41,8 +40,29 @@ export type HeroBanner = {
   headline: string;
   highlight: string;
   description: string;
-  offer?: { label: string; priceGBP?: number; verified: boolean };
+  /**
+   * Offers that rotate INSIDE the floating promo card while this slide is showing (usually 3; ~4 s each).
+   * See HeroPromo. The card resets to the first offer whenever the slide changes.
+   */
+  featuredOffers: HeroPromo[];
   cta: { label: string; href: string };
+};
+
+/**
+ * Promo card content for one hero slide (4 Dec 2026). Prices are NEVER typed here: the card shows the cheapest
+ * LIVE economy fare on `route` (src/data/offers.ts via getLiveOffers, so expired fares never show), resolved on the
+ * server in src/lib/hero-promo.ts. If no live fare matches, the card shows `fallback` (no price, "Get a quote").
+ * Sanity later: a `heroPromo` object on each banner with the same fields (route = two airport references).
+ */
+export type HeroPromo = {
+  /** Small label, e.g. "Featured deal", "Popular fare". */
+  label: string;
+  /** Route to feature; `from` optional (any UK airport). */
+  route?: { from?: string; to: string };
+  /** CTA text when a fare is shown (links to that fare's page), e.g. "View fare". */
+  cta: string;
+  /** Destination offer shown when there is no live fare for `route` (or no route): no price, enquiry CTA. */
+  fallback: { title: string; subtitle: string; icon?: "city" | "beach" | "heart" | "globe"; cta: { label: string; href: string } };
 };
 
 export const heroBanners: HeroBanner[] = [
@@ -59,7 +79,11 @@ export const heroBanners: HeroBanner[] = [
     headline: "Explore Europe",
     highlight: "in style",
     description: "City breaks, scenic getaways and unforgettable holidays from the UK.",
-    offer: { label: "European city breaks", priceGBP: 129, verified: false },
+    featuredOffers: [
+      { label: "Featured escape", cta: "Get a quote", fallback: { title: "Paris & Amsterdam city breaks", subtitle: "Galleries, canals and cafés, a short hop from the UK.", icon: "city", cta: { label: "Get a quote", href: "/request-a-quote?to=CDG" } } },
+      { label: "Featured escape", cta: "Get a quote", fallback: { title: "Rome & Venice escapes", subtitle: "Ancient wonders, gondolas and Italian food.", icon: "city", cta: { label: "Get a quote", href: "/request-a-quote" } } },
+      { label: "Featured escape", cta: "Get a quote", fallback: { title: "Barcelona & Málaga holidays", subtitle: "Beaches, tapas and Mediterranean sunshine.", icon: "beach", cta: { label: "Get a quote", href: "/request-a-quote" } } },
+    ],
     cta: { label: "View holiday deals", href: "/holidays" },
   },
   {
@@ -75,7 +99,11 @@ export const heroBanners: HeroBanner[] = [
     headline: "Fall in love",
     highlight: "with your next escape",
     description: "Luxury honeymoon breaks, sunset stays and unforgettable romantic holidays from the UK.",
-    offer: { label: "Honeymoon packages", priceGBP: 499, verified: false },
+    featuredOffers: [
+      { label: "Honeymoon escape", cta: "Get a quote", fallback: { title: "Maldives romantic escapes", subtitle: "Overwater villas and quiet white-sand islands.", icon: "heart", cta: { label: "Get a quote", href: "/holidays#holiday-form" } } },
+      { label: "Honeymoon favourite", route: { from: "LHR", to: "BKK" }, cta: "View fare", fallback: { title: "Thailand beach holidays", subtitle: "Bangkok, then the islands.", icon: "beach", cta: { label: "Get a quote", href: "/request-a-quote?to=BKK" } } },
+      { label: "Featured fare", route: { from: "LHR", to: "DXB" }, cta: "View fare", fallback: { title: "Dubai getaways", subtitle: "Winter sun, beaches and desert evenings.", icon: "beach", cta: { label: "Get a quote", href: "/request-a-quote?to=DXB" } } },
+    ],
     cta: { label: "Plan your honeymoon", href: "/holidays#holiday-form" },
   },
   {
@@ -91,7 +119,11 @@ export const heroBanners: HeroBanner[] = [
     headline: "Discover USA",
     highlight: "& Canada holidays",
     description: "Big-city breaks, family escapes and unforgettable trips across North America from the UK.",
-    offer: { label: "North America deals", priceGBP: 459, verified: false },
+    featuredOffers: [
+      { label: "Popular fare", route: { from: "LHR", to: "JFK" }, cta: "View fare", fallback: { title: "New York city breaks", subtitle: "Direct flights to the Big Apple.", icon: "city", cta: { label: "Get a quote", href: "/request-a-quote?to=JFK" } } },
+      { label: "Featured fare", route: { from: "LHR", to: "YYZ" }, cta: "View fare", fallback: { title: "Toronto and Niagara", subtitle: "Family visits and Canadian adventures.", icon: "city", cta: { label: "Get a quote", href: "/request-a-quote?to=YYZ" } } },
+      { label: "Featured escape", cta: "Get a quote", fallback: { title: "Florida & California", subtitle: "Theme parks, beaches and road trips.", icon: "beach", cta: { label: "Get a quote", href: "/request-a-quote" } } },
+    ],
     cta: { label: "Explore holiday deals", href: "/holidays" },
   },
   {
@@ -107,7 +139,11 @@ export const heroBanners: HeroBanner[] = [
     headline: "Closer to home.",
     highlight: "Further to explore.",
     description: "Discover great-value flights from the UK to your favourite African destinations.",
-    offer: { label: "Our latest Africa flight deals", verified: false },
+    featuredOffers: [
+      { label: "Featured deal", route: { from: "LHR", to: "NBO" }, cta: "View fare", fallback: { title: "Flights to Nairobi", subtitle: "Safaris and the Kenyan coast.", icon: "globe", cta: { label: "Get a quote", href: "/request-a-quote?to=NBO" } } },
+      { label: "Featured fare", route: { from: "LHR", to: "LOS" }, cta: "View fare", fallback: { title: "Flights to Lagos", subtitle: "Trips home, weddings and business.", icon: "globe", cta: { label: "Get a quote", href: "/request-a-quote?to=LOS" } } },
+      { label: "Featured fare", route: { from: "MAN", to: "JNB" }, cta: "View fare", fallback: { title: "Flights to Johannesburg", subtitle: "Gateway to southern Africa.", icon: "globe", cta: { label: "Get a quote", href: "/request-a-quote?to=JNB" } } },
+    ],
     cta: { label: "Explore Africa flights", href: "/flights" },
   },
 ];
@@ -203,12 +239,14 @@ export type Destination = {
   city: string;
   country: string;
   /** ISO 3166-1 alpha-2, for the flag icon. */
-  countryCode: "NG" | "GH" | "KE" | "ZA";
+  countryCode: "NG" | "GH" | "KE" | "ZA" | "FR" | "NL";
   blurb: string;
   /** Photo in /public/images/destinations (Unsplash licence: free to use, no credit required). */
   image?: string;
   alt?: string;
   size: "large" | "wide" | "small";
+  /** Commons photos need a visible credit (shown under the grid). From src/data/explore-photos.ts. */
+  credit?: ExplorePhoto["credit"];
 };
 
 export const destinations: Destination[] = [
@@ -216,8 +254,8 @@ export const destinations: Destination[] = [
   { code: "ACC", city: "Accra", country: "Ghana", countryCode: "GH", blurb: "Culture, coastline and connection.", size: "small", image: "/images/destinations/accra.jpg", alt: "Independence Arch in Accra under a blue sky" },
   { code: "NBO", city: "Nairobi", country: "Kenya", countryCode: "KE", blurb: "Where city life meets the wild.", size: "small", image: "/images/destinations/nairobi.jpg", alt: "Nairobi skyline with the Kenyatta International Convention Centre" },
   { code: "JNB", city: "Johannesburg", country: "South Africa", countryCode: "ZA", blurb: "Gateway to southern Africa.", size: "wide", image: "/images/destinations/johannesburg.jpg", alt: "Johannesburg skyline with the Hillbrow Tower" },
-  { code: "ABV", city: "Abuja", country: "Nigeria", countryCode: "NG", blurb: "Nigeria's capital, calm and green.", size: "small", image: "/images/destinations/abuja.jpg", alt: "The golden dome of the National Mosque in Abuja" },
-  { code: "CPT", city: "Cape Town", country: "South Africa", countryCode: "ZA", blurb: "Mountain, sea and vineyards.", size: "small", image: "/images/destinations/cape-town.jpg", alt: "Table Mountain above Cape Town in golden light" },
+  { code: "CDG", city: "Paris", country: "France", countryCode: "FR", blurb: "Art, cafés and the Seine.", size: "small", image: explorePhotos["home/paris"].src, alt: explorePhotos["home/paris"].alt, credit: explorePhotos["home/paris"].credit },
+  { code: "AMS", city: "Amsterdam", country: "Netherlands", countryCode: "NL", blurb: "Canals, bikes and museums.", size: "small", image: explorePhotos["home/amsterdam"].src, alt: explorePhotos["home/amsterdam"].alt, credit: explorePhotos["home/amsterdam"].credit },
 ];
 
 /** Background photo for the "Anywhere else?" tile. */
@@ -275,6 +313,8 @@ export type Season = {
   /** Travel dates the season covers (ISO). A fare is shown only if its travel window overlaps these. */
   window: { from: string; to: string };
   image: string;
+  /** Small icon beside the title (mapped to a Lucide icon in Seasons.tsx). */
+  icon: "gift" | "flower" | "sun" | "palm";
 };
 
 export const seasons: Season[] = [
@@ -286,6 +326,7 @@ export const seasons: Season[] = [
     destinations: ["LOS", "ACC", "ABV", "NBO"],
     window: { from: "2026-12-01", to: "2027-01-15" },
     image: "/images/destinations/lagos.jpg",
+    icon: "gift",
   },
   {
     id: "easter",
@@ -295,6 +336,7 @@ export const seasons: Season[] = [
     destinations: ["ACC", "LOS", "DXB", "JNB"],
     window: { from: "2027-03-20", to: "2027-04-20" },
     image: "/images/destinations/accra.jpg",
+    icon: "flower",
   },
   {
     id: "summer",
@@ -304,6 +346,7 @@ export const seasons: Season[] = [
     destinations: ["LOS", "NBO", "ISB", "LHE"],
     window: { from: "2027-07-15", to: "2027-09-05" },
     image: "/images/destinations/nairobi.jpg",
+    icon: "sun",
   },
   {
     id: "winter-sun",
@@ -313,6 +356,7 @@ export const seasons: Season[] = [
     destinations: ["CPT", "JNB", "DXB", "BKK"],
     window: { from: "2026-11-01", to: "2027-03-31" },
     image: "/images/destinations/cape-town.jpg",
+    icon: "palm",
   },
 ];
 

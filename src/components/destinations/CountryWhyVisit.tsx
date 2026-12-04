@@ -54,7 +54,7 @@ export default function CountryWhyVisit({ country, data }: { country: string; da
           })}
         </ul>
 
-        <PhotoCredits items={whyVisit.items.map((h) => ({ name: h.title, photo: h.photo }))} />
+        <PhotoCredits items={whyVisit.items.map((h) => ({ name: h.title, credit: h.photo.credit }))} />
       </div>
     </section>
   );

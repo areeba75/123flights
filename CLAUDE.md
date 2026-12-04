@@ -78,7 +78,7 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
   `primary-strong` #065C85 (emphasis, deep cyan panels with white text 7.3:1) · `accent` #08A9DF (logo cyan as
   text/icons ON DARK navy only, 5.2:1) · `green` #B6D92B LOGO LIME (small highlights: eyebrow rule tips, footer
   dots/line, underline, selected indicators; decoration on light, text only on dark 8.7:1; never white text on
-  it) · `green-strong` #5B6E12 (olive, green text on light) · `lime` #C3E12E (2 Dec 2026, client: homepage hero "& worldwide" only; text on dark) · `accent-soft` #E3F4FB (pale cyan tint) · `mist`
+  it) · `green-strong` #5B6E12 (olive, green text on light) · `lime` #C3E12E (2 Dec 2026, client: homepage hero "& worldwide"; 4 Dec 2026 also the navy TopBar icons/badge; text on dark only) · `accent-soft` #E3F4FB (pale cyan tint) · `mist`
   #F3F7FA (light grey sections) · `navy` #102D46 (headings, primary text, dark sections) · `navy-deep` #0B2236
   (footer) · `paper` #FFFFFF (header: solid white, also when scrolling) · `warm` #D99A7D (unused).
   Decorative eyebrow rule = primary→green gradient. Old colours remain only in the enquiry email template and
@@ -152,9 +152,10 @@ Do not link to a route that does not exist yet without a TODO in `src/config/sit
 Header → Hero (banner slider) + search → Trust strip → Flight deals (region tabs, compact cards) → Destinations (photos) →
 Seasonal offers → Travel purposes → Airlines we compare → Route board (LHR ✈ LOS) → Why 123Flights ("More than just a flight booking": family-gate photo + the 3 How it works steps; the separate How it works band was merged in on 23 Nov 2026 to shorten the page; service points live only in the Trust strip) →
 Travel tips (Route guides "Popular routes" removed 25 Nov 2026, client; the Worldwide destination tile links to /destinations) → FAQs → Final CTA ("Need help finding the right flight?": "Speak to our team" call row + "Search flights") → Footer. Emotion comes from the hero banners and destination photos ONLY; every
-other section is calm (white/mist/light blue, one `SectionHeading` style, no doodles or swooshes). Exception: Travel purposes is a
+other section is calm (white/mist/light blue, one `SectionHeading` style, no doodles or swooshes). Exception (4 Dec 2026, client mock-up): Seasonal offers "Plan around the holidays" has a brush underline
+under "holidays", a faint flight trail and its own header (no eyebrow). Exception: Travel purposes is a
 navy band (20 Nov 2026, client) as a section break: `SectionHeading tone="dark"`, accent text on navy.
-Header and Footer live in `layout.tsx`, not inside page sections.
+Header and Footer live in `layout.tsx`, not inside page sections. Header = navy `TopBar` (4 Dec 2026: message + "UK Departures", Travel Assistance dropdown `AssistMenu` → /contact, /contact#enquiry, /#faqs; phone; "United Kingdom"; scrolls away) above the sticky white header (phone number removed from it).
 
 ## Enquiry system (Phase 3, partly built)
 

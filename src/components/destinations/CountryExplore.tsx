@@ -77,7 +77,7 @@ export default function CountryExplore({ country, data }: { country: string; dat
           ))}
         </ul>
 
-        <PhotoCredits items={places.map((p) => ({ name: p.name, photo: p.photo }))} />
+        <PhotoCredits items={places.map((p) => ({ name: p.name, credit: p.photo.credit }))} />
       </div>
     </section>
   );

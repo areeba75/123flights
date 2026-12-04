@@ -249,7 +249,7 @@ export const faqs = [
   },
   {
     q: "Are the prices on the site live?",
-    a: "No. Fares are indicative: our team saw them recently, and prices change daily. We confirm the price before you book.",
+    a: "No. Fares are starting-from prices, and they change daily. We confirm the price before you book.",
   },
   {
     q: "Does an enquiry cost anything?",

@@ -8,7 +8,7 @@ import FaqPanel from "@/components/faq/FaqPanel";
 const faqs = [
   {
     q: "Is this fare confirmed?",
-    a: "No. It's an indicative fare our team saw on the date shown. Prices and seats change daily, so we check availability and the exact price for your dates before anything is booked.",
+    a: "No. It's a starting-from fare. Prices and seats change daily, so we check availability and the exact price for your dates before anything is booked.",
   },
   {
     q: "Can I change my travel dates?",

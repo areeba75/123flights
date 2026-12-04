@@ -6,7 +6,7 @@ import HeroQuoteCard from "./HeroQuoteCard";
 
 const pills = [
   { icon: Plane, title: "Airlines we compare", body: "Emirates, Qatar, BA & more" },
-  { icon: Tag, title: "Indicative fares", body: "Checked by our team" },
+  { icon: Tag, title: "Fares from", body: "Confirmed for your dates" },
   { icon: CalendarRange, title: "Flexible travel", body: "Return, one-way, multi-city" },
 ];
 
@@ -38,8 +38,8 @@ export default function FlightsHero() {
         className="-z-20 object-cover object-[65%_50%]"
       />
       {/* Navy wash: strong behind the text on the left, lighter where the photo shows on the right. */}
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/40" />
-      <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/70 to-transparent" />
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/75 via-navy/45 to-navy/15" />
+      <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/50 to-transparent" />
 
       <div className="container-site pt-5">
         <nav aria-label="Breadcrumb">

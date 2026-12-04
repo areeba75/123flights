@@ -59,6 +59,10 @@
   --color-mist: var(--brand-mist);
   --color-line: var(--brand-line);
   --color-muted: var(--brand-muted);
+  /* Country page "mood" (set by [data-mood] below): pale tint + dark ink, used only in the Explore /
+     highlights sections so each destination has its own personality inside the brand. */
+  --color-mood-soft: var(--mood-soft);
+  --color-mood-ink: var(--mood-ink);
   --font-sans: var(--font-ui);
   --font-display: var(--font-display-face);
 }
@@ -349,3 +353,19 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .banner-zoom { animation: none; }
 }
+
+/*
+ * Country page moods (4 Dec 2026). Each destination picks one in src/data/country-explore.ts.
+ * ink on soft ≥ 5.5:1 and ink on white ≥ 6.3:1 (WCAG AA); muted and navy text stay ≥ 5.9:1 on soft.
+ * Default = brand cyan, so a section without a mood still looks on-brand. Tokens: bg-mood-soft, text-mood-ink.
+ */
+:root {
+  --mood-soft: var(--brand-accent-soft);
+  --mood-ink: var(--brand-primary-strong);
+}
+[data-mood="savanna"] { --mood-soft: #fbf3e3; --mood-ink: #7e5208; }
+[data-mood="sunset"]  { --mood-soft: #fcede7; --mood-ink: #a03f28; }
+[data-mood="forest"]  { --mood-soft: #ecf5ea; --mood-ink: #2d6a33; }
+[data-mood="ocean"]   { --mood-soft: #e2f3f3; --mood-ink: #0c6a6b; }
+[data-mood="desert"]  { --mood-soft: #f8efe6; --mood-ink: #8a4719; }
+[data-mood="royal"]   { --mood-soft: #eef0fa; --mood-ink: #3f4aa0; }

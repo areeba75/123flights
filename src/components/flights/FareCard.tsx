@@ -52,7 +52,7 @@ export default function FareCard({ fare: f, className, as: Tag = "article" }: { 
 
       <div className="mt-5 flex flex-1 items-end justify-between gap-4 border-t border-dashed border-line px-5 pb-5 pt-4">
         <div>
-          <p className="text-xs font-medium text-muted">Indicative fare from</p>
+          <p className="text-xs font-medium text-muted">From</p>
           <p className="font-display text-3xl tabular-nums leading-tight text-navy">
             {f.price}
             <span className="ml-1 font-sans text-xs font-medium tracking-normal text-muted">per person</span>

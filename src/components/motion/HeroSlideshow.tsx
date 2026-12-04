@@ -139,7 +139,7 @@ export default function HeroSlideshow({
           );
         })}
       </div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/80 via-navy/50 to-navy/90" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/60 via-navy/30 to-navy/70" />
 
       <div className={contentClassName}>
         {controls === "top" && controlsRow}

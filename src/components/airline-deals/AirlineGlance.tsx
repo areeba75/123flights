@@ -1,5 +1,4 @@
 import type { AirlineGuide } from "@/data/airline-guides";
-import { formatDate } from "@/lib/format";
 import { AccentRule } from "./AirlineHero";
 
 /**
@@ -30,7 +29,7 @@ export default function AirlineGlance({ airline }: { airline: AirlineGuide }) {
               {p}
             </p>
           ))}
-          <p className="mt-5 text-xs text-muted">Information checked {formatDate(airline.lastVerified)}. Airline details can change; we confirm them when we quote.</p>
+          <p className="mt-5 text-xs text-muted">Airline details can change; we confirm them when we quote.</p>
         </div>
 
         <dl className="divide-y divide-line self-start rounded-3xl bg-white px-5 shadow-sm ring-1 ring-line sm:px-7">

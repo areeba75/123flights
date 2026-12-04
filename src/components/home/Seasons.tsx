@@ -84,7 +84,7 @@ export default async function Seasons() {
                         <p className="text-xs leading-5 text-muted">
                           {fareCity} from
                           <span className="block font-display text-xl tabular-nums leading-tight text-navy">{formatGBP(fare.priceGBP)}</span>
-                          indicative, per person
+                          per person
                         </p>
                       ) : (
                         <p className="text-xs leading-5 text-muted">

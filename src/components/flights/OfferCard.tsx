@@ -100,9 +100,9 @@ export default function OfferCard({ offer, tag }: { offer: Offer; tag?: string }
       {/* Price + actions */}
       <div className="flex items-center justify-between gap-4 border-t border-line pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0 lg:gap-6">
         <p className="text-xs leading-5 text-muted md:text-right">
+          <span className="block">From</span>
           <span className="block font-display text-3xl tabular-nums leading-tight text-navy">{formatGBP(offer.priceGBP)}</span>
           <span className="block">per person, {tripLabel[offer.trip].toLowerCase()}</span>
-          <span className="block">Indicative fare</span>
         </p>
         <div className="flex shrink-0 flex-col items-stretch gap-1 text-center">
           <Link

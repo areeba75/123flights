@@ -38,9 +38,11 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
 
 ## Non-negotiable product rules
 
-1. **Search mode B (indicative).** Offers come from curated JSON (later Sanity). Every price shows:
-   "Indicative fare", GBP (£) and "per person". (25 Nov 2026, client: NO "Last checked" date on cards/prices and no
-   big "subject to confirmation" badge; keep one small "Indicative" note per price. `lastChecked` stays in the data.)
+1. **Search mode B (indicative).** Offers come from curated JSON (later Sanity). Every price shows a
+   STARTING-FROM label ("From £X" / "Starting from"), GBP (£) and "per person". (4 Dec 2026, client: flight prices are
+   shown as "from" prices only; no "Indicative"/"estimated" wording on cards, price boxes, footnotes or FAQs, and never
+   an exact-price claim. 25 Nov / 4 Dec 2026: NO checked/verified date anywhere on the site (fare cards, flight details incl. expired
+   fares, airline guides) and no "subject to confirmation" badge. `lastChecked` / `lastVerified` stay in the data only.)
    Offers past `expiresAt` are filtered out at build/request time. Never present fares as live.
 2. **CTA wording:** "Request this fare", "Get a flight quote". NEVER "Book now", "Buy",
    "Confirmed", "Instant booking", "Reserve".
@@ -216,6 +218,19 @@ any public/CDN-readable query, and only read them with an authenticated token.
 - Country guides (3 Dec 2026): ONE source, `src/data/country-guides.ts` (6 sections, 4 FAQs, meta description per country,
   British English). No fares, schedules, baggage or visa entitlements stated as fact; entry rules point to GOV.UK; route
   claims verified (sources noted in the review) and worded "usually". Re-check route and entry wording at each content review.
+  4 Dec 2026: guide headings are country-specific (no shared "Practical travel tips" / "Getting around" template headings).
+  Country page design (4 Dec 2026, client: premium, clean, airy, destination-led, editorial, not salesy; image-led, little
+  text): hero (+ "Top places" photo row) → snapshot strip (flight time, best time, time zone, capital, currency, language +
+  jump links) → Why visit (4 photo cards) → Top places (mosaic) → fares (FareCard grid) → Best for (4 cards) → airports →
+  travel guide as TABS (`GuideTabs`, all panels in the HTML) → FAQs → related → `CountryCta` photo band. Only fares, FAQs,
+  related and the closing band carry CTAs (exception to "every section needs a CTA"). Keep copy to one line per card.
+  ONE source for the visual content, `src/data/country-explore.ts` (per country: `mood`, `snapshot` (from the guide's
+  checked facts), `whyVisit` (4 items with photo, timings "Usually …"), Explore H2 + intro + 4 `places` with photo,
+  4 `bestFor`).
+  Photos ONLY via `src/data/explore-photos.ts` (generated from Wikimedia Commons metadata: CC0 / PD / CC BY / CC BY-SA, each
+  checked to show the named place in that country) in `public/images/destinations/explore/`; credits render under each
+  Explore grid and are listed in `docs/image-credits.md`. Never swap in a photo without its licence + credit record.
+  Mood colours = `[data-mood]` tokens in globals.css (`bg-mood-soft`, `text-mood-ink`; AA-checked), used only in those sections.
   Flight details "About this route" (`src/data/route-content.ts`) reuses only the destination's best-time and entry sections,
   plus per-airport arrival notes; never the country-wide "Flights from the UK" text (it may not match the fare).
 - Shared `cn()` helper in `src/lib/utils.ts` (clsx + tailwind-merge).

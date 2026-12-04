@@ -129,8 +129,8 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
         })}
       </div>
       {/* Readability without dulling the photo: navy only behind the copy (left / top on phones), light elsewhere. */}
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/45 via-navy/15 to-transparent sm:bg-gradient-to-r sm:from-navy/50 sm:via-navy/10 sm:to-transparent" />
-      <span aria-hidden className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-navy/20 to-transparent" />
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/35 via-navy/10 to-transparent sm:bg-gradient-to-r sm:from-navy/40 sm:via-navy/5 sm:to-transparent" />
+      <span aria-hidden className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-navy/15 to-transparent" />
       <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent via-white/35 to-white sm:h-44" />
 
       <div className="relative">
@@ -200,8 +200,7 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
                       {/* Phones/tablets: compact price line, only for a verified price (the card sits top-right on desktop). */}
                       {b.offer && price != null && (
                         <p className="rounded-full bg-navy/45 px-4 py-2 text-sm font-semibold backdrop-blur-md lg:hidden">
-                          {b.offer.label} from <span className="text-lime">{formatGBP(price)} pp</span>{" "}
-                          <span className="font-normal text-white/80">(indicative)</span>
+                          {b.offer.label} from <span className="text-lime">{formatGBP(price)} pp</span>
                         </p>
                       )}
                     </div>
@@ -229,7 +228,7 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
                               {formatGBP(price)}
                               <span className="ml-1 text-xl font-bold">pp</span>
                             </p>
-                            <p className="text-xs text-white/85">Indicative fare, per person</p>
+                            <p className="text-xs text-white/85">Starting price, per person</p>
                           </>
                         ) : (
                           <p className="mt-1 text-lg font-bold text-lime">Ask for today&apos;s price</p>

@@ -89,7 +89,6 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
                 <span className="font-display text-4xl tabular-nums text-navy">{gbp.format(summary.priceGBP)}</span>
                 <span className="text-sm text-muted">per person</span>
               </p>
-              <p className="mt-1 text-xs text-muted">Indicative fare, not a live price.</p>
             </div>
             <ul className="mt-3 space-y-1.5 text-xs text-muted">
               <li className="flex gap-1.5">

@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps<"/flights/[offerId]
   const to = cityOf(offer.to);
   return {
     title: `Flights from ${from} to ${to}: Flight Details`,
-    description: `${offer.airline} ${tripLabel[offer.trip].toLowerCase()} flights from ${labelOf(offer.from)} to ${to}: times, baggage and fare conditions. Indicative fare from ${formatGBP(offer.priceGBP)} per person.`,
+    description: `${offer.airline} ${tripLabel[offer.trip].toLowerCase()} flights from ${labelOf(offer.from)} to ${to}: times, baggage and fare conditions. Fares from ${formatGBP(offer.priceGBP)} per person.`,
     alternates: { canonical: `/flights/${offer.id}` },
     // Fares expire and change daily: keep these out of the index (docs/SEO.md). Links are still followed.
     robots: { index: false, follow: true },
@@ -110,7 +110,7 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
       <div className="container-site pb-14 pt-8 sm:pb-20">
         {!live && (
           <p className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-950">
-            <strong>This fare has expired.</strong> The details below are what our team saw on {formatDate(offer.lastChecked)}.
+            <strong>This fare has expired.</strong> The details below are for reference only.{" "}
             {alternatives.length ? "Request a new quote for this route, or see the other fares below." : "Request a new quote for this route."}
           </p>
         )}

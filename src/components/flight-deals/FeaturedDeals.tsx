@@ -25,9 +25,9 @@ export default async function FeaturedDeals() {
       <div className="container-site">
         <SectionHeading
           id="deals-title"
-          eyebrow="Indicative fares"
+          eyebrow="Fares from"
           title="Featured flight deals"
-          intro="Explore indicative fares and ask our team to check availability for your dates."
+          intro="Explore starting-from fares and ask our team to check availability for your dates."
           action={
             <SectionCta href={routes.flights} variant="outline">
               See all flights
@@ -40,7 +40,7 @@ export default async function FeaturedDeals() {
           ))}
         </ul>
         <p className="mt-6 max-w-3xl text-sm leading-6 text-muted">
-          Indicative fares are per person in GBP for the travel period shown. Prices change often: we confirm the current fare, baggage
+          Fares shown are starting-from prices per person in GBP for the travel period shown. Prices change often: we confirm the current fare, baggage
           allowance and fare conditions with you before anything is booked.
         </p>
       </div>

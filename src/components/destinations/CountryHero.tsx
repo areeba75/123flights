@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 import type { Airport } from "@/data/airports";
 import type { Country } from "@/data/countries";
 import { worldwideImage } from "@/data/home";
+import type { ExplorePhoto } from "@/data/country-explore";
 import { formatGBP } from "@/lib/format";
 
 /**
@@ -25,12 +26,15 @@ export default function CountryHero({
   airports,
   fromPrice,
   quoteHref,
+  places,
 }: {
   country: Country;
   isAfrica: boolean;
   airports: Airport[];
   fromPrice?: number;
   quoteHref: string;
+  /** Top places (country-explore.ts): shown as a small photo row under the route card, linking to #explore. */
+  places?: { name: string; photo: ExplorePhoto }[];
 }) {
   const { phone, phoneIntl } = siteConfig.contact;
   const [main, ...others] = airports;
@@ -51,9 +55,9 @@ export default function CountryHero({
         />
       </div>
       {/* Readability: strong on the left behind the copy, clear on the right; soft vignette top and bottom. */}
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/55 to-navy/5 max-lg:from-navy/85 max-lg:via-navy/60 max-lg:to-navy/35" />
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/80 via-transparent to-navy/40" />
-      <span aria-hidden className="absolute -left-32 top-1/3 -z-10 size-96 rounded-full bg-primary/25 blur-3xl" />
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/60 from-5% via-navy/25 via-45% to-transparent to-70% max-lg:from-navy/55 max-lg:from-0% max-lg:via-50% max-lg:to-100% max-lg:via-navy/30 max-lg:to-navy/10" />
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/40 via-transparent to-navy/15" />
+      <span aria-hidden className="absolute -left-32 top-1/3 -z-10 size-96 rounded-full bg-primary/15 blur-3xl" />
 
       <div className="container-site">
         <nav aria-label="Breadcrumb">
@@ -72,7 +76,7 @@ export default function CountryHero({
 
         <div className="mt-8 grid items-center gap-10 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
           <div className="max-w-2xl">
-            <p className="hero-in inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 py-1.5 pl-1.5 pr-4 text-xs font-bold uppercase tracking-[0.16em] text-accent backdrop-blur-md">
+            <p className="hero-in inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-navy/60 py-1.5 pl-1.5 pr-4 text-xs font-bold uppercase tracking-[0.16em] text-accent backdrop-blur-md">
               <CountryFlag iso={country.iso} className="size-6 rounded-full ring-2 ring-white/80" />
               {isAfrica ? "Flights to Africa" : "Flights worldwide"}
             </p>
@@ -80,19 +84,21 @@ export default function CountryHero({
             <h1
               id="country-hero-title"
               style={delay(80)}
-              className="hero-rise mt-5 text-balance font-display text-4xl leading-[1.02] tracking-tight drop-shadow-[0_2px_16px_rgba(0,0,0,0.25)] sm:text-6xl lg:text-7xl"
+              className="hero-rise mt-5 text-balance font-display text-4xl leading-[1.02] tracking-tight [text-shadow:0_2px_20px_rgba(0,0,0,0.55)] sm:text-6xl lg:text-7xl"
             >
-              Flights to <span className="text-accent">{country.name}</span> from the UK
+              Flights to{" "}
+              {/* White + cyan underline: readable on any photo now the overlay is light (4 Dec 2026). */}
+              <span className="underline decoration-accent decoration-[0.08em] underline-offset-[0.14em]">{country.name}</span> from the UK
             </h1>
             <span aria-hidden style={delay(200)} className="hero-in mt-5 block h-1 w-16 rounded-full bg-gradient-to-r from-accent to-green" />
 
-            <p style={delay(260)} className="hero-in mt-5 max-w-xl text-base leading-7 text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.3)] sm:text-lg sm:leading-8">
+            <p style={delay(260)} className="hero-in mt-5 max-w-xl text-base leading-7 text-white/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.65)] sm:text-lg sm:leading-8">
               {country.intro}
             </p>
 
             {fromPrice != null && (
-              <p style={delay(360)} className="hero-in mt-6 inline-flex flex-wrap items-baseline gap-x-2 rounded-2xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm backdrop-blur-md">
-                <span className="text-white/80">Indicative fares from</span>
+              <p style={delay(360)} className="hero-in mt-6 inline-flex flex-wrap items-baseline gap-x-2 rounded-2xl border border-white/15 bg-navy/50 px-4 py-2.5 text-sm backdrop-blur-md">
+                <span className="text-white/80">Flights from</span>
                 <span className="font-display text-2xl tabular-nums">{formatGBP(fromPrice)}</span>
                 <span className="text-white/80">per person</span>
               </p>
@@ -110,16 +116,17 @@ export default function CountryHero({
               </Link>
               <a
                 href={`tel:${phoneIntl}`}
-                className="inline-flex min-h-13 items-center gap-2.5 rounded-full border border-white/35 bg-white/10 px-6 text-base font-bold text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white/20"
+                className="inline-flex min-h-13 items-center gap-2.5 rounded-full border border-white/35 bg-navy/40 px-6 text-base font-bold text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white/20"
               >
                 <Phone aria-hidden className="size-4 text-accent" /> {phone}
               </a>
             </div>
           </div>
 
+          <div className="hidden lg:block">
           {/* Route card (desktop): the site's airport-code style, from this page's own airport data. */}
           {main && (
-            <div aria-hidden style={delay(300)} className="hero-in hidden rounded-3xl border border-white/20 bg-navy/35 p-6 shadow-2xl shadow-black/30 backdrop-blur-xl lg:block">
+            <div aria-hidden style={delay(300)} className="hero-in rounded-3xl border border-white/20 bg-navy/35 p-6 shadow-2xl shadow-black/30 backdrop-blur-xl lg:block">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/70">Your route</p>
               <div className="mt-4 flex items-end justify-between gap-3">
                 <div>
@@ -162,6 +169,29 @@ export default function CountryHero({
               )}
             </div>
           )}
+
+          {/* Top places: a row of small photos that invites people down the page (desktop). */}
+          {places && places.length > 0 && (
+            <a
+              href="#explore"
+              style={delay(520)}
+              className="hero-in group mt-4 flex items-center gap-4 rounded-2xl border border-white/20 bg-navy/35 p-3 pr-5 backdrop-blur-xl transition-colors hover:bg-navy/50"
+            >
+              <span className="flex -space-x-3">
+                {places.slice(0, 4).map((p) => (
+                  <span key={p.name} className="relative size-11 overflow-hidden rounded-full ring-2 ring-white/90">
+                    <Image src={p.photo.src} alt="" fill sizes="2.75rem" className="object-cover" />
+                  </span>
+                ))}
+              </span>
+              <span className="min-w-0 flex-1 text-sm leading-tight">
+                <span className="block font-bold">Top places to explore</span>
+                <span className="block truncate text-white/75">{places.map((p) => p.name).slice(0, 2).join(", ")} and more</span>
+              </span>
+              <ArrowRight aria-hidden className="size-4 rotate-90 transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none" />
+            </a>
+          )}
+          </div>
         </div>
       </div>
     </section>

@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * "Ticket types": one photo card per cabin, each opening the quote form with that cabin chosen.
- * No prices here (a price would need the indicative / per person / checked-date line, rule 1).
+ * No prices here (a price would need the from-price / per person line, rule 1).
  * The "Space" meter is a relative guide (economy → first), not a measurement.
  */
 export default function CabinClasses({

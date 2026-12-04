@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 /**
  * Region tabs over compact fare cards (WAI-ARIA tabs: arrow keys / Home / End move between tabs).
  * Cards stay photo-free and calm, styled like an agency offer: route on top, the fare as the focal
- * point, then the facts (indicative, per person, trip type, last checked). Phones show three per region.
+ * point, then the facts (from price, per person, trip type; no checked date). Phones show three per region.
  */
 export default function FareTabs({ groups }: { groups: { region: string; fares: FareCardData[] }[] }) {
   const uid = useId();

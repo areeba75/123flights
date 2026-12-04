@@ -267,7 +267,7 @@ export default function FlightsMenu({ groups, label = "Flights" }: { groups: Fli
                   </Link>
                 </p>
               )}
-              <p className="mt-3 text-xs text-muted">Indicative fares per person, recently checked by our team.</p>
+              <p className="mt-3 text-xs text-muted">Starting-from fares per person. We confirm the price for your dates.</p>
             </div>
 
             {/* Help panel */}

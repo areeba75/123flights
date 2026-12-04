@@ -12,7 +12,7 @@ const FEATURED = ["LOS", "ACC", "NBO", "JNB"];
 
 /**
  * Photo-led "Fares we've checked recently": the cheapest live economy fare to four African cities.
- * Price line always says indicative, per person and when checked (CLAUDE.md rule 1).
+ * Price line: from price, per person, trip type; no checked date (CLAUDE.md rule 1).
  */
 export default function FeaturedFares({ offers }: { offers: Offer[] }) {
   const cards = FEATURED.map((code) => {
@@ -29,7 +29,7 @@ export default function FeaturedFares({ offers }: { offers: Offer[] }) {
           id="featured-title"
           eyebrow="Latest flight deals"
           title="Fares we've checked recently"
-          intro="Popular routes from the UK, with the lowest indicative fare our team has seen."
+          intro="Popular routes from the UK, with starting-from fares for each destination."
           action={<SectionCta href="#all-fares" variant="outline">View all flights</SectionCta>}
         />
         <StaggerList className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -76,7 +76,7 @@ export default function FeaturedFares({ offers }: { offers: Offer[] }) {
                       <p className="text-xs leading-5 text-muted">
                         From
                         <span className="block font-display text-2xl tabular-nums leading-tight text-navy">{formatGBP(fare.priceGBP)}</span>
-                        per person, {tripLabel[fare.trip].toLowerCase()} · indicative
+                        per person, {tripLabel[fare.trip].toLowerCase()}
                       </p>
                       <Link
                         href={`/flights/${fare.id}`}
@@ -84,7 +84,7 @@ export default function FeaturedFares({ offers }: { offers: Offer[] }) {
                       >
                         <ArrowRight aria-hidden className="size-5" />
                         <span className="sr-only">
-                          View flight details: {d.city}, {fare.airline}, indicative {formatGBP(fare.priceGBP)} per person
+                          View flight details: {d.city}, {fare.airline}, from {formatGBP(fare.priceGBP)} per person
                         </span>
                       </Link>
                     </div>

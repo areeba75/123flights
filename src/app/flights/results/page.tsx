@@ -12,7 +12,7 @@ import { airportByCode, parseSearch, type FlightSearch } from "@/lib/search";
 
 export const metadata: Metadata = {
   title: "Flight search results",
-  description: "Indicative fares for your route. Request a fare and our team checks your exact dates.",
+  description: "Starting-from fares for your route. Request a fare and our team checks your exact dates.",
   // Search result pages are endless URL combinations: keep them out of the index.
   robots: { index: false, follow: true },
 };
@@ -149,7 +149,7 @@ function NoResults({ search, quoteHref }: { search: FlightSearch; quoteHref: str
       <p className="font-display text-5xl text-primary" aria-hidden>
         {search.to ?? "?"}
       </p>
-      <h2 className="mt-3 text-xl font-bold">No indicative fares{to ? ` to ${to.city}` : ""} yet</h2>
+      <h2 className="mt-3 text-xl font-bold">No fares{to ? ` to ${to.city}` : ""} yet</h2>
       <p className="mx-auto mt-2 max-w-md text-muted">
         We don&apos;t have a recent {cabinLabel[search.cabin].toLowerCase()} fare for this search. Send us your dates and
         we&apos;ll find options for you.

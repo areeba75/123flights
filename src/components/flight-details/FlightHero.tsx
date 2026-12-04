@@ -56,8 +56,8 @@ export default function FlightHero({ offer, live, image }: { offer: Offer; live:
       <section aria-labelledby="flight-title" className="relative isolate overflow-hidden bg-navy pb-24 text-white sm:pb-28">
         <Image src={image} alt="" fill preload fetchPriority="high" sizes="100vw" className="-z-20 object-cover" />
         {/* Wash: strong behind the headline (left), lighter so the destination shows (right). */}
-        <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/60 to-navy/10" />
-        <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-t from-navy/60 to-transparent" />
+        <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/75 via-navy/40 to-transparent" />
+        <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-t from-navy/40 to-transparent" />
 
         <div className="container-site pt-4">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
@@ -89,7 +89,7 @@ export default function FlightHero({ offer, live, image }: { offer: Offer; live:
 
           <div className="mt-5 max-w-2xl sm:mt-8">
             {/* Client, 25 Nov 2026: no "Indicative fare: subject to confirmation" / "Last checked" badge in the hero.
-                The price box below keeps its small "Indicative fare · checked …" line (CLAUDE.md rule 1). */}
+                Client, 4 Dec 2026: the price box shows "Starting from £X per person" only (no "Indicative" line). */}
             {!live && (
               <p className="mb-4 text-sm">
                 <span role="status" className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 font-semibold text-amber-900">
@@ -190,7 +190,6 @@ export default function FlightHero({ offer, live, image }: { offer: Offer; live:
                       <span className="font-display text-4xl tabular-nums sm:text-5xl">{formatGBP(offer.priceGBP)}</span>
                       <span className="text-sm text-muted">per person</span>
                     </p>
-                    <p className="mt-1 text-xs text-muted">Indicative fare</p>
                   </div>
                   <OpenQuoteButton className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-colors hover:bg-primary-strong">
                     Request this fare

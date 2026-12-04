@@ -22,11 +22,8 @@ export default function Hero() {
       />
 
       {/* #enquiry: section CTAs on the homepage scroll back here. */}
-      <div id="enquiry" className="container-site relative z-10 -mt-8 scroll-mt-24 sm:-mt-16 lg:-mt-24">
-        <EnquiryForm
-          tone="light"
-          className="rounded-3xl border-line/70 shadow-[0_24px_60px_-20px_rgba(16,45,70,0.35)] sm:p-7"
-        />
+      <div id="enquiry" className="container-site relative z-10 -mt-8 scroll-mt-24 sm:-mt-16 lg:-mt-28">
+        <EnquiryForm tone="light" hero />
       </div>
     </section>
   );

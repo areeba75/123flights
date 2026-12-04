@@ -107,7 +107,7 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
   zoom, arrows/dots/swipe, pause/play, pauses on hover/focus/hidden tab, reduced-motion starts paused. First photo
   is the LCP; others attach after `load`. Static H1 above the slides (slide headlines are H2). Banner prices show
   only when `offer.verified` is true (current figures are design placeholders). Banner CTA = lime pill with navy
-  text (on dark photos only). The `EnquiryForm` (tone light, white card) overlaps the banner and sits outside the
+  text (on dark photos only). The `EnquiryForm` (`tone="light" hero`: gradient card, sliding trip tabs, benefits strip, gradient CTA; hero-only styling) overlaps the banner and sits outside the
   slider, so it never resets. Trust strip below: ATOL/IATA items render only from `siteConfig.accreditations`.
 - Motion components (`src/components/motion/`): `HeroSlideshow` (inner-page heroes; slides
   in `heroSlides` in `src/data/home.ts`, add `image` when photos arrive), `Carousel` (scroll-snap card

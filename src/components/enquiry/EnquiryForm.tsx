@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeftRight, ArrowRight, Armchair, CalendarDays, Loader2, Mail, MapPin, Phone, User, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, Armchair, CalendarDays, Loader2, Mail, MapPin, Phone, Plane, ShieldCheck, Tag, User, type LucideIcon } from "lucide-react";
 import { airportLabel, fromSuggestions, toSuggestions } from "@/data/airports";
 import { routes, siteConfig } from "@/config/site";
 import {
@@ -19,6 +19,13 @@ import { ENQUIRY_PREFILL_EVENT, type EnquiryPrefill } from "@/lib/enquiry-prefil
 import { cn } from "@/lib/utils";
 
 type Tone = "dark" | "light";
+
+/** Benefits strip beside the trip tabs on the homepage hero card (service statements, no claims). */
+const heroBenefits: { icon: LucideIcon; text: string }[] = [
+  { icon: Tag, text: "Great-value airfares" },
+  { icon: CalendarDays, text: "Flexible travel options" },
+  { icon: ShieldCheck, text: "Trusted UK agency" },
+];
 
 // Local YYYY-MM-DD, read on focus (not during render) so prerendering stays deterministic.
 const todayISO = () => new Date().toLocaleDateString("en-CA");
@@ -86,6 +93,7 @@ export default function EnquiryForm({
   layout = "wide",
   dense = false,
   cabinHint,
+  hero = false,
 }: {
   defaultValues?: Partial<EnquiryInput>;
   offerId?: string;
@@ -96,6 +104,12 @@ export default function EnquiryForm({
   dense?: boolean;
   /** Small note under Cabin class (e.g. on airline pages: cabins vary by airline and route). */
   cabinHint?: string;
+  /**
+   * Homepage hero card (4 Dec 2026, client): gradient card, sliding segmented trip tabs, benefits strip
+   * beside the tabs, polished inputs, gradient CTA with a plane icon, compact one-line bottom row.
+   * Visual only: fields, validation and submission are identical. Use with tone="light".
+   */
+  hero?: boolean;
 }) {
   const compact = layout === "compact";
   const router = useRouter();
@@ -198,7 +212,8 @@ export default function EnquiryForm({
   const input = (invalid?: boolean) =>
     cn(
       (dense ? "h-11" : "h-12") + " w-full min-w-0 rounded-xl border bg-white px-3 text-[0.9375rem] text-navy outline-none transition-shadow placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/40",
-      invalid ? "border-red-500" : dark ? "border-transparent" : "border-line",
+      hero && "shadow-[0_1px_2px_rgba(16,45,70,0.06)] transition-[border-color,box-shadow] duration-200 placeholder:text-muted hover:border-primary/45",
+      invalid ? "border-red-500" : dark ? "border-transparent" : hero ? "border-navy/15" : "border-line",
     );
 
   const cabinField = (
@@ -233,7 +248,9 @@ export default function EnquiryForm({
         "relative rounded-2xl p-4 sm:p-6",
         dark
           ? "rounded-3xl border border-white/30 bg-gradient-to-b from-white/10 to-navy/25 text-white shadow-[0_0_40px_-8px_rgba(8,169,223,0.35),0_30px_80px_-20px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-lg sm:p-7"
-          : "border border-line bg-white text-navy shadow-sm",
+          : hero
+            ? "rounded-[1.75rem] border border-navy/10 bg-gradient-to-b from-white via-white to-accent-soft/70 text-navy shadow-[0_1px_3px_rgba(16,45,70,0.06),0_12px_24px_-12px_rgba(16,45,70,0.16),0_32px_64px_-28px_rgba(9,117,168,0.32)] sm:px-6 sm:py-5"
+            : "border border-line bg-white text-navy shadow-sm",
         className,
       )}
     >
@@ -242,8 +259,34 @@ export default function EnquiryForm({
         {announce}
       </p>
 
-      {/* Trip type + promise */}
+      {/* Trip type (+ benefits strip on the homepage hero card) */}
       <div className={cn("flex flex-wrap items-center justify-between gap-3", dense ? "mb-2" : "mb-4")}>
+        {hero ? (
+          // Segmented control: the gradient thumb slides between the two options (transform only).
+          <fieldset className="relative grid grid-cols-2 rounded-full bg-mist p-1 ring-1 ring-navy/5">
+            <legend className="sr-only">Trip type</legend>
+            <span
+              aria-hidden
+              className={cn(
+                "absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-gradient-to-r from-primary-strong to-primary shadow-md shadow-primary/30 transition-transform duration-300 ease-out motion-reduce:transition-none",
+                trip === "one-way" && "translate-x-full",
+              )}
+            />
+            {(["return", "one-way"] as const).map((t) => (
+              <label
+                key={t}
+                className={cn(
+                  "relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors duration-300 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 sm:px-6 sm:text-base",
+                  trip === t ? "text-white" : "text-navy hover:bg-white/70",
+                )}
+              >
+                <input type="radio" value={t} {...register("trip")} className="sr-only" />
+                {t === "return" ? <ArrowLeftRight aria-hidden className="size-[1.125rem]" /> : <ArrowRight aria-hidden className="size-[1.125rem]" />}
+                {t === "return" ? "Return" : "One way"}
+              </label>
+            ))}
+          </fieldset>
+        ) : (
         <fieldset className={cn("flex gap-1 rounded-full p-1", dark ? "border border-white/25 bg-navy/30" : "bg-mist")}>
           <legend className="sr-only">Trip type</legend>
           {(["return", "one-way"] as const).map((t) => (
@@ -266,6 +309,20 @@ export default function EnquiryForm({
             </label>
           ))}
         </fieldset>
+        )}
+        {hero && (
+          // Service points only (no prices or claims); hidden on phones to keep the form short.
+          <ul className="hidden items-center divide-x divide-primary/15 rounded-full border border-primary/10 bg-accent-soft/70 py-1.5 text-sm font-semibold text-navy md:flex">
+            {heroBenefits.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-2 px-4">
+                <span aria-hidden className="flex size-7 items-center justify-center rounded-full bg-green/25 text-green-strong">
+                  <Icon className="size-4" />
+                </span>
+                {text}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       {/* Trip details */}
@@ -350,14 +407,20 @@ export default function EnquiryForm({
         </p>
       )}
 
-      <div className={cn("flex flex-col gap-4", dense ? "mt-3" : "mt-5", !compact && "lg:flex-row lg:items-center lg:justify-between")}>
-        <div className={cn("grid gap-2 text-sm", dark ? "text-white/85" : "text-muted")}>
+      <div className={cn("flex flex-col gap-4", dense || hero ? "mt-3.5" : "mt-5", !compact && "lg:flex-row lg:items-center lg:justify-between")}>
+        <div
+          className={cn(
+            "grid gap-2 text-sm",
+            dark ? "text-white/85" : "text-muted",
+            hero && "md:flex md:items-center md:gap-0",
+          )}
+        >
           {/* Marketing opt-in: separate and unticked by default (CLAUDE.md rule 5). */}
-          <label className={cn("flex cursor-pointer items-center gap-2.5", dark && "text-base text-white")}>
+          <label className={cn("flex cursor-pointer items-center gap-2.5", dark && "text-base text-white", hero && "font-medium text-navy md:shrink-0 md:pr-4")}>
             <input type="checkbox" {...register("marketingOptIn")} className="size-5 shrink-0 accent-primary" />
             Email me fare deals (optional)
           </label>
-          <p className="text-xs">
+          <p className={cn("text-xs", hero && "md:border-l md:border-navy/15 md:pl-4")}>
             We only use your details to reply to this enquiry. See our{" "}
             <Link href={routes.privacy} className="underline underline-offset-2">
               privacy policy
@@ -372,6 +435,8 @@ export default function EnquiryForm({
             "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-bold text-white transition-colors hover:bg-primary-strong disabled:cursor-wait disabled:opacity-80",
             dark && !compact && "min-h-14 bg-gradient-to-r from-primary via-primary to-accent px-10 text-lg shadow-[0_10px_30px_-6px_rgba(8,169,223,0.7)] ring-1 ring-white/25 hover:from-primary-strong hover:via-primary",
             compact && "w-full",
+            hero &&
+              "group min-h-13 w-full shrink-0 gap-2.5 bg-gradient-to-r from-primary-strong to-primary px-9 text-lg shadow-[0_10px_24px_-8px_rgba(9,117,168,0.65)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-8px_rgba(9,117,168,0.7)] hover:brightness-110 disabled:translate-y-0 disabled:brightness-100 motion-reduce:hover:translate-y-0 lg:w-auto",
           )}
         >
           {isSubmitting ? (
@@ -380,7 +445,9 @@ export default function EnquiryForm({
             </>
           ) : (
             <>
-              Get my free quote <ArrowRight aria-hidden className="size-5" />
+              {hero && <Plane aria-hidden className="size-5 fill-white/90" />}
+              Get my free quote{" "}
+              <ArrowRight aria-hidden className={cn("size-5", hero && "transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none")} />
             </>
           )}
         </button>

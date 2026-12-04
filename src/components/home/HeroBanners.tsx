@@ -100,7 +100,7 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
       role="region"
       aria-roledescription="carousel"
       aria-label="Featured holidays and flights"
-      className="relative isolate overflow-hidden bg-navy pb-14 text-white sm:pb-24 lg:pb-32"
+      className="relative isolate overflow-hidden bg-navy pb-14 text-white sm:pb-20 lg:pb-[7.75rem]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -131,14 +131,14 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
       {/* Readability without dulling the photo: navy only behind the copy (left / top on phones), light elsewhere. */}
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/45 via-navy/15 to-transparent sm:bg-gradient-to-r sm:from-navy/50 sm:via-navy/10 sm:to-transparent" />
       <span aria-hidden className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-navy/20 to-transparent" />
-      <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-16 bg-gradient-to-b from-transparent to-white/90 sm:h-28" />
+      <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent via-white/35 to-white sm:h-44" />
 
       <div className="relative">
-        <div className="container-site pt-6 sm:pt-8 lg:pt-10">
+        <div className="container-site pt-6 sm:pt-8">
           {title}
 
           {/* Slides share one grid cell, so the banner is as tall as the tallest slide (no layout shift). */}
-          <div className="mt-5 grid sm:mt-6 lg:min-h-[19rem]" aria-live={rotating ? "off" : "polite"}>
+          <div className="mt-5 grid" aria-live={rotating ? "off" : "polite"}>
             {banners.map((b, i) => {
               const active = i === index;
               const price = b.offer?.verified && b.offer.priceGBP != null ? b.offer.priceGBP : null;
@@ -184,12 +184,12 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
                       style={active ? delay(180) : undefined}
                       className={cn(
                         active && enter,
-                        "mt-5 max-w-md text-base leading-7 text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.5)] sm:mt-6 sm:text-lg",
+                        "mt-5 max-w-md text-base leading-7 text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.5)] sm:mt-5 sm:text-lg",
                       )}
                     >
                       {b.description}
                     </p>
-                    <div style={active ? delay(260) : undefined} className={cn(active && enter, "mt-6 flex flex-wrap items-center gap-3")}>
+                    <div style={active ? delay(260) : undefined} className={cn(active && enter, "mt-6 flex flex-wrap items-center gap-3 lg:mt-5")}>
                       <Link
                         href={b.cta.href}
                         className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 text-base font-bold text-navy shadow-lg shadow-black/20 transition-colors hover:bg-white"
@@ -244,7 +244,7 @@ export default function HeroBanners({ banners, title }: { banners: HeroBanner[];
 
           {/* Dots + pause, above the enquiry card. */}
           {count > 1 && (
-            <div className="mt-8 flex items-center justify-center gap-3 sm:mt-10">
+            <div className="mt-7 flex items-center justify-center gap-3 sm:mt-4">
               <div className="flex items-center gap-1">
                 {banners.map((b, i) => (
                   <button

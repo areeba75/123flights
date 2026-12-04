@@ -21,7 +21,7 @@ export default function TrustStrip() {
 
   return (
     <section aria-label="Why book with 123Flights" className="border-b border-line bg-white">
-      <ul className={cn("container-site grid grid-cols-2 gap-x-4 gap-y-5 py-7 sm:gap-x-6 sm:py-8", points.length === 4 && "lg:grid-cols-4", points.length === 3 && "lg:grid-cols-3")}>
+      <ul className={cn("container-site mt-4 grid grid-cols-2 gap-x-4 gap-y-5 py-7 sm:mt-6 sm:gap-x-6 sm:py-8 lg:mt-8", points.length === 4 && "lg:grid-cols-4", points.length === 3 && "lg:grid-cols-3")}>
         {points.map(({ icon: Icon, title, body }, i) => (
           <li key={title} className={cn("flex items-start gap-3", i > 0 && "lg:border-l lg:border-line lg:pl-6")}>
             <Icon aria-hidden strokeWidth={1.6} className="mt-0.5 size-8 shrink-0 text-primary sm:size-9" />

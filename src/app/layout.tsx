@@ -114,7 +114,9 @@ const organizationLd = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-GB" className={`${uiFont.variable} ${displayFont.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">
+      {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to
+          <body> before React hydrates. Applies to this element's own attributes only, not its children. */}
+      <body suppressHydrationWarning className="flex min-h-full flex-col font-sans">
         <a
           href="#main"
           className="sr-only z-50 rounded-md bg-navy px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

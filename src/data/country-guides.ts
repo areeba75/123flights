@@ -35,7 +35,7 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Family visits, weddings and things to do",
+        heading: "Owambes, weddings and days out",
         paragraphs: [
           "Most of our Nigeria enquiries are for trips home, owambe parties, weddings and naming ceremonies. Between visits, Lagos has Lekki Conservation Centre's canopy walkway, the Nike Art Gallery and the beaches along the Lekki coast, while Abuja is greener and calmer, with Aso Rock and Millennium Park.",
         ],
@@ -46,21 +46,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for Nigeria",
         paragraphs: [
           "British passport holders need a visa to visit Nigeria, so apply well before you fly. You will normally need a yellow fever vaccination certificate too (a few travellers are exempt; TravelHealthPro explains the rules). If you are a dual British-Nigerian national, check with the Nigeria High Commission in London which passport to use.",
           govUk("Nigeria", "nigeria"),
         ],
       },
       {
-        heading: "Getting around Nigeria and airport transfers",
+        heading: "Arriving in Lagos and Abuja",
         paragraphs: [
           "Lagos traffic can turn a short journey into a long one, so arrange your pickup from Murtala Muhammed International Airport (LOS) in advance, with family or a trusted driver. Abuja's Nnamdi Azikiwe International Airport (ABV) is around 40 minutes from the city centre.",
           "For longer journeys within Nigeria, domestic flights between Lagos, Abuja, Port Harcourt and other cities are usually quicker than the road. We can add an onward domestic flight to your quote.",
         ],
       },
       {
-        heading: "Practical travel tips for Nigeria",
+        heading: "Naira, plugs and health: before you go",
         paragraphs: ["A few things UK travellers often ask us about before a trip to Nigeria:"],
         points: [
           "Carry some cash in naira: card payments are common in cities, but not everywhere.",
@@ -110,27 +110,27 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Family visits, holidays and things to do",
+        heading: "Homecomings, history and the coast",
         paragraphs: [
           "Many travellers fly to Ghana to see family, attend funerals, weddings and festivals, or reconnect with their roots. In Accra, visit Jamestown and its lighthouse, the Kwame Nkrumah Memorial Park and the beaches at Labadi and Kokrobite. Along the coast, Cape Coast and Elmina castles tell the story of the transatlantic slave trade, and Kakum National Park has a canopy walkway above the forest.",
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for Ghana",
         paragraphs: [
           "British passport holders need a visa for Ghana, and you need a yellow fever vaccination certificate to enter. Visa processing can take a couple of weeks, so apply well ahead of peak dates such as December.",
           govUk("Ghana", "ghana"),
         ],
       },
       {
-        heading: "Getting around Ghana and airport transfers",
+        heading: "Arriving at Kotoka and getting around Accra",
         paragraphs: [
           "Kotoka International Airport is close to central Accra, but evening traffic can be heavy, so plan your pickup in advance. Ride-hailing apps work in Accra, and registered taxis are available at the airport.",
           "For trips outside the capital, intercity coaches run between the main cities, and domestic flights connect Accra with Kumasi and the north.",
         ],
       },
       {
-        heading: "Practical travel tips for Ghana",
+        heading: "Cedi, mobile money and other essentials",
         paragraphs: ["Useful to know before you fly to Accra:"],
         points: [
           "Mobile money is widely used; carry some Ghanaian cedi for markets and taxis.",
@@ -186,21 +186,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for Kenya",
         paragraphs: [
           "Kenya uses an online Electronic Travel Authorisation (eTA) for many visitors, including British citizens. Apply only through the official Kenyan government website, and allow time before you fly. You may also be asked for a yellow fever certificate if you arrive from certain countries.",
           govUk("Kenya", "kenya"),
         ],
       },
       {
-        heading: "Getting around Kenya and airport transfers",
+        heading: "From the airport into Nairobi and beyond",
         paragraphs: [
           "Jomo Kenyatta International Airport is around 15 km from central Nairobi; the journey can take anything from 30 minutes to well over an hour in traffic. Pre-booked transfers, registered taxis and ride-hailing apps are all available.",
           "The Madaraka Express train links Nairobi and Mombasa in around five hours, a comfortable alternative to a domestic flight. Most safari lodges arrange road transfers or light-aircraft flights from Nairobi.",
         ],
       },
       {
-        heading: "Practical travel tips for Kenya",
+        heading: "M-Pesa, safari bags and other essentials",
         paragraphs: ["A few things worth knowing before you fly to Nairobi:"],
         points: [
           "M-Pesa mobile money is used almost everywhere; cards work in hotels and malls.",
@@ -256,21 +256,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for South Africa",
         paragraphs: [
           "South Africa has specific passport rules, including having enough blank pages in your passport, and it can ask for extra documents when children travel. Check these carefully before you book, especially if you are travelling with under-18s.",
           govUk("South Africa", "south-africa"),
         ],
       },
       {
-        heading: "Getting around South Africa and airport transfers",
+        heading: "Gautrain, MyCiTi and getting around",
         paragraphs: [
           "In Johannesburg, the Gautrain rapid rail link runs from O. R. Tambo to Sandton and on towards Pretoria. In Cape Town, the airport is around 20 km from the city centre, with MyCiTi buses, ride-hailing apps and transfers available.",
           "For longer distances, domestic flights are the quickest option. Self-drive is popular for the Garden Route and the Cape, and most car-hire companies are based at the main airports.",
         ],
       },
       {
-        heading: "Practical travel tips for South Africa",
+        heading: "Plugs, rand and staying safe",
         paragraphs: ["Before you fly to Johannesburg or Cape Town:"],
         points: [
           "South Africa uses large round-pin plugs (type M) as well as type C and N, so pack an adaptor.",
@@ -326,21 +326,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for Ethiopia",
         paragraphs: [
           "British passport holders usually need a visa for Ethiopia. Ethiopia offers an official e-Visa service, and it is wise to apply only through the government website. You may be asked for a yellow fever certificate depending on your route.",
           govUk("Ethiopia", "ethiopia"),
         ],
       },
       {
-        heading: "Getting around Ethiopia and airport transfers",
+        heading: "Arriving at Bole and getting around Addis Ababa",
         paragraphs: [
           "Bole International Airport is only around 6 km from central Addis Ababa, so transfers are usually short. Hotel pickups, metered taxis and ride-hailing apps are available.",
           "Ethiopia is a big country with mountainous roads, so domestic flights are by far the quickest way to reach the historic north. The Addis Ababa light rail serves parts of the capital.",
         ],
       },
       {
-        heading: "Practical travel tips for Ethiopia",
+        heading: "Altitude, the Ethiopian calendar and other tips",
         paragraphs: ["Before you fly to Addis Ababa:"],
         points: [
           "Addis Ababa is around 2,300 m above sea level: take it easy on your first day.",
@@ -396,21 +396,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for Uganda",
         paragraphs: [
           "British passport holders usually need a visa for Uganda, available through the official e-Visa service. Uganda may ask arriving travellers for a yellow fever vaccination certificate, so check health requirements early.",
           govUk("Uganda", "uganda"),
         ],
       },
       {
-        heading: "Getting around Uganda and airport transfers",
+        heading: "From Entebbe to Kampala and beyond",
         paragraphs: [
           "Entebbe airport is around 40 km from Kampala. The Entebbe Expressway has made the journey quicker, but allow extra time at busy hours. Pre-arranged transfers and ride-hailing apps are the easiest options.",
           "Distances to the national parks are long, so many visitors use a driver-guide or a tour operator. Light-aircraft flights from Entebbe serve some parks, including Bwindi and Murchison Falls.",
         ],
       },
       {
-        heading: "Practical travel tips for Uganda",
+        heading: "Gorilla permits, shillings and other essentials",
         paragraphs: ["Before you fly to Entebbe:"],
         points: [
           "Gorilla trekking permits are limited and usually need booking well in advance.",
@@ -466,21 +466,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for Tanzania",
         paragraphs: [
           "British passport holders usually need a visa for Tanzania, available through the official e-Visa service. Zanzibar has its own arrival rules, including mandatory travel insurance bought from the Zanzibar Insurance Corporation, and a yellow fever certificate may be needed depending on your route.",
           govUk("Tanzania", "tanzania"),
         ],
       },
       {
-        heading: "Getting around Tanzania and airport transfers",
+        heading: "Dar es Salaam transfers and getting around",
         paragraphs: [
           "Julius Nyerere International Airport is around 12 km from central Dar es Salaam; traffic can make the journey slow, so pre-book a transfer. The city's rapid bus (BRT) network is useful for getting around the centre.",
           "Domestic flights connect Dar es Salaam with Kilimanjaro, Arusha, Zanzibar and the safari circuit. The newer standard-gauge railway also links Dar es Salaam with Morogoro and Dodoma.",
         ],
       },
       {
-        heading: "Practical travel tips for Tanzania",
+        heading: "Shillings, dress codes and other essentials",
         paragraphs: ["Before you fly to Dar es Salaam:"],
         points: [
           "Carry some Tanzanian shillings; US dollars are also widely used for tourism services.",
@@ -536,21 +536,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for Zimbabwe",
         paragraphs: [
           "British passport holders usually need a visa for Zimbabwe, available through the official e-Visa service or on arrival at some entry points. If you plan to visit Zambia too, ask about the KAZA UniVisa, which can cover both countries.",
           govUk("Zimbabwe", "zimbabwe"),
         ],
       },
       {
-        heading: "Getting around Zimbabwe and airport transfers",
+        heading: "Arriving in Harare and getting around",
         paragraphs: [
           "Harare's airport is around 15 km from the city centre; arrange a pickup with family, your hotel or a reputable transfer company. Taxis are available at the airport, but agree the fare first.",
           "Domestic flights link Harare with Bulawayo and Victoria Falls. Long-distance roads are generally passable, but driving after dark is best avoided.",
         ],
       },
       {
-        heading: "Practical travel tips for Zimbabwe",
+        heading: "Dollars, power cuts and what to pack",
         paragraphs: ["Before you fly to Harare:"],
         points: [
           "US dollars are widely used alongside the local Zimbabwe Gold (ZiG); bring small notes.",
@@ -606,21 +606,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for Egypt",
         paragraphs: [
           "British passport holders usually need a visa for Egypt, which may be available as an e-Visa in advance or on arrival, and there are special arrangements for some Red Sea resorts. Rules change, so check before you travel and apply only through official channels.",
           govUk("Egypt", "egypt"),
         ],
       },
       {
-        heading: "Getting around Egypt and airport transfers",
+        heading: "Cairo transfers, the Metro and getting around",
         paragraphs: [
           "Cairo International Airport is around 20 km from the city centre; traffic is heavy, so allow plenty of time. Pre-booked transfers and ride-hailing apps are the simplest options. The Cairo Metro is useful for getting around the city.",
           "Domestic flights connect Cairo with Luxor, Aswan, Hurghada and Sharm El Sheikh, and sleeper trains run between Cairo, Luxor and Aswan.",
         ],
       },
       {
-        heading: "Practical travel tips for Egypt",
+        heading: "Small notes, adaptors and staying cool",
         paragraphs: ["Before you fly to Cairo:"],
         points: [
           "Carry Egyptian pounds in small notes for tips and taxis.",
@@ -676,21 +676,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for Morocco",
         paragraphs: [
           "British passport holders can usually visit Morocco for tourism without a visa for a limited period, but your passport must be valid for your stay. If you are a dual national, check which passport to travel on.",
           govUk("Morocco", "morocco"),
         ],
       },
       {
-        heading: "Getting around Morocco and airport transfers",
+        heading: "Trains, taxis and getting around Morocco",
         paragraphs: [
           "A train links Mohammed V International Airport with central Casablanca, and taxis and transfers are also available. Morocco's rail network connects Casablanca with Rabat, Marrakech and Fes, and the Al Boraq high-speed line runs north to Tangier.",
           "Grand taxis and coach companies cover routes the trains do not reach, and domestic flights save time on longer journeys, for example to the south.",
         ],
       },
       {
-        heading: "Practical travel tips for Morocco",
+        heading: "Dirhams, medinas and taxi fares",
         paragraphs: ["Before you fly to Casablanca:"],
         points: [
           "The dirham is a closed currency: you usually change money on arrival in Morocco.",
@@ -740,27 +740,27 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Family visits, holidays and things to do",
+        heading: "Theme parks, souks and family days out",
         paragraphs: [
           "Dubai has something for every age: the Burj Khalifa observation decks, Dubai Mall and its aquarium, the old souks and abra boats along Dubai Creek, desert safaris and beaches at Jumeirah. Theme parks and water parks make it a favourite for families, and Abu Dhabi's Sheikh Zayed Grand Mosque and Louvre Abu Dhabi are an easy day trip.",
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for the UAE",
         paragraphs: [
           "British passport holders can usually get a visit visa on arrival in the UAE, but your passport must meet the validity rules. Some medicines that are legal in the UK are controlled in the UAE, so check before you pack.",
           govUk("the United Arab Emirates", "united-arab-emirates"),
         ],
       },
       {
-        heading: "Getting around the UAE and airport transfers",
+        heading: "Metro, taxis and getting around the UAE",
         paragraphs: [
           "Dubai International Airport is close to the city, and the Dubai Metro Red Line runs from Terminals 1 and 3 into the centre. Taxis and ride-hailing apps are plentiful and good value.",
           "Buses and taxis connect Dubai with Abu Dhabi and the other emirates, and car hire is easy if you are comfortable driving on busy multi-lane roads.",
         ],
       },
       {
-        heading: "Practical travel tips for the UAE",
+        heading: "Dress codes, dirhams and medicines",
         paragraphs: ["Before you fly to Dubai:"],
         points: [
           "The UAE uses UK-style three-pin plugs.",
@@ -810,27 +810,27 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Family visits, weddings and things to do",
+        heading: "Weddings, Eid and the northern valleys",
         paragraphs: [
           "Most of our Pakistan travellers are going home for weddings, Eid and family time. In Lahore, the Badshahi Mosque, Lahore Fort and the food streets of the old city are unmissable, and the flag-lowering ceremony at the Wagah border is a famous spectacle. Islamabad has the Faisal Mosque, the Margalla Hills and nearby Murree, while the northern valleys of Hunza and Swat are spectacular in summer.",
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for Pakistan",
         paragraphs: [
           "British passport holders usually need a visa for Pakistan, available through the official online visa service. British-Pakistani dual nationals may be able to travel with a NICOP or POC card; check which documents apply to you before you book.",
           govUk("Pakistan", "pakistan"),
         ],
       },
       {
-        heading: "Getting around Pakistan and airport transfers",
+        heading: "Airport pickups and getting around Pakistan",
         paragraphs: [
           "Islamabad International Airport is around 30 km from the city, and Lahore's airport is closer to the centre. Arranging pickups with family is common; ride-hailing apps also operate in the main cities.",
           "The M-2 motorway links Islamabad and Lahore in around four to five hours, and domestic flights and trains connect the major cities.",
         ],
       },
       {
-        heading: "Practical travel tips for Pakistan",
+        heading: "Wedding luggage, rupees and plugs",
         paragraphs: ["Before you fly to Islamabad or Lahore:"],
         points: [
           "Taking wedding gifts or clothes? Check the baggage allowance in your quote before you pack.",
@@ -886,21 +886,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for India",
         paragraphs: [
           "British passport holders usually need a visa for India; many visitors use the official e-Visa service. If you hold an Overseas Citizen of India (OCI) card, check that your passport details are up to date.",
           govUk("India", "india"),
         ],
       },
       {
-        heading: "Getting around India and airport transfers",
+        heading: "Arriving in Delhi or Mumbai",
         paragraphs: [
           "In Delhi, the Airport Express metro line runs from the airport to the city centre, and prepaid taxis and ride-hailing apps are available. Mumbai's airport is in the north of the city; road traffic can be heavy, so allow extra time.",
           "India's domestic flight network is extensive, and trains such as the Vande Bharat and Rajdhani services link major cities. We can add domestic flights to your quote.",
         ],
       },
       {
-        heading: "Practical travel tips for India",
+        heading: "Festivals, UPI and plugs: good to know",
         paragraphs: ["Before you fly to Delhi or Mumbai:"],
         points: [
           "Plan Diwali and December trips early: these are peak travel times.",
@@ -956,21 +956,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for the USA",
         paragraphs: [
           "Most British citizens visiting the USA for a short trip use the Visa Waiver Program, which requires an approved ESTA before you travel. Apply only through the official US government website, and allow time for it to be processed. Some travellers need a full visa instead.",
           govUk("the USA", "usa"),
         ],
       },
       {
-        heading: "Getting around and airport transfers",
+        heading: "From JFK into New York",
         paragraphs: [
           "From JFK, the AirTrain connects to the subway and the Long Island Rail Road for Manhattan, and yellow taxis and ride-hailing apps are available at every terminal. Newark and LaGuardia also serve New York.",
           "Domestic flights are the quickest way to cover long distances in the USA, and Amtrak trains link cities along the East Coast, including Boston, New York, Philadelphia and Washington.",
         ],
       },
       {
-        heading: "Practical travel tips for the USA",
+        heading: "Tipping, sales tax and insurance",
         paragraphs: ["Before you fly to New York:"],
         points: [
           "Tipping is expected: around 18 to 20 per cent in restaurants is usual.",
@@ -1026,21 +1026,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for Canada",
         paragraphs: [
           "British citizens flying to Canada for a short visit usually need an Electronic Travel Authorization (eTA), applied for online before you travel through the official Government of Canada website. Students and workers need the right permit for their purpose.",
           govUk("Canada", "canada"),
         ],
       },
       {
-        heading: "Getting around Canada and airport transfers",
+        heading: "From Pearson into Toronto and beyond",
         paragraphs: [
           "The UP Express train runs from Toronto Pearson to Union Station in downtown Toronto in around 25 minutes, and taxis, limousines and ride-hailing apps are available at both terminals.",
           "Canada is huge, so domestic flights are the usual way to travel between regions. VIA Rail trains link Toronto with Ottawa and Montreal.",
         ],
       },
       {
-        heading: "Practical travel tips for Canada",
+        heading: "Tipping, plugs and winter layers",
         paragraphs: ["Before you fly to Toronto:"],
         points: [
           "Canada uses two-pin flat plugs (types A and B), so pack an adaptor.",
@@ -1096,21 +1096,21 @@ export const countryGuides: Record<string, CountryGuide> = {
         ],
       },
       {
-        heading: "Passports and entry requirements",
+        heading: "Visas and entry rules for Thailand",
         paragraphs: [
           "British passport holders can usually visit Thailand for tourism without a visa for a limited stay, but the allowance has changed several times, most recently in 2026. Thailand also uses an online Digital Arrival Card (TDAC) that travellers complete before arrival.",
           govUk("Thailand", "thailand"),
         ],
       },
       {
-        heading: "Getting around Thailand and airport transfers",
+        heading: "Skytrain, metro and getting around Bangkok",
         paragraphs: [
           "The Airport Rail Link runs from Suvarnabhumi into central Bangkok, connecting with the BTS Skytrain and MRT metro. Public taxis and ride-hailing apps are also available.",
           "Domestic flights are the quickest way to the islands and the north, while overnight sleeper trains run between Bangkok and Chiang Mai. Ferries and speedboats connect the islands.",
         ],
       },
       {
-        heading: "Practical travel tips for Thailand",
+        heading: "Temple dress, two coasts and insurance",
         paragraphs: ["Before you fly to Bangkok:"],
         points: [
           "Cover your shoulders and knees when visiting temples and the Grand Palace.",

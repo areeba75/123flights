@@ -24,7 +24,7 @@ const labelPos = {
  * Route map graphic: a dotted world (Natural Earth, public domain) with an arc from London to every
  * destination that has a live UK fare. Arcs are drawn from London as the UK hub (fares also leave
  * from Manchester, Birmingham and Gatwick). Prices sit in the list below the map, with the
- * indicative / per person / checked-date wording (rule 1). Static graphic: only the dots pulse, and
+ * from-price / per person wording (rule 1). Static graphic: only the dots pulse, and
  * only when motion is allowed.
  */
 export default function RouteMap({ offers }: { offers: Offer[] }) {
@@ -141,7 +141,7 @@ export default function RouteMap({ offers }: { offers: Offer[] }) {
           ))}
         </ul>
         <p className="mt-4 text-center text-xs text-white/60">
-          Indicative economy fares per person from UK airports. We confirm the price for your dates.
+          Starting-from economy fares per person from UK airports. We confirm the price for your dates.
         </p>
       </div>
     </section>

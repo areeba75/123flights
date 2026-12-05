@@ -101,7 +101,7 @@ async function PrefilledForm({ searchParams }: Pick<PageProps<"/request-a-quote"
       heading={
         offer ? (
           <p className="mb-4 rounded-xl bg-white/10 px-4 py-3 text-sm">
-            Requesting: <strong>{offer.from} → {offer.to}</strong> with {offer.airline}, indicative fare{" "}
+            Requesting: <strong>{offer.from} → {offer.to}</strong> with {offer.airline}, fare from{" "}
             <strong>{formatGBP(offer.priceGBP)}</strong> per person. Add
             your dates and we&apos;ll confirm the price.
           </p>

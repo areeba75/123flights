@@ -62,7 +62,7 @@ function Tile({ country, from }: { country: Country; from?: number }) {
         <p className={cn("mt-1 text-sm leading-5 text-white/85", !big && "line-clamp-2")}>{country.tagline}</p>
         {from != null && (
           <p className="mt-2 text-xs text-white/80">
-            Indicative from <span className="font-display text-base tabular-nums text-white">{formatGBP(from)}*</span>
+            From <span className="font-display text-base tabular-nums text-white">{formatGBP(from)}*</span>
           </p>
         )}
         <span className="sr-only">: explore flights to {country.name}</span>
@@ -111,7 +111,7 @@ export default async function WorldDestinations() {
           ))}
         </div>
         <p className="mt-6 text-xs text-muted">
-          *Indicative economy fares per person, recently seen by our team. Prices change daily; we confirm yours in a free quote.
+          *Starting-from economy fares per person. Prices change daily; we confirm yours in a free quote.
         </p>
       </div>
     </section>

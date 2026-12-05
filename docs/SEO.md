@@ -83,6 +83,9 @@ exist. Add `address` to `TravelAgency` only once the real postal address is conf
 - No visible airline logos or third-party brands in photos.
 - Stock photos come from Unsplash (free licence, no credit required). Check every photo really
   shows the city it is labelled with.
+- Country "Explore" photos come from Wikimedia Commons (CC0 / public domain / CC BY / CC BY-SA only). They are
+  generated into `src/data/explore-photos.ts` with author + licence, credited under each Explore grid, and listed in
+  `docs/image-credits.md`. Card photos use `alt` describing the place; the card's H3 names it.
 
 ## 6. Performance (Core Web Vitals are a ranking signal)
 
@@ -112,7 +115,8 @@ Open Graph and Twitter automatically. Add a page-specific OG image for destinati
   `noindex` and out of the sitemap until `contentReady: true`. To publish one: write unique, checked copy for
   `content` + `faqs` (replace the "Placeholder" template), then flip the flag; sitemap and robots follow
   automatically. Each page: H1 "Flights to {Country} from the UK", breadcrumbs (+ JSON-LD), hero photo, facts,
-  recent fares, airports, travel guide (H3s), FAQs (+ FAQPage JSON-LD), related countries. Later: city pages
+  recent fares, Explore {Country} (H2 + place H3s) and highlights (H2 + H3s, 4 Dec 2026), airports, travel guide
+  (H3s), FAQs (+ FAQPage JSON-LD), related countries. Later: city pages
   (e.g. "Flights to Lagos from the UK") linked from the airport cards, and per-country OG images.
 - (Old note) Destination landing pages (one per city, with unique copy, an H1 like
   "Flights to Lagos from the UK", breadcrumbs and a photo): the biggest SEO opportunity.

@@ -113,7 +113,7 @@ export default function MobileNav({
                   <Link href={routes.flights} onClick={close} className="mt-3 inline-flex min-h-11 items-center px-1 text-sm font-semibold text-primary">
                     View all flights →
                   </Link>
-                  <p className="px-1 text-xs text-muted">Indicative fares per person, recently checked.</p>
+                  <p className="px-1 text-xs text-muted">Starting-from fares per person.</p>
                 </div>
               </li>
             ) : item.href === routes.deals && airlineMenu.length ? (

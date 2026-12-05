@@ -30,7 +30,7 @@ export default async function AirlineOffers({ airline, formId }: { airline: Airl
       <div className="container-site">
         <SectionHeading
           id="offers-title"
-          eyebrow="Indicative fares"
+          eyebrow="Fares from"
           title={`Recently checked ${airline.shortName} fares`}
           intro="Fares our team has seen recently. Prices change often, so we confirm the current fare for your dates."
           action={

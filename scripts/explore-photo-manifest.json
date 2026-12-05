@@ -1,0 +1,657 @@
+{
+  "canada/banff": {
+    "title": "File:Moraine Lake-Banff NP.JPG",
+    "file": "canada-moraine-lake-banff.jpg",
+    "alt": "Turquoise Moraine Lake beneath the Valley of the Ten Peaks in Banff National Park"
+  },
+  "canada/niagara": {
+    "title": "File:Horseshoe Falls (Niagara Falls).jpg",
+    "file": "canada-niagara-horseshoe-falls.jpg",
+    "alt": "Spray rising from the Horseshoe Falls at Niagara under a blue sky"
+  },
+  "canada/quebec": {
+    "title": "File:Chateau Frontenac from a street in Old Quebec.jpg",
+    "file": "canada-old-quebec.jpg",
+    "alt": "The Château Frontenac rising above a street in Old Québec"
+  },
+  "canada/vancouver": {
+    "title": "File:Skyline of Vancouver viewed from Stanley Park.JPG",
+    "file": "canada-vancouver-skyline.jpg",
+    "alt": "The Vancouver skyline and marina seen across the water from Stanley Park"
+  },
+  "canada/w-carnival": {
+    "title": "File:Carnival 1.jpg",
+    "file": "canada-why-carnival.jpg",
+    "alt": "The ice palace at the Québec Winter Carnival"
+  },
+  "canada/w-fall": {
+    "title": "File:Algonquin Provincial Park, ON, Canada 2019.jpg",
+    "file": "canada-why-fall.jpg",
+    "alt": "Red, orange and gold autumn forest in Algonquin Provincial Park, Ontario"
+  },
+  "canada/w-poutine": {
+    "title": "File:Poutine from Windsor, ON.jpg",
+    "file": "canada-why-poutine.jpg",
+    "alt": "A plate of poutine with fries, cheese curds and gravy"
+  },
+  "canada/w-stampede": {
+    "title": "File:2016 Calgary Stampede - Day One (2) (27906603200).jpg",
+    "file": "canada-why-stampede.jpg",
+    "alt": "Colourful food stalls on the midway at the Calgary Stampede"
+  },
+  "egypt/abusimbel": {
+    "title": "File:Templo de Ramsés II, Abu Simbel, Egipto, 2022-04-02, DD 03.jpg",
+    "file": "egypt-abu-simbel.jpg",
+    "alt": "The four colossal seated statues of Ramesses II at the Great Temple of Abu Simbel"
+  },
+  "egypt/aswan": {
+    "title": "File:Nile River, Feluccas, Aswan, Egypt.jpg",
+    "file": "egypt-aswan-feluccas.jpg",
+    "alt": "White-sailed feluccas on the Nile at Aswan"
+  },
+  "egypt/karnak": {
+    "title": "File:Karnak Temple Great Hypostyle Hall 2014.jpg",
+    "file": "egypt-karnak-temple.jpg",
+    "alt": "Giant carved columns of the Great Hypostyle Hall at Karnak Temple in Luxor"
+  },
+  "egypt/redsea": {
+    "title": "File:Pez ballesta ondulado (Balistapus undulatus), mar Rojo, Egipto, 2023-04-15, DD 45.jpg",
+    "file": "egypt-red-sea-reef.jpg",
+    "alt": "An orange-lined triggerfish swimming over a coral reef in the Egyptian Red Sea"
+  },
+  "egypt/w-khan": {
+    "title": "File:Kairo 2016-03-28k.jpg",
+    "file": "egypt-why-khan.jpg",
+    "alt": "Ornate lanterns and mirrors inside Café El-Fishawi in Khan el-Khalili, Cairo"
+  },
+  "egypt/w-koshari": {
+    "title": "File:Egyptian food Koshary.jpg",
+    "file": "egypt-why-koshari.jpg",
+    "alt": "A dish of Egyptian koshari with lentils, pasta, chickpeas and crispy onions"
+  },
+  "egypt/w-nilecruise": {
+    "title": "File:Nile Commodore ship R01.jpg",
+    "file": "egypt-why-nilecruise.jpg",
+    "alt": "A river cruise ship sailing on the Nile at Luxor"
+  },
+  "egypt/w-whitedesert": {
+    "title": "File:White Desert, Rock formations in desert landscape, Egypt.jpg",
+    "file": "egypt-why-whitedesert.jpg",
+    "alt": "White chalk rock formations rising from the sand in Egypt's White Desert"
+  },
+  "ethiopia/danakil": {
+    "title": "File:Ethiopia - Dallol.jpg",
+    "file": "ethiopia-dallol-danakil.jpg",
+    "alt": "Aerial view of the colourful hot springs and salt formations at Dallol in the Danakil Depression"
+  },
+  "ethiopia/gondar": {
+    "title": "File:Fasil Ghebbi, Gondar Region-139580.jpg",
+    "file": "ethiopia-fasil-ghebbi-gondar.jpg",
+    "alt": "A stone castle in the Fasil Ghebbi royal enclosure in Gondar"
+  },
+  "ethiopia/lalibela": {
+    "title": "File:Saint George, Lalibela (5343321137).jpg",
+    "file": "ethiopia-lalibela.jpg",
+    "alt": "The cross-shaped rock-hewn Church of St George in Lalibela, carved into the ground",
+    "author": "Alastair Rae"
+  },
+  "ethiopia/simien": {
+    "title": "File:GeladaTroopSimienMountains.jpg",
+    "file": "ethiopia-simien-mountains.jpg",
+    "alt": "A troop of gelada monkeys grazing on a grassy ridge in the Simien Mountains"
+  },
+  "ethiopia/w-coffee": {
+    "title": "File:Ethiopian Coffee Ceremony 011.jpg",
+    "file": "ethiopia-why-coffee.jpg",
+    "alt": "Green coffee beans being roasted over coals during an Ethiopian coffee ceremony"
+  },
+  "ethiopia/w-injera": {
+    "title": "File:Injera stove .. and fresh Injera being cooked.JPG",
+    "file": "ethiopia-why-injera.jpg",
+    "alt": "Fresh injera cooking on a traditional clay stove in Ethiopia"
+  },
+  "ethiopia/w-meskel": {
+    "title": "File:Demera engulfed in flame Meskel 2013.JPG",
+    "file": "ethiopia-why-meskel.jpg",
+    "alt": "The Demera bonfire blazing in Meskel Square, Addis Ababa"
+  },
+  "ethiopia/w-timkat": {
+    "title": "File:Fasilides Bath Timkat.JPG",
+    "file": "ethiopia-why-timkat.jpg",
+    "alt": "Crowds around the pool of Fasilides' Bath in Gondar during Timkat"
+  },
+  "ghana/capecoast": {
+    "title": "File:The inner court of Cape Coast Castle.jpg",
+    "file": "ghana-cape-coast-castle.jpg",
+    "alt": "The whitewashed inner courtyard and staircases of Cape Coast Castle"
+  },
+  "ghana/kakum": {
+    "title": "File:Canopy walkway in Kakum National Park 2.jpg",
+    "file": "ghana-kakum-canopy-walkway.jpg",
+    "alt": "A rope canopy walkway through the treetops of Kakum National Park"
+  },
+  "ghana/nkrumah": {
+    "title": "File:Kwame Nkrumah Memorial Park & Mausoleum 4.jpg",
+    "file": "ghana-kwame-nkrumah-memorial-park.jpg",
+    "alt": "Fountains and statues lining the path to the Kwame Nkrumah Mausoleum in Accra"
+  },
+  "ghana/w-beach": {
+    "title": "File:Labadi Beach - Accra - panoramio.jpg",
+    "file": "ghana-why-beach.jpg",
+    "alt": "Palm trees lining the sand at Labadi Beach in Accra"
+  },
+  "ghana/w-food": {
+    "title": "File:Waakye with kelewele, spaghetti, salad, stew and shito.jpg",
+    "file": "ghana-why-food.jpg",
+    "alt": "Waakye rice and beans with kelewele, shito and stew on a plate in Ghana"
+  },
+  "ghana/w-jamestown": {
+    "title": "File:Jamestown Light House, Accra.jpg",
+    "file": "ghana-why-jamestown.jpg",
+    "alt": "The red-and-white Jamestown lighthouse above the coast road in Accra"
+  },
+  "ghana/w-kente": {
+    "title": "File:Kente patterns, Tafi, Volta region.jpg",
+    "file": "ghana-why-kente.jpg",
+    "alt": "Colourful handwoven kente cloth in bold geometric patterns, Volta Region"
+  },
+  "ghana/wli": {
+    "title": "File:Spirit of Ghana Wli Waterfalls 02.jpg",
+    "file": "ghana-wli-waterfalls.jpg",
+    "alt": "Wli Waterfalls dropping down a green cliff face in the Volta Region"
+  },
+  "home/amsterdam": {
+    "title": "File:Colorful windows and canal houses at blue hour with water reflection in Damrak Amsterdam Netherlands.jpg",
+    "file": "home-amsterdam.jpg",
+    "alt": "Lit canal houses reflected in the water at blue hour in Amsterdam"
+  },
+  "home/paris": {
+    "title": "File:Eiffel Tower (41283517675).jpg",
+    "file": "home-paris.jpg",
+    "alt": "The Eiffel Tower above the River Seine at sunset in Paris"
+  },
+  "india/golden": {
+    "title": "File:Hamandir Sahib (Golden Temple).jpg",
+    "file": "india-golden-temple.jpg",
+    "alt": "The Golden Temple in Amritsar reflected in its sacred pool",
+    "author": "Oleg Yunakov"
+  },
+  "india/jaipur": {
+    "title": "File:20191218 Pałac Wiatrów w Jaipurze 1129 9124.jpg",
+    "file": "india-jaipur-hawa-mahal.jpg",
+    "alt": "The pink sandstone honeycomb facade of the Hawa Mahal in Jaipur"
+  },
+  "india/kerala": {
+    "title": "File:Kerala backwaters, Houseboat 2, India.jpg",
+    "file": "india-kerala-backwaters.jpg",
+    "alt": "A traditional thatched houseboat on the palm-lined Kerala backwaters"
+  },
+  "india/taj": {
+    "title": "File:Taj Mahal, Agra, India edit2.jpg",
+    "file": "india-taj-mahal.jpg",
+    "alt": "The Taj Mahal in Agra seen across its long reflecting pool"
+  },
+  "india/w-diwali": {
+    "title": "File:Diwali celebration India.jpg",
+    "file": "india-why-diwali.jpg",
+    "alt": "Clay diya lamps glowing for Diwali"
+  },
+  "india/w-food": {
+    "title": "File:Darjeeling, India, Indian Thali meal.jpg",
+    "file": "india-why-food.jpg",
+    "alt": "A thali of curries, rice, chapati and raita served on a metal plate"
+  },
+  "india/w-holi": {
+    "title": "File:HOLI FESTIVAL IN INDIA 11.jpg",
+    "file": "india-why-holi.jpg",
+    "alt": "A burst of yellow colour powder over a crowd celebrating Holi"
+  },
+  "india/w-varanasi": {
+    "title": "File:Varanasi Munshi Ghat3.jpg",
+    "file": "india-why-varanasi.jpg",
+    "alt": "Palaces and steps of the ghats along the Ganges in Varanasi"
+  },
+  "kenya/amboseli": {
+    "title": "File:A lone Elephant at Amboseli.jpg",
+    "file": "kenya-amboseli-national-park.jpg",
+    "alt": "An elephant in Amboseli National Park with snow-capped Mount Kilimanjaro behind"
+  },
+  "kenya/diani": {
+    "title": "File:Diani beach.JPG",
+    "file": "kenya-diani-beach.jpg",
+    "alt": "White sand and turquoise water at Diani Beach on the Kenyan coast"
+  },
+  "kenya/lamu": {
+    "title": "File:Usita wa Mui Lamu Old Town.jpg",
+    "file": "kenya-lamu-old-town.jpg",
+    "alt": "Donkeys carrying loads along a narrow whitewashed lane in Lamu Old Town"
+  },
+  "kenya/mara": {
+    "title": "File:Wildebeest and Thomson gazelle in Maasai Mara, Kenya.jpg",
+    "file": "kenya-maasai-mara.jpg",
+    "alt": "Wildebeest grazing on the golden grassland of the Maasai Mara under a lone acacia tree"
+  },
+  "kenya/w-dhow": {
+    "title": "File:Dhows docked at Lamu island.jpg",
+    "file": "kenya-why-dhow.jpg",
+    "alt": "Traditional wooden dhows moored off Lamu Island"
+  },
+  "kenya/w-food": {
+    "title": "File:Nyama choma in nairobi kenya.jpg",
+    "file": "kenya-why-food.jpg",
+    "alt": "Nyama choma grilled meat on a barbecue in Nairobi"
+  },
+  "kenya/w-migration": {
+    "title": "File:Wildebeest Jumping Into the Mara River.jpg",
+    "file": "kenya-why-migration.jpg",
+    "alt": "A herd of wildebeest leaping into the Mara River during the Great Migration"
+  },
+  "kenya/w-nairobinp": {
+    "title": "File:A giraffe the tallest animal in Kenya at Nairobi National Park with a background of Britam Tower the tallest building in Kenya.jpg",
+    "file": "kenya-why-nairobinp.jpg",
+    "alt": "A Maasai giraffe in Nairobi National Park with the city skyline behind"
+  },
+  "morocco/essaouira": {
+    "title": "File:Essaouira Ramparts - February 2026.jpg",
+    "file": "morocco-essaouira-ramparts.jpg",
+    "alt": "The sea ramparts and whitewashed houses of Essaouira"
+  },
+  "morocco/fes": {
+    "title": "File:\"Eine Touristenattraktion trotz des starken Geruchs\". 01.jpg",
+    "file": "morocco-fes-chouara-tannery.jpg",
+    "alt": "The colourful dye pits of the Chouara tannery in the Fes medina"
+  },
+  "morocco/marrakech": {
+    "title": "File:Jemaa el-Fnaa Marrakech at sunset.jpg",
+    "file": "morocco-jemaa-el-fnaa.jpg",
+    "alt": "Jemaa el-Fnaa square in Marrakech at sunset, with the Koutoubia minaret behind"
+  },
+  "morocco/sahara": {
+    "title": "File:Erg Chebbi in the evening light.jpg",
+    "file": "morocco-erg-chebbi.jpg",
+    "alt": "Rippled orange sand dunes of Erg Chebbi in the evening light"
+  },
+  "morocco/w-atlas": {
+    "title": "File:Berber village Atlas.jpg",
+    "file": "morocco-why-atlas.jpg",
+    "alt": "A Berber village of earth-built houses in the Atlas Mountains"
+  },
+  "morocco/w-dades": {
+    "title": "File:Gorges du Dadés Atlas Mountains Morocco 2.jpg",
+    "file": "morocco-why-dades.jpg",
+    "alt": "Red rock walls and a green oasis in the Dades Gorge"
+  },
+  "morocco/w-tagine": {
+    "title": "File:Octopus Tagine.jpg",
+    "file": "morocco-why-tagine.jpg",
+    "alt": "A tagine of octopus, tomatoes and olives in its clay dish"
+  },
+  "morocco/w-zellige": {
+    "title": "File:Tajines in a pottery shop in Morocco.jpg",
+    "file": "morocco-why-zellige.jpg",
+    "alt": "Hand-painted ceramic tagine pots and bowls stacked in a Moroccan pottery shop"
+  },
+  "nigeria/lekki": {
+    "title": "File:Walking above Trees.jpg",
+    "file": "nigeria-lekki-conservation-centre.jpg",
+    "alt": "The canopy walkway at Lekki Conservation Centre stretching over green forest in Lagos"
+  },
+  "nigeria/olumo": {
+    "title": "File:Tree on Olumo Rock in Abeokuta, Ogun State-Nigeria.jpg",
+    "file": "nigeria-olumo-rock.jpg",
+    "alt": "A tree on top of Olumo Rock with the rooftops of Abeokuta below"
+  },
+  "nigeria/osun": {
+    "title": "File:Osun Sacred Grove forest Osogbo.jpg",
+    "file": "nigeria-osun-osogbo-sacred-grove.jpg",
+    "alt": "Stone sculptures among the trees of the Osun-Osogbo Sacred Grove"
+  },
+  "nigeria/w-adire": {
+    "title": "File:Stack of Adire , a local Fabric from Abeoukuta.JPG",
+    "file": "nigeria-why-adire.jpg",
+    "alt": "A stack of hand-dyed adire fabric from Abeokuta"
+  },
+  "nigeria/w-durbar": {
+    "title": "File:Gallant riders.jpg",
+    "file": "nigeria-why-durbar.jpg",
+    "alt": "Three horsemen in embroidered regalia riding at a Durbar festival in northern Nigeria"
+  },
+  "nigeria/w-food": {
+    "title": "File:Nigerian Jollof rice @Tyap Wiki Zaria Outreach.jpg",
+    "file": "nigeria-why-food.jpg",
+    "alt": "A plate of Nigerian jollof rice with coleslaw and chicken"
+  },
+  "nigeria/w-osunfest": {
+    "title": "File:Osun Osogbo Festival 2026.jpg",
+    "file": "nigeria-why-osunfest.jpg",
+    "alt": "Crowds gathered on the banks of the Osun River during the Osun-Osogbo festival"
+  },
+  "nigeria/zuma": {
+    "title": "File:Zuma rock shot.jpg",
+    "file": "nigeria-zuma-rock.jpg",
+    "alt": "The huge granite dome of Zuma Rock rising beside a highway near Abuja"
+  },
+  "pakistan/badshahi": {
+    "title": "File:Badshahi mosque of Lahore, Pakistan.jpg",
+    "file": "pakistan-badshahi-mosque.jpg",
+    "alt": "The red sandstone Badshahi Mosque in Lahore with its white marble domes"
+  },
+  "pakistan/hunza": {
+    "title": "File:Hunza Valley, view from Eagle's Nest.jpg",
+    "file": "pakistan-hunza-valley.jpg",
+    "alt": "Hunza Valley with poplar trees and snow-capped Karakoram peaks, seen from Eagle's Nest"
+  },
+  "pakistan/murree": {
+    "title": "File:6000ft murree hills 3.jpg",
+    "file": "pakistan-murree-hills.jpg",
+    "alt": "Pine-covered Murree hills with the town spread across the slopes"
+  },
+  "pakistan/quaid": {
+    "title": "File:Heart of Karachi - Mazar-e-Quaid.jpg",
+    "file": "pakistan-mazar-e-quaid.jpg",
+    "alt": "The white marble Mazar-e-Quaid mausoleum in Karachi under a blue sky"
+  },
+  "pakistan/w-food": {
+    "title": "File:Lahore Food Street (240029841).jpeg",
+    "file": "pakistan-why-food.jpg",
+    "alt": "A plate of grilled street food in the walled city of Lahore"
+  },
+  "pakistan/w-shalimar": {
+    "title": "File:Shalamar Gardens, Lahore 10.jpg",
+    "file": "pakistan-why-shalimar.jpg",
+    "alt": "A long reflecting pool and pavilion in the Shalimar Gardens, Lahore"
+  },
+  "pakistan/w-truckart": {
+    "title": "File:Famous truck art of Pakistan.jpg",
+    "file": "pakistan-why-truckart.jpg",
+    "alt": "A lorry covered in colourful Pakistani truck art on a tree-lined road"
+  },
+  "pakistan/w-wagah": {
+    "title": "File:Flag ceremony at Wahga border of Pak India.jpg",
+    "file": "pakistan-why-wagah.jpg",
+    "alt": "Crowds watching the flag ceremony at the Wagah border near Lahore"
+  },
+  "south-africa/blyde": {
+    "title": "File:Panorama Route, Part I- Blyde River Canyon - Panorama3845.jpg",
+    "file": "south-africa-blyde-river-canyon.jpg",
+    "alt": "The Three Rondavels rock formations above the Blyde River Canyon"
+  },
+  "south-africa/boulders": {
+    "title": "File:Simon’s Town (ZA), Boulders Beach, Penguin Colony -- 2024 -- 3420.jpg",
+    "file": "south-africa-boulders-beach.jpg",
+    "alt": "African penguins on the sand between granite boulders at Boulders Beach, Simon's Town"
+  },
+  "south-africa/kruger": {
+    "title": "File:Kruger National Park (ZA), Elefanten -- 2024 -- 0579.jpg",
+    "file": "south-africa-kruger-national-park.jpg",
+    "alt": "A family of elephants in a dry riverbed in Kruger National Park"
+  },
+  "south-africa/w-bokaap": {
+    "title": "File:Bo-Kaap, Cape Town - BoKaap3893.jpg",
+    "file": "south-africa-why-bokaap.jpg",
+    "alt": "Colourful terraced houses in Bo-Kaap with Table Mountain behind"
+  },
+  "south-africa/w-braai": {
+    "title": "File:Boerewors braai.jpg",
+    "file": "south-africa-why-braai.jpg",
+    "alt": "Coils of boerewors sausage cooking on a braai grill"
+  },
+  "south-africa/w-robben": {
+    "title": "File:Robben island from table mountain.jpg",
+    "file": "south-africa-why-robben.jpg",
+    "alt": "Robben Island seen across the sea from Table Mountain"
+  },
+  "south-africa/w-whale": {
+    "title": "File:HER - Southern right whales near Hermanus, South Africa, 2017.jpg",
+    "file": "south-africa-why-whale.jpg",
+    "alt": "Southern right whales surfacing in Walker Bay near Hermanus"
+  },
+  "south-africa/winelands": {
+    "title": "File:Vineyards in Stellenbosch II.jpg",
+    "file": "south-africa-stellenbosch-winelands.jpg",
+    "alt": "Rows of vines in a Stellenbosch vineyard with mountains on the horizon"
+  },
+  "tanzania/ngorongoro": {
+    "title": "File:Lioness zebras and wildbeast in Ngorongoro Crater.jpg",
+    "file": "tanzania-ngorongoro-crater.jpg",
+    "alt": "A lioness and a line of zebras on the grassy floor of the Ngorongoro Crater"
+  },
+  "tanzania/nungwi": {
+    "title": "File:Nungwi Beach, Zanzibar, Tanzania (south view from Z Hotel).jpg",
+    "file": "tanzania-nungwi-beach.jpg",
+    "alt": "White sand and turquoise water at Nungwi Beach on Zanzibar's northern tip"
+  },
+  "tanzania/serengeti": {
+    "title": "File:Great Migration in Mara River, Serengeti by Tanzania GET Safaris.jpg",
+    "file": "tanzania-serengeti-migration.jpg",
+    "alt": "Wildebeest crossing the Mara River during the Great Migration in the Serengeti"
+  },
+  "tanzania/stonetown": {
+    "title": "File:Palacio del Sultán, Stone Town, Zanzíbar, Tanzania, 2024-05-31, DD 25.jpg",
+    "file": "tanzania-stone-town-sultans-palace.jpg",
+    "alt": "The arcaded Sultan's Palace on the waterfront of Stone Town, Zanzibar"
+  },
+  "tanzania/w-doors": {
+    "title": "File:Detail of Carved Wooden Door - Stone Town - Zanzibar - Tanzania (8841700340).jpg",
+    "file": "tanzania-why-doors.jpg",
+    "alt": "Detail of a carved wooden door studded with brass in Stone Town, Zanzibar"
+  },
+  "tanzania/w-forodhani": {
+    "title": "File:Food Market, Stone Town (10164244853).jpg",
+    "file": "tanzania-why-forodhani.jpg",
+    "alt": "Food stalls lit up at night in Forodhani Gardens, Stone Town"
+  },
+  "tanzania/w-jozani": {
+    "title": "File:Red Colobus monkey,Zanzibar 2.jpg",
+    "file": "tanzania-why-jozani.jpg",
+    "alt": "A Zanzibar red colobus mother holding her baby in Jozani Forest"
+  },
+  "tanzania/w-kili": {
+    "title": "File:Kilimanjaro Uhuru Peak Sign.jpg",
+    "file": "tanzania-why-kili.jpg",
+    "alt": "The summit sign at Uhuru Peak, the top of Mount Kilimanjaro",
+    "author": "Unknown photographer"
+  },
+  "thailand/ayutthaya": {
+    "title": "File:Wat Mahathat, Ayutthaya 20231230.jpg",
+    "file": "thailand-ayutthaya-wat-mahathat.jpg",
+    "alt": "Brick ruins and a chedi at Wat Mahathat in the Ayutthaya Historical Park",
+    "author": "Supanut Arunoprayote"
+  },
+  "thailand/chiangmai": {
+    "title": "File:Wat Phra That Doi Suthep, Golden Buddha, Doi Suthep, Thailand.jpg",
+    "file": "thailand-doi-suthep.jpg",
+    "alt": "A golden Buddha statue at the hilltop temple of Wat Phra That Doi Suthep, Chiang Mai"
+  },
+  "thailand/phiphi": {
+    "title": "File:Ko Phi Phi Don in early 2025 09.jpg",
+    "file": "thailand-ko-phi-phi.jpg",
+    "alt": "View from a hilltop over the twin bays of Ko Phi Phi Don"
+  },
+  "thailand/railay": {
+    "title": "File:Krabi, Railay West Beach (6218118271).jpg",
+    "file": "thailand-railay-beach.jpg",
+    "alt": "Limestone cliffs rising above the sand and shallow water of Railay West Beach, Krabi",
+    "author": "Fabio Achilli"
+  },
+  "thailand/w-floating": {
+    "title": "File:(02g) Damnoen Saduak Floating Market (NgnL)-07549.jpg",
+    "file": "thailand-why-floating.jpg",
+    "alt": "Wooden boats and colourful umbrellas at Damnoen Saduak floating market"
+  },
+  "thailand/w-padthai": {
+    "title": "File:Pad Thai Hor Kai.jpg",
+    "file": "thailand-why-padthai.jpg",
+    "alt": "Pad thai wrapped in a lacy egg net, served with bean sprouts and lime"
+  },
+  "thailand/w-songkran": {
+    "title": "File:Saturday 12 April 2025 Songkran on Si Lom Road Bangkok - img 07.jpg",
+    "file": "thailand-why-songkran.jpg",
+    "alt": "Crowds celebrating Songkran with a water fight on Silom Road, Bangkok"
+  },
+  "thailand/w-yipeng": {
+    "title": "File:Yi Peng lanterns in Chiang Mai (11067469754).jpg",
+    "file": "thailand-why-yipeng.jpg",
+    "alt": "Glowing sky lanterns being launched during Yi Peng in Chiang Mai"
+  },
+  "uganda/bwindi": {
+    "title": "File:Mountain gorilla (Gorilla beringei beringei) eating.jpg",
+    "file": "uganda-bwindi-gorilla.jpg",
+    "alt": "A mountain gorilla eating leaves in Bwindi Impenetrable National Park"
+  },
+  "uganda/jinja": {
+    "title": "File:Source of the Nile, Jinja Uganda - international tourist site.jpg",
+    "file": "uganda-source-of-the-nile-jinja.jpg",
+    "alt": "The wide, calm Nile at the Source of the Nile in Jinja"
+  },
+  "uganda/murchison": {
+    "title": "File:Murchison Falls from below.jpg",
+    "file": "uganda-murchison-falls.jpg",
+    "alt": "Murchison Falls pouring through a narrow gorge into the Nile"
+  },
+  "uganda/queen": {
+    "title": "File:Tree-climbing lions (Panthera leo).jpg",
+    "file": "uganda-queen-elizabeth-tree-lions.jpg",
+    "alt": "Tree-climbing lions resting in a fig tree in the Ishasha sector of Queen Elizabeth National Park"
+  },
+  "uganda/w-kasubi": {
+    "title": "File:Royal Kasubi tombs in Kampala.jpg",
+    "file": "uganda-why-kasubi.jpg",
+    "alt": "The great thatched royal tomb at the Kasubi Tombs in Kampala"
+  },
+  "uganda/w-rolex": {
+    "title": "File:Drying the rolex egg.jpg",
+    "file": "uganda-why-rolex.jpg",
+    "alt": "An omelette for a rolex cooking on a street-food pan in Uganda"
+  },
+  "uganda/w-shoebill": {
+    "title": "File:Uganda's Iconic Shoebill Stork in Mabamba Wetland.jpg",
+    "file": "uganda-why-shoebill.jpg",
+    "alt": "A shoebill standing in tall grass in Mabamba Swamp, Uganda"
+  },
+  "uganda/w-sipi": {
+    "title": "File:Sipi Falls Views.jpg",
+    "file": "uganda-why-sipi.jpg",
+    "alt": "Sipi Falls pouring over a green cliff with a rainbow in the spray"
+  },
+  "united-arab-emirates/alain": {
+    "title": "File:Falaj in Al Ain Oasis.jpg",
+    "file": "united-arab-emirates-al-ain-oasis.jpg",
+    "alt": "Date palms shading a falaj irrigation channel in the Al Ain Oasis"
+  },
+  "united-arab-emirates/desert": {
+    "title": "File:People riding camels on Dubai Dunes.jpg",
+    "file": "united-arab-emirates-dubai-desert.jpg",
+    "alt": "Camels and riders crossing the sand dunes outside Dubai"
+  },
+  "united-arab-emirates/fahidi": {
+    "title": "File:Al Fahidi Historical Neighbourhood (Bastakiya) - 30965960757.jpg",
+    "file": "united-arab-emirates-al-fahidi.jpg",
+    "alt": "A restored courtyard house with a wind tower in the Al Fahidi Historical Neighbourhood, Dubai"
+  },
+  "united-arab-emirates/hatta": {
+    "title": "File:Picturesque view in Hatta Dam.jpg",
+    "file": "united-arab-emirates-hatta-dam.jpg",
+    "alt": "The turquoise lake at Hatta Dam surrounded by the rugged Hajar Mountains"
+  },
+  "united-arab-emirates/w-abra": {
+    "title": "File:Abra @ Dubai Creek @ Bur Dubai (15882566101).jpg",
+    "file": "united-arab-emirates-why-abra.jpg",
+    "alt": "A wooden abra water taxi crossing Dubai Creek"
+  },
+  "united-arab-emirates/w-coffee": {
+    "title": "File:A dallah of Arabic coffee.jpg",
+    "file": "united-arab-emirates-why-coffee.jpg",
+    "alt": "A brass dallah pot for serving Arabic coffee"
+  },
+  "united-arab-emirates/w-jais": {
+    "title": "File:Jebel Jais Mountain Ranges as viewed from Ras Al Khaimah, United Arab Emirates.jpg",
+    "file": "united-arab-emirates-why-jais.jpg",
+    "alt": "The rugged Jebel Jais mountain range in Ras Al Khaimah"
+  },
+  "united-arab-emirates/w-souk": {
+    "title": "File:Colourful spices in Dubai Spice Souk 2018.jpg",
+    "file": "united-arab-emirates-why-souk.jpg",
+    "alt": "Sacks of dried roses, herbs and spices in the Dubai spice souk"
+  },
+  "united-states/dc": {
+    "title": "File:Lincoln Memorial Reflecting Pool With The Washington Monument.jpg",
+    "file": "united-states-washington-dc.jpg",
+    "alt": "The Washington Monument reflected in the Lincoln Memorial Reflecting Pool"
+  },
+  "united-states/goldengate": {
+    "title": "File:Golden Gate Bridge as seen from Marshall’s Beach, March 2018.jpg",
+    "file": "united-states-golden-gate-bridge.jpg",
+    "alt": "The Golden Gate Bridge seen from the rocks of Marshall's Beach in San Francisco"
+  },
+  "united-states/grandcanyon": {
+    "title": "File:Grand Canyon (Arizona, USA), South Rim nahe Tusayan -- 2012 -- 6047.jpg",
+    "file": "united-states-grand-canyon.jpg",
+    "alt": "Layered red cliffs of the Grand Canyon seen from the South Rim"
+  },
+  "united-states/miami": {
+    "title": "File:Lifeguard stand, Miami Beach.jpg",
+    "file": "united-states-miami-beach.jpg",
+    "alt": "A colourful lifeguard hut on the sand at South Beach, Miami Beach"
+  },
+  "united-states/w-bbq": {
+    "title": "File:Barbecue plate at Black's Barbecue.jpg",
+    "file": "united-states-why-bbq.jpg",
+    "alt": "A barbecue plate of brisket, ribs, pickles and onions in Lockhart, Texas"
+  },
+  "united-states/w-liberty": {
+    "title": "File:Statue of Liberty, NY.jpg",
+    "file": "united-states-why-liberty.jpg",
+    "alt": "The Statue of Liberty on Liberty Island under a blue sky"
+  },
+  "united-states/w-route66": {
+    "title": "File:Birthplace Of Historic Route 66 sign Seligman AZ 2026-04-07 11-24-45.jpg",
+    "file": "united-states-why-route66.jpg",
+    "alt": "A Historic Route 66 sign and a red pickup truck in Seligman, Arizona"
+  },
+  "united-states/w-yosemite": {
+    "title": "File:Yosemite Valley from Wawona Tunnel view, vista point.jpg",
+    "file": "united-states-why-yosemite.jpg",
+    "alt": "Yosemite Valley with El Capitan and Bridalveil Fall seen from Tunnel View"
+  },
+  "zimbabwe/greatzim": {
+    "title": "File:Great-zim-aerial-looking-West.JPG",
+    "file": "zimbabwe-great-zimbabwe.jpg",
+    "alt": "Aerial view of the curved stone walls of the Great Enclosure at Great Zimbabwe"
+  },
+  "zimbabwe/hwange": {
+    "title": "File:Nyamandhlovu-eles.jpg",
+    "file": "zimbabwe-hwange-national-park.jpg",
+    "alt": "Elephants gathered at Nyamandhlovu Pan waterhole in Hwange National Park"
+  },
+  "zimbabwe/kariba": {
+    "title": "File:Kariba, Zimbabwe 14.JPG",
+    "file": "zimbabwe-lake-kariba.jpg",
+    "alt": "Calm blue water and wooded shores of Lake Kariba near the Kariba Dam in Zimbabwe"
+  },
+  "zimbabwe/matobo": {
+    "title": "File:Balancing Rocks in Matopos National Park.jpg",
+    "file": "zimbabwe-matobo-hills.jpg",
+    "alt": "Balancing granite boulders known as Mother and Child Rock in Matobo National Park"
+  },
+  "zimbabwe/w-khami": {
+    "title": "File:Khami Main Platform.jpg",
+    "file": "zimbabwe-why-khami.jpg",
+    "alt": "Dry-stone terraces of the main platform at the Khami ruins near Bulawayo"
+  },
+  "zimbabwe/w-mana": {
+    "title": "File:Island in the Zambezi River at Mana Pools National Park.jpg",
+    "file": "zimbabwe-why-mana.jpg",
+    "alt": "A tree-covered island in the Zambezi River at Mana Pools National Park"
+  },
+  "zimbabwe/w-sadza": {
+    "title": "File:Sadza ,cabbage and soup 07.jpg",
+    "file": "zimbabwe-why-sadza.jpg",
+    "alt": "A plate of sadza with cabbage and stew in Zimbabwe"
+  },
+  "zimbabwe/w-vicfalls": {
+    "title": "File:Victoria Falls - VicFalls3472.jpg",
+    "file": "zimbabwe-why-vicfalls.jpg",
+    "alt": "Victoria Falls at sunset, seen from the Zimbabwe side"
+  }
+}

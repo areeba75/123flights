@@ -11,7 +11,7 @@ const PER_REGION = 6;
 
 /**
  * Homepage fare preview grouped by region (tabs). Compact, photo-free cards, deliberately different
- * from the results page. Every price: indicative, £, per person, last checked (CLAUDE.md rule 1).
+ * from the results page. Every price: "from" price, £, per person; no checked date (CLAUDE.md rule 1).
  * Regions with no live fares are left out rather than padded.
  */
 export default async function FareHighlights() {
@@ -28,7 +28,7 @@ export default async function FareHighlights() {
           id="fares-title"
           eyebrow="Recently checked fares"
           title="Flight deals from the UK"
-          intro="Indicative fares our team has recently checked, Africa first and worldwide. Prices are per person and confirmed before you pay."
+          intro="Starting-from fares, Africa first and worldwide. Prices are per person and confirmed before you pay."
           action={<SectionCta href={routes.flights} variant="outline">See all fares</SectionCta>}
         />
         <Reveal>

@@ -23,7 +23,7 @@ import { jsonLd } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "UK Flights to Africa & Worldwide: Compare Fares",
   description:
-    "Compare indicative fares from UK airports to Lagos, Accra, Nairobi, Johannesburg, Dubai and worldwide. Get a free, no-obligation quote.",
+    "Compare fares from UK airports to Lagos, Accra, Nairobi, Johannesburg, Dubai and worldwide. Get a free, no-obligation quote.",
   alternates: { canonical: "/flights" },
 };
 
@@ -71,9 +71,9 @@ export default async function FlightsPage() {
         <div className="container-site">
           <SectionHeading
             id="fares-title"
-            eyebrow="Indicative fares"
+            eyebrow="Fares from"
             title="All fares we've checked"
-            intro="Filter by region, destination or stops. Every price is indicative: we confirm it for your dates."
+            intro="Filter by region, destination or stops. Every price is a starting-from fare: we confirm it for your dates."
             action={<SectionCta href={routes.quote}>Get a free quote</SectionCta>}
           />
           <FareList offers={offers} destinationFilter />

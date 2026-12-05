@@ -1,15 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Globe, Plane } from "lucide-react";
-import { GH, KE, NG, ZA } from "country-flag-icons/react/1x1";
+import { FR, GH, KE, NG, NL, ZA } from "country-flag-icons/react/1x1";
 import { destinations, worldwideImage, type Destination } from "@/data/home";
 import { routes } from "@/config/site";
 import { countryForAirport, countryPath } from "@/data/countries";
 import { cn } from "@/lib/utils";
 import { StaggerItem, StaggerList } from "@/components/motion/Reveal";
+import PhotoCredits from "@/components/destinations/PhotoCredits";
 import SectionHeading, { SectionCta } from "./SectionHeading";
 
-const flags = { NG, GH, KE, ZA } as const;
+const flags = { NG, GH, KE, ZA, FR, NL } as const;
 
 const sizeClass = {
   large: "sm:col-span-2 lg:row-span-2 min-h-80 lg:min-h-0",
@@ -41,11 +42,12 @@ function Pill({ children, large }: { children: React.ReactNode; large?: boolean 
 function DestinationTile({ d }: { d: Destination }) {
   const Flag = flags[d.countryCode];
   const large = d.size === "large";
-  // City tiles open the country page (docs/SEO.md); results page only if no country page exists.
+  // City tiles open the country page (docs/SEO.md). Cities without one (e.g. Paris, Amsterdam: no listed
+  // fares) open the quote form with the destination filled in, so the tile never lands on an empty result.
   const country = countryForAirport(d.code);
   return (
     <Link
-      href={country ? countryPath(country) : `${routes.results}?to=${d.code}`}
+      href={country ? countryPath(country) : `${routes.quote}?to=${d.code}`}
       className={cn(
         "group relative isolate flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-navy text-white shadow-lg shadow-navy/10",
         large ? "p-6 sm:p-7" : "p-5",
@@ -81,7 +83,8 @@ function DestinationTile({ d }: { d: Destination }) {
         </h3>
         <span className={cn("mt-2 text-white/90", large ? "text-base" : "text-xs sm:text-sm")}>{d.blurb}</span>
         <Pill large={large}>
-          See flights<span className="sr-only"> to {d.city}, {d.country}</span>
+          {country ? "See flights" : "Get a quote"}
+          <span className="sr-only"> {country ? "to" : "for flights to"} {d.city}, {d.country}</span>
         </Pill>
       </span>
     </Link>
@@ -89,6 +92,7 @@ function DestinationTile({ d }: { d: Destination }) {
 }
 
 export default function Destinations() {
+  const credited = destinations.filter((d) => d.credit);
   return (
     <section
       id="destinations"
@@ -100,7 +104,7 @@ export default function Destinations() {
           id="destinations-title"
           eyebrow="Destinations"
           title="Where are you flying to?"
-          intro="Explore popular destinations across Africa and beyond."
+          intro="Explore popular destinations across Africa, Europe and beyond."
           action={<SectionCta href={routes.flights} variant="outline">View all flights</SectionCta>}
         />
 
@@ -138,6 +142,7 @@ export default function Destinations() {
             </Link>
           </StaggerItem>
         </StaggerList>
+        {credited.length > 0 && <PhotoCredits items={credited.map((d) => ({ name: d.city, credit: d.credit! }))} />}
       </div>
     </section>
   );

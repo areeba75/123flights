@@ -35,17 +35,25 @@ function Collage() {
 
       <Photo img={main} priority sizes="(min-width: 1024px) 24rem, 60vw" className="left-0 top-[4%] h-[86%] w-[60%] rounded-[2.5rem] shadow-2xl shadow-navy/20" />
 
+      {/* Dotted flight path. Drawn above the main photo but BELOW the two side photos, so it appears to fly
+          out from under them. viewBox matches the 10/11 box, so viewBox units map 1:1 to percentages.
+          Round dots (0-length dashes + round caps): white ring under a blue dot, visible on photos and on the
+          pale background alike. The curve passes exactly through (232, 194) = the plane badge's centre. */}
+      <svg aria-hidden viewBox="0 0 400 440" fill="none" className="pointer-events-none absolute inset-0 size-full">
+        <g strokeLinecap="round" strokeDasharray="0 13">
+          <path d="M40 430 C 40 330, 120 230, 232 194 S 352 120, 372 60" stroke="white" strokeWidth="8" />
+          <path d="M40 430 C 40 330, 120 230, 232 194 S 352 120, 372 60" stroke="var(--color-primary)" strokeWidth="4" />
+        </g>
+      </svg>
+
       <Photo img={top} sizes="(min-width: 1024px) 18rem, 45vw" className="right-0 top-0 aspect-[4/3] w-[46%] rounded-3xl shadow-xl shadow-navy/15 ring-[6px] ring-white" />
 
       <Photo img={bottom} sizes="(min-width: 1024px) 15rem, 40vw" className="bottom-0 right-[4%] aspect-[4/5] w-[40%] rounded-3xl shadow-xl shadow-navy/15 ring-[6px] ring-white" />
 
       <Photo img={inset} sizes="8rem" className="bottom-[6%] left-[44%] size-24 rounded-full shadow-lg ring-[6px] ring-white sm:size-28" />
 
-      {/* Dotted flight path across the collage */}
-      <svg aria-hidden viewBox="0 0 400 440" fill="none" className="pointer-events-none absolute inset-0 size-full">
-        <path d="M30 420 C 120 360, 150 250, 240 230 S 360 140, 390 40" stroke="white" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 10" opacity=".9" />
-      </svg>
-      <span aria-hidden className="absolute left-[58%] top-[44%] flex size-10 -rotate-12 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/40">
+      {/* Plane centred on the path point (232/400 = 58%, 194/440 ≈ 44.1%), nose along the curve's direction. */}
+      <span aria-hidden className="absolute left-[58%] top-[44.1%] flex size-10 -translate-x-1/2 -translate-y-1/2 rotate-[27deg] items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/40 ring-4 ring-white">
         <Plane className="size-5 fill-white" />
       </span>
     </div>

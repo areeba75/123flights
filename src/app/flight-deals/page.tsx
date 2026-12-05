@@ -84,7 +84,7 @@ export default function FlightDealsPage() {
         id="deals-faqs-title"
         eyebrow="Airline FAQs"
         title="Questions about airlines and fares"
-        intro="Quick answers about choosing an airline, indicative fares and how our quotes work."
+        intro="Quick answers about choosing an airline, starting-from fares and how our quotes work."
         faqs={dealsFaqs}
         group="deals-faqs"
         aside={

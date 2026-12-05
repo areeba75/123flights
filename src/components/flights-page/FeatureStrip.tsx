@@ -1,7 +1,7 @@
 import { CalendarRange, Headset, Tag, Users } from "lucide-react";
 
 const features = [
-  { icon: Tag, title: "Clear fares", body: "Every price shows when we checked it" },
+  { icon: Tag, title: "Clear fares", body: "Starting-from prices, per person" },
   { icon: CalendarRange, title: "Flexible travel", body: "One-way, return and multi-city" },
   { icon: Users, title: "Group bookings", body: "Quotes for families and groups" },
   { icon: Headset, title: "Personal assistance", body: "Talk to our travel experts" },

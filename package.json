@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check:mail": "node scripts/check-mail.mjs"
+    "check:mail": "node scripts/check-mail.mjs",
+    "import:explore-photos": "node scripts/import-explore-photos.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",

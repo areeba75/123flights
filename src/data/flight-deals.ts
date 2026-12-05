@@ -80,6 +80,6 @@ export const dealsFaqs: Faq[] = [
   },
   {
     q: "Are the prices on the website guaranteed?",
-    a: "No. Fares on this website are indicative and per person, and they change often. Our team confirms the current price, availability and fare conditions with you before anything is booked.",
+    a: "No. Fares on this website are starting-from prices per person, and they change often. Our team confirms the current price, availability and fare conditions with you before anything is booked.",
   },
 ];

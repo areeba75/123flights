@@ -38,9 +38,11 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
 
 ## Non-negotiable product rules
 
-1. **Search mode B (indicative).** Offers come from curated JSON (later Sanity). Every price shows:
-   "Indicative fare", GBP (£) and "per person". (25 Nov 2026, client: NO "Last checked" date on cards/prices and no
-   big "subject to confirmation" badge; keep one small "Indicative" note per price. `lastChecked` stays in the data.)
+1. **Search mode B (indicative).** Offers come from curated JSON (later Sanity). Every price shows a
+   STARTING-FROM label ("From £X" / "Starting from"), GBP (£) and "per person". (4 Dec 2026, client: flight prices are
+   shown as "from" prices only; no "Indicative"/"estimated" wording on cards, price boxes, footnotes or FAQs, and never
+   an exact-price claim. 25 Nov / 4 Dec 2026: NO checked/verified date anywhere on the site (fare cards, flight details incl. expired
+   fares, airline guides) and no "subject to confirmation" badge. `lastChecked` / `lastVerified` stay in the data only.)
    Offers past `expiresAt` are filtered out at build/request time. Never present fares as live.
 2. **CTA wording:** "Request this fare", "Get a flight quote". NEVER "Book now", "Buy",
    "Confirmed", "Instant booking", "Reserve".
@@ -76,7 +78,7 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
   `primary-strong` #065C85 (emphasis, deep cyan panels with white text 7.3:1) · `accent` #08A9DF (logo cyan as
   text/icons ON DARK navy only, 5.2:1) · `green` #B6D92B LOGO LIME (small highlights: eyebrow rule tips, footer
   dots/line, underline, selected indicators; decoration on light, text only on dark 8.7:1; never white text on
-  it) · `green-strong` #5B6E12 (olive, green text on light) · `lime` #C3E12E (2 Dec 2026, client: homepage hero "& worldwide" only; text on dark) · `accent-soft` #E3F4FB (pale cyan tint) · `mist`
+  it) · `green-strong` #5B6E12 (olive, green text on light) · `lime` #C3E12E (2 Dec 2026, client: homepage hero "& worldwide"; 4 Dec 2026 also the navy TopBar icons/badge; text on dark only) · `accent-soft` #E3F4FB (pale cyan tint) · `mist`
   #F3F7FA (light grey sections) · `navy` #102D46 (headings, primary text, dark sections) · `navy-deep` #0B2236
   (footer) · `paper` #FFFFFF (header: solid white, also when scrolling) · `warm` #D99A7D (unused).
   Decorative eyebrow rule = primary→green gradient. Old colours remain only in the enquiry email template and
@@ -150,9 +152,10 @@ Do not link to a route that does not exist yet without a TODO in `src/config/sit
 Header → Hero (banner slider) + search → Trust strip → Flight deals (region tabs, compact cards) → Destinations (photos) →
 Seasonal offers → Travel purposes → Airlines we compare → Route board (LHR ✈ LOS) → Why 123Flights ("More than just a flight booking": family-gate photo + the 3 How it works steps; the separate How it works band was merged in on 23 Nov 2026 to shorten the page; service points live only in the Trust strip) →
 Travel tips (Route guides "Popular routes" removed 25 Nov 2026, client; the Worldwide destination tile links to /destinations) → FAQs → Final CTA ("Need help finding the right flight?": "Speak to our team" call row + "Search flights") → Footer. Emotion comes from the hero banners and destination photos ONLY; every
-other section is calm (white/mist/light blue, one `SectionHeading` style, no doodles or swooshes). Exception: Travel purposes is a
+other section is calm (white/mist/light blue, one `SectionHeading` style, no doodles or swooshes). Exception (4 Dec 2026, client mock-up): Seasonal offers "Plan around the holidays" has a brush underline
+under "holidays", a faint flight trail and its own header (no eyebrow). Exception: Travel purposes is a
 navy band (20 Nov 2026, client) as a section break: `SectionHeading tone="dark"`, accent text on navy.
-Header and Footer live in `layout.tsx`, not inside page sections.
+Header and Footer live in `layout.tsx`, not inside page sections. Header = navy `TopBar` (4 Dec 2026: message + "UK Departures", Travel Assistance dropdown `AssistMenu` → /contact, /contact#enquiry, /#faqs; phone; "United Kingdom"; scrolls away) above the sticky white header (phone number removed from it).
 
 ## Enquiry system (Phase 3, partly built)
 
@@ -216,6 +219,19 @@ any public/CDN-readable query, and only read them with an authenticated token.
 - Country guides (3 Dec 2026): ONE source, `src/data/country-guides.ts` (6 sections, 4 FAQs, meta description per country,
   British English). No fares, schedules, baggage or visa entitlements stated as fact; entry rules point to GOV.UK; route
   claims verified (sources noted in the review) and worded "usually". Re-check route and entry wording at each content review.
+  4 Dec 2026: guide headings are country-specific (no shared "Practical travel tips" / "Getting around" template headings).
+  Country page design (4 Dec 2026, client: premium, clean, airy, destination-led, editorial, not salesy; image-led, little
+  text): hero (+ "Top places" photo row) → snapshot strip (flight time, best time, time zone, capital, currency, language +
+  jump links) → Why visit (4 photo cards) → Top places (mosaic) → fares (FareCard grid) → Best for (4 cards) → airports →
+  travel guide as TABS (`GuideTabs`, all panels in the HTML) → FAQs → related → `CountryCta` photo band. Only fares, FAQs,
+  related and the closing band carry CTAs (exception to "every section needs a CTA"). Keep copy to one line per card.
+  ONE source for the visual content, `src/data/country-explore.ts` (per country: `mood`, `snapshot` (from the guide's
+  checked facts), `whyVisit` (4 items with photo, timings "Usually …"), Explore H2 + intro + 4 `places` with photo,
+  4 `bestFor`).
+  Photos ONLY via `src/data/explore-photos.ts` (generated from Wikimedia Commons metadata: CC0 / PD / CC BY / CC BY-SA, each
+  checked to show the named place in that country) in `public/images/destinations/explore/`; credits render under each
+  Explore grid and are listed in `docs/image-credits.md`. Never swap in a photo without its licence + credit record.
+  Mood colours = `[data-mood]` tokens in globals.css (`bg-mood-soft`, `text-mood-ink`; AA-checked), used only in those sections.
   Flight details "About this route" (`src/data/route-content.ts`) reuses only the destination's best-time and entry sections,
   plus per-airport arrival notes; never the country-wide "Flights from the UK" text (it may not match the fare).
 - Shared `cn()` helper in `src/lib/utils.ts` (clsx + tailwind-merge).

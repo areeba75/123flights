@@ -197,7 +197,7 @@ export const holidayFaqs: { q: string; a: string }[] = [
   },
   {
     q: "Are the fares shown confirmed?",
-    a: "No. Fares on this page are indicative and change daily. We check availability and the exact price for your dates before anything is booked.",
+    a: "No. Fares on this page are starting-from prices and change daily. We check availability and the exact price for your dates before anything is booked.",
   },
   {
     q: "How can I speak to a travel agent?",

@@ -14,13 +14,15 @@ export default function FareCard({ fare: f, className, as: Tag = "article" }: { 
   return (
     <Tag
       className={cn(
-        "group relative flex flex-col rounded-2xl border border-line bg-white transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-navy/5 has-[a:focus-visible]:border-primary motion-reduce:hover:translate-y-0",
+        "group relative flex flex-col overflow-hidden rounded-2xl border border-primary/15 bg-gradient-to-b from-accent-soft via-accent-soft/40 to-white shadow-sm shadow-navy/5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-navy/5 has-[a:focus-visible]:border-primary motion-reduce:hover:translate-y-0",
         className,
       )}
     >
+      {/* Colour accent (4 Dec 2026, client: "give some colours"): brand gradient strip + pale cyan header tint. */}
+      <span aria-hidden className="h-1 shrink-0 bg-gradient-to-r from-primary via-cyan to-green" />
       {/* Header (client layout, 25 Nov 2026): logo plate on the left; route, cities · stops, cabin · trip beside it. */}
       <div className="flex items-center gap-4 px-5 pt-5">
-        <span className="flex h-16 w-24 shrink-0 items-center justify-center rounded-2xl bg-white px-2.5 ring-1 ring-line">
+        <span className="flex h-16 w-24 shrink-0 items-center justify-center rounded-2xl bg-white px-2.5 shadow-sm shadow-navy/10 ring-1 ring-white">
           {f.logo ? (
             <Image
               src={f.logo.src}
@@ -50,9 +52,9 @@ export default function FareCard({ fare: f, className, as: Tag = "article" }: { 
         </div>
       </div>
 
-      <div className="mt-5 flex flex-1 items-end justify-between gap-4 border-t border-dashed border-line px-5 pb-5 pt-4">
+      <div className="mt-5 flex flex-1 items-end justify-between gap-4 border-t border-dashed border-primary/25 bg-white px-5 pb-5 pt-4">
         <div>
-          <p className="text-xs font-medium text-muted">Indicative fare from</p>
+          <p className="text-xs font-medium text-muted">From</p>
           <p className="font-display text-3xl tabular-nums leading-tight text-navy">
             {f.price}
             <span className="ml-1 font-sans text-xs font-medium tracking-normal text-muted">per person</span>

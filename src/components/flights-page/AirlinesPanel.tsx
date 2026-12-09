@@ -33,7 +33,7 @@ export default function AirlinesPanel({ airlines }: { airlines: string[] }) {
             Airlines we compare
           </h2>
           <p className="mt-3 max-w-sm text-base leading-7 text-white/85">
-            These airlines appear on fares we&apos;ve checked recently. Prefer a particular airline? Tell us and we&apos;ll check it.
+            These airlines appear on our current starting-from fares. Prefer a particular airline? Tell us and we&apos;ll check it.
           </p>
           <Link
             href={routes.quote}

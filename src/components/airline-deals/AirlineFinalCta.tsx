@@ -18,9 +18,13 @@ export default function AirlineFinalCta({ airline, formId }: { airline: AirlineG
     <section aria-labelledby="airline-cta-title" className="bg-white py-14 sm:py-20">
       <div className="container-site">
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-9 text-white sm:px-10 sm:py-12">
-          <span aria-hidden className="pointer-events-none absolute -bottom-10 -right-2 -z-10 font-display text-[9rem] leading-none text-white/[0.05] sm:text-[12rem]">
-            {airline.hub.code}
-          </span>
+          {/* Decorative watermark: letters come from CSS (::before), so they are not text content (WCAG 1.4.3
+              decoration; keeps automated contrast checks meaningful). Looks identical. */}
+          <span
+            aria-hidden
+            data-watermark={airline.hub.code}
+            className="pointer-events-none absolute -bottom-10 -right-2 -z-10 font-display text-[9rem] leading-none text-white/[0.05] before:content-[attr(data-watermark)] sm:text-[12rem]"
+          />
           <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-10">
             <div>
               <AccentRule colours={airline.accent} className="w-16" />

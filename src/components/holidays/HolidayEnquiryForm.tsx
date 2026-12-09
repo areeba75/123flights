@@ -9,6 +9,7 @@ import { ArrowLeft, ArrowRight, Info, Loader2, Mail, Phone } from "lucide-react"
 import { routes, siteConfig } from "@/config/site";
 import { holidayDepartureAirports, holidayDestinationSuggestions, holidayDurations, holidayStyles } from "@/data/holidays";
 import { HOLIDAY_PREFILL_EVENT, type HolidayPrefill } from "@/lib/holiday-prefill";
+import { tripInterestById } from "@/data/trip-interests";
 import {
   holidayEnquirySchema,
   holidayTripFields,
@@ -17,6 +18,7 @@ import {
   type HolidayEnquiryResponse,
 } from "@/lib/holiday-enquiry";
 import { cn } from "@/lib/utils";
+import { attributionParams } from "@/lib/attribution";
 
 const todayISO = () => new Date().toLocaleDateString("en-CA");
 
@@ -59,7 +61,8 @@ function Field({
  * Other sections pre-fill it via planHoliday() (src/lib/holiday-prefill.ts): only the given fields are
  * set; all other entered values are kept.
  */
-export default function HolidayEnquiryForm() {
+/** defaultDestination: preset on a holiday country page (e.g. "Thailand"); still fully editable. */
+export default function HolidayEnquiryForm({ defaultDestination = "" }: { defaultDestination?: string } = {}) {
   const uid = useId();
   const id = (n: string) => `${uid}-${n}`;
   const [step, setStep] = useState<1 | 2>(1);
@@ -85,7 +88,7 @@ export default function HolidayEnquiryForm() {
     resolver: zodResolver(holidayEnquirySchema),
     mode: "onTouched",
     defaultValues: {
-      destination: "",
+      destination: defaultDestination,
       departureAirport: "",
       depart: "",
       duration: "",
@@ -101,6 +104,20 @@ export default function HolidayEnquiryForm() {
   });
   const destination = useWatch({ control, name: "destination" });
   const holidayStyle = useWatch({ control, name: "holidayStyle" });
+
+  // ?interest=<id> from a homepage link (e.g. /holidays?interest=maldives-honeymoon#holiday-form): preselect the
+  // destination and holiday style once, after hydration, so this static page needs no request-time data. Only
+  // "holiday" interests count; unknown ids are ignored. Both fields stay fully editable. The id is sent with the
+  // enquiry so the team email shows which promo the customer came from.
+  const interestRef = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    const t = tripInterestById(new URLSearchParams(window.location.search).get("interest"));
+    if (t?.form !== "holiday") return;
+    interestRef.current = t.id;
+    const opts = { shouldDirty: true } as const;
+    if (t.destination) setValue("destination", t.destination, opts);
+    if (t.holidayStyle && holidayStyles.some((s) => s.label === t.holidayStyle)) setValue("holidayStyle", t.holidayStyle, opts);
+  }, [setValue]);
 
   // Pre-fill from the destination gallery / style selector. Sets only what was chosen.
   const stepRef = useRef(step);
@@ -143,7 +160,8 @@ export default function HolidayEnquiryForm() {
     setNotice(null);
     idemKey.current ??= crypto.randomUUID();
     const search = new URLSearchParams(window.location.search);
-    const utm = Object.fromEntries([...search].filter(([k]) => k.startsWith("utm_")).map(([k, v]) => [k, v.slice(0, 100)]));
+    // UTM tags + ad click ids (gclid / gbraid / wbraid / fbclid), never personal data: src/lib/attribution.ts.
+    const utm = attributionParams(search.toString());
 
     try {
       const res = await fetch("/api/holiday-enquiry", {
@@ -151,6 +169,7 @@ export default function HolidayEnquiryForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
+          interest: interestRef.current,
           sourcePage: window.location.pathname,
           utm,
           website: honeypot.current?.value ?? "",
@@ -344,7 +363,7 @@ export default function HolidayEnquiryForm() {
           Email me holiday ideas and offers (optional)
         </label>
         <p className="mt-2 text-xs text-muted">
-          We only use your details to reply to this enquiry. See our{" "}
+          We use your details to reply to this enquiry, and to send offers only if you tick the box. See our{" "}
           <Link href={routes.privacy} className="underline underline-offset-2">
             privacy policy
           </Link>

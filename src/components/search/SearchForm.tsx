@@ -3,7 +3,7 @@
 import { useState, type FocusEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { africaAirports, ukAirports, worldAirports } from "@/data/airports";
+import { africaAirports, allAirports, ukAirports, worldAirports } from "@/data/airports";
 import { routes } from "@/config/site";
 import { cn } from "@/lib/utils";
 import type { FlightSearch } from "@/lib/search";
@@ -18,13 +18,20 @@ const control = "w-full min-w-0 bg-transparent text-[0.9375rem] font-semibold te
 // Local YYYY-MM-DD. Read on focus (not during render) so prerendering stays deterministic.
 const todayISO = () => new Date().toLocaleDateString("en-CA");
 
-/** `initial` pre-fills the form, e.g. from the current search on the results page. */
+/**
+ * `initial` pre-fills the form, e.g. from the current search on the results page.
+ * `invalid` marks fields the submitted search got wrong (results page): that field starts EMPTY with a neutral
+ * "Select …" placeholder and must be chosen before searching, instead of silently defaulting to an unrelated
+ * airport. Without `invalid`, a fresh form keeps its usual defaults (London Heathrow → Lagos).
+ */
 export default function SearchForm({
   initial,
+  invalid,
   className,
   layout = "row",
 }: {
   initial?: Partial<FlightSearch>;
+  invalid?: { from?: boolean; to?: boolean };
   className?: string;
   /** "stacked" = single column, for narrow sidebars. */
   layout?: "row" | "stacked";
@@ -32,12 +39,18 @@ export default function SearchForm({
   const stacked = layout === "stacked";
   const router = useRouter();
   const [trip, setTrip] = useState<Trip>(initial?.trip ?? "return");
-  const [from, setFrom] = useState(initial?.from ?? "LHR");
-  const [to, setTo] = useState(initial?.to ?? "LOS");
+  const [from, setFrom] = useState(initial?.from ?? (invalid?.from ? "" : "LHR"));
+  const [to, setTo] = useState(initial?.to ?? (invalid?.to ? "" : "LOS"));
   const [depart, setDepart] = useState(initial?.depart ?? "");
   const [ret, setRet] = useState(initial?.ret ?? "");
   const [travellers, setTravellers] = useState(initial?.travellers ?? 1);
   const [cabin, setCabin] = useState<string>(initial?.cabin ?? "economy");
+  // A valid airport from the URL that isn't in the short lists (e.g. a UK airport like EDI, or a destination such as
+  // ZNZ from a country page) is shown as its own option, so the form displays what was actually searched.
+  const extra = (code: string | undefined, listed: { code: string }[]) =>
+    code && !listed.some((a) => a.code === code) ? allAirports.find((a) => a.code === code) : undefined;
+  const extraFrom = extra(initial?.from, ukAirports);
+  const extraTo = extra(initial?.to, [...africaAirports, ...worldAirports]);
 
   const setMinDate = (e: FocusEvent<HTMLInputElement>, floor?: string) => {
     const today = todayISO();
@@ -46,6 +59,8 @@ export default function SearchForm({
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Belt and braces for the required placeholders: never search without both airports.
+    if (!from || !to) return;
     // No personal data in the URL — route, dates and cabin only.
     const params = new URLSearchParams({ from, to, depart, travellers: String(travellers), cabin, trip });
     if (trip === "return" && ret) params.set("return", ret);
@@ -84,18 +99,52 @@ export default function SearchForm({
       <div className={cn("grid gap-2", !stacked && "md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.8fr_0.8fr_1fr_auto]")}>
         <label className={field}>
           <span className={label}>From</span>
-          <select name="from" value={from} onChange={(e) => setFrom(e.target.value)} className={control}>
+          <select
+            name="from"
+            value={from}
+            onChange={(e) => setFrom(e.target.value)}
+            required
+            aria-invalid={invalid?.from && !from ? true : undefined}
+            className={cn(control, !from && "text-muted")}
+          >
+            {!from && (
+              <option value="" disabled>
+                Select departure airport
+              </option>
+            )}
             {ukAirports.map((a) => (
               <option key={a.code} value={a.code}>
                 {a.city} {a.name !== a.city ? a.name : ""} ({a.code})
               </option>
             ))}
+            {extraFrom && (
+              <option value={extraFrom.code}>
+                {extraFrom.city} ({extraFrom.code})
+              </option>
+            )}
           </select>
         </label>
 
         <label className={field}>
           <span className={label}>To</span>
-          <select name="to" value={to} onChange={(e) => setTo(e.target.value)} className={control}>
+          <select
+            name="to"
+            value={to}
+            onChange={(e) => setTo(e.target.value)}
+            required
+            aria-invalid={invalid?.to && !to ? true : undefined}
+            className={cn(control, !to && "text-muted")}
+          >
+            {!to && (
+              <option value="" disabled>
+                Select destination
+              </option>
+            )}
+            {extraTo && (
+              <option value={extraTo.code}>
+                {extraTo.city} ({extraTo.code})
+              </option>
+            )}
             <optgroup label="Africa">
               {africaAirports.map((a) => (
                 <option key={a.code} value={a.code}>

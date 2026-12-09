@@ -50,11 +50,11 @@ function ContactRow({
   );
   // tel:/mailto: are plain anchors; internal routes use <Link>.
   return external ? (
-    <a href={href} className={className} aria-label={`${action}: ${title}`}>
+    <a href={href} className={className}>
       {content}
     </a>
   ) : (
-    <Link href={href} className={className} aria-label={`${action}: ${title}`}>
+    <Link href={href} className={className}>
       {content}
     </Link>
   );

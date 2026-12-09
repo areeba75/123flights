@@ -29,6 +29,8 @@ export const holidayEnquirySchema = z.object({
     .trim()
     .regex(/^\+?[0-9\s()-]{7,20}$/, "Enter a valid phone or WhatsApp number"),
   marketingOptIn: z.boolean().default(false),
+  /** Trip-interest id (src/data/trip-interests.ts) from a homepage promo or hero CTA. Resolved server-side. */
+  interest: z.string().trim().max(40).optional(),
   // Context (never personal data)
   sourcePage: z.string().max(200).optional(),
   utm: z.record(z.string(), z.string().max(100)).optional(),

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeftRight, ArrowRight, Armchair, CalendarDays, Loader2, Mail, MapPin, Phone, Plane, ShieldCheck, Tag, User, type LucideIcon } from "lucide-react";
-import { airportLabel, fromSuggestions, toSuggestions } from "@/data/airports";
+import { airportLabel, fromSuggestions, toSuggestions, type Airport } from "@/data/airports";
 import { routes, siteConfig } from "@/config/site";
 import {
   cabinOptions,
@@ -17,6 +17,8 @@ import {
 } from "@/lib/enquiry";
 import { ENQUIRY_PREFILL_EVENT, type EnquiryPrefill } from "@/lib/enquiry-prefill";
 import { cn } from "@/lib/utils";
+import { attributionParams } from "@/lib/attribution";
+import { trackEvent } from "@/lib/analytics";
 
 type Tone = "dark" | "light";
 
@@ -87,23 +89,42 @@ function Field({
 export default function EnquiryForm({
   defaultValues,
   offerId,
+  airline,
+  interest,
+  analyticsId,
+  extras = false,
   tone = "dark",
   heading,
   className,
   layout = "wide",
   dense = false,
   cabinHint,
+  destinationPlaceholder,
+  destinationAirports = toSuggestions,
   hero = false,
 }: {
   defaultValues?: Partial<EnquiryInput>;
   offerId?: string;
+  /** Airline of the route/fare the visitor came from (e.g. /request-a-quote?offer=…): sent to the team email. */
+  airline?: string;
+  /** Trip-interest id (src/data/trip-interests.ts), e.g. "rome-venice": sent with the enquiry for the team email. */
+  interest?: string;
+  /**
+   * Conversion events (src/lib/analytics.ts), e.g. "africa" → africa_form_start (first interaction, once) and
+   * africa_quote_submit_success (ONLY after the server confirms delivery). No personal data in events.
+   */
+  analyticsId?: string;
+  /** Show the optional extras: an infants count (under 2) and an "Additional requirements" box (schema: infants, notes). */
+  extras?: boolean;
   tone?: Tone;
   heading?: ReactNode;
   className?: string;
-  layout?: "wide" | "compact";
+  layout?: "wide" | "compact" | "panel";
   dense?: boolean;
   /** Small note under Cabin class (e.g. on airline pages: cabins vary by airline and route). */
   cabinHint?: string;
+  destinationPlaceholder?: string;
+  destinationAirports?: Airport[];
   /**
    * Homepage hero card (4 Dec 2026, client): gradient card, sliding segmented trip tabs, benefits strip
    * beside the tabs, polished inputs, gradient CTA with a plane icon, compact one-line bottom row.
@@ -112,10 +133,13 @@ export default function EnquiryForm({
   hero?: boolean;
 }) {
   const compact = layout === "compact";
+  const panel = layout === "panel";
   const router = useRouter();
   const uid = useId();
   const idemKey = useRef<string | null>(null);
+  const started = useRef(false); // analytics: form_start fires once
   const honeypot = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
@@ -156,8 +180,10 @@ export default function EnquiryForm({
       if (from) setValue("from", from, opts);
       if (to) setValue("to", to, opts);
       setAnnounce([from && `Flying from ${from}.`, to && `Destination set to ${to}.`].filter(Boolean).join(" "));
-      // Next useful field: From if still empty, otherwise the departure date.
-      setFocus(getValues("from") ? "depart" : "from");
+      // Move focus to the FORM (not an input): keyboard/screen-reader users land in the form and the live region
+      // announces the change, but no field is "touched". Focusing an empty input made the next click elsewhere blur
+      // it, show "Where are you flying from?" and shift the layout mid-click, so that click was lost (7 Dec 2026).
+      formRef.current?.focus({ preventScroll: true });
     };
     window.addEventListener(ENQUIRY_PREFILL_EVENT, onPrefill);
     return () => window.removeEventListener(ENQUIRY_PREFILL_EVENT, onPrefill);
@@ -176,7 +202,8 @@ export default function EnquiryForm({
     setServerError(null);
     idemKey.current ??= crypto.randomUUID();
     const search = new URLSearchParams(window.location.search);
-    const utm = Object.fromEntries([...search].filter(([k]) => k.startsWith("utm_")).map(([k, v]) => [k, v.slice(0, 100)]));
+    // UTM tags + ad click ids (gclid / gbraid / wbraid / fbclid), never personal data: src/lib/attribution.ts.
+    const utm = attributionParams(search.toString());
 
     try {
       const res = await fetch("/api/enquiry", {
@@ -186,6 +213,8 @@ export default function EnquiryForm({
           ...data,
           ret: data.trip === "return" ? data.ret : undefined,
           offerId,
+          airline,
+          interest,
           sourcePage: window.location.pathname,
           utm,
           website: honeypot.current?.value ?? "",
@@ -194,6 +223,8 @@ export default function EnquiryForm({
       });
       const result = (await res.json()) as EnquiryResponse;
       if (result.ok) {
+        // Server-confirmed delivery only (never on the button click); delivered:false = honeypot, no event.
+        if (analyticsId && result.delivered) trackEvent(`${analyticsId}_quote_submit_success`, { source_page: window.location.pathname });
         router.push(routes.thankYou);
         return;
       }
@@ -239,9 +270,30 @@ export default function EnquiryForm({
     "aria-describedby": errors[name] ? id(`${name}-error`) : undefined,
   });
 
+  const notesField = extras && (
+    <Field tone={tone} fieldId={id} name="notes" text={panel ? "Additional requirements" : "Additional requirements (optional)"} error={errors.notes?.message} className="col-span-full">
+      <textarea
+        {...register("notes")}
+        {...a11y("notes")}
+        rows={panel ? 2 : 1}
+        maxLength={500}
+        placeholder="e.g. extra baggage, a preferred airline, flexible dates"
+        className={cn(input(!!errors.notes), "min-h-0 resize-y py-3 pl-3.5", panel && "h-auto min-h-14 py-2")}
+      />
+    </Field>
+  );
+
   return (
     <form
+      ref={formRef}
+      tabIndex={-1}
       noValidate
+      onFocus={(e) => {
+        // A real field, not the form container itself (focused after a prefill).
+        if (!analyticsId || started.current || e.target === e.currentTarget) return;
+        started.current = true;
+        trackEvent(`${analyticsId}_form_start`, { source_page: window.location.pathname });
+      }}
       onSubmit={(e) => handleSubmit(onSubmit)(e)}
       aria-label="Get a free flight quote"
       className={cn(
@@ -254,13 +306,14 @@ export default function EnquiryForm({
         className,
       )}
     >
-      {heading}
+      {!panel && heading}
       <p className="sr-only" aria-live="polite">
         {announce}
       </p>
 
       {/* Trip type (+ benefits strip on the homepage hero card) */}
-      <div className={cn("flex flex-wrap items-center justify-between gap-3", dense ? "mb-2" : "mb-4")}>
+      <div className={cn("flex flex-wrap items-center justify-between gap-3", dense ? "mb-2" : "mb-4", panel && "mb-3 gap-y-2 border-b border-line pb-3")}>
+        {panel && heading}
         {hero ? (
           // Segmented control: the gradient thumb slides between the two options (transform only).
           <fieldset className="relative grid grid-cols-2 rounded-full bg-mist p-1 ring-1 ring-navy/5">
@@ -294,6 +347,7 @@ export default function EnquiryForm({
               key={t}
               className={cn(
                 "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-semibold sm:text-base transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2",
+                panel && "gap-1.5 px-3 sm:text-sm",
                 trip === t
                   ? dark
                     ? "bg-white text-navy shadow-md shadow-black/20"
@@ -328,9 +382,9 @@ export default function EnquiryForm({
       {/* Trip details */}
       {compact && <StepLabel n={1} dark={dark}>Your trip</StepLabel>}
       {/* Two columns from 352px (From/To, dates side by side) to shorten the form on phones; one column below. */}
-      <div className={cn("grid gap-3 min-[22rem]:grid-cols-2", dense && "gap-y-2.5", !compact && "lg:grid-cols-[1fr_1fr_1fr_1fr_1.35fr]")}>
+      <div className={cn("grid gap-3 min-[22rem]:grid-cols-2", dense && "gap-y-2.5", !compact && (extras ? "lg:grid-cols-[1fr_1fr_1fr_1fr_2.25fr]" : "lg:grid-cols-[1fr_1fr_1fr_1fr_1.35fr]"))}>
         <Field tone={tone} fieldId={id} name="from" text="From" icon={MapPin} error={errors.from?.message}>
-          <input {...register("from")} {...a11y("from")} list={id("from-list")} autoComplete="off" placeholder="e.g. London" className={input(!!errors.from)} />
+          <input {...register("from")} {...a11y("from")} list={id("from-list")} autoComplete="off" placeholder={panel ? "London" : "e.g. London"} className={input(!!errors.from)} />
           <datalist id={id("from-list")}>
             {fromSuggestions.map((a) => (
               <option key={a.code} value={airportLabel(a)} />
@@ -338,17 +392,17 @@ export default function EnquiryForm({
           </datalist>
         </Field>
         <Field tone={tone} fieldId={id} name="to" text="To" icon={MapPin} error={errors.to?.message}>
-          <input {...register("to")} {...a11y("to")} list={id("to-list")} autoComplete="off" placeholder="e.g. Lagos" className={input(!!errors.to)} />
+          <input {...register("to")} {...a11y("to")} list={id("to-list")} autoComplete="off" placeholder={destinationPlaceholder ?? (panel ? "Lagos" : "e.g. Lagos")} className={input(!!errors.to)} />
           <datalist id={id("to-list")}>
-            {toSuggestions.map((a) => (
+            {destinationAirports.map((a) => (
               <option key={a.code} value={airportLabel(a)} />
             ))}
           </datalist>
         </Field>
-        <Field tone={tone} fieldId={id} name="depart" text="Departure date" icon={CalendarDays} error={errors.depart?.message}>
+        <Field tone={tone} fieldId={id} name="depart" text="Departure date" icon={panel ? undefined : CalendarDays} error={errors.depart?.message}>
           <input type="date" {...register("depart")} {...a11y("depart")} onFocus={(e) => setMinDate(e)} className={input(!!errors.depart)} />
         </Field>
-        <Field tone={tone} fieldId={id} name="ret" text="Return date" icon={CalendarDays} error={errors.ret?.message} className={cn(trip === "one-way" && "opacity-50")}>
+        <Field tone={tone} fieldId={id} name="ret" text="Return date" icon={panel ? undefined : CalendarDays} error={errors.ret?.message} className={cn(trip === "one-way" && "opacity-50")}>
           <input
             type="date"
             {...register("ret")}
@@ -358,9 +412,9 @@ export default function EnquiryForm({
             className={cn(input(!!errors.ret), "disabled:cursor-not-allowed")}
           />
         </Field>
-        <Field tone={tone} fieldId={id} name="adults" text="Passengers" className={cn(compact ? "col-span-full" : "col-span-full lg:col-span-1")}>
-          <div className={cn(input(), "flex items-center gap-1 px-1")}>
-            <User aria-hidden className="ml-2.5 size-[1.125rem] shrink-0 text-navy/70" />
+        <Field tone={tone} fieldId={id} name="adults" text="Passengers" error={extras ? errors.infants?.message : undefined} className={cn(compact ? "col-span-full" : "col-span-full lg:col-span-1")}>
+          <div className={cn(input(), "flex items-center gap-1 px-1", panel && "[&>select]:px-1 [&>select]:text-sm")}>
+            {!panel && <User aria-hidden className="ml-2.5 size-[1.125rem] shrink-0 text-navy/70" />}
             <select {...register("adults")} id={id("adults")} aria-label="Adults" className={cn("h-full min-w-0 flex-1 bg-transparent outline-none", compact ? "px-1 text-sm" : "px-2")}>
               {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
                 <option key={n} value={n}>
@@ -375,6 +429,15 @@ export default function EnquiryForm({
                 </option>
               ))}
             </select>
+            {extras && (
+              <select {...register("infants")} aria-label="Infants (under 2)" className={cn("h-full min-w-0 flex-1 bg-transparent text-muted outline-none", compact ? "px-1 text-sm" : "px-2")}>
+                {Array.from({ length: 5 }, (_, i) => i).map((n) => (
+                  <option key={n} value={n}>
+                    {n} {n === 1 ? "infant" : "infants"}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
         </Field>
         {compact && cabinField}
@@ -393,6 +456,15 @@ export default function EnquiryForm({
         <Field tone={tone} fieldId={id} name="phone" text="Phone / WhatsApp" icon={Phone} error={errors.phone?.message}>
           <input type="tel" {...register("phone")} {...a11y("phone")} autoComplete="tel" placeholder="+44 7700 900000" className={input(!!errors.phone)} />
         </Field>
+        {panel && extras ? (
+          <details open={errors.notes ? true : undefined} className="group col-span-full">
+            <summary className="flex min-h-8 w-fit cursor-pointer list-none items-center gap-2 text-sm font-semibold text-primary [&::-webkit-details-marker]:hidden">
+              <span aria-hidden className="text-lg leading-none group-open:rotate-45">+</span>
+              Add travel requirements <span className="text-xs font-normal text-muted">(optional)</span>
+            </summary>
+            <div className="pt-1">{notesField}</div>
+          </details>
+        ) : notesField}
       </div>
 
       {/* Honeypot: hidden from people and assistive tech; bots fill it in. */}
@@ -407,7 +479,7 @@ export default function EnquiryForm({
         </p>
       )}
 
-      <div className={cn("flex flex-col gap-4", dense || hero ? "mt-3.5" : "mt-5", !compact && "lg:flex-row lg:items-center lg:justify-between")}>
+      <div className={cn("flex flex-col gap-4", dense || hero ? "mt-3.5" : "mt-5", !compact && "lg:flex-row lg:items-center lg:justify-between", panel && "mt-2 gap-3 border-t border-line pt-3 sm:flex-row sm:items-center sm:justify-between")}>
         <div
           className={cn(
             "grid gap-2 text-sm",
@@ -421,7 +493,7 @@ export default function EnquiryForm({
             Email me fare deals (optional)
           </label>
           <p className={cn("text-xs", hero && "md:border-l md:border-navy/15 md:pl-4")}>
-            We only use your details to reply to this enquiry. See our{" "}
+            We use your details to reply to this enquiry, and to send offers only if you tick the box. See our{" "}
             <Link href={routes.privacy} className="underline underline-offset-2">
               privacy policy
             </Link>
@@ -435,6 +507,7 @@ export default function EnquiryForm({
             "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-bold text-white transition-colors hover:bg-primary-strong disabled:cursor-wait disabled:opacity-80",
             dark && !compact && "min-h-14 bg-gradient-to-r from-primary via-primary to-accent px-10 text-lg shadow-[0_10px_30px_-6px_rgba(8,169,223,0.7)] ring-1 ring-white/25 hover:from-primary-strong hover:via-primary",
             compact && "w-full",
+            panel && "min-h-11 shrink-0 px-5 text-sm",
             hero &&
               "group min-h-13 w-full shrink-0 gap-2.5 bg-gradient-to-r from-primary-strong to-primary px-9 text-lg shadow-[0_10px_24px_-8px_rgba(9,117,168,0.65)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-8px_rgba(9,117,168,0.7)] hover:brightness-110 disabled:translate-y-0 disabled:brightness-100 motion-reduce:hover:translate-y-0 lg:w-auto",
           )}

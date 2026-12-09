@@ -119,7 +119,7 @@ export default function FlightOverview({ offer }: { offer: Offer }) {
           journey={it?.outbound}
           fromCode={offer.from}
           toCode={offer.to}
-          typicalMins={offer.durationMins}
+          typicalMins={offer.durationMins ?? undefined}
           stops={offer.stops}
           via={offer.via}
         />

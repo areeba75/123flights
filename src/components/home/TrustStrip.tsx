@@ -4,17 +4,20 @@ import { cn } from "@/lib/utils";
 
 /**
  * Trust strip directly under the hero enquiry card (4 Dec 2026, client). Factual statements only
- * (CLAUDE.md rule 4): the ATOL and IATA items render only while that scheme is listed in
- * `siteConfig.accreditations` (supplied and verified by the lead); the ATOL line names the licence and
- * says "eligible" bookings, since not every product sold is ATOL-protected.
+ * (CLAUDE.md rule 4): the ATOL and IATA items render only for CONFIRMED accreditations
+ * (`siteConfig.accreditations`, currently none: see accreditationRecords in site.ts); the ATOL line
+ * never says bookings are automatically protected: flight-only sales are not always ATOL-protected (5 Dec 2026
+ * audit), so it points to us confirming what applies, matching the client's footer ATOL statement. Titles
+ * match the labels in siteConfig.accreditations (no "Affiliated" vs "Accredited" mismatch).
  */
 export default function TrustStrip() {
   const accredited = (name: string) => siteConfig.accreditations.find((a) => a.name === name);
   const atol = accredited("ATOL");
+  const iata = accredited("IATA");
 
   const points: { icon: LucideIcon; title: string; body: string }[] = [
-    ...(atol ? [{ icon: ShieldCheck, title: "ATOL Protected", body: `${atol.number ?? "ATOL"}: protection on eligible bookings.` }] : []),
-    ...(accredited("IATA") ? [{ icon: Globe2, title: "IATA Affiliated", body: "Book with a trusted travel partner." }] : []),
+    ...(atol ? [{ icon: ShieldCheck, title: atol.label, body: `${atol.number ?? "ATOL"}. We confirm what protection applies to your booking.` }] : []),
+    ...(iata ? [{ icon: Globe2, title: iata.label, body: "Flights with major international airlines." }] : []),
     { icon: Award, title: "UK Travel Experts", body: "Specialist advice and great-value fares." },
     { icon: Headset, title: "Personal Service", body: "Real people, here to help." },
   ];

@@ -3,7 +3,7 @@ import { mainNav, routes } from "@/config/site";
 import { getAirlineMenu } from "@/data/airline-guides";
 import { getFlightMenu } from "@/lib/flight-menu";
 import { CountryFlag } from "@/components/destinations/CountryCard";
-import { countryPath } from "@/data/countries";
+import { holidayPath } from "@/data/countries";
 import { countriesByRegion } from "@/lib/destinations";
 import DestinationsMenu, { type DestinationMenuGroup } from "./DestinationsMenu";
 import AirlinesMenu from "./AirlinesMenu";
@@ -28,7 +28,7 @@ export default async function Header() {
     .filter((g) => g.items.length > 0)
     .map((g) => ({
       ...g,
-      items: g.items.map((c) => ({ slug: c.slug, name: c.name, line: c.tagline, href: countryPath(c), flag: <CountryFlag iso={c.iso} className="size-full" /> })),
+      items: g.items.map((c) => ({ slug: c.slug, name: c.name, line: c.tagline, href: holidayPath(c), flag: <CountryFlag iso={c.iso} className="size-full" /> })),
     }));
 
   return (

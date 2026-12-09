@@ -6,7 +6,7 @@ import HolidayHero from "@/components/holidays/HolidayHero";
 import HolidayPlanning from "@/components/holidays/HolidayPlanning";
 import HolidayStyles from "@/components/holidays/HolidayStyles";
 import WorldDestinations from "@/components/holidays/WorldDestinations";
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, openGraphFor } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -15,11 +15,12 @@ export const metadata: Metadata = {
   description:
     "Explore worldwide destinations, beach holidays, family escapes and city breaks from the UK. Request a personalised flight or holiday quote with 123Flights.",
   alternates: { canonical: "/holidays" },
+  openGraph: openGraphFor("/holidays"),
 };
 
 /**
  * /holidays: Holidays & Destinations (25 Nov 2026: the old /destinations page merged in; /destinations
- * permanently redirects here, country pages stay at /destinations/[slug]). Agent-assisted enquiries only:
+ * permanently redirects here, flight country pages are at /flights-to/[slug], holiday country pages at /holidays/destinations/[slug]). Agent-assisted enquiries only:
  * no packages, availability or booking. Sections: hero + holiday form → destination mosaic (Africa,
  * worldwide) → holiday styles → popular escapes → how it works → FAQs → closing CTA.
  */

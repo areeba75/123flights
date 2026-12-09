@@ -26,12 +26,14 @@ function ColumnTitle({ children }: { children: React.ReactNode }) {
  * two SEPARATE accreditation cards, then the copyright bar.
  * - Mobile order: brand → contact + quote → Explore / Help side by side → legal → cards → copyright.
  *   (`lg:contents` lets the two link columns become their own grid columns on desktop.)
- * - Accreditation cards come ONLY from siteConfig.accreditations (confirmed by the lead; CLAUDE.md rule 4).
+ * - Accreditation cards and the ATOL statement come ONLY from siteConfig.accreditations (owner-confirmed records;
+ *   none today, so the legal row is hidden: see accreditationRecords in site.ts and CLAUDE.md rule 4).
  * - Links keep 44px touch targets on phones and tighten on desktop.
  */
 export default function Footer() {
   const { email, phone, phoneIntl, quoteLabel } = siteConfig.contact;
   const { accreditations } = siteConfig;
+  const atolConfirmed = accreditations.some((a) => a.name === "ATOL");
   const [explore, help, legal] = footerNav;
   const linkClass = "inline-flex min-h-11 items-center text-sm text-white/85 transition-colors hover:text-accent lg:min-h-0 lg:py-0.5";
 
@@ -94,10 +96,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Legal information + accreditation cards */}
+        {/* Legal information + accreditation cards (hidden while nothing is confirmed) */}
+        {accreditations.length > 0 && (
         <div className="mt-8 flex flex-col gap-5 border-t border-white/10 pt-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-          {/* ATOL statement: client-supplied wording (25 Nov 2026), keep verbatim. The printed address
-              (www.atol.org.uk/ATOLCertificate) now 404s, so the link goes to the CAA's live ATOL Certificate page. */}
+          {/* ATOL statement: client-supplied wording (25 Nov 2026). Renders ONLY with a confirmed ATOL accreditation
+              (it says flights here are ATOL-protected). 5 Dec 2026: the printed address www.atol.org.uk/ATOLCertificate
+              404s, so the visible address now matches the live destination exactly (owner to approve). */}
+          {atolConfirmed && (
           <p className="max-w-xl text-xs leading-5 text-white/70">
             Some of the flights and flight-inclusive holidays on this website are financially protected by the ATOL scheme. ATOL
             protection does not apply to all holiday and travel services listed. Please ask us to confirm what protection may apply to
@@ -108,11 +113,12 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="font-semibold text-white underline underline-offset-2 hover:text-accent"
             >
-              www.atol.org.uk/ATOLCertificate
+              www.atol.org/about-atol/atol-certificates
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
             .
           </p>
+          )}
 
           {accreditations.length > 0 && (
             <ul aria-label="Accreditations" className="grid shrink-0 gap-3 min-[26rem]:grid-cols-2">
@@ -155,6 +161,7 @@ export default function Footer() {
             </ul>
           )}
         </div>
+        )}
 
         {/* Copyright bar */}
         <div className="mt-6 flex flex-col gap-1 border-t border-white/10 pt-4 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">

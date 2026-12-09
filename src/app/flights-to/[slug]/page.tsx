@@ -15,13 +15,12 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-import CountryBestFor from "@/components/destinations/CountryBestFor";
 import CountryCard from "@/components/destinations/CountryCard";
 import CountryCta from "@/components/destinations/CountryCta";
-import CountryExplore from "@/components/destinations/CountryExplore";
 import CountryHero from "@/components/destinations/CountryHero";
-import CountryWhyVisit from "@/components/destinations/CountryWhyVisit";
 import GuideTabs from "@/components/destinations/GuideTabs";
+import CountryStickyCta from "@/components/destinations/CountryStickyCta";
+import HashScrollFix from "@/components/destinations/HashScrollFix";
 import FaqSection from "@/components/faq/FaqSection";
 import FareCard from "@/components/flights/FareCard";
 import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
@@ -31,6 +30,7 @@ import {
   countryAirports,
   countryBySlug,
   countryPath,
+  holidayPath,
   countryRegion,
   descriptionFor,
   faqsFor,
@@ -39,10 +39,13 @@ import {
   type Country,
 } from "@/data/countries";
 import { exploreFor } from "@/data/country-explore";
+import { airlineGuideLogo, airlineGuidePath, airlineGuides } from "@/data/airline-guides";
+import Image from "next/image";
 import { countriesByRegion, fromFare, getCountryFares } from "@/lib/destinations";
 import { toFareCard } from "@/lib/fare-card";
+import { offerPath } from "@/lib/offer-slug";
 import { formatGBP } from "@/lib/format";
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, openGraphFor } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -64,7 +67,7 @@ const guideTabs = [
   { label: "Money & essentials", icon: Wallet },
 ];
 
-export async function generateMetadata({ params }: PageProps<"/destinations/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/flights-to/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const c = countryBySlug(slug);
   if (!c) return { title: "Destination not found", robots: { index: false, follow: true } };
@@ -75,8 +78,9 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[slu
       descriptionFor(c) ?? `Flights from the UK to ${c.name}: airports, travel tips and a free quote from our UK team.`,
     alternates: { canonical: countryPath(c) },
     // Indexed only when the country is marked ready and has a written guide (src/data/countries.ts).
-    robots: isIndexable(c) ? undefined : { index: false, follow: true },
-    openGraph: c.image ? { images: [{ url: c.image, alt: c.imageAlt ?? "" }] } : undefined,
+    // Spread, not `robots: undefined`: an undefined key would wipe the layout's index/googleBot directives.
+    ...(isIndexable(c) ? {} : { robots: { index: false, follow: true } }),
+    openGraph: openGraphFor(countryPath(c), c.image ? { images: [{ url: c.image, alt: c.imageAlt ?? "" }] } : {}),
   };
 }
 
@@ -85,7 +89,7 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[slu
  * hero → snapshot strip → Why visit (photo cards) → Top places (mosaic) → fares (boarding-pass cards) →
  * Best for → airports → travel guide (tabs) → FAQs → related countries → closing photo CTA.
  */
-export default async function CountryPage({ params }: PageProps<"/destinations/[slug]">) {
+export default async function CountryPage({ params }: PageProps<"/flights-to/[slug]">) {
   const { slug } = await params;
   const c = countryBySlug(slug);
   if (!c) notFound();
@@ -110,17 +114,24 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
     await Promise.all(related.map(async (r) => [r.slug, fromFare(await getCountryFares(r))?.priceGBP] as const)),
   );
 
+  // Flight journey (8 Dec 2026): Home › Flights › Flights to <country>. The holiday page has its own breadcrumb.
   const crumbs = [
     { name: "Home", path: "/" },
-    { name: "Holidays & Destinations", path: "/holidays" },
-    { name: c.name, path: countryPath(c) },
+    { name: "Flights", path: "/flights" },
+    { name: `Flights to ${c.name}`, path: countryPath(c) },
   ];
+  // Airlines whose guide lists VERIFIED routes to this country (src/data/airline-guides, with sources). No schedules.
+  const airlines = airlineGuides
+    .map((g) => ({ g, routes: g.routes.filter((r) => r.country === c.name) }))
+    .filter((x) => x.routes.length > 0);
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
 
+
+  
   const snapshot = [
     ...(explore
       ? [
@@ -134,13 +145,8 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
     { icon: Languages, label: "Language", value: c.facts.language },
   ];
   const onThisPage = [
-    ...(explore
-      ? [
-          { href: "#why-visit", label: "Why visit" },
-          { href: "#explore", label: "Top places" },
-        ]
-      : []),
     { href: "#fares", label: "Fares" },
+    ...(airlines.length ? [{ href: "#airlines", label: "Airlines" }] : []),
     { href: "#airports", label: "Airports" },
     { href: "#guide", label: "Travel guide" },
     { href: "#country-faqs", label: "FAQs" },
@@ -163,7 +169,6 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
         airports={airports}
         fromPrice={from?.priceGBP}
         quoteHref={quoteHref}
-        places={explore?.places.map((p) => ({ name: p.name, photo: p.photo }))}
       />
 
       {/* ---------- Snapshot strip (overlaps the hero) + in-page links ---------- */}
@@ -195,14 +200,6 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
         </div>
       </div>
 
-      {explore && (
-        <>
-          {/* ---------- Why visit (photo cards) + Top places (mosaic) ---------- */}
-          <CountryWhyVisit country={placeName} data={explore} />
-          <CountryExplore country={placeName} data={explore} />
-        </>
-      )}
-
       {/* ---------- Fares (boarding-pass cards) ---------- */}
       <section id="fares" aria-labelledby="fares-title" className="scroll-mt-20 bg-white py-16 sm:py-24">
         <div className="container-site">
@@ -210,14 +207,18 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
             id="fares-title"
             eyebrow="Fares"
             title={`Flights to ${c.name}`}
-            intro="Starting-from fares per person. Prices change daily, so we confirm yours in a free quote."
+            intro={
+              from
+                ? "Starting-from fares per person. Prices change daily, so we confirm yours in a free quote."
+                : `Popular routes to ${c.name}. Tell us your dates and we'll check fares for you in a free quote.`
+            }
             action={<SectionCta href={quoteHref} variant="outline">Quote my dates</SectionCta>}
           />
-          {/* Phones show the three lowest fares to keep the page short; tablet/desktop show up to six. */}
+          {/* Phones: a swipeable row (next card peeks in) instead of a tall stack; tablet/desktop: grid of up to six. */}
           {fares.length > 0 ? (
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 max-sm:[&>li:nth-child(n+4)]:hidden">
+            <ul aria-label={`Flights to ${c.name}`} tabIndex={0} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 outline-offset-4 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {fares.slice(0, 6).map((o) => (
-                <FareCard key={o.id} as="li" fare={toFareCard(o)} />
+                <FareCard key={o.id} as="li" fare={toFareCard(o)} className="w-[85%] shrink-0 snap-start only:w-full sm:w-auto" />
               ))}
             </ul>
           ) : (
@@ -235,7 +236,43 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
         </div>
       </section>
 
-      {explore && <CountryBestFor country={placeName} data={explore} />}
+      {/* ---------- Airlines with verified routes to this country (links to the airline journey) ---------- */}
+      {airlines.length > 0 && (
+        <section id="airlines" aria-labelledby="airlines-title" className="scroll-mt-20 bg-mist py-16 sm:py-24">
+          <div className="container-site">
+            <SectionHeading
+              id="airlines-title"
+              eyebrow="Airlines"
+              title={`Airlines flying to ${c.name}`}
+              intro="Routes listed in our airline guides, checked against each airline's own information. We confirm the options for your dates."
+            />
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {airlines.map(({ g, routes: rs }) => {
+                const logo = airlineGuideLogo(g);
+                return (
+                  <li key={g.slug}>
+                    <Link href={airlineGuidePath(g)} className="group flex h-full items-start gap-4 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-primary/40">
+                      <span className="flex h-12 w-20 shrink-0 items-center justify-center rounded-xl bg-white px-2 ring-1 ring-line">
+                        {logo ? (
+                          <Image src={logo.src} alt="" width={logo.width} height={logo.height} sizes="5rem" className="h-auto max-h-8 w-auto max-w-full object-contain" />
+                        ) : (
+                          <span aria-hidden className="font-display text-lg text-primary-strong">{g.iata}</span>
+                        )}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-semibold text-navy group-hover:text-primary">{g.name}</span>
+                        <span className="mt-0.5 block text-sm text-muted">
+                          {rs.map((r) => `${r.from} → ${r.to} ${r.kind === "direct" ? "(nonstop)" : r.kind === "connecting" ? `(via ${r.via})` : "(ask us)"}`).join(" · ")}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* ---------- Airports ---------- */}
       <section id="airports" aria-labelledby="airports-title" className="scroll-mt-20 bg-white py-16 sm:py-24">
@@ -252,17 +289,17 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
               return (
                 <li key={a.code}>
                   <Link
-                    href={best ? `/flights/${best.id}` : `${routes.quote}?to=${a.code}`}
-                    className="group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-xl hover:shadow-navy/5"
+                    href={best ? offerPath(best) : `${routes.quote}?to=${a.code}`}
+                    className="group flex h-full flex-col rounded-3xl border border-line bg-white p-5 transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-xl hover:shadow-navy/5 sm:p-6"
                   >
-                    <span className="flex items-center gap-3 font-display text-4xl leading-none text-navy">
-                      <span className="text-muted/60">UK</span>
+                    <span className="flex items-center gap-3 font-display text-3xl leading-none text-navy sm:text-4xl">
+                      <span className="text-muted">UK</span>
                       <Plane aria-hidden className="size-5 text-primary transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
                       <span className="text-primary">{a.code}</span>
                     </span>
-                    <span className="mt-5 block font-display text-xl text-navy">{a.city}</span>
+                    <span className="mt-3 block font-display text-xl text-navy sm:mt-5">{a.city}</span>
                     <span className="mt-0.5 block text-sm text-muted">{a.name === a.city ? `${a.city} airport` : `${a.name} Airport`}</span>
-                    <span className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-4 text-sm">
+                    <span className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3 text-sm sm:mt-6 sm:pt-4">
                       <span className="text-muted">
                         {best ? (
                           <>
@@ -327,19 +364,43 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
             title={region === "Africa" ? "More flights to Africa" : "More destinations worldwide"}
             action={<SectionCta href="/holidays#destinations" variant="outline">All destinations</SectionCta>}
           />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul aria-label={region === "Africa" ? "More flights to Africa" : "More destinations worldwide"} tabIndex={0} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 outline-offset-4 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {related.map((r) => (
-              <li key={r.slug}>
+              <li key={r.slug} className="w-[78%] shrink-0 snap-start sm:w-auto">
                 <CountryCard country={r} fromPrice={relatedPrices.get(r.slug)} />
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-muted">*Starting-from economy fares per person. We confirm the price for your dates.</p>
+          {[...relatedPrices.values()].some((p) => p != null) && (
+            <p className="mt-4 text-xs text-muted">*Starting-from economy fares per person. We confirm the price for your dates.</p>
+          )}
         </div>
       </section>
 
       {/* ---------- Closing CTA (country photo) ---------- */}
+      {/* ---------- The separate holiday journey for this country ---------- */}
+      <section aria-labelledby="holiday-link-title" className="bg-white pb-10">
+        <div className="container-site">
+          <Link
+            href={holidayPath(c)}
+            className="group flex flex-col gap-2 rounded-3xl border border-line bg-accent-soft/50 p-6 transition-colors hover:border-primary/40 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <span>
+              <span id="holiday-link-title" className="block font-display text-xl text-navy">Planning a holiday in {placeName}?</span>
+              <span className="block text-sm text-muted">Places to see, holiday ideas and where to stay.</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-bold text-primary">
+              {c.name} holidays <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </Link>
+        </div>
+      </section>
+
       <CountryCta country={c} placeName={placeName} quoteHref={quoteHref} />
+
+      {/* Phones/tablets: quote always one tap away (hidden over the hero, the closing band and the footer). */}
+      <CountryStickyCta countryName={c.name} quoteHref={quoteHref} />
+      <HashScrollFix />
     </main>
   );
 }

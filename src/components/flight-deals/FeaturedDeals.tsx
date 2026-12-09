@@ -40,8 +40,9 @@ export default async function FeaturedDeals() {
           ))}
         </ul>
         <p className="mt-6 max-w-3xl text-sm leading-6 text-muted">
-          Fares shown are starting-from prices per person in GBP for the travel period shown. Prices change often: we confirm the current fare, baggage
-          allowance and fare conditions with you before anything is booked.
+          {fares.some((f) => f.price)
+            ? "Fares shown are starting-from prices per person in GBP for the travel period shown. Prices change often: we confirm the current fare, baggage allowance and fare conditions with you before anything is booked."
+            : "Tell us your dates and we'll check the current fares, baggage allowance and fare conditions on these routes for you. Nothing is booked until you say yes."}
         </p>
       </div>
     </section>

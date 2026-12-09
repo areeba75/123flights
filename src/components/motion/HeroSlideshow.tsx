@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState, type FocusEvent } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { Pause, Play, Plane } from "lucide-react";
 import { defaultHeroImage, type HeroSlide } from "@/data/home";
 import { cn } from "@/lib/utils";
@@ -38,7 +39,8 @@ export default function HeroSlideshow({
   contentClassName?: string;
   children: React.ReactNode;
 }) {
-  const reduce = useReducedMotion();
+  // Hydration-safe (renders the pause button conditionally): see src/lib/use-prefers-reduced-motion.ts.
+  const reduce = usePrefersReducedMotion();
   const [active, setActive] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
   const [hovering, setHovering] = useState(false);

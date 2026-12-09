@@ -29,7 +29,12 @@ function PlaceCard({ place, index, count }: { place: ExplorePlace; index: number
         src={place.photo.src}
         alt={place.photo.alt}
         fill
-        sizes={feature ? "(min-width: 1024px) 34rem, (min-width: 640px) 90vw, 78vw" : "(min-width: 1024px) 34rem, (min-width: 640px) 45vw, 78vw"}
+        // Desktop widths follow slot(): two-column tiles ~32rem, single-column tiles ~16rem (was 34rem for all).
+        sizes={
+          feature
+            ? "(min-width: 1024px) 34rem, (min-width: 640px) 90vw, 78vw"
+            : `(min-width: 1024px) ${index === 1 || (index === 2 && count === 3) ? "34rem" : "17rem"}, (min-width: 640px) 45vw, 78vw`
+        }
         className="-z-10 object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
       />
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/90 via-navy/35 to-transparent" />

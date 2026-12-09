@@ -81,7 +81,7 @@ export default function FlightsHero() {
                 </span>
               </h1>
               <p className="mt-6 max-w-lg text-base leading-7 text-white/90 sm:text-lg">
-                Compare fares our team has checked from the UK, then let a real travel agent confirm the best option for your dates.
+                Compare starting-from fares from the UK, then let a real travel agent confirm the best option for your dates.
               </p>
             </div>
 

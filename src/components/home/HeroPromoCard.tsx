@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, Globe2, Heart, Palmtree, Plane, Sparkles } from "lucide-react";
 import type { HeroPromoView } from "@/lib/hero-promo";
+import { offerPath } from "@/lib/offer-slug";
 import { cn } from "@/lib/utils";
 
 const glass = "border border-white/25 bg-navy/55 text-white shadow-2xl shadow-black/25 backdrop-blur-xl";
@@ -79,7 +80,7 @@ function PromoItem({ promo }: { promo: HeroPromoView }) {
           <span className="font-display text-4xl leading-tight tabular-nums">{f.price}</span>
           <span className="text-sm text-white/80">per person</span>
         </p>
-        <Link href={`/flights/${f.id}`} className={ctaClass}>
+        <Link href={offerPath(f)} className={ctaClass}>
           {promo.cta}
           <span className="sr-only">
             : {f.airline}, {f.fromCity} to {f.toCity}, from {f.price} per person
@@ -176,7 +177,7 @@ export function HeroPromoRow({ promos, active, className }: { promos: HeroPromoV
     <div className={cn("grid max-w-sm", className)}>
       {promos.map((p, i) => {
         const on = i === active;
-        const href = p.kind === "fare" ? `/flights/${p.fare.id}` : p.cta.href;
+        const href = p.kind === "fare" ? offerPath(p.fare) : p.cta.href;
         return (
           <Link
             key={i}

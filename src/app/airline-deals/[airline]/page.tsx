@@ -12,13 +12,13 @@ import AirlineTravelGuide from "@/components/airline-deals/AirlineTravelGuide";
 import FaqSection from "@/components/faq/FaqSection";
 import { routes, siteConfig } from "@/config/site";
 import { airlineGuideBySlug, airlineGuidePath, airlineGuides } from "@/data/airline-guides";
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, openGraphFor } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
 /**
  * Airline guide pages, e.g. /airline-deals/emirates. All content comes from src/data/airline-guides/
  * (one file per airline). Order: hero + quote form → at a glance → routes → on board → fares & baggage →
- * airline-specific guide → recently checked fares → FAQs → final CTA + related airlines.
+ * airline-specific guide → starting-from fares → FAQs → final CTA + related airlines.
  */
 export function generateStaticParams() {
   return airlineGuides.map((a) => ({ airline: a.slug }));
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/airline-deals/[ai
     title: a.seo.title,
     description: a.seo.description,
     alternates: { canonical: airlineGuidePath(a) },
-    openGraph: { title: `${a.seo.title} | ${siteConfig.name}`, description: a.seo.description, images: [{ url: a.hero.image.src, alt: a.hero.image.alt }] },
+    openGraph: openGraphFor(airlineGuidePath(a), { title: `${a.seo.title} | ${siteConfig.name}`, description: a.seo.description, images: [{ url: a.hero.image.src, alt: a.hero.image.alt }] }),
   };
 }
 

@@ -65,9 +65,12 @@ export default function PageHero({
   return (
     <section aria-labelledby="page-title" className="relative isolate overflow-hidden bg-navy text-white">
       {/* Decorative giant code watermark, part of the "Journey Home" look. */}
-      <span aria-hidden className="pointer-events-none absolute -right-6 -top-10 -z-10 font-display text-[16rem] leading-none text-white/[0.04] sm:text-[22rem]">
-        UK→
-      </span>
+      {/* Letters come from CSS (::before): decoration, not text content (WCAG 1.4.3). Looks identical. */}
+      <span
+        aria-hidden
+        data-watermark="UK→"
+        className="pointer-events-none absolute -right-6 -top-10 -z-10 font-display text-[16rem] leading-none text-white/[0.04] before:content-[attr(data-watermark)] sm:text-[22rem]"
+      />
       <div className="container-site pb-10 pt-6 lg:pb-14 lg:pt-10">{content}</div>
     </section>
   );

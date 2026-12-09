@@ -284,9 +284,11 @@ html:has(dialog[open]) { overflow: hidden; }
   .marquee-dupe, .marquee-controls { display: none; }
 }
 
-/* Back-to-top button: lift it above the flight-details mobile quote bar when that bar is shown. */
+/* Back-to-top button: lift it above the flight-details mobile quote bar, and above the country-page sticky quote
+   bar while that bar is showing (aria-hidden="false"), so the two never overlap. */
 @media (max-width: 63.98rem) {
-  body:has([data-mobile-bar]) .scroll-top { bottom: 6.5rem; }
+  body:has([data-mobile-bar]) .scroll-top,
+  body:has([data-sticky-cta][aria-hidden="false"]) .scroll-top { bottom: 6.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

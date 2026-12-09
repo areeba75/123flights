@@ -9,6 +9,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import { routes, siteConfig } from "@/config/site";
 import { enquirySchema, type EnquiryData, type EnquiryInput, type EnquiryResponse } from "@/lib/enquiry";
 import { cn } from "@/lib/utils";
+import { attributionParams } from "@/lib/attribution";
 
 const todayISO = () => new Date().toLocaleDateString("en-CA");
 
@@ -45,7 +46,10 @@ function Field({
 
 /** What the form already knows about the selected flight (never personal data). */
 export type KnownFlight = {
-  offerId: string;
+  /** Only for a supplier-verified fare: a route card's enquiry never carries a (sample) offer id. */
+  offerId?: string;
+  /** Airline shown on the page (route or verified fare): passed to the team email. */
+  airline?: string;
   trip: "return" | "one-way";
   cabin: "economy" | "premium-economy" | "business" | "first";
   fromLabel: string;
@@ -53,8 +57,8 @@ export type KnownFlight = {
   /** Prefilled dates (from the itinerary, when known). */
   depart?: string;
   ret?: string;
-  /** The window this fare was seen for, as text, e.g. "1 Feb – 15 Apr 2027". */
-  travelWindow: string;
+  /** The window a verified fare was seen for, as text, e.g. "1 Feb – 15 Apr 2027". */
+  travelWindow?: string;
 };
 
 /**
@@ -129,7 +133,8 @@ export default function FlightEnquiryForm({
     setServerError(null);
     idemKey.current ??= crypto.randomUUID();
     const search = new URLSearchParams(window.location.search);
-    const utm = Object.fromEntries([...search].filter(([k]) => k.startsWith("utm_")).map(([k, v]) => [k, v.slice(0, 100)]));
+    // UTM tags + ad click ids (gclid / gbraid / wbraid / fbclid), never personal data: src/lib/attribution.ts.
+    const utm = attributionParams(search.toString());
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
@@ -138,6 +143,7 @@ export default function FlightEnquiryForm({
           ...data,
           ret: data.trip === "return" ? data.ret : undefined,
           offerId: flight.offerId,
+          airline: flight.airline,
           sourcePage: window.location.pathname,
           utm,
           website: honeypot.current?.value ?? "",
@@ -166,7 +172,7 @@ export default function FlightEnquiryForm({
       {/* Dates */}
       <fieldset className="grid gap-4 sm:grid-cols-2">
         <legend className="mb-3 text-sm font-bold text-navy">When would you like to travel?</legend>
-        <Field id={id("depart")} label="Departure date" error={errors.depart?.message} hint={`Fare seen for ${flight.travelWindow}`}>
+        <Field id={id("depart")} label="Departure date" error={errors.depart?.message} hint={flight.travelWindow ? `Fare seen for ${flight.travelWindow}` : undefined}>
           <input type="date" {...register("depart")} {...a11y("depart")} onFocus={(e) => setMin(e)} className={input(!!errors.depart)} />
         </Field>
         {flight.trip === "return" && (
@@ -247,7 +253,7 @@ export default function FlightEnquiryForm({
           Email me fare deals (optional)
         </label>
         <p className="text-xs">
-          We only use your details to reply to this enquiry. An enquiry doesn&apos;t book or reserve a seat. See our{" "}
+          We use your details to reply to this enquiry, and to send offers only if you tick the box. An enquiry doesn&apos;t book or reserve a seat. See our{" "}
           <Link href={routes.privacy} className="font-semibold text-primary underline underline-offset-2">
             privacy policy
           </Link>

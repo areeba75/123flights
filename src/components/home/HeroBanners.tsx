@@ -16,10 +16,12 @@ const TICKS_PER_SLIDE = 3;
 /**
  * Homepage promotional banner slider (4 Dec 2026, replaces the hero video). Slides come from
  * `heroBanners` in src/data/home.ts.
- * - Crossfade (CSS opacity), slow zoom on the active photo (.banner-zoom), text fades up on change
- *   (.hero-in). Transform/opacity only; none of it for prefers-reduced-motion.
- * - One ticker: promo offer every 4 s, hero slide every ~12 s (client, 4 Dec 2026; see STEP_MS), loops; pauses on hover, keyboard focus and hidden tab. The pause/play button
- *   is the user's choice (WCAG 2.2.2); reduced-motion visitors start paused.
+ * - Photos crossfade (700 ms, CSS opacity) with a slow zoom on the active one (.banner-zoom). Slide copy is
+ *   SEQUENCED, never overlapping: the outgoing copy fades out in 150 ms, then the incoming copy fades up
+ *   (.hero-in, staggered from 150 ms). Transform/opacity only; reduced motion: no zoom/slide, instant swaps.
+ * - One ticker: promo offer every 4 s, hero slide every ~12 s (STEP_MS × TICKS_PER_SLIDE), loops. Auto-swipes for
+ *   everyone (client, 4 Dec 2026), including reduced-motion visitors (no motion, just the swap). Pauses for
+ *   keyboard focus inside the hero (focus-visible), a hidden tab, or the pause button (WCAG 2.2.2). No hover pause.
  * - Arrows, dots, swipe on touch. Inactive slides are `inert` + aria-hidden; the live region speaks only
  *   when not auto-rotating.
  * - The first slide renders on the server and is the LCP image (eager, high priority); the other photos
@@ -107,7 +109,8 @@ export default function HeroBanners({ banners, title }: { banners: HeroBannerWit
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) go(index + (dx < 0 ? 1 : -1));
   };
 
-  const delay = (ms: number): CSSProperties | undefined => (changed ? { animationDelay: `${ms}ms` } : undefined);
+  // Incoming copy waits for the outgoing copy's 150 ms fade, then staggers (label → headline → text → CTA).
+  const delay = (ms: number): CSSProperties | undefined => (changed ? { animationDelay: `${150 + ms}ms` } : undefined);
   const enter = changed ? "hero-in" : undefined;
 
   return (
@@ -165,12 +168,14 @@ export default function HeroBanners({ banners, title }: { banners: HeroBannerWit
                   aria-hidden={!active}
                   inert={!active}
                   className={cn(
-                    "col-start-1 row-start-1 transition-opacity duration-500 motion-reduce:duration-200",
-                    active ? "opacity-100" : "pointer-events-none opacity-0",
+                    "col-start-1 row-start-1",
+                    // Outgoing: quick 150 ms fade. Incoming: visible at once, its parts fade up from 150 ms (delay()).
+                    active ? "opacity-100" : "pointer-events-none opacity-0 transition-opacity duration-150",
                   )}
                 >
                   <div className="max-w-3xl sm:px-10 lg:px-12">
                     <p
+                      style={active ? delay(0) : undefined}
                       className={cn(
                         active && enter,
                         "inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/15 px-4 py-1.5 text-sm font-semibold shadow-sm backdrop-blur-md sm:text-base",
@@ -246,7 +251,8 @@ export default function HeroBanners({ banners, title }: { banners: HeroBannerWit
                     onClick={() => go(i)}
                     aria-label={`Show slide ${i + 1}: ${b.headline} ${b.highlight}`}
                     aria-current={i === index ? "true" : undefined}
-                    className="group flex size-6 items-center justify-center rounded-full"
+                    // 2rem hit area: ≥ 24 px even at the desktop 80% scale (WCAG 2.5.8); the visible dot is unchanged.
+                    className="group flex size-8 items-center justify-center rounded-full"
                   >
                     <span
                       className={cn(

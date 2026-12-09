@@ -29,8 +29,14 @@ Johannesburg / Abuja / Cape Town*, *flights from London / Manchester / Birmingha
     and any draft page.
   - `noindex` pages must **not** be in `sitemap.ts`. Every indexable page **must** be.
   - `robots.ts` blocks `/api/` and `/thank-you`. Never block CSS, JS or `/_next/`.
-- **Production domain**: set `NEXT_PUBLIC_SITE_URL` (canonicals, sitemap, Open Graph and JSON-LD
-  all read it). Until it is set they point at localhost, which is fine locally but must not ship.
+- **Canonical origin** (5 Dec 2026): `siteConfig.url` (`resolveSiteUrl()` in `src/config/site.ts`) feeds
+  metadataBase, canonicals, og:url, JSON-LD, sitemap.xml and robots.txt. Order: `NEXT_PUBLIC_SITE_URL` →
+  `https://123flights.vercel.app` in production builds → localhost in `next dev` only. A production build
+  never emits localhost (a localhost / non-https value is ignored). Build absolute URLs with `absoluteUrl()`
+  and per-page Open Graph with `openGraphFor(path)` from `src/lib/seo.ts` (a page's `openGraph` replaces the
+  layout's, so always use the helper). Change the origin when the custom domain is confirmed.
+- **Flight details** stay noindex and out of the sitemap while fares are sample data; when real fares arrive,
+  index + list a fare only if it is live, with one shared rule for the page's robots tag and the sitemap.
 
 ## 2. Links (every CTA must work)
 
@@ -43,7 +49,7 @@ Johannesburg / Abuja / Cape Town*, *flights from London / Manchester / Birmingha
 - `#enquiry` links are only allowed on pages that render an element with `id="enquiry"`
   (home, `/flights`, `/request-a-quote`, `/contact`).
 - No links to `noindex` results pages from site-wide navigation. Homepage destination tiles now link to
-  their country page (`/destinations/[slug]`); `/flights/results?to=…` is only the fallback.
+  their flight country page (`/flights-to/[slug]`); `/flights/results?to=…` is only the fallback.
 
 ## 3. Content and copy
 
@@ -111,7 +117,7 @@ Open Graph and Twitter automatically. Add a page-specific OG image for destinati
 
 ## Open SEO items
 
-- Country landing pages `/destinations/[slug]` are BUILT (20 Nov 2026), data in `src/data/countries.ts`. Each is
+- Country pages (8 Dec 2026): two independent journeys. FLIGHT pages `/flights-to/[slug]` (canonical, breadcrumb Home › Flights › Flights to X, title "Flights to X from the UK") and HOLIDAY pages `/holidays/destinations/[slug]` (canonical, breadcrumb Home › Holidays & Destinations › X holidays, own title/description in `src/data/holiday-country-guides.ts`). Both in the sitemap; no shared copy or FAQs. Old `/destinations/[slug]` URLs 308 in one hop to `/flights-to/[slug]` (next.config.ts). Originally built as `/destinations/[slug]` (20 Nov 2026), data in `src/data/countries.ts`. Each is
   `noindex` and out of the sitemap until `contentReady: true`. To publish one: write unique, checked copy for
   `content` + `faqs` (replace the "Placeholder" template), then flip the flag; sitemap and robots follow
   automatically. Each page: H1 "Flights to {Country} from the UK", breadcrumbs (+ JSON-LD), hero photo, facts,

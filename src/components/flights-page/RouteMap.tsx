@@ -7,7 +7,7 @@ import { ukAirports } from "@/data/airports";
 import { MAP_BOUNDS, mapAirports, project } from "@/data/flights-page";
 import type { Offer } from "@/data/offers";
 import { formatGBP } from "@/lib/format";
-import { cheapestByDestination } from "@/lib/offers";
+import { byPrice, cheapestByDestination } from "@/lib/offers";
 import { airportByCode } from "@/lib/search";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +31,8 @@ export default function RouteMap({ offers }: { offers: Offer[] }) {
   const fromUk = offers.filter((o) => UK.has(o.from));
   const dests = [...cheapestByDestination(fromUk).values()]
     .filter((o) => mapAirports[o.to])
-    .sort((a, b) => a.priceGBP - b.priceGBP);
+    .sort(byPrice);
+  const priced = dests.some((o) => o.priceGBP != null);
   if (!dests.length) return null;
 
   const london = project(mapAirports.LHR);
@@ -48,7 +49,7 @@ export default function RouteMap({ offers }: { offers: Offer[] }) {
           tone="dark"
           eyebrow="Route map"
           title="From the UK to the world"
-          intro="Africa is our focus, and we quote every country. These are the routes on fares we've checked recently."
+          intro="Africa is our focus, and we quote every country. These are popular routes from the UK."
           action={
             <SectionCta href={routes.quote} variant="outline" tone="dark">
               Ask about any route
@@ -133,15 +134,17 @@ export default function RouteMap({ offers }: { offers: Offer[] }) {
                 href={`${routes.results}?to=${o.to}`}
                 className="flex min-h-11 flex-wrap items-center gap-x-2 rounded-2xl border border-white/15 bg-white/5 px-3 py-2 text-sm backdrop-blur transition-colors hover:border-accent hover:bg-white/10 sm:rounded-full sm:px-4 sm:py-0"
               >
-                <span className="font-display text-accent">{o.to}</span>
+                <span className="font-display text-cyan-hover">{o.to}</span>
                 <span className="font-semibold">{airportByCode(o.to)?.city ?? o.to}</span>
-                <span className="w-full text-xs text-white/70 sm:w-auto sm:text-sm">from {formatGBP(o.priceGBP)}</span>
+                {o.priceGBP != null && <span className="w-full text-xs text-white/70 sm:w-auto sm:text-sm">from {formatGBP(o.priceGBP)}</span>}
               </Link>
             </li>
           ))}
         </ul>
         <p className="mt-4 text-center text-xs text-white/60">
-          Starting-from economy fares per person from UK airports. We confirm the price for your dates.
+          {priced
+            ? "Starting-from economy fares per person from UK airports. We confirm the price for your dates."
+            : "Choose a destination to see its routes, or ask us to check fares for your dates."}
         </p>
       </div>
     </section>

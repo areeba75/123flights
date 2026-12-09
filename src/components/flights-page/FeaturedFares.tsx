@@ -6,12 +6,14 @@ import { StaggerItem, StaggerList } from "@/components/motion/Reveal";
 import { destinations } from "@/data/home";
 import type { Offer } from "@/data/offers";
 import { formatGBP, stopsLabel, tripLabel } from "@/lib/format";
+import { offerQuoteHref } from "@/lib/fare-card";
+import { offerPath } from "@/lib/offer-slug";
 import { airportByCode } from "@/lib/search";
 
 const FEATURED = ["LOS", "ACC", "NBO", "JNB"];
 
 /**
- * Photo-led "Fares we've checked recently": the cheapest live economy fare to four African cities.
+ * Photo-led "Featured starting-from fares": the cheapest live economy fare to four African cities.
  * Price line: from price, per person, trip type; no checked date (CLAUDE.md rule 1).
  */
 export default function FeaturedFares({ offers }: { offers: Offer[] }) {
@@ -28,8 +30,8 @@ export default function FeaturedFares({ offers }: { offers: Offer[] }) {
         <SectionHeading
           id="featured-title"
           eyebrow="Latest flight deals"
-          title="Fares we've checked recently"
-          intro="Popular routes from the UK, with starting-from fares for each destination."
+          title="Featured starting-from fares"
+          intro={cards.some(({ fare }) => fare.priceGBP != null) ? "Popular routes from the UK, with starting-from fares for each destination." : "Popular routes from the UK. Tell us your dates and we'll check fares for you."}
           action={<SectionCta href="#all-fares" variant="outline">View all flights</SectionCta>}
         />
         <StaggerList className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -73,18 +75,29 @@ export default function FeaturedFares({ offers }: { offers: Offer[] }) {
                       {via && ` · via ${via}`}
                     </p>
                     <div className="mt-4 flex items-end justify-between gap-3 border-t border-line pt-3">
-                      <p className="text-xs leading-5 text-muted">
-                        From
-                        <span className="block font-display text-2xl tabular-nums leading-tight text-navy">{formatGBP(fare.priceGBP)}</span>
-                        per person, {tripLabel[fare.trip].toLowerCase()}
-                      </p>
+                      {fare.priceGBP != null ? (
+                        <p className="text-xs leading-5 text-muted">
+                          From
+                          <span className="block font-display text-2xl tabular-nums leading-tight text-navy">{formatGBP(fare.priceGBP)}</span>
+                          per person, {tripLabel[fare.trip].toLowerCase()}
+                        </p>
+                      ) : (
+                        // No supplier-verified fare (5 Dec 2026 rule): enquiry CTA in place of the price.
+                        <p className="text-xs leading-5 text-muted">
+                          Fares for your dates
+                          <span className="block font-display text-lg leading-tight text-navy">Get a personalised quote</span>
+                          {tripLabel[fare.trip]}, free and no obligation
+                        </p>
+                      )}
                       <Link
-                        href={`/flights/${fare.id}`}
+                        href={fare.priceGBP != null ? offerPath(fare) : offerQuoteHref(fare)}
                         className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-soft text-primary transition-colors after:absolute after:inset-0 after:rounded-3xl group-hover:bg-primary group-hover:text-white"
                       >
                         <ArrowRight aria-hidden className="size-5" />
                         <span className="sr-only">
-                          View flight details: {d.city}, {fare.airline}, from {formatGBP(fare.priceGBP)} per person
+                          {fare.priceGBP != null
+                            ? `View flight details: ${d.city}, ${fare.airline}, from ${formatGBP(fare.priceGBP)} per person`
+                            : `Check fares for your dates: ${d.city}, ${fare.airline}`}
                         </span>
                       </Link>
                     </div>

@@ -12,10 +12,12 @@ import TravelTips from "@/components/home/TravelTips";
 import TrustStrip from "@/components/home/TrustStrip";
 import WhyUs from "@/components/home/WhyUs";
 import { popularRoutes } from "@/data/home";
+import { openGraphFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
   // Title/description fall back to the root layout defaults, which are written for the homepage.
   alternates: { canonical: "/" },
+  openGraph: openGraphFor("/"),
 };
 
 /**

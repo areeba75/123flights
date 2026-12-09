@@ -15,8 +15,9 @@ const day = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / 864e5;
 
 const icons = { gift: Gift, flower: Flower2, sun: Sun, palm: Palmtree } satisfies Record<Season["icon"], typeof Gift>;
 
-/** Days a fare's travel window shares with the season (0 if none). */
+/** Days a fare's travel window shares with the season (0 if none, or when the fare has no publishable window). */
 function overlapDays(o: Offer, s: Season) {
+  if (!o.travelFrom || !o.travelTo) return 0;
   return Math.max(0, Math.min(day(o.travelTo), day(s.window.to)) - Math.max(day(o.travelFrom), day(s.window.from)) + 1);
 }
 
@@ -26,7 +27,11 @@ function overlapDays(o: Offer, s: Season) {
  * one that only grazes the season.
  */
 function seasonFare(s: Season, offers: Offer[]) {
-  return offers.find((o) => s.destinations.includes(o.to) && o.cabin === "economy" && overlapDays(o, s) >= MIN_OVERLAP_DAYS);
+  // Supplier-verified fares only (priceGBP is null for route cards, 5 Dec 2026 rule).
+  return offers.find(
+    (o): o is Offer & { priceGBP: number } =>
+      o.priceGBP != null && s.destinations.includes(o.to) && o.cabin === "economy" && overlapDays(o, s) >= MIN_OVERLAP_DAYS,
+  );
 }
 
 /**
@@ -47,7 +52,8 @@ export default async function Seasons() {
         src="/images/home/plan-holidays-bg.webp"
         alt=""
         fill
-        sizes="100vw"
+        // Under a 2.5rem blur, half resolution is visually identical and much lighter.
+        sizes="50vw"
         className="-z-20 scale-110 object-cover opacity-60 blur-[2.5rem] saturate-150"
       />
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-white/60 via-white/20 to-white/70" />

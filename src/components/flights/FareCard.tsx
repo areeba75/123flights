@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import type { FareCardData } from "@/lib/fare-card";
+import { offerPath } from "@/lib/offer-slug";
 import { cn } from "@/lib/utils";
 
 /**
@@ -53,6 +54,7 @@ export default function FareCard({ fare: f, className, as: Tag = "article" }: { 
       </div>
 
       <div className="mt-5 flex flex-1 items-end justify-between gap-4 border-t border-dashed border-primary/25 bg-white px-5 pb-5 pt-4">
+        {f.price ? (
         <div>
           <p className="text-xs font-medium text-muted">From</p>
           <p className="font-display text-3xl tabular-nums leading-tight text-navy">
@@ -64,14 +66,26 @@ export default function FareCard({ fare: f, className, as: Tag = "article" }: { 
             Travel {f.travel}
           </p>
         </div>
+        ) : (
+          // No supplier-verified fare (5 Dec 2026 rule): same card, enquiry CTA in place of a price.
+          <div>
+            <p className="text-xs font-medium text-muted">Fares for your dates</p>
+            <p className="font-display text-xl leading-tight text-navy">Get a personalised quote</p>
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
+              <CalendarDays aria-hidden className="size-3.5 shrink-0" />
+              Free, no obligation
+            </p>
+          </div>
+        )}
         <Link
-          href={`/flights/${f.id}`}
+          href={f.price ? offerPath(f) : f.quoteHref}
           className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-primary px-4 text-sm font-bold text-primary transition-colors after:absolute after:inset-0 after:rounded-2xl group-hover:bg-primary group-hover:text-white"
         >
-          View fare
+          {f.price ? "View fare" : "Check fares"}
           <ArrowRight aria-hidden className="size-4" />
           <span className="sr-only">
-            : {f.airline}, {f.fromCity} to {f.toCity}, {f.trip.toLowerCase()}, {f.price} per person
+            : {f.airline}, {f.fromCity} to {f.toCity}, {f.trip.toLowerCase()}
+            {f.price ? `, ${f.price} per person` : ", for your dates"}
           </span>
         </Link>
       </div>

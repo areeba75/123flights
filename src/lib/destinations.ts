@@ -51,11 +51,15 @@ const cityImages: Record<string, string | { src: string; credit: PhotoCredit }> 
   BOM: explorePhotos["routes/mumbai"], // Taj Mahal Palace hotel + Gateway of India, Mumbai (iMahesh, CC BY-SA 4.0)
 };
 
+/** Only return a photo when its city is the airport's destination. */
+export function destinationCityPhoto(code: string): { src: string; credit?: PhotoCredit } | undefined {
+  const city = cityImages[code];
+  return typeof city === "string" ? { src: city } : city;
+}
+
 /** Best photo for a destination airport (+ its credit when the licence needs one): city, else country, else worldwide. */
 export function destinationPhoto(code: string): { src: string; credit?: PhotoCredit } {
-  const city = cityImages[code];
-  if (city) return typeof city === "string" ? { src: city } : { src: city.src, credit: city.credit };
-  return { src: countryForAirport(code)?.image ?? "/images/destinations/worldwide.jpg" };
+  return destinationCityPhoto(code) ?? { src: countryForAirport(code)?.image ?? "/images/destinations/worldwide.jpg" };
 }
 
 export function destinationImage(code: string): string {

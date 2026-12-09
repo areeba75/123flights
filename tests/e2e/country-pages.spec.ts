@@ -117,20 +117,20 @@ test("arriving with an #anchor lands on that section", async ({ page }) => {
 test.describe("phones", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-  test("fares and related countries are swipeable rows", async ({ page }) => {
+  test("routes stack on phones and related countries remain swipeable", async ({ page }) => {
     await openCountry(page, "nigeria");
-    for (const label of ["Flights to Nigeria", "More flights to Africa"]) {
-      const row = page.getByRole("list", { name: label });
-      await expect(row).toHaveAttribute("tabindex", "0"); // keyboard-scrollable
-      expect(await row.evaluate((el) => el.scrollWidth > el.clientWidth), label).toBe(true);
-    }
+    const routes = page.getByRole("list", { name: "Flights to Nigeria" });
+    expect(await routes.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(1);
+    const related = page.getByRole("list", { name: "More flights to Africa" });
+    await expect(related).toHaveAttribute("tabindex", "0");
+    expect(await related.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
   });
 
   test("sticky quote bar: hidden over the hero and closing band, shown in between, never under back-to-top", async ({ page }) => {
     await openCountry(page, "kenya");
     const bar = page.locator("[data-sticky-cta]");
     await expect(bar).toHaveAttribute("aria-hidden", "true");
-    await page.locator("#fares").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 70));
+    await page.locator("[data-country-hero]").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY + 1));
     await expect(bar).toHaveAttribute("aria-hidden", "false");
     const heroHref = await page.locator('[data-country-hero] a[href*="request-a-quote"]').first().getAttribute("href");
     await expect(bar.getByRole("link", { name: /Get a flight quote/ })).toHaveAttribute("href", heroHref!);
@@ -154,6 +154,7 @@ test("keyboard: hero CTA reachable, guide tabs and FAQs operable", async ({ page
   expect(reached).toBe(true);
 
   // Guide tabs: arrow keys move the selection (WAI-ARIA tabs).
+  await page.getByText("More travel advice", { exact: true }).click();
   const tabs = page.locator("#guide").getByRole("tab");
   await tabs.first().focus();
   await page.keyboard.press("ArrowRight");

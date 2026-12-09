@@ -3,28 +3,26 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowRight,
-  Banknote,
   Bus,
-  CalendarDays,
+  ChevronDown,
   Clock,
+  MapPin,
+  Route,
   IdCard,
-  Landmark,
-  Languages,
   Plane,
   Sun,
   Users,
   Wallet,
 } from "lucide-react";
 import CountryCard from "@/components/destinations/CountryCard";
-import CountryCta from "@/components/destinations/CountryCta";
-import CountryHero from "@/components/destinations/CountryHero";
+import DestinationAirports from "@/components/destinations/DestinationAirports";
+import PhotoCredits from "@/components/destinations/PhotoCredits";
 import GuideTabs from "@/components/destinations/GuideTabs";
 import CountryStickyCta from "@/components/destinations/CountryStickyCta";
 import HashScrollFix from "@/components/destinations/HashScrollFix";
-import FaqSection from "@/components/faq/FaqSection";
-import FareCard from "@/components/flights/FareCard";
+import FaqPanel from "@/components/faq/FaqPanel";
 import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
-import { routes } from "@/config/site";
+import { routes, siteConfig } from "@/config/site";
 import {
   countries,
   countryAirports,
@@ -39,12 +37,13 @@ import {
   type Country,
 } from "@/data/countries";
 import { exploreFor } from "@/data/country-explore";
+import { worldwideImage } from "@/data/home";
+import { airportByCode } from "@/lib/search";
 import { airlineGuideLogo, airlineGuidePath, airlineGuides } from "@/data/airline-guides";
 import Image from "next/image";
 import { countriesByRegion, fromFare, getCountryFares } from "@/lib/destinations";
 import { toFareCard } from "@/lib/fare-card";
 import { offerPath } from "@/lib/offer-slug";
-import { formatGBP } from "@/lib/format";
 import { breadcrumbLd, openGraphFor } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
@@ -84,18 +83,12 @@ export async function generateMetadata({ params }: PageProps<"/flights-to/[slug]
   };
 }
 
-/**
- * Country page (redesigned 4 Dec 2026: image-led, airy, editorial). Order:
- * hero → snapshot strip → Why visit (photo cards) → Top places (mosaic) → fares (boarding-pass cards) →
- * Best for → airports → travel guide (tabs) → FAQs → related countries → closing photo CTA.
- */
 export default async function CountryPage({ params }: PageProps<"/flights-to/[slug]">) {
   const { slug } = await params;
   const c = countryBySlug(slug);
   if (!c) notFound();
 
   const fares = await getCountryFares(c);
-  const from = fromFare(fares);
   const airports = countryAirports(c);
   const region = countryRegion(c);
   const guide = guideFor(c);
@@ -132,25 +125,27 @@ export default async function CountryPage({ params }: PageProps<"/flights-to/[sl
 
 
   
-  const snapshot = [
-    ...(explore
-      ? [
-          { icon: Plane, label: "Flight time", value: explore.snapshot.flight },
-          { icon: CalendarDays, label: "Best time to go", value: explore.snapshot.bestTime },
-          { icon: Clock, label: "Time zone", value: explore.snapshot.timeZone },
-        ]
-      : []),
-    { icon: Landmark, label: "Capital", value: c.facts.capital },
-    { icon: Banknote, label: "Currency", value: c.facts.currency },
-    { icon: Languages, label: "Language", value: c.facts.language },
-  ];
-  const onThisPage = [
-    { href: "#fares", label: "Fares" },
-    ...(airlines.length ? [{ href: "#airlines", label: "Airlines" }] : []),
-    { href: "#airports", label: "Airports" },
-    { href: "#guide", label: "Travel guide" },
-    { href: "#country-faqs", label: "FAQs" },
-  ];
+  const mainAirport = airports[0];
+  const mainCity = mainAirport?.city ?? c.name;
+  const ghanaHero = c.slug === "ghana" ? {
+    src: "/images/destinations/explore/ghana-independence-arch.webp",
+    alt: "Independence Arch at Black Star Square in Accra",
+    caption: "Independence Arch, Accra",
+    credit: {
+      author: "George Appiah",
+      licence: "CC BY 2.0",
+      licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Independence_Arch_-_Accra,_Ghana1.jpg",
+      title: "Independence Arch - Accra, Ghana1.jpg",
+    },
+  } : undefined;
+  const places = explore?.places ?? [];
+  const featuredPlaces = c.slug === "ghana" ? [places[0], places[2], places[1]] : places.slice(0, 3);
+  const credits = featuredPlaces.map(({ name, photo }) => ({ name, credit: photo.credit }));
+  if (ghanaHero) credits.unshift({ name: ghanaHero.caption, credit: ghanaHero.credit });
+  const arrivalText = guide[4]?.paragraphs[0];
+  const headingClass = "mb-4 font-display text-3xl leading-tight tracking-tight text-navy after:mt-2 after:block after:h-1 after:w-10 after:rounded-full after:bg-green sm:text-4xl";
+  const quoteClass = "inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-bold text-white hover:bg-primary-strong";
   const tabs = guide.map((s, i) => ({ label: guideTabs[i]?.label ?? s.heading, heading: s.heading, paragraphs: s.paragraphs, points: s.points }));
   const tabIcons = guide.map((_, i) => {
     const Icon = guideTabs[i]?.icon ?? Plane;
@@ -162,64 +157,54 @@ export default async function CountryPage({ params }: PageProps<"/flights-to/[sl
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd(crumbs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd)} />
 
-      {/* ---------- Hero ---------- */}
-      <CountryHero
-        country={c}
-        isAfrica={region === "Africa"}
-        airports={airports}
-        fromPrice={from?.priceGBP}
-        quoteHref={quoteHref}
-      />
-
-      {/* ---------- Snapshot strip (overlaps the hero) + in-page links ---------- */}
-      <div className="container-site relative z-10 -mt-14 sm:-mt-16">
-        <div className="rounded-[1.75rem] bg-white p-5 shadow-2xl shadow-navy/10 ring-1 ring-line/70 sm:p-7">
-          <h2 className="sr-only">{c.name} at a glance</h2>
-          <dl className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-0 lg:divide-x lg:divide-line">
-            {snapshot.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="min-w-0 lg:px-5 lg:first:pl-0 lg:last:pr-0">
-                <dt className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-muted">
-                  <Icon aria-hidden className="size-3.5 text-primary" />
-                  {label}
-                </dt>
-                <dd className="mt-1.5 text-sm font-semibold leading-snug text-navy">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <nav aria-label="On this page" className="mt-6 border-t border-line pt-5">
-            <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-              {onThisPage.map((l) => (
-                <li key={l.href} className="shrink-0">
-                  <a href={l.href} className="inline-flex min-h-10 items-center rounded-full bg-mist px-4 text-sm font-semibold text-navy transition-colors hover:bg-accent-soft">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+      <section data-country-hero aria-labelledby="country-hero-title" className="container-site py-4 sm:py-6">
+        <div className="grid overflow-hidden rounded-2xl bg-mist md:grid-cols-[0.85fr_1.15fr]">
+          <div className="flex min-w-0 flex-col items-start justify-center px-5 py-7 sm:p-8 lg:py-10 lg:pl-10">
+            <p className="mb-4 text-xs font-extrabold uppercase tracking-widest text-navy after:mt-2 after:block after:h-1 after:w-10 after:rounded-full after:bg-green">UK to {mainCity}</p>
+            <h1 id="country-hero-title" className="text-balance font-display text-4xl leading-[1.02] tracking-tight text-navy sm:text-5xl xl:text-6xl">Flights to {c.name} from the UK</h1>
+            <p className="mb-4 mt-3 max-w-sm text-sm leading-relaxed text-muted sm:text-base">{c.intro}</p>
+            <Link href={quoteHref} className={quoteClass}>Get a flight quote <ArrowRight aria-hidden className="size-4" /></Link>
+          </div>
+          <figure className="relative aspect-[16/9] min-w-0 md:aspect-auto md:min-h-72 md:[clip-path:polygon(9%_0,100%_0,100%_100%,0_100%)]">
+            <Image src={ghanaHero?.src ?? c.image ?? worldwideImage} alt={ghanaHero?.alt ?? c.imageAlt ?? ""} fill preload fetchPriority="high" sizes="(min-width: 1280px) 36rem, (min-width: 768px) 56vw, 100vw" className={ghanaHero ? "object-cover object-top" : "object-cover"} />
+            {ghanaHero && <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-end gap-1.5 bg-gradient-to-t from-navy-deep/95 to-transparent px-4 pb-3 pt-7 text-xs font-semibold text-white"><MapPin aria-hidden className="size-4" />{ghanaHero.caption}</figcaption>}
+          </figure>
         </div>
-      </div>
+        <ul aria-label="Flight overview" className="mt-4 grid gap-x-3 gap-y-2 rounded-xl bg-mist px-4 py-3 text-sm font-semibold text-navy sm:grid-cols-3 sm:divide-x sm:divide-line">
+          <li className="flex items-center gap-2 sm:justify-center"><Plane aria-hidden className="size-5 shrink-0 text-primary" />UK to {mainCity}</li>
+          <li className="flex items-center gap-2 sm:justify-center"><Clock aria-hidden className="size-5 shrink-0 text-primary" />{explore?.snapshot.flight ?? "Flight times vary by route"}</li>
+          <li className="flex items-center gap-2 sm:justify-center"><Route aria-hidden className="size-5 shrink-0 text-primary" />{airlines.some(({ routes: rs }) => rs.some((r) => r.kind === "direct")) ? "Direct and connecting options" : "Ask about connections"}</li>
+        </ul>
+      </section>
 
-      {/* ---------- Fares (boarding-pass cards) ---------- */}
-      <section id="fares" aria-labelledby="fares-title" className="scroll-mt-20 bg-white py-16 sm:py-24">
-        <div className="container-site">
-          <SectionHeading
-            id="fares-title"
-            eyebrow="Fares"
-            title={`Flights to ${c.name}`}
-            intro={
-              from
-                ? "Starting-from fares per person. Prices change daily, so we confirm yours in a free quote."
-                : `Popular routes to ${c.name}. Tell us your dates and we'll check fares for you in a free quote.`
-            }
-            action={<SectionCta href={quoteHref} variant="outline">Quote my dates</SectionCta>}
-          />
-          {/* Phones: a swipeable row (next card peeks in) instead of a tall stack; tablet/desktop: grid of up to six. */}
+      <section id="fares" aria-labelledby="fares-title" className="container-site scroll-mt-20 pb-7 sm:pb-9">
+        <div>
+          <h2 id="fares-title" className={headingClass}>Popular routes to {airports.length === 1 ? mainCity : c.name}</h2>
           {fares.length > 0 ? (
-            <ul aria-label={`Flights to ${c.name}`} tabIndex={0} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 outline-offset-4 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-              {fares.slice(0, 6).map((o) => (
-                <FareCard key={o.id} as="li" fare={toFareCard(o)} className="w-[85%] shrink-0 snap-start only:w-full sm:w-auto" />
-              ))}
+            <ul aria-label={`Flights to ${c.name}`} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {fares.slice(0, 6).map((offer) => {
+                const fare = toFareCard(offer);
+                const origin = airportByCode(offer.from);
+                const departure = origin && origin.name !== origin.city ? `${origin.city} ${origin.name}` : fare.fromCity;
+                const route = airlines.find(({ g }) => g.name === offer.airline)?.routes.find((r) => r.from === offer.from && r.to === offer.to);
+                const connection = route?.kind === "connecting" && airportByCode(route.via)?.city;
+                const detail = route?.kind === "direct" ? "Direct" : connection ? `Via ${connection}` : fare.airline;
+                return (
+                  <li key={fare.id} className="min-w-0">
+                    <Link href={fare.price ? offerPath(offer) : fare.quoteHref} className="group flex h-full min-h-16 items-center gap-2.5 rounded-xl border border-line bg-white p-3 hover:border-primary sm:px-4">
+                      <Plane aria-hidden className="size-5 shrink-0 text-primary" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-bold leading-tight text-navy">{departure}{airports.length > 1 && ` to ${fare.toCity}`}</span>
+                        <span className="mt-0.5 block text-sm text-muted">{detail}{fare.price && ` ? From ${fare.price} per person`}</span>
+                      </span>
+                      <span className="flex shrink-0 items-center gap-1 text-xs font-bold text-primary group-hover:underline sm:text-sm">
+                        {fare.price ? "View fare" : "Check fares"} <ArrowRight aria-hidden className="size-4" />
+                        <span className="sr-only"> for {fare.airline}, {departure} to {fare.toCity}</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           ) : (
             <div className="rounded-3xl border border-dashed border-line bg-mist p-6 sm:p-8">
@@ -236,9 +221,53 @@ export default async function CountryPage({ params }: PageProps<"/flights-to/[sl
         </div>
       </section>
 
+      {featuredPlaces.length > 0 && (
+        <section id="explore" aria-labelledby="explore-title" className="container-site scroll-mt-20 pb-8 sm:pb-10">
+          <h2 id="explore-title" className={headingClass}>Explore {c.name}</h2>
+          <ul className="grid gap-3 sm:grid-cols-[1.1fr_1fr] sm:grid-rows-2">
+            {featuredPlaces.map(({ name, blurb, photo }, index) => (
+              <li key={name} className={`relative isolate flex min-h-48 items-end overflow-hidden rounded-xl bg-navy-deep sm:min-h-44 ${index === 0 ? "sm:row-span-2" : ""}`}>
+                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1280px) 35rem, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/35 to-transparent" />
+                <div className="relative w-full px-4 pb-4 pt-16 text-white sm:px-5">
+                  <h3 className="font-display text-2xl leading-tight">{name}</h3>
+                  <p className="mt-0.5 text-sm leading-snug">{blurb}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <PhotoCredits items={credits} />
+        </section>
+      )}
+
+      <section id="guide" aria-labelledby="guide-title" className="container-site scroll-mt-20 pb-8 sm:pb-10">
+        <h2 id="guide-title" className={headingClass}>Plan your flight</h2>
+        <div className="grid items-start gap-4 md:grid-cols-2">
+          <div className="flex items-start gap-3 rounded-xl bg-mist p-5">
+            <MapPin aria-hidden className="size-6 shrink-0 text-primary" />
+            <div>
+              <h3 className="font-display text-xl text-navy">Arriving in {mainCity}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{arrivalText ?? `We?ll help you choose an arrival airport in ${placeName}.`}</p>
+              <a href="#airports" className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary hover:underline">View airports <ArrowRight aria-hidden className="size-4" /></a>
+            </div>
+          </div>
+          <div id="country-faqs" className="scroll-mt-20">
+            <FaqPanel compact id="country-faqs-title" title={`Flight questions about ${c.name}`} faqs={faqs} group={`${c.slug}-faqs`} />
+          </div>
+        </div>
+        {tabs.length > 0 && (
+          <details className="group mt-4 rounded-xl border border-line">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 text-sm font-bold text-navy [&::-webkit-details-marker]:hidden">
+              More travel advice <ChevronDown aria-hidden className="size-4 text-primary group-open:rotate-180" />
+            </summary>
+            <div className="p-4 pt-0"><GuideTabs tabs={tabs} icons={tabIcons} /></div>
+          </details>
+        )}
+      </section>
+
       {/* ---------- Airlines with verified routes to this country (links to the airline journey) ---------- */}
       {airlines.length > 0 && (
-        <section id="airlines" aria-labelledby="airlines-title" className="scroll-mt-20 bg-mist py-16 sm:py-24">
+        <section id="airlines" aria-labelledby="airlines-title" className="scroll-mt-20 bg-mist py-7 sm:py-9">
           <div className="container-site">
             <SectionHeading
               id="airlines-title"
@@ -274,89 +303,10 @@ export default async function CountryPage({ params }: PageProps<"/flights-to/[sl
         </section>
       )}
 
-      {/* ---------- Airports ---------- */}
-      <section id="airports" aria-labelledby="airports-title" className="scroll-mt-20 bg-white py-16 sm:py-24">
-        <div className="container-site">
-          <SectionHeading
-            id="airports-title"
-            eyebrow="Airports"
-            title={`Where you can fly in ${c.name}`}
-            intro={`The airports we quote most often. Flying somewhere else in ${c.name}? We'll find the best connection.`}
-          />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {airports.map((a) => {
-              const best = fromFare(fares.filter((o) => o.to === a.code));
-              return (
-                <li key={a.code}>
-                  <Link
-                    href={best ? offerPath(best) : `${routes.quote}?to=${a.code}`}
-                    className="group flex h-full flex-col rounded-3xl border border-line bg-white p-5 transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-xl hover:shadow-navy/5 sm:p-6"
-                  >
-                    <span className="flex items-center gap-3 font-display text-3xl leading-none text-navy sm:text-4xl">
-                      <span className="text-muted">UK</span>
-                      <Plane aria-hidden className="size-5 text-primary transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-                      <span className="text-primary">{a.code}</span>
-                    </span>
-                    <span className="mt-3 block font-display text-xl text-navy sm:mt-5">{a.city}</span>
-                    <span className="mt-0.5 block text-sm text-muted">{a.name === a.city ? `${a.city} airport` : `${a.name} Airport`}</span>
-                    <span className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3 text-sm sm:mt-6 sm:pt-4">
-                      <span className="text-muted">
-                        {best ? (
-                          <>
-                            from <span className="font-display text-xl tabular-nums text-navy">{formatGBP(best.priceGBP)}</span> pp
-                          </>
-                        ) : (
-                          "Fares on request"
-                        )}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-bold text-primary">
-                        {best ? "View fare" : "Get a quote"}
-                        <span className="sr-only"> for flights to {a.city}</span>
-                        <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      {/* ---------- Travel guide (tabs; every panel is in the HTML) ---------- */}
-      {tabs.length > 0 && (
-        <section id="guide" aria-labelledby="guide-title" className="scroll-mt-20 bg-mist py-16 sm:py-24">
-          <div className="container-site">
-            <SectionHeading
-              id="guide-title"
-              eyebrow="Travel guide"
-              title={`Flying to ${c.name}: what to know`}
-              intro="Short, practical notes from our UK team. Pick a topic."
-            />
-            <GuideTabs tabs={tabs} icons={tabIcons} />
-          </div>
-        </section>
-      )}
-
-      {/* ---------- FAQs ---------- */}
-      <FaqSection
-        sectionId="country-faqs"
-        id="country-faqs-title"
-        eyebrow="FAQs"
-        title={`Flights to ${c.name}: your questions`}
-        intro="Can't see your question? Our London team is happy to help."
-        faqs={faqs}
-        group={`${c.slug}-faqs`}
-        className="bg-white py-16 sm:py-24"
-        aside={
-          <div className="mt-4">
-            <SectionCta href={quoteHref} variant="outline">Ask our team</SectionCta>
-          </div>
-        }
-      />
+      <DestinationAirports countryName={c.name} airports={airports} fares={fares} />
 
       {/* ---------- Related destinations ---------- */}
-      <section aria-labelledby="related-title" className="bg-white pb-16 sm:pb-24">
+      <section aria-labelledby="related-title" className="bg-white pb-7 sm:pb-9">
         <div className="container-site">
           <SectionHeading
             id="related-title"
@@ -396,7 +346,15 @@ export default async function CountryPage({ params }: PageProps<"/flights-to/[sl
         </div>
       </section>
 
-      <CountryCta country={c} placeName={placeName} quoteHref={quoteHref} />
+      <section data-hide-sticky-cta aria-labelledby="country-cta-title" className="container-site pb-8 sm:pb-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-navy-deep p-5 text-white sm:px-8">
+          <div>
+            <h2 id="country-cta-title" className="font-display text-3xl tracking-tight">Ready to fly to {placeName}?</h2>
+            <p className="mt-1 text-sm text-white/90">Share your dates for a free flight quote, or <a href={`tel:${siteConfig.contact.phoneIntl}`} className="underline underline-offset-2">call our travel team</a>.</p>
+          </div>
+          <Link href={quoteHref} className={quoteClass}>Get a flight quote <ArrowRight aria-hidden className="size-4" /></Link>
+        </div>
+      </section>
 
       {/* Phones/tablets: quote always one tap away (hidden over the hero, the closing band and the footer). */}
       <CountryStickyCta countryName={c.name} quoteHref={quoteHref} />

@@ -6,7 +6,7 @@ import { ResendMailError, getResendConfig, sendResendMail } from "@/lib/resend-m
  * Shared delivery pipeline for every website enquiry endpoint (/api/enquiry for flights,
  * /api/holiday-enquiry for holidays), so all forms get the same protection and the same honest
  * responses:
- *   body-size cap → JSON → honeypot → rate limit (shared across endpoints) → schema → extra checks →
+ *   body-size cap → JSON → honeypot → rate limit (shared across endpoints) → schema → normalise → extra checks →
  *   ENQUIRY_EMAIL_ENABLED switch → Resend config → send once (idempotency key) → { ok: true }.
  *
  * Responds { ok: true } ONLY after Resend has accepted the email (HTTP 200 with an email id).
@@ -32,6 +32,8 @@ export type EnquiryEndpoint<T> = {
   label: string;
   /** Zod safeParse of the request body. */
   parse: (body: unknown) => ParseResult<T>;
+  /** Optional async clean-up after the schema (e.g. drop an offer id that is not a verified fare). */
+  normalise?: (data: T) => Promise<T>;
   /** Extra checks after the schema, e.g. no past dates. Return field errors to reject. */
   check?: (data: T) => Record<string, string[]> | undefined;
   /** Build the team email. replyTo = the customer's email. */
@@ -112,7 +114,7 @@ export async function handleEnquiryPost<T>(request: Request, endpoint: EnquiryEn
   if (!parsed.success) {
     return json({ ok: false, message: "Please check the highlighted fields.", fieldErrors: parsed.error.flatten().fieldErrors as Record<string, string[]> }, 400);
   }
-  const data = parsed.data;
+  const data = endpoint.normalise ? await endpoint.normalise(parsed.data) : parsed.data;
   const fieldErrors = endpoint.check?.(data);
   if (fieldErrors) return json({ ok: false, message: "Please check the highlighted fields.", fieldErrors }, 400);
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CountryFlag } from "@/components/destinations/CountryCard";
 import SectionHeading from "@/components/home/SectionHeading";
-import { countryPath, type Country } from "@/data/countries";
+import { holidayPath, type Country } from "@/data/countries";
 import { worldwideImage } from "@/data/home";
 import { formatGBP } from "@/lib/format";
 import { countriesByRegion, fromFare, getCountryFares } from "@/lib/destinations";
@@ -35,7 +35,7 @@ function Tile({ country, from }: { country: Country; from?: number }) {
   return (
     <li className={cn("relative", s && shapeClass[s])}>
       <Link
-        href={countryPath(country)}
+        href={holidayPath(country)}
         className="group relative isolate flex h-full flex-col justify-end overflow-hidden rounded-3xl bg-navy p-4 text-white shadow-md shadow-navy/10 transition-shadow duration-300 hover:shadow-xl hover:shadow-navy/20 sm:p-5"
       >
         <Image
@@ -93,7 +93,7 @@ export default async function WorldDestinations() {
           id="destinations-title"
           eyebrow="Destinations"
           title="A world of places to explore."
-          intro="Africa is our speciality, and we quote flights from the UK to every country. Pick a destination to see airports, tips and recent fares."
+          intro="Africa is our speciality, and we quote flights from the UK to every country. Pick a destination to see airports, tips and flight options."
         />
         <div className="grid gap-10 sm:gap-14">
           {groups.map((g) => (
@@ -110,9 +110,11 @@ export default async function WorldDestinations() {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-xs text-muted">
-          *Starting-from economy fares per person. Prices change daily; we confirm yours in a free quote.
-        </p>
+        {[...prices.values()].some((p) => p != null) && (
+          <p className="mt-6 text-xs text-muted">
+            *Starting-from economy fares per person. Prices change daily; we confirm yours in a free quote.
+          </p>
+        )}
       </div>
     </section>
   );

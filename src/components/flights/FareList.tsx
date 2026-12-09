@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { SlidersHorizontal, X } from "lucide-react";
 import { regionOf, regions, type Region } from "@/data/airports";
@@ -12,12 +12,20 @@ import OfferCard from "./OfferCard";
 
 type Sort = "price" | "duration" | "stops";
 
+// Route cards (no supplier-verified fare) have no price or journey time: they sort after priced fares.
+const num = (n: number | null) => n ?? Infinity;
 const sorts: { key: Sort; label: string; fn: (a: Offer, b: Offer) => number }[] = [
-  { key: "price", label: "Cheapest", fn: (a, b) => a.priceGBP - b.priceGBP },
-  { key: "duration", label: "Fastest", fn: (a, b) => a.durationMins - b.durationMins },
-  { key: "stops", label: "Fewest stops", fn: (a, b) => a.stops - b.stops || a.priceGBP - b.priceGBP },
+  { key: "price", label: "Cheapest", fn: (a, b) => num(a.priceGBP) - num(b.priceGBP) },
+  { key: "duration", label: "Fastest", fn: (a, b) => num(a.durationMins) - num(b.durationMins) },
+  { key: "stops", label: "Fewest stops", fn: (a, b) => a.stops - b.stops || num(a.priceGBP) - num(b.priceGBP) },
 ];
+/** Lowest verified price in a list, or null when none is priced. */
+const minPrice = (list: Offer[]) => {
+  const p = list.map((o) => o.priceGBP).filter((n): n is number => n != null);
+  return p.length ? Math.min(...p) : null;
+};
 
+const noopSubscribe = () => () => {};
 const regionOfOffer = (o: Offer) => regionOf(airportByCode(o.to));
 const cityOf = (code: string) => airportByCode(code)?.city ?? code;
 
@@ -73,9 +81,24 @@ export default function FareList({
   emptyMessage?: string;
 }) {
   const uid = useId();
-  const [sort, setSort] = useState<Sort>("price");
+  // Price / journey-time sorts only when the list has verified figures to sort by.
+  const sortOptions = sorts.filter((s) => (s.key === "price" ? offers.some((o) => o.priceGBP != null) : s.key === "duration" ? offers.some((o) => o.durationMins != null) : true));
+  const [sortChoice, setSort] = useState<Sort>("price");
+  const sort = sortOptions.some((s) => s.key === sortChoice) ? sortChoice : sortOptions[0].key;
   const [stops, setStops] = useState<"any" | "direct">("any");
-  const [region, setRegion] = useState<Region | "all">("all");
+  // A link can preset the region: /flights?region=Africa#all-fares (homepage Africa CTA). Read on the client after
+  // hydration (server snapshot = none), so the page stays static; unknown values are ignored. The visitor's own
+  // choice always wins.
+  const urlRegion = useSyncExternalStore(
+    noopSubscribe,
+    () => {
+      const r = destinationFilter ? new URLSearchParams(window.location.search).get("region") : null;
+      return r && (regions as string[]).includes(r) ? (r as Region) : null;
+    },
+    () => null,
+  );
+  const [regionChoice, setRegion] = useState<Region | "all" | null>(null);
+  const region: Region | "all" = regionChoice ?? urlRegion ?? "all";
   const [destination, setDestination] = useState<string>("all");
 
   const regionStats = useMemo(
@@ -83,14 +106,14 @@ export default function FareList({
       regions
         .map((r) => {
           const list = offers.filter((o) => regionOfOffer(o) === r);
-          return { key: r, label: r, count: list.length, from: list.length ? Math.min(...list.map((o) => o.priceGBP)) : 0 };
+          return { key: r, label: r, count: list.length, from: minPrice(list) };
         })
         .filter((r) => r.count > 0),
     [offers],
   );
   const showRegions = destinationFilter && regionStats.length > 1;
-  const regionItems: { key: Region | "all"; label: string; count: number; from: number }[] = [
-    { key: "all", label: "All regions", count: offers.length, from: offers.length ? Math.min(...offers.map((o) => o.priceGBP)) : 0 },
+  const regionItems: { key: Region | "all"; label: string; count: number; from: number | null }[] = [
+    { key: "all", label: "All regions", count: offers.length, from: minPrice(offers) },
     ...regionStats,
   ];
 
@@ -109,7 +132,7 @@ export default function FareList({
     [inRegion, stops, destination, sort],
   );
   // Factual label: the cheapest fare in the list currently shown.
-  const lowest = visible.length > 1 ? Math.min(...visible.map((o) => o.priceGBP)) : undefined;
+  const lowest = visible.length > 1 ? (minPrice(visible) ?? undefined) : undefined;
 
   const pickRegion = (r: Region | "all") => {
     setRegion(r);
@@ -189,9 +212,9 @@ export default function FareList({
               >
                 {on && <span aria-hidden className="absolute inset-y-2.5 left-0 w-1 rounded-full bg-primary" />}
                 <span>
-                  {r.label} <span className={cn("text-xs font-normal", on ? "text-primary-strong/70" : "text-muted")}>{r.count}</span>
+                  {r.label} <span className={cn("text-xs font-normal", on ? "text-primary-strong" : "text-muted")}>{r.count}</span>
                 </span>
-                <span className="text-xs tabular-nums text-muted">from {formatGBP(r.from)}</span>
+                {r.from != null && <span className="text-xs tabular-nums text-muted">from {formatGBP(r.from)}</span>}
               </button>
             </li>
           );
@@ -225,7 +248,7 @@ export default function FareList({
     <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-wrap items-center gap-2">
         <p aria-live="polite" className="mr-1 text-sm text-muted">
-          <strong className="font-display text-base text-navy">{visible.length}</strong> {visible.length === 1 ? "fare" : "fares"}
+          <strong className="font-display text-base text-navy">{visible.length}</strong> {offers.some((o) => o.priceGBP != null) ? (visible.length === 1 ? "fare" : "fares") : visible.length === 1 ? "route" : "routes"}
         </p>
         {active.map((f) => (
           <button
@@ -244,7 +267,7 @@ export default function FareList({
           </button>
         )}
       </div>
-      <Segmented label="Sort fares" value={sort} onChange={setSort} options={sorts} className="self-start sm:self-auto" />
+      <Segmented label="Sort fares" value={sort} onChange={setSort} options={sortOptions} className="self-start sm:self-auto" />
     </div>
   );
 

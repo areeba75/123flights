@@ -4,20 +4,22 @@ import { Mail, Phone, Send } from "lucide-react";
 import EnquiryForm from "@/components/enquiry/EnquiryForm";
 import PageHero from "@/components/flights/PageHero";
 import { routes, siteConfig } from "@/config/site";
-import { breadcrumbLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbLd, openGraphFor } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Contact Us: Call, Email or Request a Flight Quote",
+  // ≤ 60 characters with " | 123Flights" (was 62).
+  title: "Contact Us: Call, Email or Get a Flight Quote",
   description: `Talk to our London travel team about flights to Africa and worldwide. Call ${siteConfig.contact.phone}, email us or send an enquiry for a free, no-obligation quote.`,
   alternates: { canonical: "/contact" },
+  openGraph: openGraphFor("/contact"),
 };
 
 const contactLd = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   name: "Contact 123Flights",
-  url: `${siteConfig.url}/contact`,
+  url: absoluteUrl("/contact"),
   mainEntity: {
     "@type": "TravelAgency",
     name: siteConfig.name,

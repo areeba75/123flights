@@ -29,6 +29,10 @@ export default function MobileNav({
   const pathname = usePathname();
   const isCurrent = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
   const [open, setOpen] = useState(false);
+  // Performance (7 Dec 2026): the panel's ~110 links / flags (~30 KB of HTML on every page, also on desktop where this
+  // menu never opens) are rendered only once the menu is first opened, then kept. The same links stay in the desktop
+  // mega menus' server HTML, so crawlable internal linking is unchanged.
+  const [everOpened, setEverOpened] = useState(false);
   const [flightsOpen, setFlightsOpen] = useState(false);
   const [airlinesOpen, setAirlinesOpen] = useState(false);
   const [destinationsOpen, setDestinationsOpen] = useState(false);
@@ -58,7 +62,10 @@ export default function MobileNav({
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          setEverOpened(true);
+          setOpen((v) => !v);
+        }}
         className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-mist"
       >
         {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
@@ -70,6 +77,8 @@ export default function MobileNav({
         hidden={!open}
         className="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-white px-4 pb-6 pt-2 shadow-lg"
       >
+        {everOpened && (
+        <>
         <ul className="flex flex-col">
           {mainNav.map((item) =>
             item.href === routes.flights && flightMenu.length ? (
@@ -98,12 +107,12 @@ export default function MobileNav({
                         {g.items.map((it) => (
                           <li key={it.id}>
                             <Link
-                              href={`/flights/${it.id}`}
+                              href={it.href}
                               onClick={close}
                               className="flex min-h-11 flex-col justify-center rounded-lg bg-mist px-3 py-1.5"
                             >
                               <span className="text-sm font-semibold text-navy">{it.city}</span>
-                              <span className="text-xs tabular-nums text-muted">from {it.price}</span>
+                              <span className="text-xs tabular-nums text-muted">{it.price ? `from ${it.price}` : "See flights"}</span>
                             </Link>
                           </li>
                         ))}
@@ -245,7 +254,8 @@ export default function MobileNav({
         >
           Get a flight quote
         </Link>
-        
+        </>
+        )}
       </nav>
     </div>
   );

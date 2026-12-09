@@ -1,12 +1,12 @@
 /**
- * Suspense boundary for country pages. With Cache Components + Partial Prefetching, `await params` must
+ * Suspense boundary for holiday country pages. With Cache Components + Partial Prefetching, `await params` must
  * sit inside a Suspense boundary (node_modules/next/dist/docs: incremental-static-regeneration-cache-components.md).
  * This file provides it at the segment edge, and is the skeleton shown while a country page renders.
  */
 export default function Loading() {
   const bar = "animate-pulse rounded bg-white/15";
   return (
-    <main aria-busy="true" aria-label="Loading destination">
+    <main className="min-h-[150vh]" aria-busy="true" aria-label="Loading holiday destination">
       <section className="bg-navy">
         <div className="container-site space-y-4 pb-14 pt-8">
           <div className={`${bar} h-4 w-48`} />

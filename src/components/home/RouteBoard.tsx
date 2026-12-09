@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FocusEvent } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { ArrowRight, Pause, Play, Plane } from "lucide-react";
 import { routes } from "@/config/site";
 import type { PopularRoute } from "@/data/home";
@@ -15,7 +16,8 @@ import { cn } from "@/lib/utils";
  * auto-plays for prefers-reduced-motion. Animates transform/opacity only.
  */
 export default function RouteBoard({ items, interval = 4000 }: { items: PopularRoute[]; interval?: number }) {
-  const reduce = useReducedMotion();
+  // Hydration-safe (renders the pause button conditionally): see src/lib/use-prefers-reduced-motion.ts.
+  const reduce = usePrefersReducedMotion();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovering, setHovering] = useState(false);
@@ -79,7 +81,8 @@ export default function RouteBoard({ items, interval = 4000 }: { items: PopularR
                   aria-label={`Show ${it.from.city} to ${it.to.city}`}
                   aria-pressed={i === active}
                   onClick={() => setActive(i)}
-                  className="flex h-11 w-6 items-center justify-center sm:w-7"
+                  // w-8 from sm: ≥ 24 px hit area even at the desktop 80% scale (WCAG 2.5.8); the visible bar is unchanged.
+                  className="flex h-11 w-6 items-center justify-center sm:w-8"
                 >
                   <span
                     className={cn(

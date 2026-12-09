@@ -10,7 +10,8 @@ import type { ExplorePhoto } from "@/data/country-explore";
 import { formatGBP } from "@/lib/format";
 
 /**
- * Hero for every country page (/destinations/[slug]). Server component, CSS-only motion (globals.css
+ * Hero for the country pages: the FLIGHT journey (/flights-to/[slug], default) and the HOLIDAY journey
+ * (/holidays/destinations/[slug], variant="holiday": own breadcrumb, H1, CTA, no route card or fare). Server component, CSS-only motion (globals.css
  * "Country page hero"):
  * - Photo: slow cinematic drift on tablet/desktop, a single gentle settle on phones, none for reduced
  *   motion. Slight contrast/colour lift; a left-weighted navy gradient keeps text readable without dulling it.
@@ -27,6 +28,9 @@ export default function CountryHero({
   fromPrice,
   quoteHref,
   places,
+  variant = "flights",
+  ctaLabel = "Get a flight quote",
+  intro,
 }: {
   country: Country;
   isAfrica: boolean;
@@ -35,13 +39,18 @@ export default function CountryHero({
   quoteHref: string;
   /** Top places (country-explore.ts): shown as a small photo row under the route card, linking to #explore. */
   places?: { name: string; photo: ExplorePhoto }[];
+  variant?: "flights" | "holiday";
+  ctaLabel?: string;
+  /** Replaces the country's flight intro (holiday pages use their own). */
+  intro?: string;
 }) {
+  const holiday = variant === "holiday";
   const { phone, phoneIntl } = siteConfig.contact;
   const [main, ...others] = airports;
   const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
 
   return (
-    <section aria-labelledby="country-hero-title" className="relative isolate overflow-hidden bg-navy pb-24 pt-6 text-white sm:pb-28 lg:pb-36">
+    <section data-country-hero aria-labelledby="country-hero-title" className="relative isolate overflow-hidden bg-navy pb-24 pt-6 text-white sm:pb-28 lg:pb-36">
       {/* Photo with cinematic motion (decorative motion only; alt text describes the place). */}
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <Image
@@ -67,10 +76,14 @@ export default function CountryHero({
             </li>
             <li aria-hidden><ChevronRight className="size-3.5 text-white/50" /></li>
             <li>
-              <Link href="/holidays" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Holidays &amp; Destinations</Link>
+              {holiday ? (
+                <Link href="/holidays" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Holidays &amp; Destinations</Link>
+              ) : (
+                <Link href="/flights" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Flights</Link>
+              )}
             </li>
             <li aria-hidden><ChevronRight className="size-3.5 text-white/50" /></li>
-            <li aria-current="page" className="font-semibold text-white">{country.name}</li>
+            <li aria-current="page" className="font-semibold text-white">{holiday ? `${country.name} holidays` : `Flights to ${country.name}`}</li>
           </ol>
         </nav>
 
@@ -78,7 +91,7 @@ export default function CountryHero({
           <div className="max-w-2xl">
             <p className="hero-in inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-navy/60 py-1.5 pl-1.5 pr-4 text-xs font-bold uppercase tracking-[0.16em] text-accent backdrop-blur-md">
               <CountryFlag iso={country.iso} className="size-6 rounded-full ring-2 ring-white/80" />
-              {isAfrica ? "Flights to Africa" : "Flights worldwide"}
+              {holiday ? (isAfrica ? "Holidays in Africa" : "Holidays worldwide") : isAfrica ? "Flights to Africa" : "Flights worldwide"}
             </p>
 
             <h1
@@ -86,17 +99,25 @@ export default function CountryHero({
               style={delay(80)}
               className="hero-rise mt-5 text-balance font-display text-4xl leading-[1.02] tracking-tight [text-shadow:0_2px_20px_rgba(0,0,0,0.55)] sm:text-6xl lg:text-7xl"
             >
-              Flights to{" "}
-              {/* White + cyan underline: readable on any photo now the overlay is light (4 Dec 2026). */}
-              <span className="underline decoration-accent decoration-[0.08em] underline-offset-[0.14em]">{country.name}</span> from the UK
+              {holiday ? (
+                <>
+                  <span className="underline decoration-accent decoration-[0.08em] underline-offset-[0.14em]">{country.name}</span> holidays
+                </>
+              ) : (
+                <>
+                  Flights to{" "}
+                  {/* White + cyan underline: readable on any photo now the overlay is light (4 Dec 2026). */}
+                  <span className="underline decoration-accent decoration-[0.08em] underline-offset-[0.14em]">{country.name}</span> from the UK
+                </>
+              )}
             </h1>
             <span aria-hidden style={delay(200)} className="hero-in mt-5 block h-1 w-16 rounded-full bg-gradient-to-r from-accent to-green" />
 
             <p style={delay(260)} className="hero-in mt-5 max-w-xl text-base leading-7 text-white/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.65)] sm:text-lg sm:leading-8">
-              {country.intro}
+              {intro ?? country.intro}
             </p>
 
-            {fromPrice != null && (
+            {!holiday && fromPrice != null && (
               <p style={delay(360)} className="hero-in mt-6 inline-flex flex-wrap items-baseline gap-x-2 rounded-2xl border border-white/15 bg-navy/50 px-4 py-2.5 text-sm backdrop-blur-md">
                 <span className="text-white/80">Flights from</span>
                 <span className="font-display text-2xl tabular-nums">{formatGBP(fromPrice)}</span>
@@ -109,7 +130,7 @@ export default function CountryHero({
                 href={quoteHref}
                 className="group inline-flex min-h-13 items-center gap-2.5 rounded-full bg-primary px-7 text-base font-bold text-white shadow-lg shadow-primary/40 ring-1 ring-white/20 transition-colors hover:bg-primary-strong"
               >
-                Get a flight quote
+                {ctaLabel}
                 <span className="flex size-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0">
                   <ArrowRight aria-hidden className="size-4" />
                 </span>
@@ -125,7 +146,7 @@ export default function CountryHero({
 
           <div className="hidden lg:block">
           {/* Route card (desktop): the site's airport-code style, from this page's own airport data. */}
-          {main && (
+          {main && !holiday && (
             <div aria-hidden style={delay(300)} className="hero-in rounded-3xl border border-white/20 bg-navy/35 p-6 shadow-2xl shadow-black/30 backdrop-blur-xl lg:block">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/70">Your route</p>
               <div className="mt-4 flex items-end justify-between gap-3">

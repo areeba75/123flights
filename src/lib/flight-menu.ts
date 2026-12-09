@@ -3,6 +3,9 @@ import type { Offer } from "@/data/offers";
 import { formatGBP } from "@/lib/format";
 import { getLiveOffers } from "@/lib/offers";
 import { airportByCode } from "@/lib/search";
+import { offerQuoteHref } from "@/lib/fare-card";
+import { offerPath } from "@/lib/offer-slug";
+import { countryForAirport, countryPath } from "@/data/countries";
 
 /** Destination photos (public/images/destinations, Unsplash licence). Missing → branded placeholder. */
 const destinationImages: Record<string, string> = {
@@ -29,8 +32,11 @@ export type FlightMenuItem = {
   region: Region;
   route: string; // "LHR → LOS"
   airline: string;
-  price: string; // "£548"
-  priceGBP: number;
+  /** "£548"; null = no supplier-verified fare (the item shows "Get a quote"). */
+  price: string | null;
+  priceGBP: number | null;
+  /** The FLIGHT country page (/flights-to/<slug>, 8 Dec 2026) when one exists; else the fare page or the quote form. */
+  href: string;
   stops: number;
   featured: boolean;
   image?: string;
@@ -68,8 +74,12 @@ export async function getFlightMenu(): Promise<FlightMenuGroup[]> {
             region,
             route: `${o.from} → ${o.to}`,
             airline: o.airline,
-            price: formatGBP(o.priceGBP),
-            priceGBP: o.priceGBP,
+            price: o.fareShown && o.priceGBP != null ? formatGBP(o.priceGBP) : null,
+            priceGBP: o.fareShown ? o.priceGBP : null,
+            href: (() => {
+              const country = countryForAirport(o.to);
+              return country ? countryPath(country) : o.fareShown ? offerPath(o) : offerQuoteHref(o);
+            })(),
             stops: o.stops,
             featured: featured.has(o.to),
             image: destinationImages[o.to],

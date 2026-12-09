@@ -38,6 +38,10 @@ export const enquirySchema = z
     marketingOptIn: z.boolean().default(false),
     // Context (never personal data)
     offerId: z.string().max(40).optional(),
+    /** Airline of the route or fare the enquiry came from (flight details, route cards). Never personal data. */
+    airline: z.string().trim().max(60).optional(),
+    /** Trip-interest id (src/data/trip-interests.ts) from a homepage promo or hero CTA. Resolved server-side. */
+    interest: z.string().trim().max(40).optional(),
     sourcePage: z.string().max(200).optional(),
     utm: z.record(z.string(), z.string().max(100)).optional(),
   })

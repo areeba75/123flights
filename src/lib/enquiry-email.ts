@@ -1,5 +1,6 @@
 import "server-only";
 import { cabinOptions, type EnquiryData } from "@/lib/enquiry";
+import { tripInterestById } from "@/data/trip-interests";
 import { formatDate } from "@/lib/format";
 import type { HolidayEnquiryData } from "@/lib/holiday-enquiry";
 
@@ -63,6 +64,9 @@ function renderEmail(o: { subject: string; eyebrow: string; headline: string; su
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const receivedNow = () => new Date().toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "medium", timeStyle: "short" });
+/** Friendly names for landing pages in the team email (the path is shown too). */
+const sourceLabels: Record<string, string> = { "/flights-to-africa": "Flights to Africa landing page" };
+const sourceText = (p?: string) => (p ? (sourceLabels[p] ? `${sourceLabels[p]} (${p})` : p) : "Unknown");
 const utmText = (utm?: Record<string, string>) => (utm && Object.keys(utm).length ? Object.entries(utm).map(([k, v]) => `${k}=${v}`).join(", ") : "");
 
 function customerRows(d: { fullName: string; email: string; phone: string; marketingOptIn: boolean }): Row[] {
@@ -107,12 +111,14 @@ export function buildEnquiryEmail(d: EnquiryData) {
     ["Flexible dates", d.flexibleDates ? "Yes, nearby dates are fine" : "No"],
     ["Passengers", `${esc(passengers)} <span style="font-weight:400;color:${C.muted}">(${totalPax} total)</span>`],
     ["Travel class", esc(cabin)],
+    ...(tripInterestById(d.interest) ? ([["Trip interest", esc(tripInterestById(d.interest)!.label)]] as Row[]) : []),
+    ["Airline", d.airline ? `${esc(d.airline)} <span style="font-weight:400;color:${C.muted}">(from the page the customer used)</span>` : "No preference given"],
   ];
   const extra: Row[] = [
     ["Special requirements", d.notes ? esc(d.notes).replace(/\n/g, "<br>") : "None"],
-    ["Selected fare", d.offerId ? esc(d.offerId) : "None (general enquiry)"],
-    ["Source page", d.sourcePage ? esc(d.sourcePage) : "Unknown"],
-    ...(utm ? ([["Campaign (UTM)", esc(utm)]] as Row[]) : []),
+    ["Selected fare", d.offerId ? `${esc(d.offerId)} (supplier-verified listing)` : "None (no verified fare selected)"],
+    ["Source page", esc(sourceText(d.sourcePage))],
+    ...(utm ? ([["Campaign / ad click", esc(utm)]] as Row[]) : []),
     ["Received", esc(received)],
   ];
 
@@ -145,12 +151,14 @@ export function buildEnquiryEmail(d: EnquiryData) {
     `Flexible dates: ${d.flexibleDates ? "Yes" : "No"}`,
     `Passengers: ${passengers} (${totalPax} total)`,
     `Travel class: ${cabin}`,
+    ...(tripInterestById(d.interest) ? [`Trip interest: ${tripInterestById(d.interest)!.label}`] : []),
+    `Airline: ${d.airline ? `${d.airline} (from the page the customer used)` : "No preference given"}`,
     "",
     "ADDITIONAL INFORMATION",
     `Special requirements: ${d.notes || "None"}`,
-    `Selected fare: ${d.offerId || "None (general enquiry)"}`,
-    `Source page: ${d.sourcePage || "Unknown"}`,
-    ...(utm ? [`Campaign (UTM): ${utm}`] : []),
+    `Selected fare: ${d.offerId ? `${d.offerId} (supplier-verified listing)` : "None (no verified fare selected)"}`,
+    `Source page: ${sourceText(d.sourcePage)}`,
+    ...(utm ? [`Campaign / ad click: ${utm}`] : []),
     `Received: ${received}`,
   ].join("\n");
 
@@ -173,10 +181,11 @@ export function buildHolidayEnquiryEmail(d: HolidayEnquiryData) {
     ["Flexible dates", d.flexibleDates ? "Yes, nearby dates are fine" : "No"],
     ["Travellers", `${esc(travellers)} <span style="font-weight:400;color:${C.muted}">(${d.adults + d.children} total)</span>`],
     ["Holiday style", esc(style)],
+    ...(tripInterestById(d.interest) ? ([["Trip interest", esc(tripInterestById(d.interest)!.label)]] as Row[]) : []),
   ];
   const extra: Row[] = [
-    ["Source page", d.sourcePage ? esc(d.sourcePage) : "Unknown"],
-    ...(utm ? ([["Campaign (UTM)", esc(utm)]] as Row[]) : []),
+    ["Source page", esc(sourceText(d.sourcePage))],
+    ...(utm ? ([["Campaign / ad click", esc(utm)]] as Row[]) : []),
     ["Received", esc(received)],
   ];
 
@@ -208,10 +217,11 @@ export function buildHolidayEnquiryEmail(d: HolidayEnquiryData) {
     `Flexible dates: ${d.flexibleDates ? "Yes" : "No"}`,
     `Travellers: ${travellers} (${d.adults + d.children} total)`,
     `Holiday style: ${style}`,
+    ...(tripInterestById(d.interest) ? [`Trip interest: ${tripInterestById(d.interest)!.label}`] : []),
     "",
     "ADDITIONAL INFORMATION",
-    `Source page: ${d.sourcePage || "Unknown"}`,
-    ...(utm ? [`Campaign (UTM): ${utm}`] : []),
+    `Source page: ${sourceText(d.sourcePage)}`,
+    ...(utm ? [`Campaign / ad click: ${utm}`] : []),
     `Received: ${received}`,
   ].join("\n");
 

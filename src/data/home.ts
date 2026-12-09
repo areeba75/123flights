@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import { explorePhotos } from "@/data/explore-photos";
 import type { ExplorePhoto } from "@/data/country-explore";
+import { tripInterestHref } from "@/data/trip-interests";
 
 // Homepage content. Kept out of components so Sanity can replace it (Phase 5).
 
@@ -80,11 +81,11 @@ export const heroBanners: HeroBanner[] = [
     highlight: "in style",
     description: "City breaks, scenic getaways and unforgettable holidays from the UK.",
     featuredOffers: [
-      { label: "Featured escape", cta: "Get a quote", fallback: { title: "Paris & Amsterdam city breaks", subtitle: "Galleries, canals and cafés, a short hop from the UK.", icon: "city", cta: { label: "Get a quote", href: "/request-a-quote?to=CDG" } } },
-      { label: "Featured escape", cta: "Get a quote", fallback: { title: "Rome & Venice escapes", subtitle: "Ancient wonders, gondolas and Italian food.", icon: "city", cta: { label: "Get a quote", href: "/request-a-quote" } } },
-      { label: "Featured escape", cta: "Get a quote", fallback: { title: "Barcelona & Málaga holidays", subtitle: "Beaches, tapas and Mediterranean sunshine.", icon: "beach", cta: { label: "Get a quote", href: "/request-a-quote" } } },
+      { label: "Featured escape", cta: "Get a quote", fallback: { title: "Paris & Amsterdam city breaks", subtitle: "Galleries, canals and cafés, a short hop from the UK.", icon: "city", cta: { label: "Get a quote", href: tripInterestHref("paris-amsterdam") } } },
+      { label: "Featured escape", cta: "Get a quote", fallback: { title: "Rome & Venice escapes", subtitle: "Ancient wonders, gondolas and Italian food.", icon: "city", cta: { label: "Get a quote", href: tripInterestHref("rome-venice") } } },
+      { label: "Featured escape", cta: "Get a quote", fallback: { title: "Barcelona & Málaga holidays", subtitle: "Beaches, tapas and Mediterranean sunshine.", icon: "beach", cta: { label: "Get a quote", href: tripInterestHref("barcelona-malaga") } } },
     ],
-    cta: { label: "View holiday deals", href: "/holidays" },
+    cta: { label: "Plan a Europe escape", href: tripInterestHref("europe") },
   },
   {
     id: "honeymoon",
@@ -100,11 +101,11 @@ export const heroBanners: HeroBanner[] = [
     highlight: "with your next escape",
     description: "Luxury honeymoon breaks, sunset stays and unforgettable romantic holidays from the UK.",
     featuredOffers: [
-      { label: "Honeymoon escape", cta: "Get a quote", fallback: { title: "Maldives romantic escapes", subtitle: "Overwater villas and quiet white-sand islands.", icon: "heart", cta: { label: "Get a quote", href: "/holidays#holiday-form" } } },
+      { label: "Honeymoon escape", cta: "Get a quote", fallback: { title: "Maldives romantic escapes", subtitle: "Overwater villas and quiet white-sand islands.", icon: "heart", cta: { label: "Get a quote", href: tripInterestHref("maldives-honeymoon") } } },
       { label: "Honeymoon favourite", route: { from: "LHR", to: "BKK" }, cta: "View fare", fallback: { title: "Thailand beach holidays", subtitle: "Bangkok, then the islands.", icon: "beach", cta: { label: "Get a quote", href: "/request-a-quote?to=BKK" } } },
       { label: "Featured fare", route: { from: "LHR", to: "DXB" }, cta: "View fare", fallback: { title: "Dubai getaways", subtitle: "Winter sun, beaches and desert evenings.", icon: "beach", cta: { label: "Get a quote", href: "/request-a-quote?to=DXB" } } },
     ],
-    cta: { label: "Plan your honeymoon", href: "/holidays#holiday-form" },
+    cta: { label: "Plan your honeymoon", href: tripInterestHref("honeymoon") },
   },
   {
     id: "north-america",
@@ -122,9 +123,9 @@ export const heroBanners: HeroBanner[] = [
     featuredOffers: [
       { label: "Popular fare", route: { from: "LHR", to: "JFK" }, cta: "View fare", fallback: { title: "New York city breaks", subtitle: "Direct flights to the Big Apple.", icon: "city", cta: { label: "Get a quote", href: "/request-a-quote?to=JFK" } } },
       { label: "Featured fare", route: { from: "LHR", to: "YYZ" }, cta: "View fare", fallback: { title: "Toronto and Niagara", subtitle: "Family visits and Canadian adventures.", icon: "city", cta: { label: "Get a quote", href: "/request-a-quote?to=YYZ" } } },
-      { label: "Featured escape", cta: "Get a quote", fallback: { title: "Florida & California", subtitle: "Theme parks, beaches and road trips.", icon: "beach", cta: { label: "Get a quote", href: "/request-a-quote" } } },
+      { label: "Featured escape", cta: "Get a quote", fallback: { title: "Florida & California", subtitle: "Theme parks, beaches and road trips.", icon: "beach", cta: { label: "Get a quote", href: tripInterestHref("florida-california") } } },
     ],
-    cta: { label: "Explore holiday deals", href: "/holidays" },
+    cta: { label: "Plan a USA & Canada trip", href: tripInterestHref("usa-canada") },
   },
   {
     id: "africa",
@@ -144,7 +145,8 @@ export const heroBanners: HeroBanner[] = [
       { label: "Featured fare", route: { from: "LHR", to: "LOS" }, cta: "View fare", fallback: { title: "Flights to Lagos", subtitle: "Trips home, weddings and business.", icon: "globe", cta: { label: "Get a quote", href: "/request-a-quote?to=LOS" } } },
       { label: "Featured fare", route: { from: "MAN", to: "JNB" }, cta: "View fare", fallback: { title: "Flights to Johannesburg", subtitle: "Gateway to southern Africa.", icon: "globe", cta: { label: "Get a quote", href: "/request-a-quote?to=JNB" } } },
     ],
-    cta: { label: "Explore Africa flights", href: "/flights" },
+    // /flights with its existing region filter set to Africa (FareList reads ?region=), scrolled to the list.
+    cta: { label: "Explore Africa flights", href: "/flights?region=Africa#all-fares" },
   },
 ];
 

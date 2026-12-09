@@ -139,9 +139,13 @@ export default function Itinerary({ offer }: { offer: Offer }) {
         <div className="mt-5 rounded-2xl bg-mist p-5 text-sm">
           <p className="font-semibold text-navy">Timing available on request</p>
           <p className="mt-1 text-muted">
-            This fare was seen as {stopsLabel(offer.stops, offer.via ? (airportByCode(offer.via)?.city ?? offer.via) : undefined).toLowerCase()}
-            {", "}with a typical outbound journey of about {formatDuration(offer.durationMins)}. Exact times, flight numbers and connections are confirmed
-            with your quotation.
+            {offer.fareShown && offer.durationMins != null ? (
+              <>
+                This fare was seen as {stopsLabel(offer.stops, offer.via ? (airportByCode(offer.via)?.city ?? offer.via) : undefined).toLowerCase()}
+                {", "}with a typical outbound journey of about {formatDuration(offer.durationMins)}.{" "}
+              </>
+            ) : null}
+            Exact times, flight numbers and connections depend on your dates and are confirmed with your quotation.
           </p>
         </div>
       )}

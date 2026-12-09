@@ -11,7 +11,7 @@ import SectionHeading from "@/components/home/SectionHeading";
 import { siteConfig } from "@/config/site";
 import { airlineCard, markets, sortedAirlines } from "@/data/airline-directory";
 import { dealsFaqs } from "@/data/flight-deals";
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, openGraphFor } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   description:
     "Explore airlines flying from the UK to Africa and worldwide. Compare airline options, discover routes and request a personalised flight quote with 123Flights.",
   alternates: { canonical: "/flight-deals" },
+  openGraph: openGraphFor("/flight-deals"),
 };
 
 // FAQPage mirrors the visible FAQ set on this page exactly (docs/SEO.md §4; a different set from the homepage).

@@ -23,7 +23,10 @@ using caching, `use cache` or dynamic APIs.
 - `npm run dev` — dev server at http://localhost:3000 (Turbopack)
 - `npm run build` — production build (also the main type-check); run before saying a task is done
 - `npm run lint` — ESLint 9 flat config (core-web-vitals + typescript)
-- No test framework yet (Vitest + Playwright planned for Phase 7).
+- `npm run test:e2e` — Playwright browser tests in `tests/e2e/` against a production build (`npm run build` first;
+  starts `next start` on port 3100). `E2E_CHANNEL=chrome` uses the installed Chrome (else `npx playwright install chromium`
+  once); `E2E_BASE_URL` tests a deployed URL. `hero-carousel.spec.ts` locks the hero timings (4 s offers / 12 s slides),
+  no-overlap transitions, pause rules and CTA context. Vitest (unit tests) still planned for Phase 7.
 - In Claude's PowerShell, Node may not be on PATH: prefix with `$env:Path = "C:\Program Files\nodejs;" + $env:Path;`.
 - With `cacheComponents`, `new Date()`/`Math.random()` during render fail the prerender: wrap in `"use cache"`
   (see `CopyrightYear` in Footer) or read them in event handlers on the client.
@@ -44,6 +47,12 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
    an exact-price claim. 25 Nov / 4 Dec 2026: NO checked/verified date anywhere on the site (fare cards, flight details incl. expired
    fares, airline guides) and no "subject to confirmation" badge. `lastChecked` / `lastVerified` stay in the data only.)
    Offers past `expiresAt` are filtered out at build/request time. Never present fares as live.
+   PUBLICATION RULE (5 Dec 2026): a price, travel window, journey time, baggage, itinerary or fare rule is shown ONLY for a
+   fare with `publication.status: "verified"` + complete `evidence` (source, reference, checkedBy, checkedAt, fareBrand).
+   `src/lib/offers.ts` strips those fields from every other record (`fareShown: false`), and components render the same card
+   with an enquiry CTA ("Get a personalised quote" / "Check fares"). All current records are `sample`. Expiry dates and the
+   data checks never count as verification. Only a verified fare can be "expired"; a sample record is never described as
+   available, expired or withdrawn. `SAMPLE_FARES=on` previews sample prices locally (ignored on Vercel production).
 2. **CTA wording:** "Request this fare", "Get a flight quote". NEVER "Book now", "Buy",
    "Confirmed", "Instant booking", "Reserve".
 3. **Enquiry ≠ booking.** /thank-you says "Enquiry received" and is `noindex`.
@@ -126,12 +135,20 @@ Import alias `@/*` → `src/*`. Images in `public/images/`, always rendered with
 - Hero H1 and search form must be visible on first paint (no `initial={{ opacity: 0 }}` on them) — they are the LCP.
 - Prefer Server Components. Put `"use client"` on small leaf components (motion wrappers, forms),
   not whole sections.
-- Targets: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, WCAG 2.2 AA. Hero image uses `priority`;
+- Targets: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, WCAG 2.2 AA.
+- Audit (7 Dec 2026): `tests/e2e/a11y-perf.spec.ts` must stay green: zero axe WCAG 2.2 AA violations on the main templates
+  (390 + 1440 px) and mobile budgets (CLS < 0.1, LCP image eager + fetchpriority high, JS < 400 KB, far-below-fold
+  images lazy). Touch targets ≥ 24 px AT THE DESKTOP 80% SCALE (size-8 hit area, not size-6). Decorative watermark text
+  uses `data-watermark` + `before:content-[attr(data-watermark)]`. `experimental.inlineCss` was measured and REJECTED
+  (CSS is duplicated in the RSC payload: HTML 64 → 156 KB, mobile FCP slower). Unknown /flights/<id>,
+  /flights-to/<slug>, /holidays/destinations/<slug>, /airline-deals/<slug> → real 404 via src/proxy.ts. Hero image uses `priority`;
   everything below the fold lazy-loads; always set `sizes`.
 - Homepage: hero H1 + start of search visible on a 390×844 phone without scrolling.
 
 ## SEO (read `docs/SEO.md` before adding or changing any page, heading, link or image)
 
+Canonical origin = `siteConfig.url` (NEXT_PUBLIC_SITE_URL, else https://123flights.vercel.app in production;
+never localhost in a build). Use `absoluteUrl()` / `openGraphFor(path)` from `src/lib/seo.ts`, never hand-built origins.
 Key rules: unique keyword-led title (≤ 60 chars incl. " | 123Flights"), description 120–160, canonical
 per page; exactly one H1; H2/H3 in order; only link to routes that exist (crawl before shipping);
 noindex pages stay out of the sitemap; no duplicate markup; JSON-LD must match visible content.
@@ -142,8 +159,11 @@ Product rules above always win over SEO.
 `/` · `/flights` · `/flights/results` · `/flights/[offerId]` (flight details, noindex) · `/flight-deals` ·
 `/holidays` (Holidays & Destinations, 25 Nov 2026: hero + holiday form, `WorldDestinations` mosaic, styles, escapes, FAQs;
 `/destinations` permanently redirects here via next.config.ts; nav label "Holidays & Destinations") ·
-`/destinations/[slug]` (country pages, `src/data/countries.ts`; guide, FAQs and meta description per country in `src/data/country-guides.ts`; indexed only via `isIndexable` = `contentReady` + a written guide) ·
-`/request-a-quote` · `/thank-you` (noindex) · `/contact` · `/about-us` · `/faq` ·
+`/flights-to/[slug]` (FLIGHT country pages, `src/data/countries.ts`, `countryPath()`; flight guide, FAQs and meta description per country in `src/data/country-guides.ts`; airlines section from verified airline-guide routes; indexed only via `isIndexable` = `contentReady` + a written guide; `/destinations/:slug` 308s here) ·
+`/holidays/destinations/[slug]` (HOLIDAY country pages, 8 Dec 2026, `holidayPath()`: own title/description/H1/breadcrumb/FAQs/itineraries/where to stay in `src/data/holiday-country-guides.ts`, independent from the flight guide; Why visit / Top places / Best for from `country-explore.ts`; `HolidayEnquiryForm defaultDestination`; no fares) ·
+Nav (8 Dec 2026): Flights menu → `/flights-to/<slug>`; Holidays & Destinations menu + /holidays mosaic → `/holidays/destinations/<slug>`; Airlines menu → `/airline-deals/<slug>`. Each journey cross-links once to the other. Tests: `tests/e2e/country-journeys.spec.ts` ·
+`/flights-to-africa` (Google/Meta Ads landing page, 7 Dec 2026: shared EnquiryForm with `extras` + `analyticsId="africa"`, data in `src/data/africa-landing.ts`; `/flight-to-africa` serves the same page at the campaign URL, canonical /flights-to-africa) ·
+Campaign landing pages (8 Dec 2026, ads run on these exact URLs): `/ethiopian-airline` (noindex; indexed topic page is the airline guide) and `/flights-to-caribbean` (indexed), ONE template `src/components/campaign/CampaignLanding.tsx` + data `src/data/campaign-landings.ts` (routes only from airline guides; everything else "Ask us"; Ethiopian page states 123Flights is independent, not the airline). Look (8 Dec 2026): `theme` "airline" (premium navy, Ethiopian) / "beach" (Caribbean) + `mood` tint on the destinations section; Caribbean island cards use checked Wikimedia Commons photos via the explore-photo manifest (`caribbean/<island>`, credits under the grid). Phones: compact hero (short `lead`, no jump button, call link in the trust row) so the form starts on the first screen; /flights-to-africa uses the same pattern. A trailing slash (`/ethiopian-airline/`) 308s to the slash-less URL with the query (gclid/UTMs) kept. Tests: `tests/e2e/campaign-landings.spec.ts` · `/request-a-quote` · `/thank-you` (noindex) · `/contact` · `/about-us` · `/faq` ·
 `/privacy-policy` · `/cookie-policy` · `/terms` · `not-found.tsx` · `error.tsx` / `global-error.tsx`.
 Do not link to a route that does not exist yet without a TODO in `src/config/site.ts` nav.
 
@@ -184,11 +204,23 @@ any public/CDN-readable query, and only read them with an authenticated token.
 ## Code conventions
 
 - Content arrays live in typed files under `src/data/` (not inside components) so Sanity can replace them.
+- Offer data checks (5 Dec 2026 audit): `src/lib/offer-checks.ts` runs on every offer read. "block" issues (an
+  `offer.review` flag, a cabin the airline doesn't sell per `src/data/airline-cabins.ts`, direct/connecting contradicting
+  the airline guide's verified routes, bad codes/dates/price) hide the fare everywhere and its URL shows "no longer
+  available"; "warn" issues print only with `OFFER_CHECKS_VERBOSE=1`. Fix flagged fares from the supplier only. Baggage ""
+  = "on request". UI never says fares were "checked" (they are sample data): use "starting-from fares".
 - Offers: read ONLY via `getLiveOffers()` in `src/lib/offers.ts` (cached, filters expired). `src/data/offers.ts`
   is SAMPLE data. 24 Nov 2026: client asked to remove the on-page "Sample fares … not real prices" notice
   (`SampleNotice`/`OFFERS_ARE_SAMPLE` deleted); do not re-add it, but the sample offers MUST be replaced with
   real, checked fares from Sanity before launch. Formatting (dates, £, durations) lives in `src/lib/format.ts`;
   search-param parsing/validation in `src/lib/search.ts`.
+- Flight-detail URLs (7 Dec 2026, SEO): readable slugs from `src/lib/offer-slug.ts`, e.g.
+  `/flights/london-heathrow-to-accra-british-airways` (places + airline; cabin/trip only when not economy/return, e.g.
+  `-business`, `-one-way`; no prices/dates). Route quotes: `/request-a-quote/<slug>` (prerendered, noindex, canonical
+  /request-a-quote). ALWAYS link with `offerPath(offer)` / `offerQuoteHref(offer)`, never `/flights/${id}`. Legacy id
+  URLs 308 to the slug (src/proxy.ts); `?offer=` still accepts slug or id. Titles: "<place> to <city> with <airline>".
+- Performance note (7 Dec 2026): `npm run dev` is ~50x slower to respond and ships ~1.2 MB of unminified JS; judge speed on
+  `npm run build && npm run start`. MobileNav renders its panel only after first open (saves ~30 KB HTML per page).
 - Flight details (`/flights/[offerId]`, `src/components/flight-details/`): reads `getOfferById()`. Optional offer
   fields `itinerary` (local times per airport), `baggageDetail`, `conditions`, `taxesIncluded` come ONLY from the fare;
   anything missing renders as "on request" / "to be confirmed". Never fill from generic airline policy. Quote requests
@@ -205,6 +237,14 @@ any public/CDN-readable query, and only read them with an authenticated token.
 - Footer accreditation badges render ONLY from `siteConfig.accreditations`. 23 Nov 2026: client supplied ATOL (ATOL 74904,
   number from the artwork) and IATA artwork (`public/images/ATOL.jpeg`, `IATA.jpeg`); IATA agency code still to come.
   Never add other scheme logos (e.g. ABTA) without the lead's confirmation and official artwork.
+  5 Dec 2026 compliance review: the supplied artwork lives in `accreditationRecords` (site.ts) with `confirmed: false`;
+  `siteConfig.accreditations` = confirmed records only, so NO ATOL/IATA logo, number, trust-strip item or footer ATOL
+  statement renders until the owner confirms the exact relationship (123Flights may be an agent of another ATOL
+  holder). Then set `label` to that relationship; never say bookings are automatically "ATOL Protected". Open
+  legal/company facts: `docs/legal-approval-checklist.md`. The privacy policy is an incomplete draft (launch blocker,
+  `siteConfig.privacyPolicyApproved: false`; noindex is not compliance). Terms, Cookie policy and About Us are not built
+  and not linked. Cookie audit (browser + network) found no cookies, storage or third-party requests: re-audit before
+  adding any analytics, chat, map, video or ad script.
 - `/flights/results` reads `searchParams`, so its data sits inside `<Suspense>` (Cache Components) and the
   page is `noindex`. After adding a route, run `npx next typegen` if `PageProps<"/route">` fails type-check.
 - Header "Flights" mega menu (`FlightsMenu`, mobile in `MobileNav`) is built from `getFlightMenu()` in
@@ -225,6 +265,11 @@ any public/CDN-readable query, and only read them with an authenticated token.
   jump links) → Why visit (4 photo cards) → Top places (mosaic) → fares (FareCard grid) → Best for (4 cards) → airports →
   travel guide as TABS (`GuideTabs`, all panels in the HTML) → FAQs → related → `CountryCta` photo band. Only fares, FAQs,
   related and the closing band carry CTAs (exception to "every section needs a CTA"). Keep copy to one line per card.
+  Mobile (5 Dec 2026): fares and related countries are swipeable rows on phones (same pattern as Top places; grid from
+  sm), airport cards tighter; `CountryStickyCta` = phone/tablet quote bar (hidden over `[data-country-hero]`,
+  `[data-hide-sticky-cta]` and the footer; back-to-top is lifted above it in globals.css); `HashScrollFix` makes #anchor
+  arrivals land (content is revealed after load behind loading.tsx). Unknown /flights-to/<slug> and /holidays/destinations/<slug> → real 404 via src/proxy.ts.
+  Tests: tests/e2e/country-pages.spec.ts.
   ONE source for the visual content, `src/data/country-explore.ts` (per country: `mood`, `snapshot` (from the guide's
   checked facts), `whyVisit` (4 items with photo, timings "Usually …"), Explore H2 + intro + 4 `places` with photo,
   4 `bestFor`).
@@ -232,8 +277,18 @@ any public/CDN-readable query, and only read them with an authenticated token.
   checked to show the named place in that country) in `public/images/destinations/explore/`; credits render under each
   Explore grid and are listed in `docs/image-credits.md`. Never swap in a photo without its licence + credit record.
   Mood colours = `[data-mood]` tokens in globals.css (`bg-mood-soft`, `text-mood-ink`; AA-checked), used only in those sections.
+  Flight-detail hero photos: `cityImages` in `src/lib/destinations.ts` (one per destination airport we list fares to; a
+  missing city falls back to the COUNTRY photo, which can show another city). Commons photos for it go through the same
+  manifest (`routes/<city>`, `size: [1600, 1068]`) and show their credit in `DestinationBand`.
   Flight details "About this route" (`src/data/route-content.ts`) reuses only the destination's best-time and entry sections,
   plus per-airport arrival notes; never the country-wide "Flights from the UK" text (it may not match the fare).
+- CTA context (5 Dec 2026): promo/hero links carry context via `?interest=<id>` from ONE catalogue,
+  `src/data/trip-interests.ts` (`tripInterestHref(id)`). Flight interests → /request-a-quote (single airport prefills
+  "City (CODE)", multi-city keeps the full label, never a guessed airport); holiday interests → /holidays#holiday-form
+  (destination + style preselected after hydration). The server resolves the id to its label for the team email
+  ("Trip interest" row); unknown ids are ignored. /flights?region=<Region>#all-fares presets the existing region filter.
+- Reduced motion in RENDER output: use `usePrefersReducedMotion()` (src/lib/use-prefers-reduced-motion.ts), never
+  framer-motion's `useReducedMotion()`, which caused hydration error #418 (fine inside effects/handlers only).
 - Shared `cn()` helper in `src/lib/utils.ts` (clsx + tailwind-merge).
 - Site-wide constants (nav, contact placeholders, legal links) in `src/config/site.ts`.
 - Every interactive element: visible focus style, accessible name, keyboard operable.

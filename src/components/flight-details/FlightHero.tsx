@@ -9,6 +9,7 @@ import { summariseJourney } from "@/lib/itinerary";
 import { airportByCode } from "@/lib/search";
 import { cn } from "@/lib/utils";
 import BackToResults from "./BackToResults";
+import type { FareState } from "./QuoteActions";
 import OpenQuoteButton from "./OpenQuoteButton";
 
 const cityOf = (code: string) => airportByCode(code)?.city ?? code;
@@ -27,7 +28,7 @@ const airportName = (code: string) => {
  * and the main "Request this fare" CTA. Built ONLY from the fare's own data; missing values say
  * "on request". H1 and pass are static server content (visible on first paint); the photo is the LCP.
  */
-export default function FlightHero({ offer, live, image }: { offer: Offer; live: boolean; image: string }) {
+export default function FlightHero({ offer, state, image }: { offer: Offer; state: FareState; image: string }) {
   const fromCity = cityOf(offer.from);
   const toCity = cityOf(offer.to);
   const out = offer.itinerary ? summariseJourney(offer.itinerary.outbound) : undefined;
@@ -46,8 +47,12 @@ export default function FlightHero({ offer, live, image }: { offer: Offer; live:
     { icon: Luggage, label: "Checked baggage", value: offer.baggage || "On request" },
     {
       icon: CalendarRange,
-      label: outboundDate ? "Departs" : "Seen for travel",
-      value: outboundDate ? formatDayDate(outboundDate) : `${formatMonth(offer.travelFrom)} – ${formatMonth(offer.travelTo)}`,
+      label: outboundDate ? "Departs" : offer.travelFrom ? "Seen for travel" : "Travel dates",
+      value: outboundDate
+        ? formatDayDate(outboundDate)
+        : offer.travelFrom && offer.travelTo
+          ? `${formatMonth(offer.travelFrom)} – ${formatMonth(offer.travelTo)}`
+          : "Your choice",
     },
   ];
 
@@ -90,7 +95,7 @@ export default function FlightHero({ offer, live, image }: { offer: Offer; live:
           <div className="mt-5 max-w-2xl sm:mt-8">
             {/* Client, 25 Nov 2026: no "Indicative fare: subject to confirmation" / "Last checked" badge in the hero.
                 Client, 4 Dec 2026: the price box shows "Starting from £X per person" only (no "Indicative" line). */}
-            {!live && (
+            {state === "expired" && (
               <p className="mb-4 text-sm">
                 <span role="status" className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 font-semibold text-amber-900">
                   <AlertCircle aria-hidden className="size-4" /> This fare is no longer available
@@ -101,7 +106,9 @@ export default function FlightHero({ offer, live, image }: { offer: Offer; live:
               {fromCity} to {toCity} <span className="text-accent">flight details</span>
             </h1>
             <p className="mt-4 max-w-lg text-base leading-7 text-white/85">
-              A fare our team has seen on this route. Request it and a travel agent confirms the price and times for your dates.
+              {offer.fareShown
+                ? "A fare our team has seen on this route. Request it and a travel agent confirms the price and times for your dates."
+                : "Tell us your dates and a travel agent checks fares and times on this route for you."}
             </p>
           </div>
         </div>
@@ -182,7 +189,7 @@ export default function FlightHero({ offer, live, image }: { offer: Offer; live:
 
             {/* Price stub (tear line on the left from lg; on top below lg) */}
             <div className="flex flex-col justify-center gap-4 border-t-2 border-dashed border-line bg-gradient-to-br from-accent-soft/60 to-mist p-5 sm:p-7 lg:border-l-2 lg:border-t-0">
-              {live ? (
+              {state === "fare" && offer.priceGBP != null ? (
                 <>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-strong">Starting from</p>
@@ -193,6 +200,18 @@ export default function FlightHero({ offer, live, image }: { offer: Offer; live:
                   </div>
                   <OpenQuoteButton className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-colors hover:bg-primary-strong">
                     Request this fare
+                  </OpenQuoteButton>
+                  <p className="-mt-1 text-center text-xs text-muted">Free quote from a travel agent</p>
+                </>
+              ) : state === "quote" ? (
+                // No supplier-verified fare (5 Dec 2026 rule): never "no longer available" for a record that never was.
+                <>
+                  <p className="text-sm text-navy">
+                    <strong className="block font-display text-lg">Fares for your dates</strong>
+                    Tell us when you&apos;d like to travel and we&apos;ll check this route for you.
+                  </p>
+                  <OpenQuoteButton className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-colors hover:bg-primary-strong">
+                    Check fares for your dates
                   </OpenQuoteButton>
                   <p className="-mt-1 text-center text-xs text-muted">Free quote from a travel agent</p>
                 </>

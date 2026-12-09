@@ -53,7 +53,7 @@ function DealCard({ item, showImage, onPick }: { item: FlightMenuItem; showImage
   const Icon = regionIcon[item.region];
   return (
     <Link
-      href={`/flights/${item.id}`}
+      href={item.href}
       onClick={onPick}
       className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10"
     >
@@ -73,9 +73,13 @@ function DealCard({ item, showImage, onPick }: { item: FlightMenuItem; showImage
         <span className="font-display text-base leading-tight text-navy">{item.city}</span>
         <span className="mt-0.5 text-xs text-muted">{item.route}</span>
         <span className="mt-auto flex items-end justify-between gap-2 pt-3">
-          <span className="text-xs text-muted">
-            from <span className="font-display text-lg tabular-nums text-primary">{item.price}</span>
-          </span>
+          {item.price ? (
+            <span className="text-xs text-muted">
+              from <span className="font-display text-lg tabular-nums text-primary">{item.price}</span>
+            </span>
+          ) : (
+            <span className="text-xs font-semibold text-primary">See flights</span>
+          )}
           <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-accent-soft text-primary transition-colors group-hover:bg-primary group-hover:text-white">
             <ArrowRight className="size-4" />
           </span>
@@ -103,11 +107,13 @@ export default function FlightsMenu({ groups, label = "Flights" }: { groups: Fli
   const isClient = useSyncExternalStore(() => () => {}, () => true, () => false);
 
   const all = useMemo(() => groups.flatMap((g) => g.items), [groups]);
+  // "Best fares" only makes sense with supplier-verified prices (5 Dec 2026 rule).
+  const hasPrices = all.some((i) => i.price);
   const deals = useMemo(() => {
     let list = all.filter((i) => region === "all" || i.region === region);
     if (tab === "direct") list = list.filter((i) => i.stops === 0);
     const byRank = (x: FlightMenuItem, y: FlightMenuItem) =>
-      (tab === "top" ? Number(y.featured) - Number(x.featured) : 0) || x.priceGBP - y.priceGBP;
+      (tab === "top" ? Number(y.featured) - Number(x.featured) : 0) || (x.priceGBP ?? Infinity) - (y.priceGBP ?? Infinity);
     list = [...list].sort(byRank);
     // "Top routes" across all regions: one per region in region order (Africa first), then fill.
     if (tab === "top" && region === "all") {
@@ -232,9 +238,9 @@ export default function FlightsMenu({ groups, label = "Flights" }: { groups: Fli
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <p className="font-display text-xl text-navy">Popular flight deals</p>
+                <p className="font-display text-xl text-navy">{hasPrices ? "Popular flight deals" : "Popular routes"}</p>
                 <div role="group" aria-label="Sort deals" className="inline-flex rounded-full bg-mist p-1">
-                  {tabs.map((t) => (
+                  {tabs.filter((t) => hasPrices || t.key !== "best").map((t) => (
                     <button
                       key={t.key}
                       type="button"
@@ -261,13 +267,15 @@ export default function FlightsMenu({ groups, label = "Flights" }: { groups: Fli
                 </ul>
               ) : (
                 <p className="mt-3 rounded-2xl border border-dashed border-line p-6 text-center text-sm text-muted">
-                  No {tab === "direct" ? "direct " : ""}fares checked for this region yet.{" "}
+                  No {tab === "direct" ? "direct " : ""}fares listed for this region yet.{" "}
                   <Link href={routes.quote} onClick={() => setOpen(false)} className="font-semibold text-primary underline-offset-4 hover:underline">
                     Ask us for a quote
                   </Link>
                 </p>
               )}
-              <p className="mt-3 text-xs text-muted">Starting-from fares per person. We confirm the price for your dates.</p>
+              <p className="mt-3 text-xs text-muted">
+                {hasPrices ? "Starting-from fares per person. We confirm the price for your dates." : "Tell us your dates and we'll check fares on these routes for you."}
+              </p>
             </div>
 
             {/* Help panel */}

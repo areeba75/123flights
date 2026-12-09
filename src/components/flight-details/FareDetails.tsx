@@ -10,14 +10,18 @@ const jump = [
  * Fare details area: one heading and jump links for the itinerary, baggage and fare-condition
  * cards (passed as children, unchanged). Plain anchor links: no client JavaScript.
  */
-export default function FareDetails({ children }: { children: React.ReactNode }) {
+export default function FareDetails({ children, verified = true }: { children: React.ReactNode; verified?: boolean }) {
   return (
     <section aria-labelledby="fare-details-title">
       <SectionHeading
         id="fare-details-title"
         eyebrow="Fare details"
-        title="What this fare includes"
-        intro="Times, baggage and conditions as seen on this fare. Anything not listed is confirmed with your quote."
+        title={verified ? "What this fare includes" : "What we confirm with your quote"}
+        intro={
+          verified
+            ? "Times, baggage and conditions as seen on this fare. Anything not listed is confirmed with your quote."
+            : "Times, baggage and fare conditions depend on your dates and the fare available. We confirm them all in your quote."
+        }
         className="mb-5 sm:mb-6"
       />
       <nav aria-label="Fare details" className="mb-5 flex flex-wrap gap-2">

@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { siteConfig } from "@/config/site";
+import { absoluteUrl } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 import "./globals.css";
 
@@ -57,11 +58,9 @@ export const metadata: Metadata = {
     title,
     description: siteConfig.description,
   },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description: siteConfig.description,
-  },
+  // Title/description/image auto-fill per page from its Open Graph / metadata (Next.js), so pages never
+  // inherit the homepage's Twitter title.
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,
@@ -97,7 +96,7 @@ const organizationLd = {
         areaServed: "GB",
         availableLanguage: "en-GB",
       },
-      logo: `${siteConfig.url}/images/logo-trimmed.png`,
+      logo: absoluteUrl("/images/logo-trimmed.png"),
       // TODO: add postal address once supplied.
     },
     {

@@ -16,7 +16,7 @@ import { routes } from "@/config/site";
 import { regionOf, regions } from "@/data/airports";
 import { formatGBP } from "@/lib/format";
 import { getLiveOffers } from "@/lib/offers";
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, openGraphFor } from "@/lib/seo";
 import { airportByCode } from "@/lib/search";
 import { jsonLd } from "@/lib/utils";
 
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   description:
     "Compare fares from UK airports to Lagos, Accra, Nairobi, Johannesburg, Dubai and worldwide. Get a free, no-obligation quote.",
   alternates: { canonical: "/flights" },
+  openGraph: openGraphFor("/flights"),
 };
 
 /**
@@ -35,14 +36,20 @@ export const metadata: Metadata = {
 export default async function FlightsPage() {
   const offers = await getLiveOffers(); // cheapest first
 
-  const lowest = (list: typeof offers) => (list.length ? formatGBP(Math.min(...list.map((o) => o.priceGBP))) : undefined);
+  // "from £X" only from supplier-verified prices; a region tile shows whenever the region has routes.
+  const lowest = (list: typeof offers) => {
+    const prices = list.map((o) => o.priceGBP).filter((n): n is number => n != null);
+    return prices.length ? formatGBP(Math.min(...prices)) : undefined;
+  };
+  const inRegion = (r: (typeof regions)[number]) => offers.filter((o) => regionOf(airportByCode(o.to)) === r);
   const regionItems = [
     { region: "all" as const, label: "All destinations", from: lowest(offers) },
     ...regions
-      .map((r) => ({ region: r, label: r === "Americas" ? "USA & Canada" : r, from: lowest(offers.filter((o) => regionOf(airportByCode(o.to)) === r)) }))
-      .filter((r) => r.from),
+      .filter((r) => inRegion(r).length > 0)
+      .map((r) => ({ region: r, label: r === "Americas" ? "USA & Canada" : r, from: lowest(inRegion(r)) })),
   ];
   const airlines = [...new Set(offers.map((o) => o.airline))].sort((a, b) => a.localeCompare(b));
+  const priced = offers.some((o) => o.priceGBP != null);
 
   return (
     <main>
@@ -71,9 +78,13 @@ export default async function FlightsPage() {
         <div className="container-site">
           <SectionHeading
             id="fares-title"
-            eyebrow="Fares from"
-            title="All fares we've checked"
-            intro="Filter by region, destination or stops. Every price is a starting-from fare: we confirm it for your dates."
+            eyebrow={priced ? "Fares from" : "Routes"}
+            title={priced ? "All starting-from fares" : "All popular routes"}
+            intro={
+              priced
+                ? "Filter by region, destination or stops. Every price is a starting-from fare: we confirm it for your dates."
+                : "Filter by region, destination or stops, then ask us to check fares for your dates."
+            }
             action={<SectionCta href={routes.quote}>Get a free quote</SectionCta>}
           />
           <FareList offers={offers} destinationFilter />

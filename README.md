@@ -20,6 +20,27 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## End-to-end tests (Playwright)
+
+Browser tests live in `tests/e2e/` (config: `playwright.config.ts`). They run against a **production build**,
+because carousel timings and image loading differ in `next dev`.
+
+```bash
+npm install
+npx playwright install chromium   # once per machine (skip if you set E2E_CHANNEL below)
+npm run build
+npm run test:e2e                  # starts `next start` on port 3100 if nothing is running there
+```
+
+Options (environment variables):
+
+- `E2E_CHANNEL=chrome` (or `msedge`): use an installed browser instead of Playwright's Chromium.
+- `E2E_PORT=4000`: run the local production server on another port.
+- `E2E_BASE_URL=https://…`: test an already-running site (e.g. a Vercel preview); no local server is started.
+
+Useful extras: `npx playwright test --ui` (interactive), `npx playwright show-report` (last HTML report).
+The hero suite (`hero-carousel.spec.ts`, about 3 minutes) measures real 4 s / 12 s timings, so tests run one at a time.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

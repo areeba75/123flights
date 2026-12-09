@@ -13,10 +13,13 @@ export type HeroBannerWithPromo = Omit<HeroBanner, "featuredOffers"> & { promos:
 function resolve(p: HeroPromo, offers: Offer[]): HeroPromoView {
   const r = p.route;
   // Cheapest LIVE economy fare on the route (getLiveOffers: cached, cheapest first, expired fares removed).
-  const offer = r && offers.find((o) => o.to === r.to && (!r.from || o.from === r.from) && o.cabin === "economy");
+  // Supplier-verified fares only (fareShown): a route card never becomes a priced promo (5 Dec 2026 rule).
+  const offer = r && offers.find((o) => o.fareShown && o.priceGBP != null && o.to === r.to && (!r.from || o.from === r.from) && o.cabin === "economy");
   if (offer) return { kind: "fare", label: p.label, cta: p.cta, fare: toFareCard(offer) };
   const { icon = "globe", ...rest } = p.fallback;
-  return { kind: "quote", label: p.label, icon, ...rest };
+  // No verified fare: a "Featured fare / deal" label would promise a price that isn't shown.
+  const label = /\b(fare|deal)\b/i.test(p.label) ? "Popular route" : p.label;
+  return { kind: "quote", label, icon, ...rest };
 }
 
 /**

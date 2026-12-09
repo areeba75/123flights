@@ -112,9 +112,22 @@ export const guideAirports: Airport[] = [
   { code: "SLC", city: "Salt Lake City", name: "Salt Lake City", country: "United States" },
   { code: "SEA", city: "Seattle", name: "Seattle–Tacoma", country: "United States" },
   { code: "MCO", city: "Orlando", name: "Orlando International", country: "United States" },
+];
+
+/**
+ * Caribbean airports (8 Dec 2026, /flights-to-caribbean landing page): searchable in the enquiry autocomplete.
+ * Names and IATA codes only; no routes or schedules are implied.
+ */
+export const caribbeanAirports: Airport[] = [
   { code: "BGI", city: "Barbados", name: "Grantley Adams", country: "Barbados" },
   { code: "ANU", city: "Antigua", name: "V. C. Bird", country: "Antigua and Barbuda" },
   { code: "MBJ", city: "Montego Bay", name: "Sangster", country: "Jamaica" },
+  { code: "KIN", city: "Kingston", name: "Norman Manley", country: "Jamaica" },
+  { code: "UVF", city: "St Lucia", name: "Hewanorra", country: "Saint Lucia" },
+  { code: "POS", city: "Port of Spain", name: "Piarco", country: "Trinidad and Tobago" },
+  { code: "TAB", city: "Tobago", name: "A. N. R. Robinson", country: "Trinidad and Tobago" },
+  { code: "GND", city: "Grenada", name: "Maurice Bishop", country: "Grenada" },
+  { code: "SKB", city: "St Kitts", name: "Robert L. Bradshaw", country: "Saint Kitts and Nevis" },
 ];
 
 /** Regions used to group fares on the homepage (by country). */
@@ -130,6 +143,13 @@ const regionByCountry: Record<string, Region> = {
   "Sri Lanka": "South Asia",
   "United States": "Americas",
   Canada: "Americas",
+  Barbados: "Americas",
+  "Antigua and Barbuda": "Americas",
+  Jamaica: "Americas",
+  "Saint Lucia": "Americas",
+  "Trinidad and Tobago": "Americas",
+  Grenada: "Americas",
+  "Saint Kitts and Nevis": "Americas",
   Thailand: "Asia Pacific",
   Philippines: "Asia Pacific",
   Australia: "Asia Pacific",
@@ -142,8 +162,8 @@ export function regionOf(a?: Airport): Region | undefined {
 }
 
 /** Every airport the site knows about, for lookups by code. */
-export const allAirports: Airport[] = [...ukAirports, ...moreUkAirports, ...africaAirports, ...africaExtra, ...worldAirports, ...hubAirports, ...guideAirports];
+export const allAirports: Airport[] = [...ukAirports, ...moreUkAirports, ...africaAirports, ...africaExtra, ...worldAirports, ...hubAirports, ...guideAirports, ...caribbeanAirports];
 
 /** Autocomplete lists for the enquiry form: Africa first, then worldwide. */
 export const fromSuggestions = [...ukAirports, ...moreUkAirports];
-export const toSuggestions = [...africaAirports, ...africaExtra, ...worldAirports];
+export const toSuggestions = [...africaAirports, ...africaExtra, ...worldAirports, ...caribbeanAirports];

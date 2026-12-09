@@ -1,5 +1,6 @@
 import { Mail, Phone, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import type { FareState } from "./QuoteActions";
 import FlightEnquiryForm, { type KnownFlight } from "./FlightEnquiryForm";
 
 const DEFAULT_PAX = { adults: 1, children: 0, infants: 0 };
@@ -8,7 +9,7 @@ const DEFAULT_PAX = { adults: 1, children: 0, infants: 0 };
  * Prominent inline enquiry: agent contact on the left, the same FlightEnquiryForm the dialog uses
  * on the right (same fields, validation and /api/enquiry). Soft-blue band, light UI.
  */
-export default function EnquirySection({ flight, routeLabel, live }: { flight: KnownFlight; routeLabel: string; live: boolean }) {
+export default function EnquirySection({ flight, routeLabel, state }: { flight: KnownFlight; routeLabel: string; state: FareState }) {
   const { phone, phoneIntl, phoneLabel, email, emailLabel } = siteConfig.contact;
   return (
     <section
@@ -20,7 +21,7 @@ export default function EnquirySection({ flight, routeLabel, live }: { flight: K
         <div className="lg:sticky lg:top-24">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
             <span aria-hidden className="h-0.5 w-6 rounded-full bg-gradient-to-r from-primary to-green" />
-            {live ? "Request this fare" : "Request a new quote"}
+            {state === "fare" ? "Request this fare" : state === "expired" ? "Request a new quote" : "Check fares for your dates"}
           </p>
           <h2 id="enquire-title" className="mt-3 text-balance font-display text-3xl leading-tight text-navy sm:text-4xl">
             Get your quote for {routeLabel}

@@ -12,9 +12,13 @@ export type QuoteSummaryData = {
   tripLabel: string;
   cabinLabel: string;
   airline: string;
-  priceGBP: number;
+  priceGBP: number | null;
   taxesIncluded?: boolean;
-  live: boolean;
+  /**
+   * "fare": supplier-verified, live fare (price shown) · "expired": a verified fare past its expiry ·
+   * "quote": no verified fare (sample/unverified record): route only, never described as available or expired.
+   */
+  state: FareState;
   /** Destination photo + city for the card header (optional). */
   image?: string;
   toCity?: string;
@@ -25,6 +29,8 @@ export type QuoteSummaryData = {
  * An optional CustomEvent detail (EnquiryPrefill) pre-fills the form.
  */
 export const OPEN_QUOTE_EVENT = "open-quote-dialog";
+
+export type FareState = "fare" | "expired" | "quote";
 
 const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
 
@@ -61,7 +67,7 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
 
   // Fares are "starting from" prices, not live fares: show the per-person price only. No traveller
   // counter or total here (it would imply live pricing); travellers are asked in the enquiry form.
-  const ctaText = summary.live ? "Request this flight" : "Request a new quote";
+  const ctaText = summary.state === "fare" ? "Request this flight" : summary.state === "expired" ? "Request a new quote" : "Check fares for your dates";
 
   return (
     <>
@@ -81,7 +87,7 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
         </div>
         <div className="p-5">
 
-        {summary.live ? (
+        {summary.state === "fare" && summary.priceGBP != null ? (
           <div>
             <div className="rounded-2xl bg-mist px-4 py-4">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary-strong">Starting from</p>
@@ -101,9 +107,13 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
               </li>
             </ul>
           </div>
-        ) : (
+        ) : summary.state === "expired" ? (
           <p className="rounded-xl bg-mist px-4 py-3 text-sm text-navy">
             This fare is no longer available. Ask us for today&apos;s price on this route.
+          </p>
+        ) : (
+          <p className="rounded-xl bg-mist px-4 py-3 text-sm text-navy">
+            Fares on this route depend on your dates. Tell us when you&apos;d like to travel and we&apos;ll check them for you.
           </p>
         )}
 
@@ -131,14 +141,14 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
       <div data-mobile-bar className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgba(6,29,52,0.08)] backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-4">
           <p className="min-w-0 text-sm leading-tight">
-            {summary.live ? (
+            {summary.state === "fare" && summary.priceGBP != null ? (
               <>
                 <span className="block text-xs text-muted">Starting from</span>
                 <span className="font-display text-xl tabular-nums text-navy">{gbp.format(summary.priceGBP)}</span>
                 <span className="text-xs text-muted"> pp</span>
               </>
             ) : (
-              <span className="text-muted">Fare no longer available</span>
+              <span className="text-muted">{summary.state === "expired" ? "Fare no longer available" : "Fares for your dates"}</span>
             )}
           </p>
           <button

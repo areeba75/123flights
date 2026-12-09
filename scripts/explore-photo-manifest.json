@@ -653,5 +653,58 @@
     "title": "File:Victoria Falls - VicFalls3472.jpg",
     "file": "zimbabwe-why-vicfalls.jpg",
     "alt": "Victoria Falls at sunset, seen from the Zimbabwe side"
+  },
+  "routes/lahore": {
+    "title": "File:Badshahi mosque of Lahore, Pakistan.jpg",
+    "file": "route-lahore-badshahi-mosque.jpg",
+    "alt": "The red sandstone Badshahi Mosque in Lahore with its white marble domes",
+    "size": [
+      1600,
+      1068
+    ]
+  },
+  "routes/mumbai": {
+    "title": "File:Panoramic view of Taj Palace Hotel and Taj Tower with the iconic Gateway of India in the background.jpg",
+    "file": "route-mumbai-gateway-of-india.jpg",
+    "alt": "The Taj Mahal Palace hotel and the Gateway of India on Mumbai's waterfront",
+    "size": [
+      1600,
+      1068
+    ]
+  },
+  "caribbean/barbados": {
+    "title": "File:Bathsheba, Barbados 08.jpg",
+    "file": "caribbean-barbados-bathsheba.jpg",
+    "alt": "Palm trees above the Atlantic surf and rock formations at Bathsheba on the east coast of Barbados"
+  },
+  "caribbean/antigua": {
+    "title": "File:TurnerBeachAntigua.JPG",
+    "file": "caribbean-antigua-turner-beach.jpg",
+    "alt": "Turquoise water and a green headland at Turner Beach, Antigua"
+  },
+  "caribbean/jamaica": {
+    "title": "File:Dunns River Falls climb.JPG",
+    "file": "caribbean-jamaica-dunns-river-falls.jpg",
+    "alt": "Visitors climbing the tiered cascades of Dunn's River Falls in Jamaica"
+  },
+  "caribbean/stlucia": {
+    "title": "File:St Lucia Pitons 2008.jpg",
+    "file": "caribbean-st-lucia-pitons.jpg",
+    "alt": "The twin volcanic peaks of the Pitons rising from the sea in St Lucia"
+  },
+  "caribbean/tobago": {
+    "title": "File:Castara Bay (Tobago 2009).jpg",
+    "file": "caribbean-tobago-castara-bay.jpg",
+    "alt": "Forested hills around the sandy curve of Castara Bay, Tobago"
+  },
+  "caribbean/grenada": {
+    "title": "File:Grand Anse Beach Grenada.jpg",
+    "file": "caribbean-grenada-grand-anse.jpg",
+    "alt": "Gentle waves on the long golden sand of Grand Anse Beach, Grenada"
+  },
+  "caribbean/stkitts": {
+    "title": "File:St. Kitts Basseterre Frigate Bay.jpg",
+    "file": "caribbean-st-kitts-frigate-bay.jpg",
+    "alt": "The turquoise curve of Frigate Bay seen from Timothy Hill, St Kitts"
   }
 }

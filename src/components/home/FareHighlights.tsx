@@ -20,16 +20,21 @@ export default async function FareHighlights() {
     .map((region) => ({ region, fares: pickFares(offers.filter((o) => regionOf(airportByCode(o.to)) === region), PER_REGION).map(toFareCard) }))
     .filter((g) => g.fares.length > 0);
   if (!groups.length) return null;
+  const priced = groups.some((g) => g.fares.some((f) => f.price));
 
   return (
     <section aria-labelledby="fares-title" className="bg-white py-16 sm:py-24">
       <div className="container-site">
         <SectionHeading
           id="fares-title"
-          eyebrow="Recently checked fares"
-          title="Flight deals from the UK"
-          intro="Starting-from fares, Africa first and worldwide. Prices are per person and confirmed before you pay."
-          action={<SectionCta href={routes.flights} variant="outline">See all fares</SectionCta>}
+          eyebrow={priced ? "Starting-from fares" : "Popular routes"}
+          title={priced ? "Flight deals from the UK" : "Popular flights from the UK"}
+          intro={
+            priced
+              ? "Starting-from fares, Africa first and worldwide. Prices are per person and confirmed before you pay."
+              : "Africa first and worldwide. Tell us your dates and we'll check fares on any of these routes for you."
+          }
+          action={<SectionCta href={routes.flights} variant="outline">{priced ? "See all fares" : "See all routes"}</SectionCta>}
         />
         <Reveal>
           <FareTabs groups={groups} />

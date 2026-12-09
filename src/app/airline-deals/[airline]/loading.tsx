@@ -6,7 +6,7 @@
 export default function Loading() {
   const bar = "animate-pulse rounded bg-mist";
   return (
-    <main aria-busy="true" aria-label="Loading airline guide">
+    <main className="min-h-[150vh]" aria-busy="true" aria-label="Loading airline guide">
       <section className="bg-white">
         <div className="container-site pb-12 pt-6">
           <div className={`${bar} h-4 w-48`} />

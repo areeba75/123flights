@@ -1,3 +1,5 @@
+import { routes } from "@/config/site";
+import { offerSlug } from "@/lib/offer-slug";
 import { airlineLogos, type AirlineLogo } from "@/data/airlines";
 import type { Offer } from "@/data/offers";
 import { cabinLabel, formatGBP, formatMonth, stopsLabel, tripLabel } from "@/lib/format";
@@ -16,14 +18,22 @@ export type FareCardData = {
   stops: string; // "Direct" / "1 stop via Istanbul"
   trip: string; // "Return" / "One way"
   cabin: string; // "Economy"
-  travel: string; // "Jan – Mar 2027"
-  price: string; // "£548"
+  /** "Jan – Mar 2027"; null when the fare is not publishable (route card). */
+  travel: string | null;
+  /** "£548"; null = no verified fare: the card shows an enquiry CTA instead of a price. */
+  price: string | null;
+  /** Prefilled quote form for this route (used when there is no publishable price). */
+  quoteHref: string;
 };
+
+/** Quote form prefilled from an offer's route (from, to, cabin, trip). Works for priced and unpriced offers. */
+/** Readable quote URL for an offer's route, e.g. /request-a-quote/london-heathrow-to-dubai-emirates. */
+export const offerQuoteHref = (o: Pick<Offer, "id">) => `${routes.quote}/${offerSlug(o.id)}`;
 
 export function toFareCard(o: Offer): FareCardData {
   const via = o.via ? (airportByCode(o.via)?.city ?? o.via) : undefined;
-  const start = formatMonth(o.travelFrom);
-  const end = formatMonth(o.travelTo);
+  const start = o.travelFrom ? formatMonth(o.travelFrom) : "";
+  const end = o.travelTo ? formatMonth(o.travelTo) : "";
   return {
     id: o.id,
     fromCity: airportByCode(o.from)?.city ?? o.from,
@@ -36,8 +46,9 @@ export function toFareCard(o: Offer): FareCardData {
     trip: tripLabel[o.trip],
     cabin: cabinLabel[o.cabin],
     // "Jan – Mar 2027" within one year, "Nov 2026 – Feb 2027" across years.
-    travel: start === end ? start : start.slice(-4) === end.slice(-4) ? `${start.slice(0, -5)} – ${end}` : `${start} – ${end}`,
-    price: formatGBP(o.priceGBP),
+    travel: !start || !end ? null : start === end ? start : start.slice(-4) === end.slice(-4) ? `${start.slice(0, -5)} – ${end}` : `${start} – ${end}`,
+    price: o.fareShown && o.priceGBP != null ? formatGBP(o.priceGBP) : null,
+    quoteHref: offerQuoteHref(o),
   };
 }
 

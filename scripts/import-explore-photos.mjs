@@ -3,7 +3,7 @@
 //   node scripts/import-explore-photos.mjs            → download missing photos, refresh credits
 //   node scripts/import-explore-photos.mjs --force    → re-download every photo
 //
-// Reads scripts/explore-photo-manifest.json ({ "<country>/<key>": { title, file, alt, author? } }), looks up each
+// Reads scripts/explore-photo-manifest.json ({ "<country>/<key>": { title, file, alt, author?, size? } }), looks up each
 // Commons file's licence + author through the public Wikipedia API (shared Commons repository), refuses anything
 // that is not CC0 / public domain / CC BY / CC BY-SA, saves a 4:3 crop (max 1280 px, JPEG q72) to
 // public/images/destinations/explore/, then writes src/data/explore-photos.ts and docs/image-credits.md.
@@ -38,7 +38,7 @@ const record = {};
 
 for (const [id, m] of Object.entries(manifest)) {
   const j = await get(
-    `https://en.wikipedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent(m.title)}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1600&iiextmetadatafilter=LicenseShortName|LicenseUrl|Artist`,
+    `https://en.wikipedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent(m.title)}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=${m.size ? 2400 : 1600}&iiextmetadatafilter=LicenseShortName|LicenseUrl|Artist`,
   );
   const ii = Object.values(j.query.pages)[0].imageinfo?.[0];
   if (!ii) throw new Error(`${id}: ${m.title} not found on Commons`);
@@ -47,7 +47,9 @@ for (const [id, m] of Object.entries(manifest)) {
   const file = path.join(outDir, m.file);
   if (force || !existsSync(file)) {
     const buf = await get(ii.thumburl, "buffer");
-    await sharp(buf).rotate().resize({ width: 1280, height: 960, fit: "cover", position: "attention", withoutEnlargement: true }).jpeg({ quality: 72, mozjpeg: true }).toFile(file);
+    // Optional `size: [w, h]` per entry (e.g. wide 3:2 route/hero photos); default 4:3, max 1280 px.
+    const [w, h] = m.size ?? [1280, 960];
+    await sharp(buf).rotate().resize({ width: w, height: h, fit: "cover", position: "attention", withoutEnlargement: true }).jpeg({ quality: 72, mozjpeg: true }).toFile(file);
   }
   const { width, height } = await sharp(file).metadata();
   record[id] = {

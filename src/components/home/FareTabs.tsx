@@ -1,14 +1,13 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import FareCard from "@/components/flights/FareCard";
+import FareRow from "./FareRow";
 import type { FareCardData } from "@/lib/fare-card";
 import { cn } from "@/lib/utils";
 
 /**
- * Region tabs over compact fare cards (WAI-ARIA tabs: arrow keys / Home / End move between tabs).
- * Cards stay photo-free and calm, styled like an agency offer: route on top, the fare as the focal
- * point, then the facts (from price, per person, trip type; no checked date). Phones show three per region.
+ * Region tabs over compact fare rows. Arrow keys, Home and End move between tabs.
+ * Phones show three routes per region.
  */
 export default function FareTabs({ groups }: { groups: { region: string; fares: FareCardData[] }[] }) {
   const uid = useId();
@@ -66,10 +65,10 @@ export default function FareTabs({ groups }: { groups: { region: string; fares: 
           aria-labelledby={`${uid}-tab-${i}`}
           hidden={i !== active}
           tabIndex={0}
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="mx-auto grid w-full gap-3 lg:max-w-5xl"
         >
           {g.fares.map((f, n) => (
-            <FareCard key={f.id} fare={f} className={cn(n >= 3 && "max-sm:hidden")} />
+            <FareRow key={f.id} fare={f} className={cn(n >= 3 && "max-sm:hidden")} />
           ))}
         </div>
       ))}

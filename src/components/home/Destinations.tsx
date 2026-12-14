@@ -62,9 +62,8 @@ function DestinationTile({ d }: { d: Destination }) {
           className="-z-20 object-cover transition-transform duration-500 ease-out group-hover:scale-103 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       )}
-      {/* Darken the left/bottom for legible text, keep the photo bright on the right. */}
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/75 via-navy/35 to-navy/5" />
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/75 via-navy/10 to-navy/25" />
+      {/* Protect the labels at the top and bottom while leaving the middle open. */}
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/80 via-navy/5 to-navy/75" />
 
       <span className="flex items-start justify-between gap-3">
         <span className={cn("inline-flex items-center gap-2 font-medium", large ? "text-sm" : "text-xs")}>

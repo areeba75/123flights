@@ -1,23 +1,26 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import HeroSlideshow from "@/components/motion/HeroSlideshow";
 import type { HeroSlide } from "@/data/home";
 
 /**
  * Hero for inner pages, with a visible breadcrumb. Pass `slides` for an auto-swiping photo
- * background; without it, a plain navy band with a giant-code watermark.
+ * background or `backgroundImage` for a single photo. The default is a navy band.
  */
 export default function PageHero({
   crumbs,
   title,
   intro,
   slides,
+  backgroundImage,
   children,
 }: {
   crumbs: { label: string; href?: string }[];
   title: React.ReactNode;
   intro?: React.ReactNode;
   slides?: HeroSlide[];
+  backgroundImage?: string;
   children?: React.ReactNode;
 }) {
   const content = (
@@ -64,13 +67,18 @@ export default function PageHero({
 
   return (
     <section aria-labelledby="page-title" className="relative isolate overflow-hidden bg-navy text-white">
-      {/* Decorative giant code watermark, part of the "Journey Home" look. */}
-      {/* Letters come from CSS (::before): decoration, not text content (WCAG 1.4.3). Looks identical. */}
-      <span
-        aria-hidden
-        data-watermark="UK→"
-        className="pointer-events-none absolute -right-6 -top-10 -z-10 font-display text-[16rem] leading-none text-white/[0.04] before:content-[attr(data-watermark)] sm:text-[22rem]"
-      />
+      {backgroundImage ? (
+        <>
+          <FlightHeroImage src={backgroundImage} alt="" className="-z-20 object-cover object-[center_56%]" />
+          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/85 via-navy-deep/58 via-42% to-transparent lg:bg-gradient-to-r lg:from-navy-deep/86 lg:via-navy-deep/60 lg:via-42% lg:to-transparent" />
+        </>
+      ) : (
+        <span
+          aria-hidden
+          data-watermark="UK→"
+          className="pointer-events-none absolute -right-6 -top-10 -z-10 font-display text-[16rem] leading-none text-white/[0.04] before:content-[attr(data-watermark)] sm:text-[22rem]"
+        />
+      )}
       <div className="container-site pb-10 pt-6 lg:pb-14 lg:pt-10">{content}</div>
     </section>
   );

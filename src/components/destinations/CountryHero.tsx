@@ -11,7 +11,7 @@ import { formatGBP } from "@/lib/format";
 
 /**
  * Hero for the country pages: the FLIGHT journey (/flights-to/[slug], default) and the HOLIDAY journey
- * (/holidays/destinations/[slug], variant="holiday": own breadcrumb, H1, CTA, no route card or fare). Server component, CSS-only motion (globals.css
+ * (/holidays/[slug], variant="holiday": own breadcrumb, H1, CTA, no route card or fare). Server component, CSS-only motion (globals.css
  * "Country page hero"):
  * - Photo: slow cinematic drift on tablet/desktop, a single gentle settle on phones, none for reduced
  *   motion. Slight contrast/colour lift; a left-weighted navy gradient keeps text readable without dulling it.
@@ -63,10 +63,8 @@ export default function CountryHero({
           className="hero-photo object-cover contrast-[1.06] saturate-[1.15] will-change-transform"
         />
       </div>
-      {/* Readability: strong on the left behind the copy, clear on the right; soft vignette top and bottom. */}
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/60 from-5% via-navy/25 via-45% to-transparent to-70% max-lg:from-navy/55 max-lg:from-0% max-lg:via-50% max-lg:to-100% max-lg:via-navy/30 max-lg:to-navy/10" />
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/40 via-transparent to-navy/15" />
-      <span aria-hidden className="absolute -left-32 top-1/3 -z-10 size-96 rounded-full bg-primary/15 blur-3xl" />
+      {/* Follow the copy column on desktop and leave space for the photo below it on mobile. */}
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/78 via-navy-deep/68 via-65% to-transparent lg:bg-gradient-to-r lg:from-navy-deep/85 lg:via-navy-deep/55 lg:via-48% lg:to-transparent lg:to-78%" />
 
       <div className="container-site">
         <nav aria-label="Breadcrumb">

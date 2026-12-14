@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight, CalendarDays, PlaneTakeoff } from "lucide-react";
 import type { FareCardData } from "@/lib/fare-card";
 import { offerPath } from "@/lib/offer-slug";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,19 @@ import { cn } from "@/lib/utils";
  * the focal point, then the facts: indicative, per person, trip type, cabin, travel period (no last-checked date: client, 25 Nov 2026)
  * (CLAUDE.md rule 1). The whole card is clickable through the "View fare" link (::after overlay).
  */
-export default function FareCard({ fare: f, className, as: Tag = "article" }: { fare: FareCardData; className?: string; as?: "article" | "li" }) {
+export default function FareCard({
+  fare: f,
+  className,
+  as: Tag = "article",
+  variant = "default",
+}: {
+  fare: FareCardData;
+  className?: string;
+  as?: "article" | "li";
+  /** "ticket": boarding-pass look (big airport codes, perforated stub with side notches). Notches assume a white section. */
+  variant?: "default" | "ticket";
+}) {
+  if (variant === "ticket") return <TicketCard fare={f} className={className} as={Tag} />;
   return (
     <Tag
       className={cn(
@@ -80,6 +92,110 @@ export default function FareCard({ fare: f, className, as: Tag = "article" }: { 
         <Link
           href={f.price ? offerPath(f) : f.quoteHref}
           className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-primary px-4 text-sm font-bold text-primary transition-colors after:absolute after:inset-0 after:rounded-2xl group-hover:bg-primary group-hover:text-white"
+        >
+          {f.price ? "View fare" : "Check fares"}
+          <ArrowRight aria-hidden className="size-4" />
+          <span className="sr-only">
+            : {f.airline}, {f.fromCity} to {f.toCity}, {f.trip.toLowerCase()}
+            {f.price ? `, ${f.price} per person` : ", for your dates"}
+          </span>
+        </Link>
+      </div>
+    </Tag>
+  );
+}
+
+/** Boarding-pass style card, long and horizontal from md: ticket body, perforation with notches, stub with the CTA. */
+function TicketCard({ fare: f, className, as: Tag }: { fare: FareCardData; className?: string; as: "article" | "li" }) {
+  return (
+    <Tag
+      className={cn(
+        "group relative flex flex-col rounded-3xl border border-primary/20 bg-white shadow-md shadow-navy/10 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-lg has-[a:focus-visible]:border-primary motion-reduce:hover:translate-y-0 md:flex-row",
+        className,
+      )}
+    >
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-t-3xl bg-gradient-to-b from-accent-soft to-white md:rounded-l-3xl md:rounded-tr-none md:bg-gradient-to-r">
+        <span aria-hidden className="block h-1.5 bg-gradient-to-r from-primary via-cyan to-green" />
+        <div className="flex flex-1 flex-col justify-center gap-4 px-5 py-5 md:px-7">
+          <div className="flex items-center justify-between gap-3">
+            <span className="flex h-12 w-24 shrink-0 items-center justify-center rounded-xl bg-white px-2 shadow-sm shadow-navy/10">
+              {f.logo ? (
+                <Image src={f.logo.src} alt={f.airline} width={f.logo.width} height={f.logo.height} sizes="6rem" className="h-auto max-h-8 w-auto max-w-full object-contain" />
+              ) : (
+                <span className="text-center text-xs font-bold leading-tight text-navy">{f.airline}</span>
+              )}
+            </span>
+            <span aria-hidden className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-primary-strong">Flight enquiry</span>
+          </div>
+
+          <div aria-hidden className="flex items-center gap-4">
+            <div>
+              <p className="font-display text-4xl leading-none text-navy md:text-5xl">{f.fromCode}</p>
+              <p className="mt-1 text-xs text-muted">{f.fromCity}</p>
+            </div>
+            <div className="flex flex-1 items-center gap-1.5 text-primary">
+              <span className="h-px flex-1 border-t-2 border-dashed border-primary/40" />
+              <PlaneTakeoff className="size-5 shrink-0" />
+              <span className="h-px flex-1 border-t-2 border-dashed border-primary/40" />
+            </div>
+            <div className="text-right">
+              <p className="font-display text-4xl leading-none text-navy md:text-5xl">{f.toCode}</p>
+              <p className="mt-1 text-xs text-muted">{f.toCity}</p>
+            </div>
+          </div>
+          <h3 className="sr-only">
+            {f.fromCity} to {f.toCity}
+          </h3>
+
+          <dl className="grid grid-cols-3 gap-2 text-xs">
+            <div>
+              <dt className="font-medium uppercase tracking-wider text-muted">Cabin</dt>
+              <dd className="mt-0.5 text-sm font-semibold text-navy">{f.cabin}</dd>
+            </div>
+            <div>
+              <dt className="font-medium uppercase tracking-wider text-muted">Trip</dt>
+              <dd className="mt-0.5 text-sm font-semibold text-navy">{f.trip}</dd>
+            </div>
+            <div>
+              <dt className="font-medium uppercase tracking-wider text-muted">Route</dt>
+              <dd className="mt-0.5 text-sm font-semibold text-navy">{f.stops}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      {/* Perforation: horizontal on phones, vertical from md; a notch is cut into each end. */}
+      <div aria-hidden className="relative h-0 border-t-2 border-dashed border-primary/30 md:h-auto md:w-0 md:border-l-2 md:border-t-0">
+        <span className="absolute -left-3.5 -top-3.5 size-7 rounded-full border border-primary/20 bg-white [clip-path:inset(0_0_0_50%)] md:-left-3.5 md:-top-3.5 md:[clip-path:inset(50%_0_0_0)]" />
+        <span className="absolute -right-3.5 -top-3.5 size-7 rounded-full border border-primary/20 bg-white [clip-path:inset(0_50%_0_0)] md:-bottom-3.5 md:left-auto md:right-auto md:-left-3.5 md:top-auto md:[clip-path:inset(0_0_50%_0)]" />
+      </div>
+
+      <div className="flex flex-col justify-center gap-4 px-5 pb-5 pt-5 md:w-72 md:shrink-0 md:px-7">
+        {f.price ? (
+          <div>
+            <p className="text-xs font-medium text-muted">From</p>
+            <p className="font-display text-3xl tabular-nums leading-tight text-navy">
+              {f.price}
+              <span className="ml-1 font-sans text-xs font-medium tracking-normal text-muted">per person</span>
+            </p>
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
+              <CalendarDays aria-hidden className="size-3.5 shrink-0" />
+              Travel {f.travel}
+            </p>
+          </div>
+        ) : (
+          <div>
+            <p className="text-xs font-medium text-muted">Fares for your dates</p>
+            <p className="font-display text-xl leading-tight text-navy">Get a personalised quote</p>
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
+              <CalendarDays aria-hidden className="size-3.5 shrink-0" />
+              Free, no obligation
+            </p>
+          </div>
+        )}
+        <Link
+          href={f.price ? offerPath(f) : f.quoteHref}
+          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border-2 border-primary px-4 text-sm font-bold text-primary transition-colors after:absolute after:inset-0 after:rounded-3xl group-hover:bg-primary group-hover:text-white"
         >
           {f.price ? "View fare" : "Check fares"}
           <ArrowRight aria-hidden className="size-4" />

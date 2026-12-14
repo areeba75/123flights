@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, BadgeCheck, ChevronRight, Headset, Phone, Plane } from "lucide-react";
+import { ArrowDown, ChevronRight, Phone, Plane } from "lucide-react";
 import EnquiryForm from "@/components/enquiry/EnquiryForm";
 import AirlineMark from "@/components/flight-deals/AirlineMark";
 import { routes, siteConfig } from "@/config/site";
@@ -24,8 +24,7 @@ export function AccentRule({ colours, className }: { colours: string[]; classNam
 function JourneyStrip({ stops }: { stops: NonNullable<AirlineGuide["journey"]> }) {
   return (
     <div className="rounded-2xl bg-white/95 p-3.5 shadow-xl shadow-navy/15 backdrop-blur sm:p-4">
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">How the journey works</p>
-      <ol className="mt-2 flex items-center gap-1.5 sm:gap-2">
+      <ol aria-label="Typical journey" className="flex items-center gap-1.5 sm:gap-2">
         {stops.map((s, i) => (
           <li key={s.code} className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             {i > 0 && (
@@ -87,15 +86,11 @@ export default function AirlineHero({ airline }: { airline: AirlineGuide }) {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-4">
               <AirlineMark logo={logo} iata={airline.iata} />
-              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
-                <AccentRule colours={airline.accent} />
-                Airline guide · United Kingdom
-              </p>
+              <AccentRule colours={airline.accent} />
             </div>
-            <h1 id="airline-title" className="mt-5 text-balance font-display text-4xl leading-[1.05] text-navy sm:text-5xl lg:text-6xl">
-              {hero.heading}
+            <h1 id="airline-title" className="mt-4 max-w-2xl text-balance font-display text-4xl leading-[1.05] text-navy sm:text-5xl lg:text-6xl">
+              {name} flights from the UK
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-7 text-muted sm:text-lg">{hero.intro}</p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <QuoteScrollButton targetId={AIRLINE_QUOTE_ID} className="px-6 text-sm">
@@ -109,8 +104,8 @@ export default function AirlineHero({ airline }: { airline: AirlineGuide }) {
               </a>
             </div>
 
-            <div className="relative mt-8 pb-6 sm:pb-8">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-accent-soft shadow-2xl shadow-navy/15 ring-1 ring-line">
+            <div className={airline.journey ? "relative mt-7 pb-5" : "relative mt-7"}>
+              <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-accent-soft shadow-lg shadow-navy/10 ring-1 ring-line">
                 <Image
                   src={hero.image.src}
                   alt={hero.image.alt}
@@ -140,37 +135,26 @@ export default function AirlineHero({ airline }: { airline: AirlineGuide }) {
                 layout="compact"
                 dense
                 defaultValues={{ notes: `Preferred airline: ${name}` }}
-                cabinHint={`Cabins vary by route and aircraft. We confirm what ${shortName} offers for your dates.`}
+                cabinHint="Cabins vary by flight."
                 className="border-0 bg-transparent p-0 shadow-none sm:p-0"
                 heading={
                   <div className="mb-4">
                     <h2 className="font-display text-2xl leading-tight text-navy">Get my flight quote</h2>
                     <p className="mt-1 text-sm leading-5 text-muted">
-                      Tell us your route and dates. We&apos;ll check {shortName} first and compare other options for you.
+                      Free quote for your route and dates.
                     </p>
                   </div>
                 }
               />
             </div>
-            <ul className="mt-4 grid gap-2 px-1 text-sm text-navy">
-              <li className="flex items-center gap-2">
-                <Headset aria-hidden className="size-4 text-primary" /> London-based travel team
-              </li>
-              <li className="flex items-center gap-2">
-                <BadgeCheck aria-hidden className="size-4 text-primary" /> Free, no-obligation quotes
-              </li>
-              <li>
-                <a href={`tel:${phoneIntl}`} className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-primary">
-                  <Phone aria-hidden className="size-4 text-primary" /> Prefer to talk? {phone}
-                </a>
-              </li>
-            </ul>
+            <a href={`tel:${phoneIntl}`} className="mt-3 inline-flex min-h-11 items-center gap-2 px-1 text-sm font-semibold text-navy hover:text-primary">
+              <Phone aria-hidden className="size-4 text-primary" /> Call our London team: {phone}
+            </a>
           </div>
         </div>
 
         <p className="mt-6 max-w-3xl text-xs leading-5 text-muted">
-          123Flights is an independent UK travel agency. We are not affiliated with, or endorsed by, {name}; its name, logo and aircraft
-          images are used only to identify the airline. Fares and availability are confirmed by our travel team when we quote.
+          123Flights is an independent UK travel agency with no affiliation or endorsement from {name}.
         </p>
       </div>
     </section>

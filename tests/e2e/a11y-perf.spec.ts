@@ -9,7 +9,7 @@ import { expect, test } from "@playwright/test";
  */
 const TEMPLATES = [
   "/", "/flights", "/flights/lhr-los-01", "/flights/results?from=LHR&to=LOS", "/flight-deals", "/airline-deals/emirates",
-  "/holidays", "/flights-to/nigeria", "/holidays/destinations/kenya", "/request-a-quote", "/contact", "/privacy-policy", "/thank-you",
+  "/holidays", "/flights-to/nigeria", "/holidays/kenya", "/request-a-quote", "/contact", "/privacy-policy", "/thank-you",
 ];
 
 test.describe("site-wide accessibility", () => {

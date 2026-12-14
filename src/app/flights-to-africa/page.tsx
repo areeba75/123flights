@@ -82,7 +82,7 @@ export default function FlightsToAfricaPage() {
           sizes="100vw"
           className="-z-20 object-cover"
         />
-        <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/80 via-navy/55 to-navy/85 lg:from-navy/75 lg:via-navy/45 lg:to-navy/80" />
+        <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/80 via-navy-deep/50 via-42% to-transparent lg:bg-gradient-to-r lg:from-navy-deep/88 lg:via-navy-deep/62 lg:to-transparent" />
         {/* Copy on top, the enquiry form full width underneath in its horizontal ("wide") layout (client, 7 Dec 2026). */}
         <div className="container-site grid gap-5 pb-8 pt-4 sm:gap-4 sm:pt-8 xl:gap-8 lg:pb-14 xl:pt-12">
           <div>
@@ -322,7 +322,7 @@ export default function FlightsToAfricaPage() {
       <section data-hide-sticky-cta aria-labelledby="final-title" className="bg-white px-4 py-14 sm:py-20">
         <div className="container-site relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-12 text-white sm:px-12 sm:py-16">
           <Image src="/images/destinations/accra.jpg" alt="" fill sizes="(min-width: 1280px) 64rem, 100vw" className="-z-20 object-cover" />
-          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/75 to-navy/45" />
+          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/90 via-navy-deep/75 via-65% to-navy-deep/40 sm:bg-gradient-to-r sm:from-navy-deep/92 sm:via-navy-deep/70 sm:to-transparent" />
           <h2 id="final-title" className="max-w-xl font-display text-3xl leading-tight sm:text-5xl">Ready to Fly to Africa?</h2>
           <p className="mt-4 max-w-lg text-base leading-7 text-white/90">
             Tell us where and when you&apos;d like to travel. Our team can help you explore flight options for your journey.

@@ -183,7 +183,7 @@ export default function FlightsMenu({ groups, label = "Flights" }: { groups: Fli
               {everOpened && (
                 <Image src="/images/destinations/worldwide.jpg" alt="" fill sizes="14rem" className="-z-20 object-cover object-bottom opacity-70" />
               )}
-              <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-primary-strong via-primary-strong/85 to-navy/60" />
+              <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/90 via-navy-deep/65 to-transparent" />
               <div>
                 <p className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-primary-strong">
                   <Plane aria-hidden className="size-3.5 fill-primary-strong" /> Flights
@@ -191,7 +191,7 @@ export default function FlightsMenu({ groups, label = "Flights" }: { groups: Fli
                 <p className="mt-4 font-display text-3xl leading-[1.05]">Explore flights worldwide</p>
                 <p className="mt-3 text-sm leading-6 text-white/85">Find fares to top destinations from the UK.</p>
               </div>
-              <ul className="mt-8 grid gap-3 text-sm">
+              <ul className="mt-8 grid gap-3 rounded-xl bg-navy-deep/80 p-3 text-sm">
                 {promise.map(({ icon: Icon, text }) => (
                   <li key={text} className="flex items-center gap-2.5">
                     <Icon aria-hidden className="size-4 shrink-0 text-accent" /> {text}

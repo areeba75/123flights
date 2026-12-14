@@ -32,7 +32,7 @@ export default function DestinationBand({
       className={cn("relative isolate flex flex-col justify-end overflow-hidden rounded-3xl bg-navy px-6 py-10 text-white sm:px-8", className)}
     >
         <Image src={image} alt="" fill sizes="(min-width: 1024px) 32rem, 100vw" className="-z-20 object-cover" />
-        <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/95 via-navy/60 to-navy/10" />
+        <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/92 via-navy-deep/55 to-transparent" />
         <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-accent">
           <span aria-hidden className="h-0.5 w-6 rounded-full bg-green" />
           Discover {country.name}

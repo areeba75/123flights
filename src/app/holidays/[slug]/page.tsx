@@ -15,6 +15,7 @@ import PhotoCredits from "@/components/destinations/PhotoCredits";
 import FaqSection from "@/components/faq/FaqSection";
 import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
 import HolidayEnquiryForm from "@/components/holidays/HolidayEnquiryForm";
+import HolidaySectionBackdrop, { holidayPhotoSectionClass } from "@/components/holidays/HolidaySectionBackdrop";
 import { countries, countryAirports, countryBySlug, countryPath, countryRegion, holidayPath } from "@/data/countries";
 import { exploreFor } from "@/data/country-explore";
 import { explorePhotos } from "@/data/explore-photos";
@@ -25,7 +26,7 @@ import { breadcrumbLd, openGraphFor } from "@/lib/seo";
 import { jsonLd } from "@/lib/utils";
 
 /**
- * HOLIDAY country page (/holidays/destinations/<slug>, 8 Dec 2026). Independent from the FLIGHT page
+ * HOLIDAY country page (/holidays/<slug>, 8 Dec 2026). Independent from the FLIGHT page
  * (/flights-to/<slug>): its own title, description, H1, breadcrumb, FAQs and copy (src/data/holiday-country-guides.ts),
  * and the holiday enquiry form (/api/holiday-enquiry). No fares, schedules or airline routes here.
  * Order: hero → snapshot → Why visit → Top places → holiday styles + itineraries → experiences (Best for) →
@@ -35,7 +36,7 @@ export function generateStaticParams() {
   return countries.filter((c) => holidayGuideFor(c.slug) && exploreFor(c.slug)).map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/holidays/destinations/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/holidays/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const c = countryBySlug(slug);
   const guide = holidayGuideFor(slug);
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: PageProps<"/holidays/destinat
 
 const FORM_HREF = `#${HOLIDAY_FORM_ID}`;
 
-export default async function HolidayCountryPage({ params }: PageProps<"/holidays/destinations/[slug]">) {
+export default async function HolidayCountryPage({ params }: PageProps<"/holidays/[slug]">) {
   const { slug } = await params;
   const c = countryBySlug(slug);
   const guide = holidayGuideFor(slug);
@@ -94,6 +95,12 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
     name: stay.title,
     credit: explorePhotos[stay.photo].credit,
   }));
+  const [experiencesBackdrop, enquiryBackdrop, relatedBackdrop] = [
+    ...new Set([
+      ...guide.stay.map(({ photo }) => explorePhotos[photo].src),
+      ...explore.places.map(({ photo }) => photo.src),
+    ]),
+  ];
 
   return (
     <main>
@@ -144,7 +151,7 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
       <CountryExplore country={c.name} data={explore} />
 
       {/* ---------- Holiday styles + sample itineraries ---------- */}
-      <section id="itineraries" aria-labelledby="itineraries-title" className="scroll-mt-20 bg-white py-16 sm:py-24">
+      <section id="itineraries" aria-labelledby="itineraries-title" className="scroll-mt-20 bg-accent-soft py-14 lg:py-20">
         <div className="container-site">
           <SectionHeading
             id="itineraries-title"
@@ -156,7 +163,7 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
           {styles.length > 0 && (
             <ul aria-label={`Holiday styles that suit ${c.name}`} className="mb-8 flex flex-wrap gap-2">
               {styles.map(({ key, label, icon: Icon }) => (
-                <li key={key} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-accent-soft px-4 text-sm font-semibold text-navy">
+                <li key={key} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-navy">
                   <Icon aria-hidden className="size-4 text-primary" /> {label}
                 </li>
               ))}
@@ -183,10 +190,10 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
         </div>
       </section>
 
-      <CountryBestFor country={c.name} data={explore} />
+      <CountryBestFor country={c.name} data={explore} backdrop={experiencesBackdrop} />
 
       {/* ---------- Where to stay + best time ---------- */}
-      <section id="stay" aria-labelledby="stay-title" className="scroll-mt-20 bg-white py-10 sm:py-14">
+      <section id="stay" aria-labelledby="stay-title" className="scroll-mt-20 bg-white py-14 lg:py-20">
         <div className="container-site">
           <h2 id="stay-title" className="text-balance font-display text-3xl leading-tight tracking-tight text-navy sm:text-4xl">
             Where to stay in {placeName}
@@ -231,7 +238,8 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
       </section>
 
       {/* ---------- Holiday enquiry form ---------- */}
-      <section aria-labelledby="holiday-form-title" data-hide-sticky-cta className="bg-mist py-8 sm:py-12">
+      <section aria-labelledby="holiday-form-title" data-hide-sticky-cta className={holidayPhotoSectionClass}>
+        <HolidaySectionBackdrop src={enquiryBackdrop ?? experiencesBackdrop} />
         <div className="container-site">
           <div id={HOLIDAY_FORM_ID} className="mx-auto max-w-3xl scroll-mt-24 rounded-2xl border border-line bg-white p-4 shadow-sm sm:p-6">
             <HolidayEnquiryForm
@@ -252,7 +260,7 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
         intro="Can't see your question? Our London team is happy to help."
         faqs={guide.faqs}
         group={`${c.slug}-holiday-faqs`}
-        className="bg-white py-16 sm:py-24"
+        className="bg-accent-soft py-14 lg:py-20"
         aside={
           <div className="mt-4">
             <SectionCta href={FORM_HREF} variant="outline">Plan my holiday</SectionCta>
@@ -261,13 +269,15 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
       />
 
       {/* ---------- Related holiday destinations ---------- */}
-      <section aria-labelledby="related-title" className="bg-white pb-16 sm:pb-24">
+      <section aria-labelledby="related-title" className={holidayPhotoSectionClass}>
+        <HolidaySectionBackdrop src={relatedBackdrop ?? experiencesBackdrop} />
         <div className="container-site">
           <SectionHeading
             id="related-title"
             eyebrow="More holidays"
             title={region === "Africa" ? "More holidays in Africa" : "More holiday destinations"}
             action={<SectionCta href="/holidays#destinations" variant="outline">All destinations</SectionCta>}
+            className="lg:max-w-[52%] lg:flex-col lg:items-start"
           />
           <ul aria-label="More holiday destinations" tabIndex={0} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 outline-offset-4 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {related.map((r) => (
@@ -280,7 +290,7 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
       </section>
 
       {/* ---------- The separate flight journey for this country ---------- */}
-      <section aria-labelledby="flights-link-title" className="bg-white pb-10">
+      <section aria-labelledby="flights-link-title" className="bg-white py-10 lg:py-14">
         <div className="container-site">
           <Link
             href={countryPath(c)}

@@ -22,7 +22,7 @@ const HOLIDAYS = "/holidays";
 export default function DestinationsMenu({ groups, label }: { groups: DestinationMenuGroup[]; label: string }) {
   const panelId = useId();
   const { open, setOpen, pathname, rootProps, buttonProps } = useNavMenu(panelId);
-  const inSection = pathname === HOLIDAYS || pathname.startsWith("/holidays/destinations/");
+  const inSection = pathname === HOLIDAYS || pathname.startsWith("/holidays/");
   const close = () => setOpen(false);
   const isClient = useSyncExternalStore(() => () => {}, () => true, () => false);
   const africa = groups.find((g) => g.id === "africa");

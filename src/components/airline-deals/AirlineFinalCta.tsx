@@ -31,9 +31,6 @@ export default function AirlineFinalCta({ airline, formId }: { airline: AirlineG
               <h2 id="airline-cta-title" className="mt-4 max-w-xl text-balance font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
                 Ready to fly with {airline.name}?
               </h2>
-              <p className="mt-3 max-w-lg text-base leading-7 text-white/80">
-                Share your travel dates and destination, and our team can help you explore available {airline.shortName} flight options.
-              </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
               <QuoteScrollButton targetId={formId} className="text-sm">

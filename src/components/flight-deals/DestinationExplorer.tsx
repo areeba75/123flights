@@ -80,7 +80,7 @@ export default function DestinationExplorer({ markets, airlines }: { markets: Ma
               className="-z-10 object-cover"
             />
           )}
-          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/90 via-navy/45 to-navy/10" />
+          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/90 via-navy-deep/40 to-transparent" />
           {code && (
             <span aria-hidden className="absolute -right-2 -top-6 -z-10 font-display text-[7rem] leading-none text-white/15 sm:text-[9rem]">
               {code}

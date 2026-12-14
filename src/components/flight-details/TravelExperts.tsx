@@ -23,7 +23,6 @@ export default function TravelExperts({ route }: { route: string }) {
               sizes="(min-width: 1024px) 30rem, (min-width: 768px) 45vw, 100vw"
               className="object-cover object-[45%_78%]"
             />
-            <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-navy/30 via-transparent to-transparent" />
             <a
               href={`tel:${phoneIntl}`}
               className="absolute right-4 top-4 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-lg backdrop-blur transition-colors hover:bg-white"

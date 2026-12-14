@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
  * 5 Dec 2026: markup rendered from framer-motion's useReducedMotion() differed between server and client
  * (fixed with src/lib/use-prefers-reduced-motion.ts).
  */
-const pages = ["/", "/flights", "/holidays", "/request-a-quote", "/flight-deals", "/flights-to/nigeria", "/holidays/destinations/thailand", "/airline-deals/emirates", "/flights/lhr-los-01"];
+const pages = ["/", "/flights", "/holidays", "/request-a-quote", "/flight-deals", "/flights-to/nigeria", "/holidays/thailand", "/airline-deals/emirates", "/flights/lhr-los-01"];
 
 for (const reducedMotion of ["reduce", "no-preference"] as const) {
   test.describe(`reduced motion: ${reducedMotion}`, () => {

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { MapPin } from "lucide-react";
 import PhotoCredits from "@/components/destinations/PhotoCredits";
 import SectionHeading from "@/components/home/SectionHeading";
+import HolidaySectionBackdrop, { holidayPhotoSectionClass } from "@/components/holidays/HolidaySectionBackdrop";
 import type { CountryExplore as ExploreData, ExplorePlace } from "@/data/country-explore";
 import { cn } from "@/lib/utils";
 
@@ -37,7 +38,7 @@ function PlaceCard({ place, index, count }: { place: ExplorePlace; index: number
         }
         className="-z-10 object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
       />
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/90 via-navy/35 to-transparent" />
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/90 via-navy-deep/35 to-transparent to-85%" />
       <div className="mt-auto p-5 text-white sm:p-6">
         <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
           <MapPin aria-hidden className="size-3.5" />
@@ -57,19 +58,22 @@ function PlaceCard({ place, index, count }: { place: ExplorePlace; index: number
  */
 export default function CountryExplore({ country, data }: { country: string; data: ExploreData }) {
   const { places } = data;
+  const backdrop = places.at(-1)?.photo.src;
   return (
     <section
       id="explore"
       aria-labelledby="explore-title"
       data-mood={data.mood}
-      className="scroll-mt-20 bg-gradient-to-b from-mood-soft/70 to-white py-16 sm:py-24"
+      className={cn("scroll-mt-20", backdrop ? holidayPhotoSectionClass : "bg-mist py-14 lg:py-20")}
     >
+      {backdrop && <HolidaySectionBackdrop src={backdrop} />}
       <div className="container-site">
         <SectionHeading
           id="explore-title"
           eyebrow="Top places to explore"
           title={data.title}
           intro={data.intro}
+          className="lg:max-w-[52%]"
         />
 
         <ul

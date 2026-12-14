@@ -59,7 +59,7 @@ export default function HolidayDestinations({
                   />
                   <span
                     aria-hidden
-                    className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/85 via-navy/25 to-transparent transition-opacity duration-300 group-hover:from-navy/90"
+                    className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/88 via-navy-deep/22 to-transparent to-85%"
                   />
                   <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-navy backdrop-blur">
                     <MapPin aria-hidden className="size-3.5 text-primary" /> {d.name}

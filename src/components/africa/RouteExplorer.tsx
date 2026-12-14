@@ -83,7 +83,7 @@ export default function RouteExplorer({
               {destinationFirst ? (
                 <>
                   {d.image && <Image src={d.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="-z-20 object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />}
-                  <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/95 via-navy-deep/45 to-transparent" />
+                  <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/90 via-navy-deep/55 to-transparent" />
                   <h3 className="flex items-center gap-1.5 font-display text-2xl leading-tight tracking-tight">
                     <MapPin aria-hidden className="size-4 shrink-0" /> {d.city}
                   </h3>

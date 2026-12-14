@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 /**
  * /holidays: Holidays & Destinations (25 Nov 2026: the old /destinations page merged in; /destinations
- * permanently redirects here, flight country pages are at /flights-to/[slug], holiday country pages at /holidays/destinations/[slug]). Agent-assisted enquiries only:
+ * permanently redirects here, flight country pages are at /flights-to/[slug], holiday country pages at /holidays/[slug]). Agent-assisted enquiries only:
  * no packages, availability or booking. Sections: hero + holiday form → destination mosaic (Africa,
  * worldwide) → holiday styles → popular escapes → how it works → FAQs → closing CTA.
  */

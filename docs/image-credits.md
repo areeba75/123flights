@@ -52,6 +52,7 @@ The Ethiopian campaign at `/ethiopian-airline` reuses the existing aircraft and 
 | ethiopia/w-injera | `/images/destinations/explore/ethiopia-why-injera.jpg` | PhoTom - ፎቶም Photography | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Injera_stove_.._and_fresh_Injera_being_cooked.JPG |
 | ethiopia/w-meskel | `/images/destinations/explore/ethiopia-why-meskel.jpg` | Brendan Vaughn (Beevo (talk) ) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Demera_engulfed_in_flame_Meskel_2013.JPG |
 | ethiopia/w-timkat | `/images/destinations/explore/ethiopia-why-timkat.jpg` | Brian Dell Bdell555 | CC0 | https://commons.wikimedia.org/wiki/File:Fasilides_Bath_Timkat.JPG |
+| Dubai International Airport Terminal 3 | `/images/destinations/explore/dubai-airport-terminal-3.webp` | Kurush Pawar | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Terminal_3_-_Emirates_line-up_(7630542592).jpg |
 | Ghana flight hero | `/images/destinations/explore/ghana-independence-arch.webp` | George Appiah | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Independence_Arch_-_Accra,_Ghana1.jpg |
 | ghana/capecoast | `/images/destinations/explore/ghana-cape-coast-castle.jpg` | Kwameghana(Bright Kwame Ayisi) | CC0 | https://commons.wikimedia.org/wiki/File:The_inner_court_of_Cape_Coast_Castle.jpg |
 | ghana/kakum | `/images/destinations/explore/ghana-kakum-canopy-walkway.jpg` | daSupremo | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Canopy_walkway_in_Kakum_National_Park_2.jpg |

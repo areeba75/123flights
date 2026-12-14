@@ -5,13 +5,11 @@ import FareHighlights from "@/components/home/FareHighlights";
 import Faqs from "@/components/home/Faqs";
 import Hero from "@/components/home/Hero";
 import NeedAHand from "@/components/home/NeedAHand";
-import RouteBoard from "@/components/home/RouteBoard";
 import Seasons from "@/components/home/Seasons";
 import TravelPurposes from "@/components/home/TravelPurposes";
 import TravelTips from "@/components/home/TravelTips";
 import TrustStrip from "@/components/home/TrustStrip";
 import WhyUs from "@/components/home/WhyUs";
-import { popularRoutes } from "@/data/home";
 import { openGraphFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -35,7 +33,6 @@ export default function Home() {
       <Seasons />
       <TravelPurposes />
       <Airlines />
-      <RouteBoard items={popularRoutes.filter((r) => r.from.code === "LHR")} />
       <WhyUs />
       <TravelTips />
       <Faqs />

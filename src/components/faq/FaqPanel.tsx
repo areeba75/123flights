@@ -65,6 +65,7 @@ export default function FaqPanel({
   className,
   compact = false,
   editorial = false,
+  openFirst = true,
 }: {
   /** id of the H2 (the section's aria-labelledby). */
   id: string;
@@ -79,6 +80,7 @@ export default function FaqPanel({
   className?: string;
   compact?: boolean;
   editorial?: boolean;
+  openFirst?: boolean;
 }) {
   return (
     <div className={cn(editorial ? "grid items-start gap-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14" : compact ? "rounded-xl border border-line bg-white" : "relative isolate overflow-hidden rounded-3xl bg-white p-4 shadow-sm ring-1 ring-line sm:p-6 lg:p-8", className)}>
@@ -106,11 +108,11 @@ export default function FaqPanel({
             <details
               key={f.q}
               name={group}
-              open={!compact && !editorial && i === 0}
+              open={openFirst && !editorial && i === 0}
               className={cn("group transition-colors", editorial ? "open:bg-mist" : cn("open:bg-accent-soft/40", compact ? "first:rounded-t-xl last:rounded-b-xl" : "rounded-2xl border border-line bg-white open:border-primary/30 hover:border-primary/30"))}
             >
               <summary className={cn("flex cursor-pointer list-none items-center gap-3 font-semibold text-navy outline-offset-2 [&::-webkit-details-marker]:hidden", editorial ? "min-h-14 justify-between px-2 py-3 hover:text-primary sm:min-h-16 sm:px-3 sm:text-lg" : cn("px-4 py-2.5", compact ? "min-h-11 rounded-xl text-sm" : "min-h-14 rounded-2xl sm:gap-4"))}>
-                {!compact && !editorial && <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-primary group-open:bg-white">
+                {!editorial && <span aria-hidden className={cn("flex shrink-0 items-center justify-center text-primary", compact ? "size-5" : "size-10 rounded-xl bg-accent-soft group-open:bg-white")}>
                   <Icon className="size-5" />
                 </span>}
                 <span className="min-w-0 flex-1">{f.q}</span>
@@ -127,7 +129,7 @@ export default function FaqPanel({
                 </span>}
               </summary>
               {/* Indented to line up with the question text (icon 2.5rem + gap). */}
-              <p className={cn("faq-answer pb-4 text-sm leading-6 text-muted", editorial ? "px-2 sm:pl-3 sm:pr-12" : compact ? "px-4" : "pl-16 pr-4 sm:pl-[4.5rem] sm:pr-12")}>{f.a}</p>
+              <p className={cn("faq-answer pb-4 text-sm leading-6 text-muted", editorial ? "px-2 sm:pl-3 sm:pr-12" : compact ? "pl-12 pr-4" : "pl-16 pr-4 sm:pl-[4.5rem] sm:pr-12")}>{f.a}</p>
             </details>
           );
         })}

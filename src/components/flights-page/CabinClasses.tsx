@@ -57,7 +57,7 @@ export default function CabinClasses({
                   sizes="(min-width: 1280px) 16rem, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/55 to-navy/0" />
+                <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/92 via-navy-deep/45 to-transparent" />
 
                 <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-navy backdrop-blur">
                   {String(c.level + 1).padStart(2, "0")}

@@ -49,6 +49,7 @@ export default function ContactPage() {
         )}
       />
       <PageHero
+        backgroundImage="/images/airline-deals/hero-gate.jpg"
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
         title={<>Contact our <span className="text-accent">travel team</span></>}
         intro="Call, email or send your trip details. A real travel agent replies with your options."
@@ -58,12 +59,12 @@ export default function ContactPage() {
             <li key={title}>
               <a
                 href={href}
-                className="flex min-h-16 items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-md transition-colors hover:bg-white/20"
+                className="flex min-h-16 items-center gap-3 rounded-2xl border border-white/25 bg-navy-deep/80 px-4 py-3 backdrop-blur-md transition-colors hover:bg-navy-deep/90"
               >
                 <Icon aria-hidden className="size-5 shrink-0 text-accent" />
                 <span className="min-w-0">
                   <span className="block break-words font-bold">{title}</span>
-                  <span className="block text-sm text-white/75">{note}</span>
+                  <span className="block text-sm text-white/90">{note}</span>
                 </span>
               </a>
             </li>

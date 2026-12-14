@@ -15,9 +15,8 @@ export default function AirlineFares({ airline, formId }: { airline: AirlineGuid
       <div className="container-site">
         <SectionHeading
           id="fares-title"
-          eyebrow="Fares & baggage"
-          title="Know your fare before you fly"
-          intro={fares.intro}
+          eyebrow="Before you book"
+          title="Fares & baggage"
           action={
             <QuoteScrollButton targetId={formId} className="px-6 text-sm">
               Check my fare options
@@ -26,53 +25,46 @@ export default function AirlineFares({ airline, formId }: { airline: AirlineGuid
         />
 
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          {fares.brands && fares.brands.length > 0 ? (
-            <div className="rounded-3xl border border-line p-5 sm:p-7">
-              <p className="flex items-center gap-2 text-sm font-bold text-navy">
-                <Tags aria-hidden className="size-5 text-primary" /> {fares.lowCost ? "Fare bundles" : "Fare types"}
-              </p>
-              <ol className="mt-4 grid gap-3 sm:grid-cols-2">
-                {fares.brands.map((b, i) => (
-                  <li key={b.name} className="rounded-2xl bg-mist p-4">
-                    <p className="flex items-baseline gap-2">
-                      <span aria-hidden className="font-display text-sm text-primary">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="font-display text-lg text-navy">{b.name}</span>
-                    </p>
-                    <p className="mt-1 text-sm leading-6 text-muted">{b.text}</p>
-                  </li>
+          <div className="rounded-3xl border border-line p-5 sm:p-7">
+            <h3 className="flex items-center gap-2 font-display text-xl text-navy">
+              <Tags aria-hidden className="size-5 text-primary" /> {fares.lowCost ? "Fare bundles" : "Fare types"}
+            </h3>
+            {fares.brands && fares.brands.length > 0 && (
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {fares.brands.map((b) => (
+                  <li key={b.name} className="rounded-lg bg-mist px-3 py-2 text-sm font-semibold text-navy">{b.name}</li>
                 ))}
-              </ol>
-              <p className="mt-4 text-xs leading-5 text-muted">
-                Fare names as published by {airline.shortName}. What each includes can vary by route and cabin; your quote states the fare type and its conditions.
-              </p>
-            </div>
-          ) : (
-            <div className="rounded-3xl border border-line p-5 sm:p-7">
-              <p className="flex items-center gap-2 text-sm font-bold text-navy">
-                <Tags aria-hidden className="size-5 text-primary" /> Fare types
-              </p>
-              <p className="mt-3 text-sm leading-6 text-muted">
-                {airline.shortName} sells several fare levels with different change, refund and baggage rules. We tell you which fare we have quoted
-                and what it includes before you decide.
-              </p>
-            </div>
-          )}
+              </ul>
+            )}
+            <details className="mt-3 text-sm">
+              <summary className="min-h-11 cursor-pointer py-3 font-bold text-primary-strong">
+                {fares.brands?.length ? "Compare fare types" : "How fares differ"}
+              </summary>
+              <p className="border-t border-line pt-3 leading-6 text-muted">{fares.intro}</p>
+              {fares.brands && fares.brands.length > 0 && (
+                <dl className="mt-3 divide-y divide-line">
+                  {fares.brands.map((b) => (
+                    <div key={b.name} className="py-2">
+                      <dt className="font-semibold text-navy">{b.name}</dt>
+                      <dd className="leading-6 text-muted">{b.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </details>
+          </div>
 
           <div className="rounded-3xl bg-navy p-5 text-white sm:p-7">
-            <p className="flex items-center gap-2 text-sm font-bold">
+            <h3 className="flex items-center gap-2 font-display text-xl">
               <Luggage aria-hidden className="size-5 text-accent" /> Baggage
-            </p>
-            <ul className="mt-4 grid gap-3 text-sm leading-6 text-white/85">
-              {fares.baggage.map((b) => (
-                <li key={b.slice(0, 30)} className="flex gap-2.5">
-                  <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-green" />
-                  {b}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 border-t border-white/15 pt-4 text-sm leading-6 text-white/85">
-              Your confirmed baggage allowance depends on the route and fare selected. Our team can check the details before booking.
-            </p>
+            </h3>
+            <p className="mt-2 text-sm text-white/90">We confirm your allowance with your quote.</p>
+            <details className="mt-2 text-sm">
+              <summary className="min-h-11 cursor-pointer py-3 font-bold text-white">Baggage details</summary>
+              <ul className="grid list-disc gap-2 border-t border-white/20 py-3 pl-5 leading-6 text-white/90">
+                {fares.baggage.map((b) => <li key={b}>{b}</li>)}
+              </ul>
+            </details>
             {fares.baggageUrl && (
               <a
                 href={fares.baggageUrl}
@@ -80,7 +72,7 @@ export default function AirlineFares({ airline, formId }: { airline: AirlineGuid
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-accent hover:text-white"
               >
-                {airline.shortName} baggage policy <ExternalLink aria-hidden className="size-4" />
+                Official baggage policy <ExternalLink aria-hidden className="size-4" />
                 <span className="sr-only">(opens the airline&apos;s website in a new tab)</span>
               </a>
             )}

@@ -34,7 +34,7 @@ export default function Faqs() {
         intro="Quick, clear answers about how quotes and fares work."
         faqs={faqs}
         group="home-faqs"
-        className="bg-white py-16 sm:py-24"
+        className="bg-white py-16 sm:pb-24"
         aside={
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
             <SectionCta href="#enquiry" variant="outline">Ask our team</SectionCta>

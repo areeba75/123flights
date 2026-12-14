@@ -62,8 +62,7 @@ export default function FlightHero({ offer, state, image }: { offer: Offer; stat
       <section aria-labelledby="flight-title" className="relative isolate overflow-hidden bg-navy pb-24 text-white sm:pb-28">
         <FlightHeroImage src={image} alt="" sizes="100vw" className="-z-20 object-cover" />
         {/* Wash: strong behind the headline (left), lighter so the destination shows (right). */}
-        <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/75 via-navy/40 to-transparent" />
-        <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-t from-navy/40 to-transparent" />
+        <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/82 via-navy-deep/68 via-58% to-navy-deep/20 md:bg-gradient-to-r md:from-navy-deep/85 md:via-navy-deep/58 md:to-transparent" />
 
         <div className="container-site pt-4">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">

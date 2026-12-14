@@ -15,7 +15,7 @@ const icons = [ClipboardList, Search, MailCheck];
 export default function WhyUs() {
   const { phone, phoneIntl } = siteConfig.contact;
   return (
-    <section aria-labelledby="why-title" className="border-b border-line bg-white py-16 text-navy sm:py-24">
+    <section aria-labelledby="why-title" className="border-b border-line bg-white py-16 text-navy sm:pb-24">
       <div className="container-site grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
         <Reveal className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-navy/10 lg:aspect-[4/5]">
           <Image

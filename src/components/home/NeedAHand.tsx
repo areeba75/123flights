@@ -74,9 +74,8 @@ export default function NeedAHand() {
             sizes="(min-width: 1280px) 64rem, 100vw"
             className="-z-20 object-cover object-right"
           />
-          {/* Deep blue on the left for the copy, the terminal photo shows through on the right. */}
-          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-primary-strong via-primary/85 to-primary/10" />
-          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/40 to-transparent lg:hidden" />
+          {/* Shade the copy on mobile and open up the photo on the right on desktop. */}
+          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/85 via-navy-deep/50 to-navy-deep/20 lg:bg-gradient-to-r lg:from-navy-deep/90 lg:via-navy-deep/50 lg:to-transparent" />
 
           <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-12 lg:p-14">
             <div>

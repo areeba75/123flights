@@ -35,8 +35,7 @@ export default function FlightsHero() {
         className="-z-20 object-cover object-[65%_50%]"
       />
       {/* Navy wash: strong behind the text on the left, lighter where the photo shows on the right. */}
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/75 via-navy/45 to-navy/15" />
-      <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/50 to-transparent" />
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/80 via-navy-deep/65 via-44% to-transparent lg:bg-gradient-to-r lg:from-navy-deep/85 lg:via-navy-deep/55 lg:to-transparent" />
 
       <div className="container-site pt-5">
         <nav aria-label="Breadcrumb">
@@ -87,12 +86,12 @@ export default function FlightsHero() {
                 {pills.map(({ icon: Icon, title, body }) => (
                   <li
                     key={title}
-                    className="flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-3.5 py-3 backdrop-blur-md"
+                    className="flex items-center gap-3 rounded-2xl border border-white/20 bg-navy-deep/75 px-3.5 py-3 backdrop-blur-md"
                   >
                     <Icon aria-hidden className="size-5 shrink-0 text-accent" />
                     <p className="text-sm leading-tight">
                       <span className="block font-bold">{title}</span>
-                      <span className="text-xs text-white/75">{body}</span>
+                      <span className="text-xs text-white/90">{body}</span>
                     </p>
                   </li>
                 ))}
@@ -105,13 +104,13 @@ export default function FlightsHero() {
                 >
                   Get a flight quote <ArrowRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5" />
                 </a>
-                <a href="#all-fares" className="group inline-flex min-h-12 items-center gap-3 text-left">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-white text-navy transition-transform group-hover:scale-105">
+                <a href="#all-fares" className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-navy-deep/75 pr-4 text-left">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-white text-navy transition-transform group-hover:scale-105">
                     <ArrowDown aria-hidden className="size-5" />
                   </span>
                   <span className="text-sm leading-tight">
                     <span className="block font-bold">Browse all fares</span>
-                    <span className="text-white/75">Filter by region and stops</span>
+                    <span className="text-white/90">Filter by region and stops</span>
                   </span>
                 </a>
               </div>

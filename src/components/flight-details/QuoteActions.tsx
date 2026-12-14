@@ -76,7 +76,7 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
         {/* Header: destination photo with the route (one compact block instead of photo + title + route lines). */}
         <div className="relative isolate bg-navy px-6 pb-4 pt-12 text-white">
           {summary.image && <Image src={summary.image} alt="" fill sizes="22rem" className="-z-20 object-cover" />}
-          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/90 via-navy/45 to-navy/5" />
+          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/90 via-navy-deep/38 to-transparent" />
           <h2 id="summary-title" className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
             Your flight summary
           </h2>

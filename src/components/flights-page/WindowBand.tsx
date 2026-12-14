@@ -16,7 +16,7 @@ export default function WindowBand() {
         sizes="100vw"
         className="-z-20 object-cover object-[50%_60%]"
       />
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/60 to-navy/10" />
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/90 via-navy-deep/66 to-navy-deep/30 sm:bg-gradient-to-r sm:from-navy-deep/92 sm:via-navy-deep/65 sm:to-transparent" />
       <Reveal className="container-site">
         <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-accent">
           <span aria-hidden className="h-0.5 w-6 rounded-full bg-green" />

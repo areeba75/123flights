@@ -46,7 +46,7 @@ function Tile({ country, from }: { country: Country; from?: number }) {
           style={focus[country.slug] ? { objectPosition: focus[country.slug] } : undefined}
           className="-z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
-        <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/90 via-navy/35 to-transparent" />
+        <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/90 via-navy-deep/35 to-transparent to-85%" />
 
         <span aria-hidden className="absolute left-4 top-4 sm:left-5 sm:top-5">
           <CountryFlag iso={country.iso} className="size-6 rounded-full shadow-md ring-2 ring-white/80" />

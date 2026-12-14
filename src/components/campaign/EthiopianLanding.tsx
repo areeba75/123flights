@@ -36,7 +36,7 @@ export default function EthiopianLanding() {
         <div className="absolute inset-x-0 top-0 -z-20 h-48 sm:inset-0 sm:h-full">
           <FlightHeroImage src={hero.image} alt={hero.imageAlt} sizes="100vw" className="object-cover object-[center_48%] sm:object-[center_51%]" />
         </div>
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_0%,rgba(9,29,47,.38)_26%,#091d2f_56%)] sm:bg-[linear-gradient(90deg,#091d2f_0%,rgba(9,29,47,.96)_20%,rgba(9,29,47,.83)_39%,rgba(9,29,47,.18)_68%,transparent_91%)]" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_0%,rgba(9,29,47,.3)_26%,#091d2f_64%)] sm:bg-[linear-gradient(90deg,rgba(9,29,47,.94)_0%,rgba(9,29,47,.85)_25%,rgba(9,29,47,.7)_40%,transparent_71%)]" />
         <div className="container-site grid content-center gap-2.5 pb-5 pt-28 sm:min-h-[320px] sm:py-6 lg:gap-3">
           <Link href="/airline-deals/ethiopian-airlines" className="hidden w-fit items-center gap-1.5 text-xs font-semibold text-white/85 underline decoration-white/45 underline-offset-4 hover:text-white md:inline-flex">
             Ethiopian Airlines guide <ArrowUpRight aria-hidden className="size-3.5" />
@@ -108,8 +108,7 @@ export default function EthiopianLanding() {
                     className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
                   />
                 )}
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/35 to-transparent" />
-                <div className="relative w-full px-4 pb-4 pt-12 text-white sm:px-5">
+                <div className="relative w-full bg-gradient-to-t from-navy-deep/90 via-navy-deep/80 via-[calc(100%-2rem)] to-transparent px-4 pb-4 pt-12 text-white sm:px-5">
                   <p className="text-xs font-bold text-lime">{destination.tag}</p>
                   <h3 className="mt-1 font-display text-2xl leading-tight tracking-tight sm:text-[1.8rem]">{destination.title}</h3>
                   <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">

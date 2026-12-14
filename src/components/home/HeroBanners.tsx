@@ -145,8 +145,7 @@ export default function HeroBanners({ banners, title }: { banners: HeroBannerWit
         })}
       </div>
       {/* Readability without dulling the photo: navy only behind the copy (left / top on phones), light elsewhere. */}
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/35 via-navy/10 to-transparent sm:bg-gradient-to-r sm:from-navy/40 sm:via-navy/5 sm:to-transparent" />
-      <span aria-hidden className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-navy/15 to-transparent" />
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/45 via-navy/10 to-transparent sm:bg-gradient-to-r sm:from-navy/50 sm:via-navy/10 sm:to-transparent" />
       <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent via-white/35 to-white sm:h-44" />
 
       <div className="relative">
@@ -178,7 +177,7 @@ export default function HeroBanners({ banners, title }: { banners: HeroBannerWit
                       style={active ? delay(0) : undefined}
                       className={cn(
                         active && enter,
-                        "inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/15 px-4 py-1.5 text-sm font-semibold shadow-sm backdrop-blur-md sm:text-base",
+                        "inline-flex items-center gap-2 rounded-full border border-white/45 bg-navy-deep/70 px-4 py-1.5 text-sm font-semibold shadow-sm backdrop-blur-md sm:text-base",
                       )}
                     >
                       <Plane aria-hidden className="size-4 fill-white" />

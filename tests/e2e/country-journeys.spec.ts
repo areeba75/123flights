@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /**
  * Separate journeys (8 Dec 2026): FLIGHT country pages (/flights-to/<slug>), HOLIDAY country pages
- * (/holidays/destinations/<slug>) and airline guides (/airline-deals/<slug>). Enquiries are intercepted in the
+ * (/holidays/<slug>) and airline guides (/airline-deals/<slug>). Enquiries are intercepted in the
  * browser (page.route): nothing reaches the server or Resend.
  */
 const SLUGS = [
@@ -11,7 +11,7 @@ const SLUGS = [
 ];
 
 async function openHoliday(page: Page, slug: string) {
-  const res = await page.goto(`/holidays/destinations/${slug}`, { waitUntil: "load" });
+  const res = await page.goto(`/holidays/${slug}`, { waitUntil: "load" });
   await expect(page.locator("#holiday-faqs")).toBeVisible(); // streamed content revealed, not just attached
   return res;
 }
@@ -47,7 +47,7 @@ test("holiday pages: unique SEO, own breadcrumb, no fares, every internal link r
     expect(seo.title.length, `${slug} title length`).toBeLessThanOrEqual(60);
     expect(seo.description.length, `${slug} description`).toBeGreaterThanOrEqual(120);
     expect(seo.description.length, `${slug} description`).toBeLessThanOrEqual(160);
-    expect(seo.canonical, slug).toMatch(new RegExp(`/holidays/destinations/${slug}$`));
+    expect(seo.canonical, slug).toMatch(new RegExp(`/holidays/${slug}$`));
     expect(seo.canonical, slug).not.toContain("localhost");
     expect(seo.robots, slug).toContain("index");
     expect(seo.crumbs, slug).toEqual(["Home", "Holidays & Destinations", expect.stringMatching(/holidays$/)]);
@@ -76,7 +76,7 @@ test("flight and holiday pages for the same country are separate (Thailand)", as
   const holiday = await seoOf(page);
 
   expect(flights.canonical).toMatch(/\/flights-to\/thailand$/);
-  expect(holiday.canonical).toMatch(/\/holidays\/destinations\/thailand$/);
+  expect(holiday.canonical).toMatch(/\/holidays\/thailand$/);
   expect(flights.title).not.toBe(holiday.title);
   expect(flights.description).not.toBe(holiday.description);
   expect(flights.h1[0]).toMatch(/^Flights to Thailand/);
@@ -91,7 +91,7 @@ test("flight and holiday pages for the same country are separate (Thailand)", as
   // Cross-links between the two journeys.
   await expect(page.locator('main a[href="/flights-to/thailand"]')).toHaveCount(1);
   await page.goto("/flights-to/thailand");
-  await expect(page.locator('main a[href="/holidays/destinations/thailand"]')).toHaveCount(1);
+  await expect(page.locator('main a[href="/holidays/thailand"]')).toHaveCount(1);
 });
 
 test("old /destinations URLs redirect permanently in one hop; unknown slugs are real 404s", async ({ request }) => {
@@ -102,17 +102,21 @@ test("old /destinations URLs redirect permanently in one hop; unknown slugs are 
   const hub = await request.get("/destinations", { maxRedirects: 0 });
   expect(hub.status()).toBe(308);
   expect(hub.headers().location).toMatch(/\/holidays$/);
-  for (let i = 0; i < 2; i++) expect((await request.get("/holidays/destinations/zz-not-a-country")).status()).toBe(404);
+  const holiday = await request.get("/holidays/destinations/united-arab-emirates?source=legacy", { maxRedirects: 0 });
+  expect(holiday.status()).toBe(308);
+  expect(holiday.headers().location).toBe("/holidays/united-arab-emirates?source=legacy");
+  expect((await request.get(holiday.headers().location!, { maxRedirects: 0 })).status()).toBe(200);
+  for (let i = 0; i < 2; i++) expect((await request.get("/holidays/zz-not-a-country")).status()).toBe(404);
 });
 
 test("sitemap lists both journeys and no redirecting URLs", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   for (const slug of SLUGS) {
     expect(xml, slug).toContain(`/flights-to/${slug}</loc>`);
-    expect(xml, slug).toContain(`/holidays/destinations/${slug}</loc>`);
+    expect(xml, slug).toContain(`/holidays/${slug}</loc>`);
   }
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  expect(locs.filter((l) => /\/destinations(\/|$)/.test(l) && !l.includes("/holidays/destinations/"))).toEqual([]);
+  expect(locs.filter((l) => /\/destinations(\/|$)/.test(l))).toEqual([]);
 });
 
 test.describe("header navigation", () => {
@@ -124,16 +128,16 @@ test.describe("header navigation", () => {
     const header = page.locator("header");
 
     await header.getByRole("button", { name: "Holidays & Destinations menu" }).click();
-    await expect.poll(() => header.locator('a[href^="/holidays/destinations/"]:visible').count()).toBeGreaterThanOrEqual(SLUGS.length);
+    await expect.poll(() => header.locator('a[href^="/holidays/"]:visible').count()).toBeGreaterThanOrEqual(SLUGS.length);
     await expect.poll(() => header.locator('a[href^="/flights-to/"]:visible').count()).toBe(0);
-    await header.locator('a[href="/holidays/destinations/kenya"]:visible').first().click();
-    await page.waitForURL("**/holidays/destinations/kenya");
+    await header.locator('a[href="/holidays/kenya"]:visible').first().click();
+    await page.waitForURL("**/holidays/kenya");
     // Next 16 keeps the previous page in the DOM, hidden (React Activity): check the visible H1.
     await expect(page.locator("h1:visible")).toHaveText(/Kenya holidays/);
 
     await header.getByRole("button", { name: "Flights menu" }).click();
     await expect.poll(() => header.locator('a[href^="/flights-to/"]:visible').count()).toBeGreaterThan(0);
-    await expect.poll(() => header.locator('a[href^="/holidays/destinations/"]:visible').count()).toBe(0); // holiday menu closed
+    await expect.poll(() => header.locator('a[href^="/holidays/"]:visible').count()).toBe(0); // holiday menu closed
     await header.locator('a[href^="/flights-to/"]:visible').first().click();
     await page.waitForURL("**/flights-to/**");
     // Next 16 keeps the previous page in the DOM, hidden (React Activity): check the visible H1.
@@ -171,7 +175,7 @@ test("holiday form: destination preset, holiday API only, context sent", async (
   await page.waitForURL("**/thank-you");
   expect(flightCalls).toBe(0);
   expect(bodies).toHaveLength(1);
-  expect(bodies[0]).toMatchObject({ destination: "Thailand", sourcePage: "/holidays/destinations/thailand" });
+  expect(bodies[0]).toMatchObject({ destination: "Thailand", sourcePage: "/holidays/thailand" });
 });
 
 test("flight page quote CTA keeps the flight workflow", async ({ page }) => {

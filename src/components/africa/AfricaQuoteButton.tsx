@@ -50,7 +50,7 @@ export default function AfricaQuoteButton({
       {image && (
         <>
           <Image src={image} alt="" fill sizes="(min-width: 1024px) 11rem, 30vw" className="-z-20 object-cover transition-transform duration-500 motion-safe:group-hover/btn:scale-105" />
-          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep via-navy-deep/45 to-transparent" />
+          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/90 via-navy-deep/30 to-transparent" />
         </>
       )}
       {label}

@@ -2,7 +2,7 @@ import type { Faq } from "@/data/countries";
 import type { ExplorePhotoId } from "@/data/explore-photos";
 
 /**
- * HOLIDAY content per country for /holidays/destinations/<slug> (8 Dec 2026). Independent from the FLIGHT guides
+ * HOLIDAY content per country for /holidays/<slug> (8 Dec 2026). Independent from the FLIGHT guides
  * (src/data/country-guides.ts): editing a holiday itinerary here never changes the flights page, and vice versa.
  * Shared facts (names, airports, photos, best time) come from countries.ts / country-explore.ts.
  *

@@ -25,7 +25,7 @@ export default function AirlinesPanel({ airlines }: { airlines: string[] }) {
       <div className="container-site grid gap-5 lg:grid-cols-[1fr_1.1fr] lg:items-stretch">
         <Reveal className="relative isolate flex min-h-72 flex-col justify-center overflow-hidden rounded-3xl bg-navy p-7 text-white sm:p-10">
           <Image src="/images/destinations/worldwide.jpg" alt="" fill sizes="(min-width: 1024px) 32rem, 100vw" className="-z-20 object-cover" />
-          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/20" />
+          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/90 via-navy-deep/70 to-navy-deep/30 sm:bg-gradient-to-r sm:from-navy-deep/92 sm:via-navy-deep/64 sm:to-transparent" />
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
             <Plane aria-hidden className="size-4 fill-accent" /> Fly with comfort
           </p>

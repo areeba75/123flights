@@ -52,7 +52,7 @@ export default function CampaignLanding() {
 
       <section data-country-hero aria-labelledby="campaign-title" className="relative isolate overflow-hidden bg-navy-deep text-white">
         <FlightHeroImage src={hero.image} alt={hero.imageAlt} sizes="100vw" className="-z-20 object-cover object-[50%_58%]" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/80 via-navy-deep/65 to-navy-deep/85 lg:bg-gradient-to-r lg:from-navy-deep/95 lg:via-navy-deep/70 lg:to-navy-deep/35" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/85 via-navy-deep/65 via-52% to-navy-deep/25 lg:bg-gradient-to-r lg:from-navy-deep/92 lg:via-navy-deep/65 lg:to-transparent" />
         <div className="container-site grid content-center gap-4 py-5 sm:min-h-80 sm:py-6 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-8">
           <div className="grid min-w-0 gap-2.5">
             <h1 id="campaign-title" className="max-w-xl font-display text-[clamp(2rem,4.1vw,4.4rem)] leading-[1.02] tracking-tight">
@@ -126,7 +126,7 @@ export default function CampaignLanding() {
             <li key={island.key} className={`group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm ${index === 0 ? "sm:col-span-2 lg:col-span-3" : index === 1 || index >= 5 ? "lg:col-span-3" : "lg:col-span-2"}`}>
               <div className="relative isolate flex min-h-40 items-end overflow-hidden bg-navy p-4 text-white sm:min-h-44">
                 {island.image && <Image src={island.image} alt={island.imageAlt ?? ""} fill sizes={index < 2 || index >= 5 ? "(min-width: 640px) 50vw, 85vw" : photoSizes} className="-z-20 object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />}
-                <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep via-navy-deep/55 to-transparent" />
+                <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/85 via-navy-deep/20 via-42% to-transparent to-65%" />
                 <h3 className="font-display text-2xl leading-tight tracking-tight">{island.title}</h3>
               </div>
               <div className="flex flex-1 flex-col gap-3 p-4">
@@ -246,7 +246,7 @@ export default function CampaignLanding() {
       <section data-hide-sticky-cta aria-labelledby="final-title" className="container-site py-9 sm:py-12">
         <div className="relative isolate overflow-hidden rounded-3xl bg-navy-deep p-6 text-white sm:p-9">
           <Image src={final.image} alt="" fill sizes="(min-width: 1280px) 64rem, 100vw" className="-z-20 object-cover object-[50%_65%]" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/95 via-navy-deep/80 to-navy-deep/40" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/92 via-navy-deep/75 via-65% to-navy-deep/45 sm:bg-gradient-to-r sm:from-navy-deep/92 sm:via-navy-deep/70 sm:to-transparent" />
           <h2 id="final-title" className="font-display text-3xl tracking-tight sm:text-4xl">{final.title}</h2>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-white/95 sm:text-base">{final.text}</p>
           <a href={quoteHref} className={`mt-4 ${quoteClass}`}>Get my flight quote <ArrowRight aria-hidden className="size-4" /></a>

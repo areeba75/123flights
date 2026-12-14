@@ -103,7 +103,7 @@ export default function HolidayStyles({ styles = holidayStyles }: { styles?: Hol
                 )}
               />
             ))}
-            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent" />
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/30 to-transparent to-85%" />
 
             <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-8">
               <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">

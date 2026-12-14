@@ -16,6 +16,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import SectionHeading from "@/components/home/SectionHeading";
+import HolidaySectionBackdrop, { holidayPhotoSectionClass } from "@/components/holidays/HolidaySectionBackdrop";
 import type { BestForKind, CountryExplore } from "@/data/country-explore";
 
 const icons: Record<BestForKind, LucideIcon> = {
@@ -36,11 +37,12 @@ const icons: Record<BestForKind, LucideIcon> = {
 };
 
 /** "Best for": who the country suits, as four quiet cards (icon, label, one line). */
-export default function CountryBestFor({ country, data }: { country: string; data: CountryExplore }) {
+export default function CountryBestFor({ country, data, backdrop }: { country: string; data: CountryExplore; backdrop: string }) {
   return (
-    <section aria-labelledby="best-for-title" data-mood={data.mood} className="bg-mist py-16 sm:py-24">
+    <section aria-labelledby="best-for-title" data-mood={data.mood} className={holidayPhotoSectionClass}>
+      <HolidaySectionBackdrop src={backdrop} />
       <div className="container-site">
-        <SectionHeading id="best-for-title" eyebrow="Best for" title={`Who ${country} suits best`} />
+        <SectionHeading id="best-for-title" eyebrow="Best for" title={`Who ${country} suits best`} className="lg:max-w-[52%]" />
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {data.bestFor.map((b) => {
             const Icon = icons[b.kind];

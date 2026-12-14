@@ -299,7 +299,7 @@ export default function EnquiryForm({
       className={cn(
         "relative rounded-2xl p-4 sm:p-6",
         dark
-          ? "rounded-3xl border border-white/30 bg-gradient-to-b from-white/10 to-navy/25 text-white shadow-[0_0_40px_-8px_rgba(8,169,223,0.35),0_30px_80px_-20px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-lg sm:p-7"
+          ? "rounded-3xl border border-white/30 bg-navy-deep/80 text-white shadow-[0_0_40px_-8px_rgba(8,169,223,0.35),0_30px_80px_-20px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-lg sm:p-7"
           : hero
             ? "rounded-[1.75rem] border border-navy/10 bg-gradient-to-b from-white via-white to-accent-soft/70 text-navy shadow-[0_1px_3px_rgba(16,45,70,0.06),0_12px_24px_-12px_rgba(16,45,70,0.16),0_32px_64px_-28px_rgba(9,117,168,0.32)] sm:px-6 sm:py-5"
             : "border border-line bg-white text-navy shadow-sm",

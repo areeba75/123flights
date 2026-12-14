@@ -17,7 +17,7 @@ import { jsonLd } from "@/lib/utils";
 
 /**
  * Airline guide pages, e.g. /airline-deals/emirates. All content comes from src/data/airline-guides/
- * (one file per airline). Order: hero + quote form → at a glance → routes → on board → fares & baggage →
+ * (one file per airline). Order: hero + quote form → routes → at a glance → on board → fares & baggage →
  * airline-specific guide → starting-from fares → FAQs → final CTA + related airlines.
  */
 export function generateStaticParams() {
@@ -63,18 +63,17 @@ export default async function AirlineGuidePage({ params }: PageProps<"/airline-d
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd)} />
 
       <AirlineHero airline={airline} />
-      <AirlineGlance airline={airline} />
       <AirlineRoutes airline={airline} formId={AIRLINE_QUOTE_ID} />
+      <AirlineGlance airline={airline} />
       <AirlineOnboard airline={airline} />
       <AirlineFares airline={airline} formId={AIRLINE_QUOTE_ID} />
       <AirlineTravelGuide airline={airline} />
-      <AirlineOffers airline={airline} formId={AIRLINE_QUOTE_ID} />
+      <AirlineOffers airline={airline} />
       <FaqSection
         id="airline-faqs-title"
-        eyebrow={`${airline.shortName} FAQs`}
-        title={`Your ${airline.shortName} questions, answered`}
-        intro={`Quick answers about flying ${airline.shortName} from the UK: routes, baggage and how our quotes work.`}
+        title={`${airline.shortName} FAQs`}
         faqs={airline.faqs}
+        openFirst={false}
         group={`${airline.slug}-faqs`}
         aside={<AirlineFaqHelp airline={airline} formId={AIRLINE_QUOTE_ID} />}
         asidePlacement="side"

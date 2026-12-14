@@ -246,10 +246,10 @@ export const countryRegion = (c: Country): Region | undefined => regionOf(countr
  * Two separate country journeys (8 Dec 2026):
  * - countryPath: the FLIGHT page, /flights-to/<slug> (routes, airports, airlines, fares, flight FAQs). Formerly
  *   /destinations/<slug>, which now 308s here (next.config.ts) so its search visibility carries over.
- * - holidayPath: the HOLIDAY page, /holidays/destinations/<slug> (experiences, itineraries, where to stay).
+ * - holidayPath: the HOLIDAY page, /holidays/<slug> (experiences, itineraries, where to stay).
  */
 export const countryPath = (c: Pick<Country, "slug">) => `/flights-to/${c.slug}`;
-export const holidayPath = (c: Pick<Country, "slug">) => `/holidays/destinations/${c.slug}`;
+export const holidayPath = (c: Pick<Country, "slug">) => `/holidays/${c.slug}`;
 
 /** Travel guide sections (H3 each) for a country page, from src/data/country-guides.ts. */
 export const guideFor = (c: Country): ContentSection[] => countryGuides[c.slug]?.sections ?? [];

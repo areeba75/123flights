@@ -82,6 +82,20 @@ test("unknown country slugs return a real 404", async ({ request }) => {
   for (let i = 0; i < 2; i++) expect((await request.get("/flights-to/zz-not-a-country")).status()).toBe(404);
 });
 
+test("UAE destination routes and airport link retain the Dubai quote context", async ({ page }) => {
+  await openCountry(page, "united-arab-emirates");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Flights to the UAE from the UK");
+  await expect(page.locator("#fares li")).toHaveCount(2);
+  await expect(page.locator("#fares li").filter({ hasText: "Emirates / Direct" })).toHaveCount(2);
+  const airports = page.locator("#airports");
+  await expect(airports.getByRole("heading", { name: "Dubai International Airport" })).toBeVisible();
+  await expect(airports.getByRole("img", { name: /Dubai International Airport Terminal 3/ })).toBeVisible();
+  await expect(airports.getByRole("link", { name: /Get a quote/ })).toHaveAttribute("href", "/request-a-quote?to=DXB");
+  await page.locator("#fares").getByRole("link", { name: /Check fares.*Manchester to Dubai/ }).click();
+  await expect(page.locator('main input[name="from"]')).toHaveValue(/Manchester.*MAN/);
+  await expect(page.locator('main input[name="to"]')).toHaveValue(/Dubai.*DXB/);
+});
+
 test("quote CTAs carry the country's airport and every internal link resolves", async ({ page, request }) => {
   test.setTimeout(120_000);
   const checked = new Set<string>();

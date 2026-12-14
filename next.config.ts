@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
       { source: "/destinations", destination: "/holidays", permanent: true },
       // 8 Dec 2026: the flight-focused country pages moved to /flights-to/<slug> (one hop; unknown slugs then 404).
       { source: "/destinations/:slug", destination: "/flights-to/:slug", permanent: true },
-      // Ads landing page (7 Dec 2026): the singular URL is a common typo/ad variant; one hop to the primary page.
+      { source: "/holidays/destinations/:slug", destination: "/holidays/:slug", permanent: true },
     ];
   },
   images: {

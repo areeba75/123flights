@@ -117,7 +117,7 @@ Open Graph and Twitter automatically. Add a page-specific OG image for destinati
 
 ## Open SEO items
 
-- Country pages (8 Dec 2026): two independent journeys. FLIGHT pages `/flights-to/[slug]` (canonical, breadcrumb Home › Flights › Flights to X, title "Flights to X from the UK") and HOLIDAY pages `/holidays/destinations/[slug]` (canonical, breadcrumb Home › Holidays & Destinations › X holidays, own title/description in `src/data/holiday-country-guides.ts`). Both in the sitemap; no shared copy or FAQs. Old `/destinations/[slug]` URLs 308 in one hop to `/flights-to/[slug]` (next.config.ts). Originally built as `/destinations/[slug]` (20 Nov 2026), data in `src/data/countries.ts`. Each is
+- Country pages (8 Dec 2026): two independent journeys. FLIGHT pages `/flights-to/[slug]` (canonical, breadcrumb Home › Flights › Flights to X, title "Flights to X from the UK") and HOLIDAY pages `/holidays/[slug]` (canonical, breadcrumb Home › Holidays & Destinations › X holidays, own title/description in `src/data/holiday-country-guides.ts`). Both in the sitemap; no shared copy or FAQs. Old `/destinations/[slug]` URLs 308 in one hop to `/flights-to/[slug]` (next.config.ts). Originally built as `/destinations/[slug]` (20 Nov 2026), data in `src/data/countries.ts`. Each is
   `noindex` and out of the sitemap until `contentReady: true`. To publish one: write unique, checked copy for
   `content` + `faqs` (replace the "Placeholder" template), then flip the flag; sitemap and robots follow
   automatically. Each page: H1 "Flights to {Country} from the UK", breadcrumbs (+ JSON-LD), hero photo, facts,

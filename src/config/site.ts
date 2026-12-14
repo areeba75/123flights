@@ -96,7 +96,7 @@ export type NavItem = { label: string; href: string };
 // "/airline-deals/[slug]" (airline guides, src/data/airline-guides), "/contact", "/request-a-quote", "/thank-you", "/privacy-policy" (draft, noindex),
 // "/holidays" (Holidays & Destinations; holiday form emails the team via /api/holiday-enquiry; "/destinations" 308s here, next.config.ts),
 // "/flights-to/[slug]" (flight country pages; noindex until contentReady, see src/data/countries.ts) and
-// "/holidays/destinations/[slug]" (holiday country pages, src/data/holiday-country-guides.ts).
+// "/holidays/[slug]" (holiday country pages, src/data/holiday-country-guides.ts).
 // TODO(routes): add "/about-us", "/cookie-policy", "/terms" here once those pages are built (Phase 6).
 export const mainNav: NavItem[] = [
   { label: "Flights", href: "/flights" },

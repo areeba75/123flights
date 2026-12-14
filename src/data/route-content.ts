@@ -19,7 +19,7 @@ export type RouteContentBlock = { heading: string; paragraphs: string[]; points?
 const routeContent: Record<string, RouteContentBlock[]> = {};
 
 /** Arrival and transfer notes per destination airport (general guidance; distances are approximate). */
-const arrivals: Record<string, string> = {
+export const arrivals: Partial<Record<string, string>> = {
   LOS: "Murtala Muhammed International Airport is in Ikeja, on the Lagos mainland. Journeys to Victoria Island, Ikoyi or Lekki can take well over an hour in traffic, so arrange your pickup in advance with family, your hotel or a trusted driver.",
   ABV: "Nnamdi Azikiwe International Airport is outside Abuja; the drive to the city centre usually takes around 40 minutes to an hour. Arrange a pickup in advance or use a registered airport taxi.",
   PHC: "Port Harcourt International Airport is at Omagwa, north of the city. Allow around an hour for the drive and arrange your pickup in advance.",

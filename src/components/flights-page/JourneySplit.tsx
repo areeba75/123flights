@@ -15,7 +15,17 @@ const BARS = [2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 2, 3, 1, 1, 2, 1, 3, 2, 
  */
 export default function JourneySplit() {
   return (
-    <section aria-labelledby="journey-title" className="overflow-hidden bg-white py-14 sm:py-20">
+    <section
+      aria-labelledby="journey-title"
+      className="overflow-hidden border-y border-line bg-accent-soft py-14 sm:py-20"
+      style={{
+        backgroundImage: [
+          "radial-gradient(ellipse 38% 40% at 14% 20%, white 0%, transparent 100%)",
+          "radial-gradient(ellipse 45% 46% at 91% 71%, white 0%, transparent 100%)",
+          "radial-gradient(ellipse 32% 28% at 49% 100%, white 0%, transparent 100%)",
+        ].join(", "),
+      }}
+    >
       <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-navy shadow-2xl shadow-navy/20">
@@ -29,7 +39,6 @@ export default function JourneySplit() {
               sizes="(min-width: 1024px) 56rem, (min-width: 640px) 53rem, 188vw"
               className="object-cover object-[36%_50%]"
             />
-            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent" />
           </div>
           <span aria-hidden className="absolute -right-6 -top-6 -z-10 size-40 rounded-full bg-accent-soft" />
           <span aria-hidden className="absolute -bottom-8 -left-8 -z-10 size-48 rounded-[2.5rem] bg-mist" />

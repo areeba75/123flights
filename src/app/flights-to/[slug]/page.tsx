@@ -1,3 +1,4 @@
+import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -166,7 +167,7 @@ export default async function CountryPage({ params }: PageProps<"/flights-to/[sl
             <Link href={quoteHref} className={quoteClass}>Get a flight quote <ArrowRight aria-hidden className="size-4" /></Link>
           </div>
           <figure className="relative aspect-[16/9] min-w-0 md:aspect-auto md:min-h-72 md:[clip-path:polygon(9%_0,100%_0,100%_100%,0_100%)]">
-            <Image src={ghanaHero?.src ?? c.image ?? worldwideImage} alt={ghanaHero?.alt ?? c.imageAlt ?? ""} fill preload fetchPriority="high" sizes="(min-width: 1280px) 36rem, (min-width: 768px) 56vw, 100vw" className={ghanaHero ? "object-cover object-top" : "object-cover"} />
+            <FlightHeroImage src={ghanaHero?.src ?? c.image ?? worldwideImage} alt={ghanaHero?.alt ?? c.imageAlt ?? ""} sizes="(min-width: 1280px) 34rem, (min-width: 768px) 54vw, calc(100vw - 2rem)" className={ghanaHero ? "object-cover object-top" : "object-cover"} />
             {ghanaHero && <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-end gap-1.5 bg-gradient-to-t from-navy-deep/95 to-transparent px-4 pb-3 pt-7 text-xs font-semibold text-white"><MapPin aria-hidden className="size-4" />{ghanaHero.caption}</figcaption>}
           </figure>
         </div>

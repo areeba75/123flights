@@ -1,7 +1,8 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, BedDouble, CalendarDays, Clock, Landmark, Languages, MapPin, Banknote } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, Landmark, Languages, MapPin, Banknote } from "lucide-react";
 import CountryBestFor from "@/components/destinations/CountryBestFor";
 import CountryCard from "@/components/destinations/CountryCard";
 import CountryCta from "@/components/destinations/CountryCta";
@@ -10,11 +11,13 @@ import CountryHero from "@/components/destinations/CountryHero";
 import CountryStickyCta from "@/components/destinations/CountryStickyCta";
 import CountryWhyVisit from "@/components/destinations/CountryWhyVisit";
 import HashScrollFix from "@/components/destinations/HashScrollFix";
+import PhotoCredits from "@/components/destinations/PhotoCredits";
 import FaqSection from "@/components/faq/FaqSection";
 import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
 import HolidayEnquiryForm from "@/components/holidays/HolidayEnquiryForm";
 import { countries, countryAirports, countryBySlug, countryPath, countryRegion, holidayPath } from "@/data/countries";
 import { exploreFor } from "@/data/country-explore";
+import { explorePhotos } from "@/data/explore-photos";
 import { holidayGuideFor } from "@/data/holiday-country-guides";
 import { holidayStyles } from "@/data/holidays";
 import { HOLIDAY_FORM_ID } from "@/lib/holiday-prefill";
@@ -87,6 +90,11 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
     { href: "#holiday-faqs", label: "FAQs" },
   ];
 
+  const stayCredits = guide.stay.map((stay) => ({
+    name: stay.title,
+    credit: explorePhotos[stay.photo].credit,
+  }));
+
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd(crumbs))} />
@@ -132,7 +140,7 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
         </div>
       </div>
 
-      <CountryWhyVisit country={c.name} data={explore} />
+      <CountryWhyVisit country={c.name} data={explore} collapseCredits={c.slug === "uganda"} />
       <CountryExplore country={c.name} data={explore} />
 
       {/* ---------- Holiday styles + sample itineraries ---------- */}
@@ -178,42 +186,60 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
       <CountryBestFor country={c.name} data={explore} />
 
       {/* ---------- Where to stay + best time ---------- */}
-      <section id="stay" aria-labelledby="stay-title" className="scroll-mt-20 bg-white py-16 sm:py-24">
-        <div className="container-site grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-          <div>
-            <SectionHeading id="stay-title" eyebrow="Where to stay" title={`Choosing where to stay in ${placeName}`} />
-            <ul className="space-y-3">
-              {guide.stay.map((s) => (
-                <li key={s} className="flex gap-3 rounded-2xl bg-mist p-4 text-sm leading-6 text-navy">
-                  <BedDouble aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
-                  {s}
+      <section id="stay" aria-labelledby="stay-title" className="scroll-mt-20 bg-white py-10 sm:py-14">
+        <div className="container-site">
+          <h2 id="stay-title" className="text-balance font-display text-3xl leading-tight tracking-tight text-navy sm:text-4xl">
+            Where to stay in {placeName}
+          </h2>
+          <ul className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {guide.stay.map((stay) => {
+              const photo = explorePhotos[stay.photo];
+              return (
+                <li key={stay.title} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-white">
+                  <div className="relative aspect-video overflow-hidden bg-mist">
+                    <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1280px) 20rem, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+                  </div>
+                  <div className="p-4 sm:p-5">
+                    <h3 className="font-display text-xl leading-tight text-navy">{stay.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">{stay.text}</p>
+                  </div>
                 </li>
-              ))}
-            </ul>
-          </div>
-          <div className="self-start rounded-3xl bg-navy p-6 text-white sm:p-8">
-            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-accent">
-              <CalendarDays aria-hidden className="size-4" /> Best time to go
-            </h3>
-            <p className="mt-3 font-display text-3xl leading-tight">{explore.snapshot.bestTime}</p>
-            <p className="mt-3 text-sm leading-6 text-white/80">
-              Weather varies by region, so tell us where you would like to go and we will suggest the best dates.
-            </p>
+              );
+            })}
+          </ul>
+          {stayCredits.length > 0 && (
+            <details className="mt-2 text-xs text-muted">
+              <summary className="w-fit cursor-pointer py-2 underline underline-offset-2">Photo credits</summary>
+              <PhotoCredits items={stayCredits} />
+            </details>
+          )}
+          <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-mist p-4 sm:flex-row sm:items-center sm:p-5">
+            <div className="flex min-w-0 flex-1 items-start gap-3">
+              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent-soft text-primary">
+                <CalendarDays className="size-5" />
+              </span>
+              <div className="min-w-0">
+                <h3 className="font-display text-lg leading-tight text-navy">Best time to go: {explore.snapshot.bestTime}</h3>
+                <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted">
+                  {guide.staySeasonNote}
+                </p>
+              </div>
+            </div>
+            <SectionCta href={FORM_HREF}>Plan my holiday</SectionCta>
           </div>
         </div>
       </section>
 
       {/* ---------- Holiday enquiry form ---------- */}
-      <section aria-labelledby="holiday-form-title" data-hide-sticky-cta className="bg-mist py-16 sm:py-24">
-        <div className="container-site grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-start">
-          <SectionHeading
-            id="holiday-form-title"
-            eyebrow="Plan my holiday"
-            title={`Tell us about your ${c.name} holiday`}
-            intro="Share your dates and ideas, and a UK travel specialist will send suggestions and prices. Free and no obligation."
-          />
-          <div id={HOLIDAY_FORM_ID} className="scroll-mt-24 rounded-3xl bg-white p-5 shadow-2xl shadow-navy/10 ring-1 ring-line sm:p-6">
-            <HolidayEnquiryForm defaultDestination={c.name} />
+      <section aria-labelledby="holiday-form-title" data-hide-sticky-cta className="bg-mist py-8 sm:py-12">
+        <div className="container-site">
+          <div id={HOLIDAY_FORM_ID} className="mx-auto max-w-3xl scroll-mt-24 rounded-2xl border border-line bg-white p-4 shadow-sm sm:p-6">
+            <HolidayEnquiryForm
+              defaultDestination={c.name}
+              headingId="holiday-form-title"
+              tripHeading={`Plan your ${c.name} holiday`}
+              tripIntro="Share your plans for ideas and prices from a UK travel specialist. Free, with no obligation."
+            />
           </div>
         </div>
       </section>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, BadgeCheck, CalendarRange, ChevronRight, Globe2, Headset, Phone, Plane, Tag } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -28,12 +28,9 @@ export default function FlightsHero() {
 
   return (
     <section aria-labelledby="page-title" className="relative isolate overflow-hidden bg-navy text-white">
-      <Image
+      <FlightHeroImage
         src="/images/destinations/cape-town.jpg"
         alt=""
-        fill
-        preload
-        fetchPriority="high"
         sizes="100vw"
         className="-z-20 object-cover object-[65%_50%]"
       />

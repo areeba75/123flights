@@ -1,3 +1,4 @@
+import FlightHeroImage from "@/components/flights/FlightHeroImage";
 ﻿import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ChevronDown, Headset, Luggage, Palmtree, Route, ShieldCheck } from "lucide-react";
@@ -50,7 +51,7 @@ export default function CampaignLanding() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd)} />
 
       <section data-country-hero aria-labelledby="campaign-title" className="relative isolate overflow-hidden bg-navy-deep text-white">
-        <Image src={hero.image} alt={hero.imageAlt} fill sizes="100vw" fetchPriority="high" loading="eager" className="-z-20 object-cover object-[50%_58%]" />
+        <FlightHeroImage src={hero.image} alt={hero.imageAlt} sizes="100vw" className="-z-20 object-cover object-[50%_58%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/80 via-navy-deep/65 to-navy-deep/85 lg:bg-gradient-to-r lg:from-navy-deep/95 lg:via-navy-deep/70 lg:to-navy-deep/35" />
         <div className="container-site grid content-center gap-4 py-5 sm:min-h-80 sm:py-6 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-8">
           <div className="grid min-w-0 gap-2.5">

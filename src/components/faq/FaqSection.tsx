@@ -20,6 +20,7 @@ export default function FaqSection({
   aside,
   asidePlacement = "header",
   sectionId,
+  editorial = false,
   className = "bg-mist py-12 sm:py-16",
 }: {
   id: string;
@@ -33,12 +34,13 @@ export default function FaqSection({
   asidePlacement?: "header" | "side";
   /** Optional id on the <section> (anchor target, e.g. "faqs"). */
   sectionId?: string;
+  editorial?: boolean;
   /** Background + vertical padding (replaces the default, so a page can join it to the next section). */
   className?: string;
 }) {
   const side = aside && asidePlacement === "side";
   const panel = (
-    <FaqPanel id={id} eyebrow={eyebrow} title={title} intro={intro} faqs={faqs} group={group} headerExtra={side ? undefined : aside} />
+    <FaqPanel id={id} eyebrow={eyebrow} title={title} intro={intro} faqs={faqs} group={group} headerExtra={side ? undefined : aside} editorial={editorial} />
   );
   return (
     <section id={sectionId} aria-labelledby={id} className={cn("scroll-mt-20", className)}>
@@ -49,7 +51,7 @@ export default function FaqSection({
         </div>
       ) : (
         <div className="container-site">
-          <div className="mx-auto max-w-4xl">{panel}</div>
+          <div className={editorial ? undefined : "mx-auto max-w-4xl"}>{panel}</div>
         </div>
       )}
     </section>

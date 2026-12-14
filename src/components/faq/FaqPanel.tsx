@@ -12,6 +12,8 @@ import {
   MousePointerClick,
   Plane,
   PlaneTakeoff,
+  Plus,
+  Minus,
   Route,
   ShieldCheck,
   Sparkles,
@@ -62,6 +64,7 @@ export default function FaqPanel({
   headerExtra,
   className,
   compact = false,
+  editorial = false,
 }: {
   /** id of the H2 (the section's aria-labelledby). */
   id: string;
@@ -75,19 +78,20 @@ export default function FaqPanel({
   headerExtra?: React.ReactNode;
   className?: string;
   compact?: boolean;
+  editorial?: boolean;
 }) {
   return (
-    <div className={cn(compact ? "rounded-xl border border-line bg-white" : "relative isolate overflow-hidden rounded-3xl bg-white p-4 shadow-sm ring-1 ring-line sm:p-6 lg:p-8", className)}>
+    <div className={cn(editorial ? "grid items-start gap-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14" : compact ? "rounded-xl border border-line bg-white" : "relative isolate overflow-hidden rounded-3xl bg-white p-4 shadow-sm ring-1 ring-line sm:p-6 lg:p-8", className)}>
       {compact ? <h2 id={id} className="sr-only">{title}</h2> : <>
       {/* Soft sky wash behind the header. Decorative. */}
-      <span aria-hidden className="absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-accent-soft/80 via-accent-soft/30 to-transparent" />
+      {!editorial && <span aria-hidden className="absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-accent-soft/80 via-accent-soft/30 to-transparent" />}
 
-      <div className="px-1 sm:px-2">
+      <div className={editorial ? "min-w-0 lg:self-center" : "px-1 sm:px-2"}>
         <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
           {eyebrow}
           <span aria-hidden className="h-0.5 w-10 rounded-full bg-gradient-to-r from-primary to-green" />
         </p>
-        <h2 id={id} className="mt-2 text-balance font-display text-2xl leading-tight text-navy sm:text-3xl">
+        <h2 id={id} className={cn("mt-2 text-balance font-display leading-tight text-navy", editorial ? "mt-3 text-3xl tracking-tight sm:text-4xl lg:text-5xl" : "text-2xl sm:text-3xl")}>
           {title}
         </h2>
         {intro && <p className="mt-2 max-w-2xl text-sm leading-6 text-muted sm:text-base">{intro}</p>}
@@ -95,30 +99,35 @@ export default function FaqPanel({
       </div>
       </>}
 
-      <div className={compact ? "divide-y divide-line" : "mt-5 grid gap-2.5 sm:mt-6 sm:gap-3"}>
+      <div className={editorial ? "min-w-0 divide-y divide-line border-y border-line" : compact ? "divide-y divide-line" : "mt-5 grid gap-2.5 sm:mt-6 sm:gap-3"}>
         {faqs.map((f, i) => {
           const Icon = iconFor(f);
           return (
             <details
               key={f.q}
               name={group}
-              open={!compact && i === 0}
-              className={cn("group transition-colors open:bg-accent-soft/40", compact ? "first:rounded-t-xl last:rounded-b-xl" : "rounded-2xl border border-line bg-white open:border-primary/30 hover:border-primary/30")}
+              open={!compact && !editorial && i === 0}
+              className={cn("group transition-colors", editorial ? "open:bg-mist" : cn("open:bg-accent-soft/40", compact ? "first:rounded-t-xl last:rounded-b-xl" : "rounded-2xl border border-line bg-white open:border-primary/30 hover:border-primary/30"))}
             >
-              <summary className={cn("flex cursor-pointer list-none items-center gap-3 px-4 py-2.5 font-semibold text-navy outline-offset-2 [&::-webkit-details-marker]:hidden", compact ? "min-h-11 rounded-xl text-sm" : "min-h-14 rounded-2xl sm:gap-4")}>
-                {!compact && <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-primary group-open:bg-white">
+              <summary className={cn("flex cursor-pointer list-none items-center gap-3 font-semibold text-navy outline-offset-2 [&::-webkit-details-marker]:hidden", editorial ? "min-h-14 justify-between px-2 py-3 hover:text-primary sm:min-h-16 sm:px-3 sm:text-lg" : cn("px-4 py-2.5", compact ? "min-h-11 rounded-xl text-sm" : "min-h-14 rounded-2xl sm:gap-4"))}>
+                {!compact && !editorial && <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-primary group-open:bg-white">
                   <Icon className="size-5" />
                 </span>}
                 <span className="min-w-0 flex-1">{f.q}</span>
-                <span
+                {editorial ? (
+                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-primary group-open:border-primary/30 group-open:bg-white">
+                    <Plus className="size-4 group-open:hidden" />
+                    <Minus className="hidden size-4 group-open:block" />
+                  </span>
+                ) : <span
                   aria-hidden
                   className={cn("flex shrink-0 items-center justify-center rounded-full text-primary transition-[transform,background-color] duration-300 group-open:rotate-180 motion-reduce:transition-none", compact ? "size-5" : "size-8 group-open:bg-white")}
                 >
                   <ChevronDown className="size-5" />
-                </span>
+                </span>}
               </summary>
               {/* Indented to line up with the question text (icon 2.5rem + gap). */}
-              <p className={cn("faq-answer pb-4 text-sm leading-6 text-muted", compact ? "px-4" : "pl-16 pr-4 sm:pl-[4.5rem] sm:pr-12")}>{f.a}</p>
+              <p className={cn("faq-answer pb-4 text-sm leading-6 text-muted", editorial ? "px-2 sm:pl-3 sm:pr-12" : compact ? "px-4" : "pl-16 pr-4 sm:pl-[4.5rem] sm:pr-12")}>{f.a}</p>
             </details>
           );
         })}

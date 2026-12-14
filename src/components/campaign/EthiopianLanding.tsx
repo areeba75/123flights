@@ -1,3 +1,4 @@
+import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, MapPin, ShieldCheck } from "lucide-react";
@@ -33,7 +34,7 @@ export default function EthiopianLanding() {
 
       <section data-country-hero aria-labelledby="ethiopian-title" className="relative isolate overflow-hidden bg-navy-deep text-white">
         <div className="absolute inset-x-0 top-0 -z-20 h-48 sm:inset-0 sm:h-full">
-          <Image src={hero.image} alt={hero.imageAlt} fill sizes="100vw" fetchPriority="high" loading="eager" className="object-cover object-[center_48%] sm:object-[center_51%]" />
+          <FlightHeroImage src={hero.image} alt={hero.imageAlt} sizes="100vw" className="object-cover object-[center_48%] sm:object-[center_51%]" />
         </div>
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_0%,rgba(9,29,47,.38)_26%,#091d2f_56%)] sm:bg-[linear-gradient(90deg,#091d2f_0%,rgba(9,29,47,.96)_20%,rgba(9,29,47,.83)_39%,rgba(9,29,47,.18)_68%,transparent_91%)]" />
         <div className="container-site grid content-center gap-2.5 pb-5 pt-28 sm:min-h-[320px] sm:py-6 lg:gap-3">

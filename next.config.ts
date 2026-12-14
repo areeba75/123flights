@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  async headers() {
+    return [{
+      source: "/images/flight-heroes/:asset",
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    }];
+  },
   // Holidays & Destinations merge (25 Nov 2026): the old destinations index now lives on /holidays.
   // Country pages (/destinations/[slug]) are unaffected: only the exact path redirects.
   async redirects() {

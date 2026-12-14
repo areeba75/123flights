@@ -1,3 +1,4 @@
+import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -75,12 +76,9 @@ export default function FlightsToAfricaPage() {
 
       {/* ---------- Hero: photo + headline + CTAs, enquiry form on the right (below on phones) ---------- */}
       <section data-country-hero aria-labelledby="africa-title" className="relative isolate overflow-hidden bg-navy text-white">
-        <Image
+        <FlightHeroImage
           src="/images/destinations/cape-town.jpg"
           alt="Table Mountain above Cape Town in golden light"
-          fill
-          preload
-          fetchPriority="high"
           sizes="100vw"
           className="-z-20 object-cover"
         />

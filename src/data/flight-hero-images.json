@@ -1,0 +1,412 @@
+{
+  "/images/destinations/accra.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/accra-480-88abf82d2f3d.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/accra-768-1a897754eee9.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/accra-1200-3aaafa5af979.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/accra-1600-128038bfa6ed.webp"
+    }
+  ],
+  "/images/destinations/abuja.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/abuja-480-71bc158c364a.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/abuja-768-76cedd8d8af6.webp"
+    },
+    {
+      "width": 1067,
+      "src": "/images/flight-heroes/abuja-1067-01ae3c07b0b9.webp"
+    }
+  ],
+  "/images/destinations/bangkok.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/bangkok-480-95941f5540cf.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/bangkok-768-ee339850e58a.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/bangkok-1200-3b3c490d6387.webp"
+    }
+  ],
+  "/images/destinations/cape-town.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/cape-town-480-a11123982b81.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/cape-town-768-29498cdb857d.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/cape-town-1200-6157e385ae77.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/cape-town-1600-2edcfaa38e03.webp"
+    }
+  ],
+  "/images/destinations/delhi.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/delhi-480-f0f6f1f249f6.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/delhi-768-edc9ba79f5c6.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/delhi-1200-abb7e3c0b40a.webp"
+    }
+  ],
+  "/images/destinations/dubai.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/dubai-480-9621a4b57687.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/dubai-768-a52f7866ceca.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/dubai-1200-d584e5d1025a.webp"
+    }
+  ],
+  "/images/destinations/ethiopia.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/ethiopia-480-fa75b154dbe2.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/ethiopia-768-9686b37d4baf.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/ethiopia-1200-62d96f169966.webp"
+    }
+  ],
+  "/images/destinations/islamabad.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/islamabad-480-38bc02da0adf.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/islamabad-768-c6545f6941f0.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/islamabad-1200-7bcd8ad7fc87.webp"
+    }
+  ],
+  "/images/destinations/johannesburg.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/johannesburg-480-8587eb8ff837.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/johannesburg-768-990f9e923513.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/johannesburg-1200-e9ef9c637aee.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/johannesburg-1600-9f432d88bde4.webp"
+    }
+  ],
+  "/images/destinations/lagos.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/lagos-480-616941bb79ab.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/lagos-768-249c3e23bcc4.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/lagos-1200-dffc29809369.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/lagos-1600-aecfe4ce4b0a.webp"
+    }
+  ],
+  "/images/destinations/nairobi.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/nairobi-480-1e00c71f30f9.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/nairobi-768-5901462f4a1c.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/nairobi-1200-837211d226e4.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/nairobi-1600-37139800a230.webp"
+    }
+  ],
+  "/images/destinations/new-york.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/new-york-480-0c3b075db384.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/new-york-768-cdbe8aedcbbb.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/new-york-1200-9d79f96a60be.webp"
+    }
+  ],
+  "/images/destinations/tanzania.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/tanzania-480-88b1325cfe4a.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/tanzania-768-e5a3dc0be81d.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/tanzania-1200-b19076852d74.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/tanzania-1600-4857a12c52d8.webp"
+    }
+  ],
+  "/images/destinations/toronto.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/toronto-480-9e634d18115a.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/toronto-768-527f1d2080cb.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/toronto-1200-1bc96592c469.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/toronto-1600-c605913f21df.webp"
+    }
+  ],
+  "/images/destinations/uganda.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/uganda-480-34cf9f6c4971.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/uganda-768-f63ee67697d7.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/uganda-1200-b315d36f2bd7.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/uganda-1600-39f1a8b3af9e.webp"
+    }
+  ],
+  "/images/destinations/worldwide.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/worldwide-480-1e460de62ab5.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/worldwide-768-fc790ddec464.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/worldwide-1200-90140981ba7b.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/worldwide-1600-7c3c10ba1acc.webp"
+    }
+  ],
+  "/images/destinations/zimbabwe.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/zimbabwe-480-0f894c694d7a.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/zimbabwe-768-247e8ee07099.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/zimbabwe-1200-9c86071102ae.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/zimbabwe-1600-0b9a8a73b6c2.webp"
+    }
+  ],
+  "/images/holidays/destinations/egypt.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/egypt-480-098fe4b0cae2.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/egypt-768-30527102bfc2.webp"
+    },
+    {
+      "width": 1000,
+      "src": "/images/flight-heroes/egypt-1000-157ace3bee92.webp"
+    }
+  ],
+  "/images/holidays/destinations/morocco.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/morocco-480-8900892ff064.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/morocco-768-c763e39e96d2.webp"
+    },
+    {
+      "width": 1000,
+      "src": "/images/flight-heroes/morocco-1000-b68a1e00e9e4.webp"
+    }
+  ],
+  "/images/destinations/explore/ghana-independence-arch.webp": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/ghana-independence-arch-480-a1ddb14f3776.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/ghana-independence-arch-768-4a9a4213dc80.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/ghana-independence-arch-1200-03ebb13d5dc7.webp"
+    },
+    {
+      "width": 1440,
+      "src": "/images/flight-heroes/ghana-independence-arch-1440-8c81f8039b65.webp"
+    }
+  ],
+  "/images/destinations/explore/route-lahore-badshahi-mosque.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/route-lahore-badshahi-mosque-480-7df6c3383a02.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/route-lahore-badshahi-mosque-768-eb26feb8c2f3.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/route-lahore-badshahi-mosque-1200-9b700e544127.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/route-lahore-badshahi-mosque-1600-411988d24ee7.webp"
+    }
+  ],
+  "/images/destinations/explore/route-mumbai-gateway-of-india.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/route-mumbai-gateway-of-india-480-da323f40ecfb.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/route-mumbai-gateway-of-india-768-b6eb9dafeb29.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/route-mumbai-gateway-of-india-1200-c4b779e5eb3c.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/route-mumbai-gateway-of-india-1600-afadc842aedf.webp"
+    }
+  ],
+  "/images/destinations/explore/caribbean-grenada-grand-anse.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/caribbean-grenada-grand-anse-480-48a57ee1712c.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/caribbean-grenada-grand-anse-768-9308cdbf0aae.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/caribbean-grenada-grand-anse-1200-738d7672d1e2.webp"
+    },
+    {
+      "width": 1280,
+      "src": "/images/flight-heroes/caribbean-grenada-grand-anse-1280-2e1629c975fe.webp"
+    }
+  ],
+  "/images/airline-deals/ethiopian-airlines/hero.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-aaa39277c7b6.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-dc31d5d11435.webp"
+    },
+    {
+      "width": 1200,
+      "src": "/images/flight-heroes/hero-1200-5f6ccf6eafce.webp"
+    },
+    {
+      "width": 1600,
+      "src": "/images/flight-heroes/hero-1600-389b72b9aee3.webp"
+    }
+  ],
+  "/images/airline-deals/hero-gate.jpg": [
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-gate-480-a2c13bb224f4.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-gate-768-ef779f8402df.webp"
+    },
+    {
+      "width": 1100,
+      "src": "/images/flight-heroes/hero-gate-1100-be9623a16980.webp"
+    }
+  ]
+}

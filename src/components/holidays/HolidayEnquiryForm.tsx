@@ -62,7 +62,17 @@ function Field({
  * set; all other entered values are kept.
  */
 /** defaultDestination: preset on a holiday country page (e.g. "Thailand"); still fully editable. */
-export default function HolidayEnquiryForm({ defaultDestination = "" }: { defaultDestination?: string } = {}) {
+export default function HolidayEnquiryForm({
+  defaultDestination = "",
+  headingId,
+  tripHeading = "Plan your holiday",
+  tripIntro,
+}: {
+  defaultDestination?: string;
+  headingId?: string;
+  tripHeading?: string;
+  tripIntro?: string;
+} = {}) {
   const uid = useId();
   const id = (n: string) => `${uid}-${n}`;
   const [step, setStep] = useState<1 | 2>(1);
@@ -218,14 +228,15 @@ export default function HolidayEnquiryForm({ defaultDestination = "" }: { defaul
         {announce}
       </p>
       {/* Step indicator */}
-      <div className="flex items-center justify-between gap-3">
-        <h2 ref={stepHeading} tabIndex={-1} className="font-display text-xl text-navy outline-none sm:text-2xl">
-          {step === 1 ? "Plan your holiday" : "Where should we send it?"}
+      <div className="flex items-start justify-between gap-3">
+        <h2 id={headingId} ref={stepHeading} tabIndex={-1} className="text-balance font-display text-xl leading-tight text-navy outline-none sm:text-2xl">
+          {step === 1 ? tripHeading : "Where should we send it?"}
         </h2>
-        <p className="shrink-0 text-xs font-semibold text-muted" aria-live="polite">
+        <p className="mt-1 shrink-0 text-xs font-semibold text-muted" aria-live="polite">
           Step {step} of 2
         </p>
       </div>
+      {step === 1 && tripIntro && <p className="mt-2 text-sm leading-relaxed text-muted">{tripIntro}</p>}
       <div aria-hidden className="mt-3 grid grid-cols-2 gap-1.5">
         <span className="h-1.5 rounded-full bg-primary" />
         <span className={cn("h-1.5 rounded-full transition-colors", step === 2 ? "bg-primary" : "bg-accent-soft")} />

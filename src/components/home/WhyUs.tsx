@@ -10,8 +10,7 @@ const icons = [ClipboardList, Search, MailCheck];
 /**
  * "More than just a flight booking": the human side of the service plus how an enquiry works, in one
  * section (replaces the separate How it works band, 23 Nov 2026, to shorten the homepage). The service
- * points live in the trust strip, so they are not repeated here. Real travel photo (stock, Unsplash
- * m8TQz6FRrUk), not presented as a customer. White band (the route board above is light blue), no decoration.
+ * points live in the trust strip. The image is an AI-generated illustration of travel agents at work.
  */
 export default function WhyUs() {
   const { phone, phoneIntl } = siteConfig.contact;
@@ -20,11 +19,11 @@ export default function WhyUs() {
       <div className="container-site grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
         <Reveal className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-navy/10 lg:aspect-[4/5]">
           <Image
-            src="/images/flights/family-gate.jpg"
-            alt="A father and his young daughter look out at their plane from an airport departure gate"
+            src="/images/flights/travel-agents-at-work.webp"
+            alt="Illustration of three travel agents taking calls at their desks"
             fill
             sizes="(min-width: 1280px) 26rem, (min-width: 1024px) 40vw, 100vw"
-            className="object-cover object-[50%_60%]"
+            className="object-cover object-[50%_40%]"
           />
         </Reveal>
 

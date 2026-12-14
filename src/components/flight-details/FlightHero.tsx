@@ -1,3 +1,4 @@
+import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Image from "next/image";
 import Link from "next/link";
 import { AlertCircle, CalendarRange, ChevronRight, Luggage, Plane } from "lucide-react";
@@ -59,7 +60,7 @@ export default function FlightHero({ offer, state, image }: { offer: Offer; stat
   return (
     <>
       <section aria-labelledby="flight-title" className="relative isolate overflow-hidden bg-navy pb-24 text-white sm:pb-28">
-        <Image src={image} alt="" fill preload fetchPriority="high" sizes="100vw" className="-z-20 object-cover" />
+        <FlightHeroImage src={image} alt="" sizes="100vw" className="-z-20 object-cover" />
         {/* Wash: strong behind the headline (left), lighter so the destination shows (right). */}
         <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/75 via-navy/40 to-transparent" />
         <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-t from-navy/40 to-transparent" />

@@ -1,3 +1,4 @@
+import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ChevronRight, Headset, ShieldCheck } from "lucide-react";
@@ -73,11 +74,9 @@ export default function DealsHero({ logoAirlines, airlineCount }: { logoAirlines
 
         <div className="relative">
           <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-navy shadow-xl shadow-navy/15 lg:aspect-[5/5.2]">
-            <Image
+            <FlightHeroImage
               src={image.src}
               alt={image.alt}
-              fill
-              priority
               sizes="(min-width: 1280px) 30rem, (min-width: 1024px) 45vw, 100vw"
               className="object-cover object-[50%_62%]"
             />

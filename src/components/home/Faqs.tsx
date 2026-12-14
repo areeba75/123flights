@@ -28,7 +28,8 @@ export default function Faqs() {
       <FaqSection
         sectionId="faqs"
         id="faqs-title"
-        eyebrow="FAQs"
+        eyebrow="Good to know"
+        editorial
         title="Flights to Africa: your questions answered"
         intro="Quick, clear answers about how quotes and fares work."
         faqs={faqs}
@@ -36,7 +37,7 @@ export default function Faqs() {
         className="bg-white py-16 sm:py-24"
         aside={
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <SectionCta href="#enquiry">Ask our team</SectionCta>
+            <SectionCta href="#enquiry" variant="outline">Ask our team</SectionCta>
             <a href={`tel:${phoneIntl}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy hover:text-primary">
               <Phone aria-hidden className="size-4 text-primary" /> or call {phone}
             </a>

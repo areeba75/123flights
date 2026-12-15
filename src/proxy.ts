@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { airlineGuides } from "@/data/airline-guides";
 import { countries } from "@/data/countries";
 import { offers } from "@/data/offers";
+import { purposeGuides } from "@/data/purpose-guides";
+import { seasonGuides } from "@/data/season-guides";
 import { allOfferSlugs, offerSlug } from "@/lib/offer-slug";
 
 /**
@@ -20,6 +22,10 @@ const known: Record<string, Set<string>> = {
   flights: new Set(["results", ...allOfferSlugs()]),
   // Path-based quote URLs (/request-a-quote/<offer-slug>): unknown slugs are a real 404, not a blank form.
   "request-a-quote": new Set(allOfferSlugs()),
+  // 14 Dec 2026: seasonal flight pages (homepage "Plan around the holidays" cards).
+  "seasonal-flights": new Set(seasonGuides.map((g) => g.id)),
+  // 14 Dec 2026: travel-purpose pages (homepage "Your reason to travel" tiles).
+  "flights-for": new Set(purposeGuides.map((g) => g.id)),
 };
 
 const offerIds = new Set(offers.map((o) => o.id));
@@ -40,5 +46,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // (/destinations/:slug is a next.config redirect to /flights-to/:slug, which runs before Proxy.)
-  matcher: ["/airline-deals/:slug", "/flights-to/:slug", "/holidays/:slug", "/flights/:slug", "/request-a-quote/:slug"],
+  matcher: ["/airline-deals/:slug", "/flights-to/:slug", "/holidays/:slug", "/flights/:slug", "/request-a-quote/:slug", "/seasonal-flights/:slug", "/flights-for/:slug"],
 };

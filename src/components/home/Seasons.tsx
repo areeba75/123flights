@@ -5,6 +5,7 @@ import Carousel from "@/components/motion/Carousel";
 import { Reveal } from "@/components/motion/Reveal";
 import { routes } from "@/config/site";
 import { seasons, type Season } from "@/data/home";
+import { seasonPath } from "@/data/season-guides";
 import type { Offer } from "@/data/offers";
 import { formatGBP } from "@/lib/format";
 import { getLiveOffers } from "@/lib/offers";
@@ -167,10 +168,10 @@ export default async function Seasons() {
                         )}
                       </div>
                       <Link
-                        href={`${routes.quote}?season=${s.id}`}
+                        href={seasonPath(s.id)}
                         className="mt-4 flex min-h-12 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-accent-soft px-3 text-sm lg:px-2 font-bold text-primary-strong transition-colors after:absolute after:inset-0 after:rounded-[1.75rem] group-hover:bg-primary group-hover:text-white"
                       >
-                        Get a quote for these dates
+                        Explore these dates
                         <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
                         <span className="sr-only">: {s.title}</span>
                       </Link>

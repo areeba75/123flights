@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { CalendarHeart, Landmark, Mountain, Palette, PartyPopper, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import SectionHeading from "@/components/home/SectionHeading";
-import PhotoCredits from "@/components/destinations/PhotoCredits";
 import type { CountryExplore, HighlightKind } from "@/data/country-explore";
 
 export const highlightKinds: Record<HighlightKind, { icon: LucideIcon; label: string }> = {
@@ -17,13 +16,11 @@ export const highlightKinds: Record<HighlightKind, { icon: LucideIcon; label: st
  * "Why visit {Country}?": four editorial photo cards (photo, small category label, title, one line).
  * Image-led and calm: captions sit under the photos, not over them. Phones: two columns.
  */
-export default function CountryWhyVisit({ country, data, collapseCredits = false }: {
+export default function CountryWhyVisit({ country, data }: {
   country: string;
   data: CountryExplore;
-  collapseCredits?: boolean;
 }) {
   const { whyVisit } = data;
-  const credits = <PhotoCredits items={whyVisit.items.map((h) => ({ name: h.title, credit: h.photo.credit }))} />;
   return (
     <section id="why-visit" aria-labelledby="why-visit-title" data-mood={data.mood} className="scroll-mt-20 bg-white pb-16 pt-20 sm:pb-24 sm:pt-28">
       <div className="container-site">
@@ -58,13 +55,6 @@ export default function CountryWhyVisit({ country, data, collapseCredits = false
             );
           })}
         </ul>
-
-        {collapseCredits ? (
-          <details className="mt-3 text-xs text-muted">
-            <summary className="w-fit cursor-pointer py-2 underline underline-offset-2">Photo credits</summary>
-            {credits}
-          </details>
-        ) : credits}
       </div>
     </section>
   );

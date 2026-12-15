@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AboutFlights from "@/components/home/AboutFlights";
 import Airlines from "@/components/home/Airlines";
 import Destinations from "@/components/home/Destinations";
 import FareHighlights from "@/components/home/FareHighlights";
@@ -35,6 +36,7 @@ export default function Home() {
       <Airlines />
       <WhyUs />
       <TravelTips />
+      <AboutFlights />
       <Faqs />
       <NeedAHand />
     </main>

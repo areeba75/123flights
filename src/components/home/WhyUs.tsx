@@ -16,14 +16,14 @@ export default function WhyUs() {
   const { phone, phoneIntl } = siteConfig.contact;
   return (
     <section aria-labelledby="why-title" className="border-b border-line bg-white py-16 text-navy sm:pb-24">
-      <div className="container-site grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
-        <Reveal className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-navy/10 lg:aspect-[4/5]">
+      <div className="container-site grid gap-10 lg:grid-cols-[6fr_6fr] lg:items-center lg:gap-16">
+        <Reveal className="relative aspect-video overflow-hidden rounded-3xl bg-navy/10 shadow-xl shadow-navy/10">
           <Image
-            src="/images/flights/travel-agents-at-work.webp"
-            alt="Illustration of three travel agents taking calls at their desks"
+            src="/images/flights/call-centre-in-action.webp"
+            alt="Travel agents wearing headsets and taking calls at their desks in a busy office"
             fill
-            sizes="(min-width: 1280px) 26rem, (min-width: 1024px) 40vw, 100vw"
-            className="object-cover object-[50%_40%]"
+            sizes="(min-width: 1280px) 32rem, (min-width: 1024px) 48vw, 100vw"
+            className="object-cover"
           />
         </Reveal>
 

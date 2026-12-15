@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { MapPin } from "lucide-react";
-import PhotoCredits from "@/components/destinations/PhotoCredits";
 import SectionHeading from "@/components/home/SectionHeading";
 import HolidaySectionBackdrop, { holidayPhotoSectionClass } from "@/components/holidays/HolidaySectionBackdrop";
 import type { CountryExplore as ExploreData, ExplorePlace } from "@/data/country-explore";
@@ -54,7 +53,7 @@ function PlaceCard({ place, index, count }: { place: ExplorePlace; index: number
 /**
  * "Explore {Country}": 3–4 photographic place cards in a mosaic (swipeable row on phones), tinted with
  * the country's mood. Places are inspiration only: no routes, prices or availability are implied.
- * Photo credits (required by CC BY / BY-SA) sit in one small line under the grid.
+ * Photo credits (required by CC BY / BY-SA) live on /image-credits, not on the page.
  */
 export default function CountryExplore({ country, data }: { country: string; data: ExploreData }) {
   const { places } = data;
@@ -85,8 +84,6 @@ export default function CountryExplore({ country, data }: { country: string; dat
             <PlaceCard key={p.name} place={p} index={i} count={places.length} />
           ))}
         </ul>
-
-        <PhotoCredits items={places.map((p) => ({ name: p.name, credit: p.photo.credit }))} />
       </div>
     </section>
   );

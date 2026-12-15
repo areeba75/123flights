@@ -17,7 +17,6 @@ import {
 import CountryCard from "@/components/destinations/CountryCard";
 import CountryPageMotion from "@/components/destinations/CountryPageMotion";
 import DestinationAirports from "@/components/destinations/DestinationAirports";
-import PhotoCredits from "@/components/destinations/PhotoCredits";
 import GuideTabs from "@/components/destinations/GuideTabs";
 import CountryStickyCta from "@/components/destinations/CountryStickyCta";
 import HashScrollFix from "@/components/destinations/HashScrollFix";
@@ -144,8 +143,6 @@ export default async function CountryPage({ params }: PageProps<"/flights-to/[sl
   } : undefined;
   const places = explore?.places ?? [];
   const featuredPlaces = c.slug === "ghana" ? [places[0], places[2], places[1]] : places.slice(0, 3);
-  const credits = featuredPlaces.map(({ name, photo }) => ({ name, credit: photo.credit }));
-  if (ghanaHero) credits.unshift({ name: ghanaHero.caption, credit: ghanaHero.credit });
   const verifiedRoutes = airlines.flatMap(({ routes: options }) => options).filter((route) => route.to === mainCode);
   const hasDirect = verifiedRoutes.some((route) => route.kind === "direct");
   const hasConnection = verifiedRoutes.some((route) => route.kind === "connecting");
@@ -253,7 +250,6 @@ export default async function CountryPage({ params }: PageProps<"/flights-to/[sl
               </li>
             ))}
           </ul>
-          <PhotoCredits items={credits} />
         </section>
       )}
 

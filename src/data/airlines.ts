@@ -12,6 +12,8 @@
  * Logos supplied by the client on 24 Nov 2026 (originals in public/images/: american-airlines.png,
  * EgyptAir-Logo.wine.svg, Kuwait_Airways-Logo.wine.png, Oman_Air-Logo.wine.png, royal-jordanian.png),
  * trimmed and saved as <slug>.webp. royal-jordanian has a white (not transparent) background: show it on white.
+ * Logos added 15 Dec 2026 (Air Canada, Air India, KLM, Royal Air Maroc): supplied by the team as transparent webp files
+ * (already tight), saved unchanged as <slug>.webp. These airlines appear on fares only (no airline guide page).
  * Any airline missing from this map shows an IATA-code plate (AirlineMark).
  *
  * Key = airline name exactly as it appears in the fare data and src/data/airline-guides. width/height = the trimmed file's pixels.
@@ -22,6 +24,10 @@ export type AirlineLogo = { src: string; width: number; height: number };
 const dir = "/images/airlines/trimmed";
 
 export const airlineLogos: Record<string, AirlineLogo> = {
+  "Air Canada": { src: `${dir}/air-canada.webp`, width: 768, height: 100 },
+  "Air India": { src: `${dir}/air-india.webp`, width: 768, height: 177 },
+  KLM: { src: `${dir}/klm.webp`, width: 660, height: 384 },
+  "Royal Air Maroc": { src: `${dir}/royal-air-maroc.webp`, width: 559, height: 384 },
   "Air France": { src: `${dir}/air-france.webp`, width: 665, height: 59 },
   "British Airways": { src: `${dir}/british-airways.webp`, width: 595, height: 242 },
   "Delta Air Lines": { src: `${dir}/delta.webp`, width: 667, height: 103 },

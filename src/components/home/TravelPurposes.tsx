@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Accessibility, ArrowRight, Briefcase, GraduationCap, HeartHandshake, Home, Users } from "lucide-react";
-import { routes } from "@/config/site";
+import { purposePath } from "@/data/purpose-guides";
 import { travelPurposes } from "@/data/home";
 import { StaggerItem, StaggerList } from "@/components/motion/Reveal";
 import SectionHeading from "./SectionHeading";
@@ -15,7 +15,7 @@ const icons: Record<string, typeof Home> = {
 };
 
 /**
- * Travel-purpose discovery: each tile opens the quote form with the purpose noted on the enquiry.
+ * Travel-purpose discovery: each tile opens its detail page (/flights-for/<id>), whose form carries the purpose note.
  * Dark navy band so it reads as a clear break between the light sections around it.
  * Contrast: white on navy 17:1, white/70 on navy ≈ 9:1, accent on navy 8.4:1.
  */
@@ -39,7 +39,7 @@ export default function TravelPurposes() {
             return (
               <StaggerItem key={p.id}>
                 <Link
-                  href={`${routes.quote}?purpose=${p.id}`}
+                  href={purposePath(p.id)}
                   className="group flex h-full flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-4 transition-colors hover:border-accent/50 hover:bg-white/10 sm:flex-row sm:items-center sm:gap-4 sm:p-5"
                 >
                   <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/25 text-accent">

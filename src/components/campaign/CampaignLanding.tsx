@@ -3,11 +3,11 @@ import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ChevronDown, Headset, Luggage, Palmtree, Route, ShieldCheck } from "lucide-react";
 import AfricaQuoteButton from "@/components/africa/AfricaQuoteButton";
-import CallLink from "@/components/africa/CallLink";
+import CallNowButton from "@/components/africa/CallNowButton";
 import RouteExplorer from "@/components/africa/RouteExplorer";
 import CountryStickyCta from "@/components/destinations/CountryStickyCta";
-import PhotoCredits from "@/components/destinations/PhotoCredits";
 import EnquiryForm from "@/components/enquiry/EnquiryForm";
+import FaqHelpCard from "@/components/faq/FaqHelpCard";
 import FaqSection from "@/components/faq/FaqSection";
 import { airportLabel, type Airport } from "@/data/airports";
 import { airlineGuideLogo, airlineGuidePath, airlineGuides } from "@/data/airline-guides";
@@ -18,7 +18,6 @@ import { jsonLd } from "@/lib/utils";
 
 const photoSizes = "(min-width: 1024px) 21rem, (min-width: 640px) 46vw, 86vw";
 const quoteHref = `#${campaign.formId}`;
-const quoteClass = "inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-white hover:bg-primary-strong";
 const airportOption = (airport: Airport) => ({
   code: airport.code,
   city: airport.city,
@@ -30,8 +29,6 @@ const whyIcons = [Headset, Route, Luggage, ShieldCheck];
 export default function CampaignLanding() {
   const { hero, destinations, explorer, form, guide, final } = campaign;
   const featured = ["bb", "ag", "gd"].flatMap((key) => destinations.cards.find((card) => card.key === key) ?? []);
-  const credits = destinations.cards.flatMap(({ title, credit }) => credit ? [{ name: title, credit }] : []);
-  credits.push({ name: "Port of Spain", credit: portOfSpainPhoto.credit });
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -62,11 +59,7 @@ export default function CampaignLanding() {
               From beach breaks to visits back home, tell our UK team where you want to go and when.
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <a href={quoteHref} className={quoteClass}>
-                Get Your Free Flight Quote <ArrowDown aria-hidden className="size-4" />
-              </a>
-              <CallLink label="Speak to Our Travel Team" analyticsId={campaign.analyticsId} className="hidden text-sm text-white underline underline-offset-4 sm:inline-flex" />
-              <CallLink label="Call" analyticsId={campaign.analyticsId} className="gap-1 text-sm text-white underline underline-offset-4 sm:hidden" />
+              <CallNowButton analyticsId={campaign.analyticsId} className="min-h-11 text-sm" />
             </div>
           </div>
 
@@ -137,7 +130,6 @@ export default function CampaignLanding() {
             </li>
           ))}
         </ul>
-        <PhotoCredits items={credits} />
       </section>
 
       <section id="caribbean-routes" aria-labelledby="explorer-title" className="scroll-mt-24 bg-accent-soft/45 py-10 sm:py-14">
@@ -170,22 +162,28 @@ export default function CampaignLanding() {
       </section>
 
       {campaign.airlines && (
-        <section aria-labelledby="airlines-title" className="bg-mist py-9 sm:py-12">
-          <div className="container-site grid gap-5 lg:grid-cols-[1fr_1.7fr]">
-            <div>
+        <section aria-labelledby="airlines-title" className="bg-mist py-10 sm:py-14">
+          <div className="container-site">
+            <div className="max-w-2xl">
               <h2 id="airlines-title" className="font-display text-3xl leading-tight tracking-tight text-navy">{campaign.airlines.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">{campaign.airlines.intro}</p>
             </div>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {campaign.airlines.items.map(({ slug, line }) => {
                 const airline = airlineGuides.find((item) => item.slug === slug);
                 if (!airline) return null;
                 const logo = airlineGuideLogo(airline);
                 return (
                   <li key={slug}>
-                    <Link href={airlineGuidePath(airline)} className="flex h-full items-start gap-3 rounded-2xl border border-line bg-white p-4 hover:border-primary/50">
-                      {logo && <span className="grid h-10 w-14 shrink-0 place-items-center"><Image src={logo.src} alt="" width={logo.width} height={logo.height} sizes="3.5rem" className="h-auto max-h-8 w-auto max-w-full object-contain" /></span>}
-                      <span className="min-w-0"><span className="block font-bold text-navy">{airline.name}</span><span className="mt-1 block text-sm text-muted">{line}</span></span>
+                    <Link href={airlineGuidePath(airline)} className="flex h-full flex-col gap-3 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-primary/50 sm:p-5">
+                      <span className="flex h-12 w-24 items-center justify-center rounded-xl bg-white px-2 ring-1 ring-line">
+                        {logo ? (
+                          <Image src={logo.src} alt="" width={logo.width} height={logo.height} sizes="6rem" className="h-auto max-h-8 w-auto max-w-full object-contain" />
+                        ) : (
+                          <span aria-hidden className="font-display text-lg text-primary-strong">{airline.iata}</span>
+                        )}
+                      </span>
+                      <span className="min-w-0"><span className="block font-bold text-navy">{airline.name}</span><span className="mt-1 block text-sm leading-6 text-muted">{line}</span></span>
                     </Link>
                   </li>
                 );
@@ -235,11 +233,16 @@ export default function CampaignLanding() {
         sectionId="faqs"
         asidePlacement="side"
         aside={
-          <div className="rounded-2xl border border-line bg-white p-5">
-            <Headset aria-hidden className="mb-3 size-6 text-primary" />
-            <p className="font-display text-xl text-navy">Need help choosing a flight?</p>
-            <CallLink label="Call our travel team" analyticsId={campaign.analyticsId} className="text-sm text-primary underline underline-offset-4" />
-          </div>
+          <FaqHelpCard
+            lead={<Headset aria-hidden className="size-7 text-accent" />}
+            title="Need help choosing a flight?"
+            text="Tell us your island and dates and our UK team will compare airlines and routes for you. Free, no obligation."
+            facts={{ label: "Popular islands", items: campaign.destinations.cards.map((c) => c.title) }}
+          >
+            <a href={quoteHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white hover:bg-primary-strong">
+              Get a flight quote <ArrowRight aria-hidden className="size-4" />
+            </a>
+          </FaqHelpCard>
         }
       />
 
@@ -249,11 +252,11 @@ export default function CampaignLanding() {
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/92 via-navy-deep/75 via-65% to-navy-deep/45 sm:bg-gradient-to-r sm:from-navy-deep/92 sm:via-navy-deep/70 sm:to-transparent" />
           <h2 id="final-title" className="font-display text-3xl tracking-tight sm:text-4xl">{final.title}</h2>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-white/95 sm:text-base">{final.text}</p>
-          <a href={quoteHref} className={`mt-4 ${quoteClass}`}>Get my flight quote <ArrowRight aria-hidden className="size-4" /></a>
+          <CallNowButton analyticsId={campaign.analyticsId} className="mt-4" />
         </div>
       </section>
 
-      <CountryStickyCta countryName="Caribbean" title={campaign.sticky} quoteHref={quoteHref} analyticsId={campaign.analyticsId} />
+      <CountryStickyCta countryName="Caribbean" title={campaign.sticky} quoteHref={quoteHref} analyticsId={campaign.analyticsId} callPrimary />
     </main>
   );
 }

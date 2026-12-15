@@ -16,14 +16,20 @@ export default function FareCard({
   className,
   as: Tag = "article",
   variant = "default",
+  stacked = false,
+  notchClass = "bg-white",
 }: {
   fare: FareCardData;
   className?: string;
   as?: "article" | "li";
   /** "ticket": boarding-pass look (big airport codes, perforated stub with side notches). Notches assume a white section. */
   variant?: "default" | "ticket";
+  /** Ticket only: keep the vertical (stacked) layout at every width, for 2-3 column grids. Default: long and horizontal from md. */
+  stacked?: boolean;
+  /** Ticket only: background class of the section behind the card, used to cut the perforation notches (default bg-white). */
+  notchClass?: string;
 }) {
-  if (variant === "ticket") return <TicketCard fare={f} className={className} as={Tag} />;
+  if (variant === "ticket") return <TicketCard fare={f} className={className} as={Tag} stacked={stacked} notchClass={notchClass} />;
   return (
     <Tag
       className={cn(
@@ -106,17 +112,32 @@ export default function FareCard({
 }
 
 /** Boarding-pass style card, long and horizontal from md: ticket body, perforation with notches, stub with the CTA. */
-function TicketCard({ fare: f, className, as: Tag }: { fare: FareCardData; className?: string; as: "article" | "li" }) {
+function TicketCard({
+  fare: f,
+  className,
+  as: Tag,
+  stacked,
+  notchClass,
+}: {
+  fare: FareCardData;
+  className?: string;
+  as: "article" | "li";
+  stacked: boolean;
+  notchClass: string;
+}) {
+  // Responsive (md:) classes apply only to the wide layout; whole class names stay literal so Tailwind sees them.
+  const w = (wide: string) => (stacked ? "" : wide);
   return (
     <Tag
       className={cn(
-        "group relative flex flex-col rounded-3xl border border-primary/20 bg-white shadow-md shadow-navy/10 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-lg has-[a:focus-visible]:border-primary motion-reduce:hover:translate-y-0 md:flex-row",
+        "group relative flex flex-col rounded-3xl border border-primary/20 bg-white shadow-md shadow-navy/10 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-lg has-[a:focus-visible]:border-primary motion-reduce:hover:translate-y-0",
+        w("md:flex-row"),
         className,
       )}
     >
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-t-3xl bg-gradient-to-b from-accent-soft to-white md:rounded-l-3xl md:rounded-tr-none md:bg-gradient-to-r">
+      <div className={cn("flex min-w-0 flex-1 flex-col overflow-hidden rounded-t-3xl bg-gradient-to-b from-accent-soft to-white", w("md:rounded-l-3xl md:rounded-tr-none md:bg-gradient-to-r"))}>
         <span aria-hidden className="block h-1.5 bg-gradient-to-r from-primary via-cyan to-green" />
-        <div className="flex flex-1 flex-col justify-center gap-4 px-5 py-5 md:px-7">
+        <div className={cn("flex flex-1 flex-col gap-4 px-5 py-5", stacked ? "justify-start" : "justify-center", w("md:px-7"))}>
           <div className="flex items-center justify-between gap-3">
             <span className="flex h-12 w-24 shrink-0 items-center justify-center rounded-xl bg-white px-2 shadow-sm shadow-navy/10">
               {f.logo ? (
@@ -130,7 +151,7 @@ function TicketCard({ fare: f, className, as: Tag }: { fare: FareCardData; class
 
           <div aria-hidden className="flex items-center gap-4">
             <div>
-              <p className="font-display text-4xl leading-none text-navy md:text-5xl">{f.fromCode}</p>
+              <p className={cn("font-display text-4xl leading-none text-navy", w("md:text-5xl"))}>{f.fromCode}</p>
               <p className="mt-1 text-xs text-muted">{f.fromCity}</p>
             </div>
             <div className="flex flex-1 items-center gap-1.5 text-primary">
@@ -139,7 +160,7 @@ function TicketCard({ fare: f, className, as: Tag }: { fare: FareCardData; class
               <span className="h-px flex-1 border-t-2 border-dashed border-primary/40" />
             </div>
             <div className="text-right">
-              <p className="font-display text-4xl leading-none text-navy md:text-5xl">{f.toCode}</p>
+              <p className={cn("font-display text-4xl leading-none text-navy", w("md:text-5xl"))}>{f.toCode}</p>
               <p className="mt-1 text-xs text-muted">{f.toCity}</p>
             </div>
           </div>
@@ -164,13 +185,13 @@ function TicketCard({ fare: f, className, as: Tag }: { fare: FareCardData; class
         </div>
       </div>
 
-      {/* Perforation: horizontal on phones, vertical from md; a notch is cut into each end. */}
-      <div aria-hidden className="relative h-0 border-t-2 border-dashed border-primary/30 md:h-auto md:w-0 md:border-l-2 md:border-t-0">
-        <span className="absolute -left-3.5 -top-3.5 size-7 rounded-full border border-primary/20 bg-white [clip-path:inset(0_0_0_50%)] md:-left-3.5 md:-top-3.5 md:[clip-path:inset(50%_0_0_0)]" />
-        <span className="absolute -right-3.5 -top-3.5 size-7 rounded-full border border-primary/20 bg-white [clip-path:inset(0_50%_0_0)] md:-bottom-3.5 md:left-auto md:right-auto md:-left-3.5 md:top-auto md:[clip-path:inset(0_0_50%_0)]" />
+      {/* Perforation: horizontal on phones (and always when stacked), vertical from md when wide; a notch is cut into each end. */}
+      <div aria-hidden className={cn("relative h-0 border-t-2 border-dashed border-primary/30", w("md:h-auto md:w-0 md:border-l-2 md:border-t-0"))}>
+        <span className={cn("absolute -left-3.5 -top-3.5 size-7 rounded-full border border-primary/20 [clip-path:inset(0_0_0_50%)]", notchClass, w("md:-left-3.5 md:-top-3.5 md:[clip-path:inset(50%_0_0_0)]"))} />
+        <span className={cn("absolute -right-3.5 -top-3.5 size-7 rounded-full border border-primary/20 [clip-path:inset(0_50%_0_0)]", notchClass, w("md:-bottom-3.5 md:left-auto md:right-auto md:-left-3.5 md:top-auto md:[clip-path:inset(0_0_50%_0)]"))} />
       </div>
 
-      <div className="flex flex-col justify-center gap-4 px-5 pb-5 pt-5 md:w-72 md:shrink-0 md:px-7">
+      <div className={cn("flex flex-col justify-center gap-4 px-5 pb-5 pt-5", w("md:w-72 md:shrink-0 md:px-7"))}>
         {f.price ? (
           <div>
             <p className="text-xs font-medium text-muted">From</p>

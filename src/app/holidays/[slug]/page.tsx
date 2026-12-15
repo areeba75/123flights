@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CalendarDays, Clock, Landmark, Languages, MapPin, Banknote } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, Headset, Landmark, Languages, MapPin, Banknote, Phone } from "lucide-react";
 import CountryBestFor from "@/components/destinations/CountryBestFor";
 import CountryCard from "@/components/destinations/CountryCard";
 import CountryCta from "@/components/destinations/CountryCta";
@@ -11,11 +11,12 @@ import CountryHero from "@/components/destinations/CountryHero";
 import CountryStickyCta from "@/components/destinations/CountryStickyCta";
 import CountryWhyVisit from "@/components/destinations/CountryWhyVisit";
 import HashScrollFix from "@/components/destinations/HashScrollFix";
-import PhotoCredits from "@/components/destinations/PhotoCredits";
+import FaqHelpCard from "@/components/faq/FaqHelpCard";
 import FaqSection from "@/components/faq/FaqSection";
 import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
 import HolidayEnquiryForm from "@/components/holidays/HolidayEnquiryForm";
-import HolidaySectionBackdrop, { holidayPhotoSectionClass } from "@/components/holidays/HolidaySectionBackdrop";
+import HolidaySectionBackdrop, { holidayFullPhotoSectionClass, holidayPhotoSectionClass } from "@/components/holidays/HolidaySectionBackdrop";
+import { siteConfig } from "@/config/site";
 import { countries, countryAirports, countryBySlug, countryPath, countryRegion, holidayPath } from "@/data/countries";
 import { exploreFor } from "@/data/country-explore";
 import { explorePhotos } from "@/data/explore-photos";
@@ -91,10 +92,6 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
     { href: "#holiday-faqs", label: "FAQs" },
   ];
 
-  const stayCredits = guide.stay.map((stay) => ({
-    name: stay.title,
-    credit: explorePhotos[stay.photo].credit,
-  }));
   const [experiencesBackdrop, enquiryBackdrop, relatedBackdrop] = [
     ...new Set([
       ...guide.stay.map(({ photo }) => explorePhotos[photo].src),
@@ -147,7 +144,7 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
         </div>
       </div>
 
-      <CountryWhyVisit country={c.name} data={explore} collapseCredits={c.slug === "uganda"} />
+      <CountryWhyVisit country={c.name} data={explore} />
       <CountryExplore country={c.name} data={explore} />
 
       {/* ---------- Holiday styles + sample itineraries ---------- */}
@@ -214,12 +211,6 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
               );
             })}
           </ul>
-          {stayCredits.length > 0 && (
-            <details className="mt-2 text-xs text-muted">
-              <summary className="w-fit cursor-pointer py-2 underline underline-offset-2">Photo credits</summary>
-              <PhotoCredits items={stayCredits} />
-            </details>
-          )}
           <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-mist p-4 sm:flex-row sm:items-center sm:p-5">
             <div className="flex min-w-0 flex-1 items-start gap-3">
               <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent-soft text-primary">
@@ -238,10 +229,10 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
       </section>
 
       {/* ---------- Holiday enquiry form ---------- */}
-      <section aria-labelledby="holiday-form-title" data-hide-sticky-cta className={holidayPhotoSectionClass}>
-        <HolidaySectionBackdrop src={enquiryBackdrop ?? experiencesBackdrop} />
+      <section aria-labelledby="holiday-form-title" data-hide-sticky-cta className={holidayFullPhotoSectionClass}>
+        <HolidaySectionBackdrop full src={enquiryBackdrop ?? experiencesBackdrop} />
         <div className="container-site">
-          <div id={HOLIDAY_FORM_ID} className="mx-auto max-w-3xl scroll-mt-24 rounded-2xl border border-line bg-white p-4 shadow-sm sm:p-6">
+          <div id={HOLIDAY_FORM_ID} className="mx-auto max-w-3xl scroll-mt-24 rounded-2xl border border-line bg-white p-4 shadow-xl shadow-black/20 sm:p-6">
             <HolidayEnquiryForm
               defaultDestination={c.name}
               headingId="holiday-form-title"
@@ -261,10 +252,25 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
         faqs={guide.faqs}
         group={`${c.slug}-holiday-faqs`}
         className="bg-accent-soft py-14 lg:py-20"
+        asidePlacement="side"
         aside={
-          <div className="mt-4">
-            <SectionCta href={FORM_HREF} variant="outline">Plan my holiday</SectionCta>
-          </div>
+          <FaqHelpCard
+            lead={<Headset aria-hidden className="size-7 text-accent" />}
+            title={`Planning a ${c.name} holiday?`}
+            text="Share your dates and ideas and a UK specialist will send options. Free, no obligation."
+            facts={{ label: "Top places", items: explore.places.slice(0, 3).map((p) => p.name) }}
+          >
+            <Link href={FORM_HREF} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white hover:bg-primary-strong">
+              Plan my holiday <ArrowRight aria-hidden className="size-4" />
+            </Link>
+            <a
+              href={`tel:${siteConfig.contact.phoneIntl}`}
+              className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-accent px-6 text-sm font-bold text-accent transition-colors hover:bg-white/10"
+            >
+              <Phone aria-hidden className="size-4" /> Speak to an expert
+              <span className="sr-only">: call our London team on {siteConfig.contact.phone}</span>
+            </a>
+          </FaqHelpCard>
         }
       />
 

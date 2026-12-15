@@ -7,7 +7,6 @@ import { routes } from "@/config/site";
 import { countryForAirport, countryPath } from "@/data/countries";
 import { cn } from "@/lib/utils";
 import { StaggerItem, StaggerList } from "@/components/motion/Reveal";
-import PhotoCredits from "@/components/destinations/PhotoCredits";
 import SectionHeading, { SectionCta } from "./SectionHeading";
 
 const flags = { NG, GH, KE, ZA, FR, NL } as const;
@@ -91,7 +90,6 @@ function DestinationTile({ d }: { d: Destination }) {
 }
 
 export default function Destinations() {
-  const credited = destinations.filter((d) => d.credit);
   return (
     <section
       id="destinations"
@@ -141,7 +139,6 @@ export default function Destinations() {
             </Link>
           </StaggerItem>
         </StaggerList>
-        {credited.length > 0 && <PhotoCredits items={credited.map((d) => ({ name: d.city, credit: d.credit! }))} />}
       </div>
     </section>
   );

@@ -68,13 +68,8 @@ export default function AirlineRoutes({ airline, formId }: { airline: AirlineGui
           <span className="absolute -right-3 -top-3 size-6 rounded-full border border-primary/20 bg-white [clip-path:inset(0_50%_0_0)] sm:-bottom-3 sm:left-[-0.75rem] sm:right-auto sm:top-auto sm:[clip-path:inset(0_0_50%_0)]" />
         </div>
 
-        {/* Stub: barcode flourish + the quote action. */}
+        {/* Stub: the quote action. */}
         <div className="flex flex-col items-center justify-center gap-3 rounded-b-2xl bg-mist/60 px-5 py-4 sm:w-48 sm:shrink-0 sm:rounded-b-none sm:rounded-r-2xl sm:px-4">
-          <span
-            aria-hidden
-            className="hidden h-8 w-full max-w-28 opacity-40 sm:block"
-            style={{ backgroundImage: "repeating-linear-gradient(90deg, var(--color-navy) 0 2px, transparent 2px 4px, var(--color-navy) 4px 5px, transparent 5px 9px, var(--color-navy) 9px 12px, transparent 12px 14px)" }}
-          />
           <RouteQuoteButton
             from={from ? airportLabel(from) : undefined}
             to={to ? airportLabel(to) : `${r.city} (${r.to})`}

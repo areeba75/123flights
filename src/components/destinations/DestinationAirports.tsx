@@ -11,7 +11,6 @@ import { destinationCityPhoto, fromFare } from "@/lib/destinations";
 import { formatGBP } from "@/lib/format";
 import { offerPath } from "@/lib/offer-slug";
 import { cn } from "@/lib/utils";
-import PhotoCredits from "./PhotoCredits";
 
 export default function DestinationAirports({
   countryName,
@@ -37,9 +36,6 @@ export default function DestinationAirports({
       fare: fromFare(fares.filter((offer) => offer.to === airport.code)),
     };
   });
-  const credits = cards.flatMap(({ airport, photo, caption }) =>
-    photo?.credit ? [{ name: caption ?? airport.city, credit: photo.credit }] : [],
-  );
 
   return (
     <section id="airports" aria-labelledby="airports-title" className="container-site scroll-mt-24">
@@ -80,7 +76,6 @@ export default function DestinationAirports({
           </li>
         ))}
       </ul>
-      {credits.length > 0 && <PhotoCredits items={credits} />}
     </section>
   );
 }

@@ -6,8 +6,9 @@ import { airportByCode } from "@/lib/search";
 import { offerQuoteHref } from "@/lib/fare-card";
 import { offerPath } from "@/lib/offer-slug";
 import { countryForAirport, countryPath } from "@/data/countries";
+import { destinationCityPhoto } from "@/lib/destinations";
 
-/** Destination photos (public/images/destinations, Unsplash licence). Missing → branded placeholder. */
+/** Destination photos (public/images/destinations, Unsplash licence). Others (Lahore, Mumbai…) come from `destinationCityPhoto`; none → branded placeholder. */
 const destinationImages: Record<string, string> = {
   LOS: "/images/destinations/lagos.jpg",
   ACC: "/images/destinations/accra.jpg",
@@ -82,7 +83,7 @@ export async function getFlightMenu(): Promise<FlightMenuGroup[]> {
             })(),
             stops: o.stops,
             featured: featured.has(o.to),
-            image: destinationImages[o.to],
+            image: destinationImages[o.to] ?? destinationCityPhoto(o.to)?.src,
           };
         })
         .sort((a, b) => a.city.localeCompare(b.city)),

@@ -406,3 +406,48 @@ export const travelTips: TravelTip[] = [
   },
 ];
 
+/**
+ * "About flights from the UK" (homepage, 15 Dec 2026): long-form text in a fixed-height scroll area (same
+ * ScrollPanel as the flight-details "About this route"). General, factual wording only: no prices, schedules,
+ * allowances or availability; hubs and UK airports come from the airline guides / airports data.
+ */
+export const aboutFlights: { heading: string; paragraphs: string[]; points?: string[] }[] = [
+  {
+    heading: "Flights from the UK to Africa and worldwide",
+    paragraphs: [
+      "123Flights helps UK travellers explore flights to Africa and destinations around the world, from trips home and family visits to weddings, business and holidays.",
+      "Tell us your route and dates and a UK travel agent compares the options and sends you a quote. It is free and there is no obligation.",
+    ],
+  },
+  {
+    heading: "Where you can fly from",
+    paragraphs: [
+      "We quote flights from the main UK airports, including London Heathrow, London Gatwick, Manchester and Birmingham. If you live elsewhere, tell us your nearest airport and we will look at what is possible.",
+    ],
+  },
+  {
+    heading: "Direct or connecting flights",
+    paragraphs: [
+      "Some routes are direct. Many connect through a hub such as Istanbul, Doha, Dubai or Addis Ababa. What is available depends on the airline, the route and your dates, so we confirm it when we quote.",
+    ],
+  },
+  {
+    heading: "Choosing an airline",
+    paragraphs: [
+      "Fares, cabins and services differ by airline. Our airline guides explain fare types and cabins, and we compare options for your dates.",
+    ],
+  },
+  {
+    heading: "Travelling at busy times",
+    paragraphs: [
+      "Christmas and New Year, Easter and the summer holidays are usually busy. Asking early gives you more choice of flights and times.",
+    ],
+  },
+  {
+    heading: "Baggage, documents and quotes",
+    paragraphs: [
+      "Baggage allowances depend on the airline and fare, so we confirm them in your quote. Fares change often, and we confirm the current fare for your dates before you decide.",
+      "Before you travel, check passport validity and the entry rules for your destination on GOV.UK.",
+    ],
+  },
+];

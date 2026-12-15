@@ -192,7 +192,7 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
       <div className="bg-mist py-14 sm:py-20">
         <div className={`container-site grid items-stretch gap-6 ${hasCountry ? "lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" : ""}`}>
           <RouteInfo from={offer.from} to={offer.to} fromCity={fromCity} toCity={toCity} />
-          <DestinationBand code={offer.to} city={toCity} image={image} credit={photo.credit} className="min-h-80" />
+          <DestinationBand code={offer.to} city={toCity} image={image} className="min-h-80" />
         </div>
       </div>
 

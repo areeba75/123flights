@@ -126,6 +126,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     title: "Legal",
     items: [
       { label: "Privacy policy", href: "/privacy-policy" },
+      { label: "Image credits", href: "/image-credits" },
       // TODO(Phase 6): Cookie policy, Terms
     ],
   },

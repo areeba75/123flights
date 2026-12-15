@@ -2,8 +2,9 @@ import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, ChevronDown, Globe, Headset, Luggage, Plane, Route } from "lucide-react";
+import { BadgeCheck, ChevronDown, Globe, Headset, Luggage, Plane, Route } from "lucide-react";
 import AfricaQuoteButton from "@/components/africa/AfricaQuoteButton";
+import CallNowButton from "@/components/africa/CallNowButton";
 import CallLink from "@/components/africa/CallLink";
 import RouteExplorer, { type ExplorerAirport } from "@/components/africa/RouteExplorer";
 import { CountryFlag } from "@/components/destinations/CountryCard";
@@ -104,13 +105,7 @@ export default function FlightsToAfricaPage() {
               destination.
             </p>
             <div className="mt-3 flex flex-wrap gap-3 xl:mt-5">
-              <a
-                href={`#${AFRICA_FORM_ID}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-white transition-colors hover:bg-primary-strong xl:min-h-12 xl:px-6 xl:text-base"
-              >
-                Get Your Free Flight Quote <ArrowRight aria-hidden className="size-4" />
-              </a>
-              <CallLink label="Speak to Our Travel Team" className="max-xl:hidden border-2 border-white/70 px-6 text-white hover:bg-white/10" />
+              <CallNowButton analyticsId="africa" className="min-h-11 text-sm xl:min-h-12 xl:text-base" />
             </div>
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-white/90 sm:gap-x-5 sm:text-sm xl:mt-5">
               {["Free, no-obligation quote", "Direct and connecting options", `Call ${siteConfig.contact.phone}`].map((t, i) => (
@@ -328,18 +323,12 @@ export default function FlightsToAfricaPage() {
             Tell us where and when you&apos;d like to travel. Our team can help you explore flight options for your journey.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a
-              href={`#${AFRICA_FORM_ID}`}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-bold text-white transition-colors hover:bg-primary-strong"
-            >
-              Get My Flight Quote <ArrowRight aria-hidden className="size-4" />
-            </a>
-            <CallLink label="Call Our Travel Team" className="border-2 border-white/70 px-6 text-white hover:bg-white/10" />
+            <CallNowButton analyticsId="africa" />
           </div>
         </div>
       </section>
 
-      <CountryStickyCta countryName="Africa" quoteHref={`#${AFRICA_FORM_ID}`} analyticsId="africa" />
+      <CountryStickyCta countryName="Africa" quoteHref={`#${AFRICA_FORM_ID}`} analyticsId="africa" callPrimary />
     </main>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Plane } from "lucide-react";
 import { routes } from "@/config/site";
 import { Reveal, StaggerItem, StaggerList } from "@/components/motion/Reveal";
+import { airlineGuidePath, airlineGuides } from "@/data/airline-guides";
 import { airlineLogos, type AirlineLogo } from "@/data/airlines";
 
 /** Same visual area for every logo (rem), so wordmarks and emblems look equally weighted. */
@@ -45,15 +46,27 @@ export default function AirlinesPanel({ airlines }: { airlines: string[] }) {
         <StaggerList className="grid grid-cols-2 content-center gap-3 rounded-3xl bg-white p-4 ring-1 ring-line sm:grid-cols-3 sm:p-5">
           {airlines.map((name) => {
             const logo = airlineLogos[name];
+            const guide = airlineGuides.find((a) => a.name === name);
+            const tile = "flex min-h-20 items-center justify-center rounded-2xl border border-line px-3 text-center font-display text-base leading-tight text-navy transition-colors hover:border-primary/40";
+            const content = logo ? (
+              <Image src={logo.src} alt={guide ? `${name} flights guide` : name} width={logo.width} height={logo.height} sizes="8rem" style={logoBox(logo)} className="object-contain" />
+            ) : guide ? (
+              <>
+                {name}
+                <span className="sr-only"> flights guide</span>
+              </>
+            ) : (
+              name
+            );
             return (
               <StaggerItem key={name}>
-                <p className="flex min-h-20 items-center justify-center rounded-2xl border border-line px-3 text-center font-display text-base leading-tight text-navy transition-colors hover:border-primary/40">
-                  {logo ? (
-                    <Image src={logo.src} alt={name} width={logo.width} height={logo.height} sizes="8rem" style={logoBox(logo)} className="object-contain" />
-                  ) : (
-                    name
-                  )}
-                </p>
+                {guide ? (
+                  <Link href={airlineGuidePath(guide)} className={`${tile} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}>
+                    {content}
+                  </Link>
+                ) : (
+                  <p className={tile}>{content}</p>
+                )}
               </StaggerItem>
             );
           })}

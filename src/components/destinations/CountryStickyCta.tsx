@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
+import CallNowButton from "@/components/africa/CallNowButton";
 import { siteConfig } from "@/config/site";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,7 @@ export default function CountryStickyCta({
   analyticsId,
   title,
   ctaLabel = "Get a flight quote",
+  callPrimary = false,
 }: {
   countryName: string;
   quoteHref: string;
@@ -27,6 +29,8 @@ export default function CountryStickyCta({
   /** Bar text (default "Flights to <country>"); holiday pages pass "<country> holidays". */
   title?: string;
   ctaLabel?: string;
+  /** Ads landing pages: the main button is a pulsing "Call" instead of the quote link. */
+  callPrimary?: boolean;
 }) {
   const [heroGone, setHeroGone] = useState(false);
   const [blocked, setBlocked] = useState(false);
@@ -63,20 +67,26 @@ export default function CountryStickyCta({
     >
       <div className="mx-auto flex max-w-xl items-center gap-3">
         <p className="min-w-0 flex-1 truncate text-sm font-semibold text-navy">{title ?? `Flights to ${countryName}`}</p>
-        <a
-          href={`tel:${phoneIntl}`}
-          aria-label={`Call us: ${phone}`}
-          onClick={() => analyticsId && trackEvent(`${analyticsId}_call_click`, { source_page: window.location.pathname })}
-          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line text-primary transition-colors hover:border-primary"
-        >
-          <Phone aria-hidden className="size-4" />
-        </a>
-        <Link
-          href={quoteHref}
-          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-primary px-5 text-sm font-bold text-white transition-colors hover:bg-primary-strong"
-        >
-          {ctaLabel} <ArrowRight aria-hidden className="size-4" />
-        </Link>
+        {callPrimary ? (
+          shown && <CallNowButton analyticsId={analyticsId} label="Call us now" showNumber={false} className="min-h-11 shrink-0 px-5 text-sm shadow-none" />
+        ) : (
+          <>
+            <a
+              href={`tel:${phoneIntl}`}
+              aria-label={`Call us: ${phone}`}
+              onClick={() => analyticsId && trackEvent(`${analyticsId}_call_click`, { source_page: window.location.pathname })}
+              className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line text-primary transition-colors hover:border-primary"
+            >
+              <Phone aria-hidden className="size-4" />
+            </a>
+            <Link
+              href={quoteHref}
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-primary px-5 text-sm font-bold text-white transition-colors hover:bg-primary-strong"
+            >
+              {ctaLabel} <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </>
+        )}
       </div>
     </div>
   );

@@ -32,13 +32,13 @@ export default function DestinationExplorer({ markets, airlines }: { markets: Ma
   const code = market.airports[0]?.code;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
-      {/* Picker */}
+    <div className="grid gap-8">
+      {/* Picker: a full-width row of destination tiles above the result, so no column is left with empty space. */}
       <div>
         <p id={`${uid}-label`} className="text-sm font-semibold text-white/80">
           Choose a destination
         </p>
-        <div role="group" aria-labelledby={`${uid}-label`} className="mt-3 grid grid-cols-2 gap-2 min-[30rem]:grid-cols-3">
+        <div role="group" aria-labelledby={`${uid}-label`} className="mt-3 grid grid-cols-2 gap-2 min-[30rem]:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {markets.map((m) => {
             const on = m.id === market.id;
             return (
@@ -69,14 +69,15 @@ export default function DestinationExplorer({ markets, airlines }: { markets: Ma
 
       {/* Result */}
       <div id={`${uid}-panel`} aria-live="polite" className="overflow-hidden rounded-3xl bg-white text-navy shadow-2xl shadow-black/30">
-        <div className="relative isolate flex min-h-36 items-end overflow-hidden bg-primary-strong px-6 pb-5 pt-10 sm:min-h-40">
+        <div className="lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div className="relative isolate flex min-h-36 items-end overflow-hidden bg-primary-strong px-6 pb-5 pt-10 sm:min-h-40 lg:min-h-full">
           {market.image && (
             <Image
               key={market.image.src}
               src={market.image.src}
               alt=""
               fill
-              sizes="(min-width: 1024px) 36rem, 100vw"
+              sizes="(min-width: 1024px) 24rem, 100vw"
               className="-z-10 object-cover"
             />
           )}
@@ -134,6 +135,7 @@ export default function DestinationExplorer({ markets, airlines }: { markets: Ma
             </Link>
             <span className="text-xs text-muted">Free and no obligation</span>
           </div>
+        </div>
         </div>
       </div>
     </div>

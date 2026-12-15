@@ -171,7 +171,7 @@ Do not link to a route that does not exist yet without a TODO in `src/config/sit
 
 Header → Hero (banner slider) + search → Trust strip → Flight deals (region tabs, compact cards) → Destinations (photos) →
 Seasonal offers → Travel purposes → Airlines we compare → Route board (LHR ✈ LOS) → Why 123Flights ("More than just a flight booking": family-gate photo + the 3 How it works steps; the separate How it works band was merged in on 23 Nov 2026 to shorten the page; service points live only in the Trust strip) →
-Travel tips (Route guides "Popular routes" removed 25 Nov 2026, client; the Worldwide destination tile links to /destinations) → FAQs → Final CTA ("Need help finding the right flight?": "Speak to our team" call row + "Search flights") → Footer. Emotion comes from the hero banners and destination photos ONLY; every
+Travel tips → About flights from the UK (15 Dec 2026: scrollable text panel, `AboutFlights`, same `ScrollPanel` as the flight-details route text) (Route guides "Popular routes" removed 25 Nov 2026, client; the Worldwide destination tile links to /destinations) → FAQs → Final CTA ("Need help finding the right flight?": "Speak to our team" call row + "Search flights") → Footer. Emotion comes from the hero banners and destination photos ONLY; every
 other section is calm (white/mist/light blue, one `SectionHeading` style, no doodles or swooshes). Exception (4 Dec 2026, client mock-up): Seasonal offers "Plan around the holidays" has a brush underline
 under "holidays", a faint flight trail and its own header (no eyebrow). Exception: Travel purposes is a
 navy band (20 Nov 2026, client) as a section break: `SectionHeading tone="dark"`, accent text on navy.
@@ -274,12 +274,12 @@ any public/CDN-readable query, and only read them with an authenticated token.
   checked facts), `whyVisit` (4 items with photo, timings "Usually …"), Explore H2 + intro + 4 `places` with photo,
   4 `bestFor`).
   Photos ONLY via `src/data/explore-photos.ts` (generated from Wikimedia Commons metadata: CC0 / PD / CC BY / CC BY-SA, each
-  checked to show the named place in that country) in `public/images/destinations/explore/`; credits render under each
-  Explore grid and are listed in `docs/image-credits.md`. Never swap in a photo without its licence + credit record.
+  checked to show the named place in that country) in `public/images/destinations/explore/`; credits (CC BY / BY-SA need attribution)
+  are NOT shown on pages (client, 14 Dec 2026) but all listed on `/image-credits` (footer link, noindex, built from the manifest) and in `docs/image-credits.md`. Never swap in a photo without its licence + credit record.
   Mood colours = `[data-mood]` tokens in globals.css (`bg-mood-soft`, `text-mood-ink`; AA-checked), used only in those sections.
   Flight-detail hero photos: `cityImages` in `src/lib/destinations.ts` (one per destination airport we list fares to; a
   missing city falls back to the COUNTRY photo, which can show another city). Commons photos for it go through the same
-  manifest (`routes/<city>`, `size: [1600, 1068]`) and show their credit in `DestinationBand`.
+  manifest (`routes/<city>`, `size: [1600, 1068]`) (credit on /image-credits).
   Flight details "About this route" (`src/data/route-content.ts`) reuses only the destination's best-time and entry sections,
   plus per-airport arrival notes; never the country-wide "Flights from the UK" text (it may not match the fare).
 - CTA context (5 Dec 2026): promo/hero links carry context via `?interest=<id>` from ONE catalogue,

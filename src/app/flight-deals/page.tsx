@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Headset, Phone } from "lucide-react";
+import FaqHelpCard from "@/components/faq/FaqHelpCard";
 import FaqSection from "@/components/faq/FaqSection";
 import AirlineDirectory from "@/components/flight-deals/AirlineDirectory";
 import ChoosingAirline from "@/components/flight-deals/ChoosingAirline";
@@ -8,7 +11,7 @@ import DestinationExplorer from "@/components/flight-deals/DestinationExplorer";
 import FeaturedDeals from "@/components/flight-deals/FeaturedDeals";
 import TravelInspiration from "@/components/flight-deals/TravelInspiration";
 import SectionHeading from "@/components/home/SectionHeading";
-import { siteConfig } from "@/config/site";
+import { routes, siteConfig } from "@/config/site";
 import { airlineCard, markets, sortedAirlines } from "@/data/airline-directory";
 import { dealsFaqs } from "@/data/flight-deals";
 import { breadcrumbLd, openGraphFor } from "@/lib/seo";
@@ -88,14 +91,25 @@ export default function FlightDealsPage() {
         intro="Quick answers about choosing an airline, starting-from fares and how our quotes work."
         faqs={dealsFaqs}
         group="deals-faqs"
+        asidePlacement="side"
         aside={
-          <p className="mt-3 text-sm leading-6 text-muted">
-            Still deciding? Call{" "}
-            <a href={`tel:${siteConfig.contact.phoneIntl}`} className="font-semibold text-primary underline-offset-4 hover:underline">
-              {siteConfig.contact.phone}
-            </a>{" "}
-            and we&apos;ll talk it through.
-          </p>
+          <FaqHelpCard
+            lead={<Headset aria-hidden className="size-7 text-accent" />}
+            title="Still deciding on an airline?"
+            text="Tell us your route and dates and our UK team will compare airlines and options for you. Free, no obligation."
+            facts={{ label: "Popular destinations", items: markets.filter((m) => m.id !== "worldwide").map((m) => m.label) }}
+          >
+            <Link href={routes.quote} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white hover:bg-primary-strong">
+              Get a flight quote <ArrowRight aria-hidden className="size-4" />
+            </Link>
+            <a
+              href={`tel:${siteConfig.contact.phoneIntl}`}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-accent px-6 text-sm font-bold text-accent transition-colors hover:bg-white/10"
+            >
+              <Phone aria-hidden className="size-4" /> Speak to an expert
+              <span className="sr-only">: call our London team on {siteConfig.contact.phone}</span>
+            </a>
+          </FaqHelpCard>
         }
       />
 

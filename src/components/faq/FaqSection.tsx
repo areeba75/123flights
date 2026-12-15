@@ -47,9 +47,10 @@ export default function FaqSection({
   return (
     <section id={sectionId} aria-labelledby={id} className={cn("scroll-mt-20", className)}>
       {side ? (
-        <div className="container-site grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8">
+        <div className="container-site grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8">
           {panel}
-          <div className="lg:sticky lg:top-28">{aside}</div>
+          {/* Stretches to the panel's height; the card fills it (FaqHelpCard), so no blank column is left. */}
+          <div>{aside}</div>
         </div>
       ) : (
         <div className="container-site">

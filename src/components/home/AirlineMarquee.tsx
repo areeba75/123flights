@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
 import type { AirlineLogo } from "@/data/airlines";
 
-type Item = { name: string; logo: AirlineLogo };
+type Item = { name: string; logo: AirlineLogo; /** Airline guide page, when we have one. */ href?: string };
 
 /** Logo box inside the tile, in rem (scales with the 80% desktop root size). */
 const MAX_W = 10.5;
@@ -24,18 +25,29 @@ function logoBox({ width, height }: AirlineLogo) {
   return { width: `${w.toFixed(2)}rem`, height: `${h.toFixed(2)}rem` };
 }
 
-function Tile({ item }: { item: Item }) {
+/** `hidden`: the duplicate loop copy, so its links stay out of the tab order. */
+function Tile({ item, hidden = false }: { item: Item; hidden?: boolean }) {
+  const logo = (
+    <Image
+      src={item.logo.src}
+      alt={hidden ? "" : item.href ? `${item.name} flights guide` : item.name}
+      width={item.logo.width}
+      height={item.logo.height}
+      sizes="200px"
+      style={logoBox(item.logo)}
+      className="object-contain"
+    />
+  );
+  const box = "flex h-24 w-56 items-center justify-center rounded-2xl border border-line bg-white px-6 shadow-sm transition-shadow hover:shadow-md";
   return (
-    <li className="mr-4 flex h-24 w-56 shrink-0 items-center justify-center rounded-2xl border border-line bg-white px-6 shadow-sm transition-shadow hover:shadow-md">
-      <Image
-        src={item.logo.src}
-        alt={item.name}
-        width={item.logo.width}
-        height={item.logo.height}
-        sizes="200px"
-        style={logoBox(item.logo)}
-        className="object-contain"
-      />
+    <li className="mr-4 shrink-0">
+      {item.href ? (
+        <Link href={item.href} tabIndex={hidden ? -1 : undefined} className={`${box} hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}>
+          {logo}
+        </Link>
+      ) : (
+        <div className={box}>{logo}</div>
+      )}
     </li>
   );
 }
@@ -68,7 +80,7 @@ export default function AirlineMarquee({ items, label }: { items: Item[]; label:
           </ul>
           <ul aria-hidden className="marquee-dupe flex">
             {items.map((it) => (
-              <Tile key={it.name} item={it} />
+              <Tile key={it.name} item={it} hidden />
             ))}
           </ul>
         </div>

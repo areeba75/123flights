@@ -1,12 +1,12 @@
 import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Headset, MapPin, ShieldCheck } from "lucide-react";
 import AfricaQuoteButton from "@/components/africa/AfricaQuoteButton";
-import CallLink from "@/components/africa/CallLink";
+import CallNowButton from "@/components/africa/CallNowButton";
 import CountryStickyCta from "@/components/destinations/CountryStickyCta";
-import PhotoCredits from "@/components/destinations/PhotoCredits";
 import EnquiryForm from "@/components/enquiry/EnquiryForm";
+import FaqHelpCard from "@/components/faq/FaqHelpCard";
 import FaqSection from "@/components/faq/FaqSection";
 import { airportLabel } from "@/data/airports";
 import { ethiopianLanding as campaign } from "@/data/campaign-landings";
@@ -20,7 +20,6 @@ const addisAbaba = campaign.destinations.cards.find(({ key }) => key === "ADD");
 export default function EthiopianLanding() {
   const { hero, form, destinations, explorer, guide, highlights } = campaign;
   const cards = [...destinations.cards].sort((a, b) => Number(b.key === "ZNZ") - Number(a.key === "ZNZ"));
-  const credits = cards.flatMap(({ title, credit }) => credit ? [{ name: title, credit }] : []);
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -48,11 +47,7 @@ export default function EthiopianLanding() {
             From London Heathrow or Manchester, through Addis Ababa and onward across Africa.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a href={quoteHref} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-lime px-4 text-sm font-extrabold text-navy-deep transition-colors hover:bg-white">
-              Get Your Free Flight Quote <ArrowDown aria-hidden className="size-4" />
-            </a>
-            <CallLink label="Speak to Our Travel Team" analyticsId={campaign.analyticsId} className="max-md:hidden min-h-11 text-sm text-white underline underline-offset-4" />
-            <CallLink label="Call" analyticsId={campaign.analyticsId} className="min-h-11 px-1 text-sm text-white underline underline-offset-4 md:hidden" />
+            <CallNowButton tone="lime" analyticsId={campaign.analyticsId} className="min-h-11 text-sm" />
           </div>
           <p className="text-xs leading-5 text-white/75">{hero.note}</p>
         </div>
@@ -124,7 +119,6 @@ export default function EthiopianLanding() {
             );
           })}
         </ul>
-        {credits.length > 0 && <PhotoCredits items={credits} />}
       </section>
 
       <section id="route-picker" aria-labelledby="explorer-title" className="container-site scroll-mt-24 pb-11 sm:pb-16">
@@ -142,9 +136,10 @@ export default function EthiopianLanding() {
       </section>
 
       <section aria-labelledby="trip-title" className="border-y border-line bg-white py-10 sm:py-14">
-        <div className="container-site grid gap-5 md:grid-cols-[0.8fr_1.2fr] md:gap-10">
-          <div>
+        <div className="container-site grid items-start gap-5 md:grid-cols-[0.8fr_1.2fr] md:gap-10">
+          <div className="md:sticky md:top-24">
             <h2 id="trip-title" className="font-display text-3xl leading-tight tracking-tight text-navy sm:text-4xl">Before you fly</h2>
+            <p className="mt-2 max-w-sm text-sm leading-6 text-muted">Practical notes for your trip. Check official entry rules for your passport before you travel.</p>
             <Link href="/airline-deals/ethiopian-airlines" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary hover:underline">
               Read the airline guide <ArrowUpRight aria-hidden className="size-4" />
             </Link>
@@ -177,16 +172,35 @@ export default function EthiopianLanding() {
         </div>
       </section>
 
-      <FaqSection id="ethiopian-faqs-title" eyebrow="FAQs" title={campaign.faqTitle} faqs={campaign.faqs} group="ethiopian-faqs" sectionId="faqs" className="py-10 sm:py-14" />
+      <FaqSection
+        id="ethiopian-faqs-title"
+        eyebrow="FAQs"
+        title={campaign.faqTitle}
+        faqs={campaign.faqs}
+        group="ethiopian-faqs"
+        sectionId="faqs"
+        className="py-10 sm:py-14"
+        asidePlacement="side"
+        aside={
+          <FaqHelpCard
+            lead={<Headset aria-hidden className="size-7 text-accent" />}
+            title="Questions about your trip?"
+            text="Tell us your route and dates and our UK team will look at Ethiopian Airlines and other options. Free, no obligation."
+            facts={{ label: "Popular destinations", items: cards.slice(0, 8).map((c) => c.title) }}
+          >
+            <a href={quoteHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white hover:bg-primary-strong">
+              Get a flight quote <ArrowRight aria-hidden className="size-4" />
+            </a>
+          </FaqHelpCard>
+        }
+      />
       <div data-hide-sticky-cta className="container-site pb-10 sm:pb-14">
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-navy px-5 py-5 text-white sm:px-8">
           <p className="font-display text-xl">Ready to fly with Ethiopian Airlines?</p>
-          <a href={quoteHref} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-lime px-5 text-sm font-extrabold text-navy-deep transition-colors hover:bg-white">
-            Get My Flight Quote <ArrowRight aria-hidden className="size-4" />
-          </a>
+          <CallNowButton tone="lime" analyticsId={campaign.analyticsId} className="min-h-11 text-sm" />
         </div>
       </div>
-      <CountryStickyCta countryName={campaign.sticky} title={campaign.sticky} quoteHref={quoteHref} analyticsId={campaign.analyticsId} />
+      <CountryStickyCta countryName={campaign.sticky} title={campaign.sticky} quoteHref={quoteHref} analyticsId={campaign.analyticsId} callPrimary />
     </main>
   );
 }

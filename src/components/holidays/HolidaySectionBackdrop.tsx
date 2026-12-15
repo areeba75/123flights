@@ -2,8 +2,22 @@ import Image from "next/image";
 
 export const holidayPhotoSectionClass = "relative isolate bg-mist pb-14 pt-44 lg:py-20";
 
-/** Decorative reuse of a destination photo credited on the same page. */
-export default function HolidaySectionBackdrop({ src }: { src: string }) {
+/** Section with a full-bleed photo behind a centred card (the holiday enquiry form). */
+export const holidayFullPhotoSectionClass = "relative isolate overflow-hidden bg-navy py-14 lg:py-20";
+
+/**
+ * Decorative reuse of a destination photo credited on the same page. Default: a faded corner image behind a
+ * left-aligned heading. `full`: the photo fills the whole section under a navy wash, for a centred card.
+ */
+export default function HolidaySectionBackdrop({ src, full = false }: { src: string; full?: boolean }) {
+  if (full) {
+    return (
+      <div aria-hidden="true" data-holiday-backdrop className="pointer-events-none absolute inset-0 -z-10">
+        <Image src={src} alt="" fill sizes="100vw" className="object-cover" />
+        <span className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-navy/55 to-navy-deep/75" />
+      </div>
+    );
+  }
   return (
     <div
       aria-hidden="true"

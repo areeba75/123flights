@@ -1,4 +1,5 @@
 import { routes } from "@/config/site";
+import { airlineGuidePath, airlineGuides } from "@/data/airline-guides";
 import { airlineLogos } from "@/data/airlines";
 import { getLiveOffers } from "@/lib/offers";
 import AirlineMarquee from "./AirlineMarquee";
@@ -13,7 +14,11 @@ export default async function Airlines() {
   const byName = (a: string, b: string) => a.localeCompare(b);
   const items = Object.entries(airlineLogos)
     .sort(([a], [b]) => byName(a, b))
-    .map(([name, logo]) => ({ name, logo }));
+    .map(([name, logo]) => {
+      // Link to the airline guide when we have one (names match the guides exactly).
+      const guide = airlineGuides.find((a) => a.name === name);
+      return { name, logo, href: guide ? airlineGuidePath(guide) : undefined };
+    });
   const others = [...new Set((await getLiveOffers()).map((o) => o.airline))]
     .filter((name) => !airlineLogos[name])
     .sort(byName);

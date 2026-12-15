@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { airlineGuidePath, airlineGuides } from "@/data/airline-guides";
 import { countries, countryPath, holidayPath, isIndexable } from "@/data/countries";
 import { holidayGuideFor } from "@/data/holiday-country-guides";
+import { purposeGuides, purposePath } from "@/data/purpose-guides";
+import { seasonGuides, seasonPath } from "@/data/season-guides";
 import { absoluteUrl } from "@/lib/seo";
 
 // Absolute URLs on the canonical origin (siteConfig.url: NEXT_PUBLIC_SITE_URL, else the production origin;
@@ -32,6 +34,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...countries
       .filter((c) => c.contentReady && holidayGuideFor(c.slug))
       .map((c) => ({ url: absoluteUrl(holidayPath(c)), changeFrequency: "monthly" as const, priority: 0.7 })),
+    // Seasonal flight pages (homepage "Plan around the holidays").
+    ...seasonGuides.map((g) => ({ url: absoluteUrl(seasonPath(g.id)), changeFrequency: "monthly" as const, priority: 0.7 })),
+    // Travel-purpose pages (homepage "Your reason to travel").
+    ...purposeGuides.map((g) => ({ url: absoluteUrl(purposePath(g.id)), changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: absoluteUrl("/request-a-quote"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.5 },
   ];

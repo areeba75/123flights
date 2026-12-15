@@ -36,7 +36,7 @@ export default async function FeaturedDeals() {
         />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {fares.map((f, i) => (
-            <FareCard key={f.id} fare={f} as="li" className={i >= 3 ? "max-sm:hidden" : undefined} />
+            <FareCard key={f.id} fare={f} as="li" variant="ticket" stacked notchClass="bg-mist" className={i >= 3 ? "max-sm:hidden" : undefined} />
           ))}
         </ul>
         <p className="mt-6 max-w-3xl text-sm leading-6 text-muted">

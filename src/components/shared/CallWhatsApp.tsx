@@ -8,19 +8,21 @@ import { cn } from "@/lib/utils";
  * prefilled WhatsApp message and the screen-reader text; it never holds personal data. Sits above a card's stretched
  * link (`relative z-10`), so it stays clickable inside fully clickable cards.
  */
-export default function CallWhatsApp({ topic, className }: { topic: string; className?: string }) {
+export default function CallWhatsApp({ topic, className, variant = "pill" }: { topic: string; className?: string; /** "text": plain links (homepage fare rows) instead of outlined pills. */ variant?: "pill" | "text" }) {
   const { phoneIntl } = siteConfig.contact;
-  const text = encodeURIComponent(`Hi, I'd like a flight quote: ${topic}.`);
-  const btn =
-    "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-2 border-primary bg-white px-2 text-sm font-bold text-primary transition-colors hover:bg-accent-soft";
+  const waText = encodeURIComponent(`Hi, I'd like a flight quote: ${topic}.`);
+  const text = variant === "text";
+  const btn = text
+    ? "inline-flex min-h-11 items-center justify-center px-3 text-sm font-bold text-primary underline-offset-4 transition-colors hover:text-primary-strong hover:underline"
+    : "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-2 border-primary bg-white px-2 text-sm font-bold text-primary transition-colors hover:bg-accent-soft";
   return (
-    <div className={cn("relative z-10 grid grid-cols-2 gap-2", className)}>
+    <div className={cn("relative z-10", text ? "flex flex-wrap items-center gap-x-1" : "grid grid-cols-2 gap-2", className)}>
       <a href={`tel:${phoneIntl}`} className={btn}>
-        <Phone aria-hidden className="size-4 shrink-0" /> Call
+        {!text && <Phone aria-hidden className="size-4 shrink-0" />} Call
         <span className="sr-only"> us about {topic}</span>
       </a>
-      <a href={`https://wa.me/${phoneIntl.replace(/\D/g, "")}?text=${text}`} target="_blank" rel="noopener noreferrer" className={btn}>
-        <MessageCircle aria-hidden className="size-4 shrink-0" /> WhatsApp
+      <a href={`https://wa.me/${phoneIntl.replace(/\D/g, "")}?text=${waText}`} target="_blank" rel="noopener noreferrer" className={btn}>
+        {!text && <MessageCircle aria-hidden className="size-4 shrink-0" />} WhatsApp
         <span className="sr-only"> about {topic} (opens in a new tab)</span>
       </a>
     </div>

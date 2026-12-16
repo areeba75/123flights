@@ -44,6 +44,8 @@ function resolveSiteUrl(): string {
  *   holder, with that holder's number) and never imply that every booking is protected.
  * - Never add other schemes (e.g. ABTA) without membership details and official artwork.
  */
+// 16 Dec 2026: the lead confirmed ATOL (74904) and IATA for display. Labels stay neutral ("ATOL", "IATA"): never imply
+// every booking is protected. IATA agency code still to come.
 const accreditationRecords: {
   name: string;
   label: string;
@@ -52,9 +54,9 @@ const accreditationRecords: {
   href?: string;
   confirmed: boolean;
 }[] = [
-  { name: "ATOL", label: "ATOL", number: "ATOL 74904", logo: { src: "/images/ATOL.jpeg", width: 500, height: 500 }, href: "https://www.caa.co.uk/atol-protection/check-an-atol/", confirmed: false },
+  { name: "ATOL", label: "ATOL", number: "ATOL 74904", logo: { src: "/images/ATOL.jpeg", width: 500, height: 500 }, href: "https://www.caa.co.uk/atol-protection/check-an-atol/", confirmed: true },
   // TODO(lead): add the IATA agency code as `number` once supplied.
-  { name: "IATA", label: "IATA", logo: { src: "/images/IATA.jpeg", width: 500, height: 500 }, confirmed: false },
+  { name: "IATA", label: "IATA", logo: { src: "/images/IATA.jpeg", width: 500, height: 500 }, confirmed: true },
 ];
 
 export const siteConfig = {

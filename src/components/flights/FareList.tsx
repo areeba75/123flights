@@ -162,11 +162,12 @@ export default function FareList({
 
   const fieldLabel = "mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-muted";
 
-  const destinationSelect = destinationFilter && destinations.length > 1 && (
+  // `slot` keeps the id unique where the filters are rendered twice (phone drawer + desktop sidebar).
+  const destinationSelect = (slot = "") => destinationFilter && destinations.length > 1 && (
     <div>
-      <label htmlFor={`${uid}-dest`} className={fieldLabel}>Destination</label>
+      <label htmlFor={`${uid}-dest${slot}`} className={fieldLabel}>Destination</label>
       <select
-        id={`${uid}-dest`}
+        id={`${uid}-dest${slot}`}
         value={destination}
         onChange={(e) => setDestination(e.target.value)}
         className="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm font-semibold text-navy"
@@ -303,7 +304,7 @@ export default function FareList({
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
         {regionChips}
         <div className="grid gap-3 sm:grid-cols-2">
-          {destinationSelect}
+          {destinationSelect()}
           {stopsControl}
         </div>
         <div>
@@ -323,14 +324,14 @@ export default function FareList({
             <SlidersHorizontal aria-hidden className="size-4 text-primary" /> Filters
           </summary>
           <div className="grid gap-4 px-4 pb-4">
-            {destinationSelect}
+            {destinationSelect("-m")}
             {stopsControl}
           </div>
         </details>
         <div className="hidden gap-5 rounded-2xl border border-line bg-white p-3 lg:grid">
           {regionList}
           <div className="grid gap-5 border-t border-line px-2 pb-2 pt-5">
-            {destinationSelect}
+            {destinationSelect("-d")}
             {stopsControl}
           </div>
         </div>

@@ -43,7 +43,7 @@ export default function CampaignLanding() {
   }));
 
   return (
-    <main id="main" className="bg-white">
+    <main className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd(campaign.crumbs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd)} />
 

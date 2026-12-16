@@ -17,12 +17,12 @@ export default function WhyUs() {
   return (
     <section aria-labelledby="why-title" className="border-b border-line bg-white py-16 text-navy sm:pb-24">
       <div className="container-site grid gap-10 lg:grid-cols-[6fr_6fr] lg:items-center lg:gap-16">
-        <Reveal className="relative aspect-video overflow-hidden rounded-3xl bg-navy/10 shadow-xl shadow-navy/10">
+        <Reveal className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl lg:max-w-none bg-navy/10 shadow-xl shadow-navy/10">
           <Image
-            src="/images/flights/call-centre-in-action.webp"
+            src="/images/flights/call-centre-portrait.webp"
             alt="Travel agents wearing headsets and taking calls at their desks in a busy office"
             fill
-            sizes="(min-width: 1280px) 32rem, (min-width: 1024px) 48vw, 100vw"
+            sizes="(min-width: 1280px) 32rem, (min-width: 1024px) 48vw, (min-width: 448px) 28rem, 100vw"
             className="object-cover"
           />
         </Reveal>

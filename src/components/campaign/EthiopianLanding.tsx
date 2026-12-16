@@ -27,7 +27,7 @@ export default function EthiopianLanding() {
   };
 
   return (
-    <main id="main" className="bg-[#f5f8fa]">
+    <main className="bg-[#f5f8fa]">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd(campaign.crumbs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd)} />
 

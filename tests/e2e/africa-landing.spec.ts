@@ -190,7 +190,7 @@ test("call links use the verified number and fire africa_call_click", async ({ p
   await page.goto(PATH);
   // Keep the browser from following tel: links.
   await page.evaluate(() => document.addEventListener("click", (e) => (e.target as Element).closest('a[href^="tel:"]') && e.preventDefault(), true));
-  const call = page.getByRole("link", { name: /Speak to Our Travel Team/ });
+  const call = page.getByRole("link", { name: /Call us now/ }).first();
   await expect(call).toHaveAttribute("href", "tel:+442071129093");
   await call.click();
   expect(await events(page)).toContain("africa_call_click");
@@ -204,7 +204,7 @@ test.describe("phones", () => {
     await expect(bar).toHaveAttribute("aria-hidden", "true");
     await page.locator('[aria-labelledby="explorer-title"]').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
     await expect(bar).toHaveAttribute("aria-hidden", "false");
-    await expect(bar.getByRole("link", { name: /Get a flight quote/ })).toHaveAttribute("href", "#africa-quote");
+    await expect(bar.getByRole("link", { name: /Call us now/ })).toHaveAttribute("href", "tel:+442071129093");
     await page.locator('[aria-labelledby="final-title"]').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 200));
     await expect(bar).toHaveAttribute("aria-hidden", "true");
   });

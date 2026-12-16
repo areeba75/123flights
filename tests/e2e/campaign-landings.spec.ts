@@ -55,7 +55,8 @@ for (const p of PAGES) {
         expect(res?.status()).toBe(200);
         await expect(page.locator("h1")).toHaveCount(1);
         await expect(page.locator("h1")).toHaveText(p.h1);
-        await expect(page.locator("[data-country-hero]").getByRole("link", { name: /Get Your Free Flight Quote/ })).toBeInViewport({ ratio: 1 });
+        // 15 Dec 2026: the hero's main button is the pulsing "Call us now" (the form follows within the first screen).
+        await expect(page.locator("[data-country-hero]").getByRole("link", { name: /Call us now/ }).first()).toBeInViewport({ ratio: 1 });
 
         // The enquiry form starts within the first screen (the heading and first fields are visible without scrolling).
         const formTop = await page.locator(`#${p.formId}`).evaluate((el) => el.getBoundingClientRect().top);
@@ -256,23 +257,21 @@ for (const p of PAGES) {
       await withDataLayer(page);
       await page.goto(p.path);
       await page.evaluate(() => document.addEventListener("click", (e) => (e.target as Element).closest('a[href^="tel:"]') && e.preventDefault(), true));
-      const call = page.locator("[data-country-hero]").getByRole("link", { name: /Speak to Our Travel Team/ });
+      const call = page.locator("[data-country-hero]").getByRole("link", { name: /Call us now/ }).first();
       await expect(call).toHaveAttribute("href", "tel:+442071129093");
       await call.click();
       expect(await events(page)).toContain(`${p.id}_call_click`);
     });
 
-    test("keyboard: hero quote link moves to the form; destination quote buttons are reachable", async ({ page }) => {
+    test("keyboard: hero call button is reachable by Tab; destination quote buttons are reachable", async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(p.path);
       let reached = false;
       for (let i = 0; i < 40 && !reached; i++) {
         await page.keyboard.press("Tab");
-        reached = await page.evaluate(() => /Get Your Free Flight Quote/.test(document.activeElement?.textContent ?? ""));
+        reached = await page.evaluate(() => /Call us now/.test(document.activeElement?.textContent ?? ""));
       }
-      expect(reached, "hero quote CTA reachable by Tab").toBe(true);
-      await page.keyboard.press("Enter");
-      await expect(page).toHaveURL(new RegExp(`#${p.formId}$`));
+      expect(reached, "hero call CTA reachable by Tab").toBe(true);
       const btn = page.locator("main section").filter({ has: page.locator("#dest-title") }).getByRole("link", { name: /Get Flight Quote/ }).first();
       await btn.focus();
       await expect(btn).toBeFocused();
@@ -287,7 +286,7 @@ for (const p of PAGES) {
         await expect(bar).toHaveAttribute("aria-hidden", "true");
         await page.locator("#explorer-title").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
         await expect(bar).toHaveAttribute("aria-hidden", "false");
-        await expect(bar.getByRole("link", { name: /Get a flight quote/ })).toHaveAttribute("href", `#${p.formId}`);
+        await expect(bar.getByRole("link", { name: /Call us now/ })).toHaveAttribute("href", "tel:+442071129093");
       });
     });
   });
@@ -309,8 +308,7 @@ test("no misleading claims: Ethiopian independence note; nonstop claims only whe
   // Only Barbados (Virgin Atlantic LHR → BGI, "direct" in the sourced guide) is labelled nonstop.
   await expect(page.getByText("Nonstop from Heathrow", { exact: true })).toHaveCount(1);
   await expect(page.locator("main section").filter({ has: page.locator("#dest-title") }).locator('li:has-text("Barbados")').getByText("Nonstop from Heathrow", { exact: true })).toHaveCount(1);
-  // Commons photos carry their visible credits.
-  await expect(page.locator("main").getByText(/Photos: Barbados,/)).toBeVisible();
+  // Photo credits are no longer printed on the page (14 Dec 2026): they live on /image-credits.
   for (const path of ["/ethiopian-airline", "/flight-to-africa", "/flights-to-caribbean"]) {
     await page.goto(path);
     const text = await page.locator("main").innerText();

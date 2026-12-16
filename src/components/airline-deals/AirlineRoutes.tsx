@@ -59,17 +59,19 @@ export default function AirlineRoutes({ airline, formId }: { airline: AirlineGui
   return (
     <section id="routes" aria-labelledby="routes-title" className="scroll-mt-20 bg-white py-14 sm:py-20">
       <div className="container-site">
+        <div className="mx-auto max-w-4xl">
         <SectionHeading id="routes-title" eyebrow="From the UK" title="Popular routes" />
-        <ul className="mx-auto grid max-w-4xl gap-4">
+        <ul className="grid gap-4">
           {airline.routes.slice(0, visibleCount).map(renderRoute)}
         </ul>
         {moreRoutes.length > 0 && (
-          <details className="mx-auto mt-4 max-w-4xl rounded-2xl border border-line bg-mist">
+          <details className="mt-4 rounded-2xl border border-line bg-mist">
             <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-bold text-primary-strong">Show {moreRoutes.length} more routes</summary>
-            <ul className="mx-auto grid max-w-4xl gap-4 px-4 pb-4">{moreRoutes.map(renderRoute)}</ul>
+            <ul className="grid gap-4 px-4 pb-4">{moreRoutes.map(renderRoute)}</ul>
           </details>
         )}
         <p className="mt-4 text-xs text-muted">We confirm routes and availability for your dates.</p>
+        </div>
       </div>
     </section>
   );

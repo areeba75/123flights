@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * prefilled WhatsApp message and the screen-reader text; it never holds personal data. Sits above a card's stretched
  * link (`relative z-10`), so it stays clickable inside fully clickable cards.
  */
-export default function CallWhatsApp({ topic, className, variant = "pill" }: { topic: string; className?: string; /** "text": plain links (homepage fare rows) instead of outlined pills. */ variant?: "pill" | "text" }) {
+export default function CallWhatsApp({ topic, className, variant = "pill", whatsappFirst = false }: { topic: string; className?: string; /** Pill variant: put WhatsApp before Call. */ whatsappFirst?: boolean; /** "text": plain links (homepage fare rows) instead of outlined pills. */ variant?: "pill" | "text" }) {
   const { phoneIntl } = siteConfig.contact;
   const waText = encodeURIComponent(`Hi, I'd like a flight quote: ${topic}.`);
   const text = variant === "text";
@@ -16,7 +16,7 @@ export default function CallWhatsApp({ topic, className, variant = "pill" }: { t
     ? "inline-flex min-h-11 items-center justify-center px-3 text-sm font-bold text-primary underline-offset-4 transition-colors hover:text-primary-strong hover:underline"
     : "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-2 border-primary bg-white px-2 text-sm font-bold text-primary transition-colors hover:bg-accent-soft";
   return (
-    <div className={cn("relative z-10", text ? "flex flex-wrap items-center gap-x-1" : "grid grid-cols-2 gap-2", className)}>
+    <div className={cn("relative z-10", text ? "flex flex-wrap items-center gap-x-1" : "grid grid-cols-2 gap-2", whatsappFirst && "[&>a:first-child]:order-2", className)}>
       <a href={`tel:${phoneIntl}`} className={btn}>
         {!text && <Phone aria-hidden className="size-4 shrink-0" />} Call
         <span className="sr-only"> us about {topic}</span>

@@ -30,7 +30,7 @@ import { jsonLd } from "@/lib/utils";
 const PATH = "/flights-to-africa";
 const TITLE = "Flights to Africa from the UK | Flight Quotes"; // + " | 123Flights" = 59 characters
 const DESCRIPTION =
-  "Explore flights from the UK to Nigeria, Ghana, Kenya, South Africa and more. Tell 123Flights your destination and travel dates to request a personalised flight quote.";
+  "Explore flights from the UK to Nigeria, Ghana, Kenya, South Africa and more. Tell 123Flights your destination and dates to request a personalised quote.";
 
 export const metadata: Metadata = {
   title: TITLE,

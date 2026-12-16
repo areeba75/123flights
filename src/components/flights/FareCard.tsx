@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CallWhatsApp from "@/components/shared/CallWhatsApp";
 import { ArrowRight, CalendarDays, PlaneTakeoff } from "lucide-react";
 import type { FareCardData } from "@/lib/fare-card";
 import { offerPath } from "@/lib/offer-slug";
@@ -225,6 +226,7 @@ function TicketCard({
             {f.price ? `, ${f.price} per person` : ", for your dates"}
           </span>
         </Link>
+        <CallWhatsApp topic={`${f.fromCity} to ${f.toCity} with ${f.airline}`} />
       </div>
     </Tag>
   );

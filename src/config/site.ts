@@ -54,9 +54,9 @@ const accreditationRecords: {
   href?: string;
   confirmed: boolean;
 }[] = [
-  { name: "ATOL", label: "ATOL", number: "ATOL 74904", logo: { src: "/images/ATOL.jpeg", width: 500, height: 500 }, href: "https://www.caa.co.uk/atol-protection/check-an-atol/", confirmed: true },
+  { name: "ATOL", label: "ATOL", number: "ATOL 74904", logo: { src: "/atollogo.jpeg", width: 500, height: 500 }, href: "https://www.caa.co.uk/atol-protection/check-an-atol/search-atol-holders/", confirmed: true },
   // TODO(lead): add the IATA agency code as `number` once supplied.
-  { name: "IATA", label: "IATA", logo: { src: "/images/IATA.jpeg", width: 500, height: 500 }, confirmed: true },
+  { name: "IATA", label: "IATA", logo: { src: "/IATAlogo.jpeg", width: 500, height: 500 }, href: "https://store.iata.org/ieccacfree", confirmed: true },
 ];
 
 export const siteConfig = {
@@ -69,7 +69,7 @@ export const siteConfig = {
   locale: "en_GB",
   // Confirmed by the lead 18 Nov 2026. Postal address still PLACEHOLDER (null = hidden).
   contact: {
-    phone: "020 7112 9093",
+    phone: "0207 112 9093",
     phoneIntl: "+442071129093", // for tel: links and structured data
     phoneLabel: "Call our London team",
     email: "sales@123flights.co.uk",
@@ -80,7 +80,7 @@ export const siteConfig = {
   },
   /**
    * Accreditations that may be DISPLAYED (top bar, trust strip, footer cards and the footer ATOL statement): only
-   * records the owner has confirmed. Empty today, so no ATOL/IATA logo or claim renders (see accreditationRecords).
+   * records the owner has confirmed (see accreditationRecords).
    */
   accreditations: accreditationRecords.filter((a) => a.confirmed),
   /**
@@ -114,6 +114,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "Flights", href: "/flights" },
       { label: "Airlines", href: "/flight-deals" },
       { label: "Holidays & Destinations", href: "/holidays" },
+      { label: "Blog", href: "/blog" },
     ],
   },
   {
@@ -135,6 +136,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
 ];
 
 export const routes = {
+  blog: "/blog",
   quote: "/request-a-quote",
   thankYou: "/thank-you",
   flights: "/flights",

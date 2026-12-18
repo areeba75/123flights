@@ -202,9 +202,7 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
       {/* 10. FAQs */}
       <div className="bg-white pb-14 sm:pb-20">
         <div className="container-site">
-          <div className="mx-auto max-w-4xl">
-            <FlightFaqs />
-          </div>
+          <FlightFaqs />
         </div>
       </div>
 

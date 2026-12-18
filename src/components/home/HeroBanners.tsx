@@ -303,21 +303,16 @@ export default function HeroBanners({ banners, title }: { banners: HeroBannerWit
 /** Art-directed photo: portrait crop on phones, wide banner from 40rem. */
 function BannerPhoto({ banner, first, alt, zoom }: { banner: HeroBannerWithPromo; first: boolean; alt: string; zoom: boolean }) {
   const { desktop, mobile, position } = banner.image;
-  const common = { alt: "", sizes: "100vw", quality: 75 };
   const {
-    props: { srcSet: wide },
-  } = getImageProps({ ...common, ...desktop });
-  const {
-    props: { srcSet: tall, ...rest },
-  } = getImageProps({ ...common, ...mobile, loading: first ? "eager" : "lazy", fetchPriority: first ? "high" : "auto" });
+    props,
+  } = getImageProps({ ...mobile, alt, unoptimized: true, loading: "eager", fetchPriority: first ? "high" : "low" });
 
   return (
     <picture>
-      <source media="(min-width: 40rem)" srcSet={wide} sizes="100vw" />
-      {/* Art direction via getImageProps (Next docs). */}
+      <source media="(min-width: 40rem)" srcSet={desktop.src} width={desktop.width} height={desktop.height} />
+      {/* The art-directed crops are already encoded as WebP. */}
       <img
-        {...rest}
-        srcSet={tall}
+        {...props}
         alt={alt}
         style={{ objectPosition: position }}
         className={cn("absolute inset-0 size-full object-cover", zoom && "banner-zoom")}

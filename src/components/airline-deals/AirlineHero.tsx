@@ -1,4 +1,4 @@
-import Image from "next/image";
+import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Link from "next/link";
 import { ArrowDown, ChevronRight, Phone, Plane } from "lucide-react";
 import EnquiryForm from "@/components/enquiry/EnquiryForm";
@@ -91,6 +91,7 @@ export default function AirlineHero({ airline }: { airline: AirlineGuide }) {
             <h1 id="airline-title" className="mt-4 max-w-2xl text-balance font-display text-4xl leading-[1.05] text-navy sm:text-5xl lg:text-6xl">
               {name} flights from the UK
             </h1>
+            <p className="mt-3 max-w-xl text-base leading-7 text-muted">{hero.intro}</p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <QuoteScrollButton targetId={AIRLINE_QUOTE_ID} className="px-6 text-sm">
@@ -106,12 +107,9 @@ export default function AirlineHero({ airline }: { airline: AirlineGuide }) {
 
             <div className={airline.journey ? "relative mt-7 pb-5" : "relative mt-7"}>
               <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-accent-soft shadow-lg shadow-navy/10 ring-1 ring-line">
-                <Image
+                <FlightHeroImage
                   src={hero.image.src}
                   alt={hero.image.alt}
-                  fill
-                  preload
-                  fetchPriority="high"
                   sizes="(min-width: 1280px) 40rem, (min-width: 1024px) 55vw, 100vw"
                   className="object-cover"
                 />

@@ -231,10 +231,9 @@ export default function CampaignLanding() {
         faqs={campaign.faqs}
         group="caribbean-faqs"
         sectionId="faqs"
-        asidePlacement="side"
         aside={
           <FaqHelpCard
-            lead={<Headset aria-hidden className="size-7 text-accent" />}
+            lead={<Headset aria-hidden className="size-7 text-primary" />}
             title="Need help choosing a flight?"
             text="Tell us your island and dates and our UK team will compare airlines and routes for you. Free, no obligation."
             facts={{ label: "Popular islands", items: campaign.destinations.cards.map((c) => c.title) }}

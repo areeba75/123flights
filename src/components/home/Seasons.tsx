@@ -46,18 +46,7 @@ export default async function Seasons() {
 
   return (
     <section aria-labelledby="seasons-title" className="relative isolate overflow-hidden bg-white py-16 sm:py-24">
-      {/* Background image (client, 4 Dec 2026: public/bg/Plan Around the Holidays.png, optimised to webp). The
-          artwork contains its own text and cards, so it is faded and softly blurred: it gives the colour, palm
-          leaf and airy feel without a readable second copy behind the real section. Decorative, lazy-loaded. */}
-      <Image
-        src="/images/home/plan-holidays-bg.webp"
-        alt=""
-        fill
-        // Under a 2.5rem blur, half resolution is visually identical and much lighter.
-        sizes="50vw"
-        className="-z-20 scale-110 object-cover opacity-60 blur-[2.5rem] saturate-150"
-      />
-      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-white/60 via-white/20 to-white/70" />
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-br from-white via-accent-soft/60 to-mist" />
       {/* Decorative flight trail + plane (top right). */}
       <svg aria-hidden viewBox="0 0 600 200" fill="none" className="pointer-events-none absolute -right-10 top-6 -z-10 hidden w-[36rem] max-w-[60%] text-primary lg:block">
         <path d="M10 190 C 180 170, 380 110, 560 40" stroke="url(#season-trail)" strokeWidth="3" strokeLinecap="round" />

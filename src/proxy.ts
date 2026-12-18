@@ -1,10 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { airlineGuides } from "@/data/airline-guides";
 import { countries } from "@/data/countries";
+import { holidayPurposes } from "@/data/holiday-purposes";
 import { offers } from "@/data/offers";
 import { purposeGuides } from "@/data/purpose-guides";
 import { seasonGuides } from "@/data/season-guides";
 import { allOfferSlugs, offerSlug } from "@/lib/offer-slug";
+import { blogPosts } from "@/data/blog";
 
 /**
  * Real 404 status for unknown airline guide, country, holiday and flight-detail slugs.
@@ -14,9 +16,11 @@ import { allOfferSlugs, offerSlug } from "@/lib/offer-slug";
  */
 const known: Record<string, Set<string>> = {
   "airline-deals": new Set(airlineGuides.map((a) => a.slug)),
+  blog: new Set(blogPosts.map((post) => post.slug)),
   // 5 Dec 2026: unknown country slugs answered 200 on their first request (soft 404), same cause as the airlines.
   "flights-to": new Set(countries.map((c) => c.slug)),
   holidays: new Set(countries.map((c) => c.slug)),
+  "holidays/travel": new Set(holidayPurposes.map(({ id }) => id)),
   // 7 Dec 2026: same soft-404 for unknown flight-detail ids. "results" is the search page, not an offer.
   // TODO(Sanity): when offers move to Sanity, check ids against the CMS (or a cached id list) instead.
   flights: new Set(["results", ...allOfferSlugs()]),
@@ -31,7 +35,10 @@ const known: Record<string, Set<string>> = {
 const offerIds = new Set(offers.map((o) => o.id));
 
 export function proxy(request: NextRequest) {
-  const [, section, slug] = request.nextUrl.pathname.split("/");
+  const [, parent, child, purpose] = request.nextUrl.pathname.split("/");
+  const holidayPurpose = parent === "holidays" && child === "travel" && purpose;
+  const section = holidayPurpose ? "holidays/travel" : parent;
+  const slug = holidayPurpose || child;
   // Legacy flight-detail ids (/flights/lhr-acc-01) → permanent redirect to the readable slug URL.
   if ((section === "flights" || section === "request-a-quote") && slug && offerIds.has(slug)) {
     const url = request.nextUrl.clone();
@@ -46,5 +53,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // (/destinations/:slug is a next.config redirect to /flights-to/:slug, which runs before Proxy.)
-  matcher: ["/airline-deals/:slug", "/flights-to/:slug", "/holidays/:slug", "/flights/:slug", "/request-a-quote/:slug", "/seasonal-flights/:slug", "/flights-for/:slug"],
+  matcher: ["/airline-deals/:slug", "/blog/:slug", "/flights-to/:slug", "/holidays/:slug", "/holidays/travel/:purpose", "/flights/:slug", "/request-a-quote/:slug", "/seasonal-flights/:slug", "/flights-for/:slug"],
 };

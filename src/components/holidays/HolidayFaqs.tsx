@@ -18,7 +18,7 @@ export default function HolidayFaqs({ faqs = holidayFaqs }: { faqs?: Faq[] }) {
       intro="Quick answers about planning a holiday with our travel specialists."
       faqs={faqs}
       group="holiday-faqs"
-      className="bg-mist pb-6 pt-12 sm:pb-8 sm:pt-16"
+      className="bg-white pb-6 pt-12 sm:pb-8 sm:pt-16"
       aside={
         <a
           href={`tel:${phoneIntl}`}

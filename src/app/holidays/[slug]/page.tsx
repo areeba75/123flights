@@ -251,11 +251,10 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
         intro="Can't see your question? Our London team is happy to help."
         faqs={guide.faqs}
         group={`${c.slug}-holiday-faqs`}
-        className="bg-accent-soft py-14 lg:py-20"
-        asidePlacement="side"
+        className="bg-white py-14 lg:py-20"
         aside={
           <FaqHelpCard
-            lead={<Headset aria-hidden className="size-7 text-accent" />}
+            lead={<Headset aria-hidden className="size-7 text-primary" />}
             title={`Planning a ${c.name} holiday?`}
             text="Share your dates and ideas and a UK specialist will send options. Free, no obligation."
             facts={{ label: "Top places", items: explore.places.slice(0, 3).map((p) => p.name) }}
@@ -265,7 +264,7 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
             </Link>
             <a
               href={`tel:${siteConfig.contact.phoneIntl}`}
-              className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-accent px-6 text-sm font-bold text-accent transition-colors hover:bg-white/10"
+              className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-primary px-6 text-sm font-bold text-primary transition-colors hover:bg-accent-soft"
             >
               <Phone aria-hidden className="size-4" /> Speak to an expert
               <span className="sr-only">: call our London team on {siteConfig.contact.phone}</span>

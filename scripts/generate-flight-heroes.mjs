@@ -1,5 +1,5 @@
 ﻿import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { basename, extname } from "node:path";
 import sharp from "sharp";
 
@@ -15,17 +15,27 @@ const sources = [
   "/images/airline-deals/ethiopian-airlines/hero.jpg",
   "/images/airline-deals/hero-gate.jpg",
 ];
+const airlineDirectory = "/images/airline-deals";
+const airlineFolders = await readdir(`public${airlineDirectory}`, { withFileTypes: true });
+const purposeDirectory = "/images/holidays/purposes";
+const purposeFiles = await readdir(`public${purposeDirectory}`);
+const compactSources = [
+  ...airlineFolders.filter((entry) => entry.isDirectory()).map(({ name }) => `${airlineDirectory}/${name}/hero.jpg`),
+  ...["maldives", "santorini", "cappadocia", "family-beach"].map((name) => `/images/holidays/${name}.jpg`),
+  ...purposeFiles.filter((name) => name.endsWith(".webp")).map((name) => `${purposeDirectory}/${name}`),
+];
 
 const output = "/images/flight-heroes";
 await mkdir(`public${output}`, { recursive: true });
 const manifest = {};
 
-for (const source of sources) {
+for (const source of [...sources, ...compactSources]) {
   const original = await readFile(`public${source}`);
   const name = basename(source, extname(source));
   const variants = new Map();
 
-  for (const width of [480, 768, 1200, 1600]) {
+  const widths = compactSources.includes(source) ? [320, 480, 768, 1080] : [480, 768, 1200, 1600];
+  for (const width of widths) {
     const { data, info } = await sharp(original)
       .rotate()
       .resize({ width, withoutEnlargement: true })

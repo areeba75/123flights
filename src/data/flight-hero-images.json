@@ -379,6 +379,10 @@
   ],
   "/images/airline-deals/ethiopian-airlines/hero.jpg": [
     {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-3cfc06ff0eb2.webp"
+    },
+    {
       "width": 480,
       "src": "/images/flight-heroes/hero-480-aaa39277c7b6.webp"
     },
@@ -387,12 +391,8 @@
       "src": "/images/flight-heroes/hero-768-dc31d5d11435.webp"
     },
     {
-      "width": 1200,
-      "src": "/images/flight-heroes/hero-1200-5f6ccf6eafce.webp"
-    },
-    {
-      "width": 1600,
-      "src": "/images/flight-heroes/hero-1600-389b72b9aee3.webp"
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-06129befba52.webp"
     }
   ],
   "/images/airline-deals/hero-gate.jpg": [
@@ -407,6 +407,470 @@
     {
       "width": 1100,
       "src": "/images/flight-heroes/hero-gate-1100-be9623a16980.webp"
+    }
+  ],
+  "/images/airline-deals/american-airlines/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-a97d066cb03d.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-7f0790be7af2.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-4ea594955338.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-9e3b7ff2958d.webp"
+    }
+  ],
+  "/images/airline-deals/british-airways/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-5992ac0e7375.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-29b14088f917.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-3fcb40dc32ac.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-0cb2b896094e.webp"
+    }
+  ],
+  "/images/airline-deals/delta-air-lines/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-fe3305b1aab4.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-ab738fb2814d.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-6a9840772945.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-c441cd12d524.webp"
+    }
+  ],
+  "/images/airline-deals/egyptair/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-16cd3e18e236.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-ec19f8735bef.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-276381d3a339.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-e8487b2067bf.webp"
+    }
+  ],
+  "/images/airline-deals/emirates/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-08de54265406.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-f18970eeaf82.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-f6d619021eb6.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-77ed86dd46f4.webp"
+    }
+  ],
+  "/images/airline-deals/etihad-airways/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-a2753bad5ee5.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-51ad9175c7e1.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-9939c61d5cba.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-0f421f177bd0.webp"
+    }
+  ],
+  "/images/airline-deals/kuwait-airways/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-a2a1f851e53d.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-4cdac68b1235.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-c3a083414d84.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-df66ab65bb87.webp"
+    }
+  ],
+  "/images/airline-deals/oman-air/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-1220e3cf8337.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-61ca065b926e.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-d710dff6e392.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-d7a23e72247c.webp"
+    }
+  ],
+  "/images/airline-deals/pakistan-international-airlines/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-b34e5d91cf89.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-586cfde595f5.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-d17b70016dbf.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-17b97ed48bda.webp"
+    }
+  ],
+  "/images/airline-deals/pegasus-airlines/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-c11ba0109080.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-04d29df08978.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-098bb339a5a1.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-6ce41b92ad80.webp"
+    }
+  ],
+  "/images/airline-deals/qatar-airways/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-9ce3e18ed5f8.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-958d652d5edd.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-543b59d36203.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-ba50554eeaa9.webp"
+    }
+  ],
+  "/images/airline-deals/royal-jordanian/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-d30402bdb161.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-34b5dfcc8b40.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-99aeb664c924.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-511099a4d4da.webp"
+    }
+  ],
+  "/images/airline-deals/saudia/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-ecd503622f00.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-e0b967a5f42b.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-61ff1c5f420f.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-ef3151257493.webp"
+    }
+  ],
+  "/images/airline-deals/thai-airways/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-47e80ec9cb69.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-c8303c488b7b.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-cd7da7578d64.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-adca633ab8cb.webp"
+    }
+  ],
+  "/images/airline-deals/turkish-airlines/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-9acadd99e8e0.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-fa6d99aa8111.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-9136c09e5255.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-bc9d680ad9c7.webp"
+    }
+  ],
+  "/images/airline-deals/virgin-atlantic/hero.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/hero-320-cad0fdee6242.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/hero-480-7bbbfad74aa1.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/hero-768-44e053d923f4.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/hero-1080-c64eb5ba861f.webp"
+    }
+  ],
+  "/images/holidays/maldives.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/maldives-320-ca92d9adad1f.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/maldives-480-0d1a87e70886.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/maldives-768-901994a601d6.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/images/flight-heroes/maldives-1080-6d9efcc861f9.webp"
+    }
+  ],
+  "/images/holidays/santorini.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/santorini-320-665754a652ad.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/santorini-480-576224af7f35.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/santorini-768-7d36a6aa1323.webp"
+    },
+    {
+      "width": 900,
+      "src": "/images/flight-heroes/santorini-900-36d97bc982c0.webp"
+    }
+  ],
+  "/images/holidays/cappadocia.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/cappadocia-320-56630525544a.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/cappadocia-480-bd18ec736546.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/cappadocia-768-9d118134f9c6.webp"
+    },
+    {
+      "width": 800,
+      "src": "/images/flight-heroes/cappadocia-800-34122696b933.webp"
+    }
+  ],
+  "/images/holidays/family-beach.jpg": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/family-beach-320-66f25d7c7c54.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/family-beach-480-531fcc43267b.webp"
+    },
+    {
+      "width": 600,
+      "src": "/images/flight-heroes/family-beach-600-de35b931f7f0.webp"
+    }
+  ],
+  "/images/holidays/purposes/assistance.webp": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/assistance-320-266d6e419051.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/assistance-480-2d28ea193304.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/assistance-768-50668bfe3b38.webp"
+    },
+    {
+      "width": 1024,
+      "src": "/images/flight-heroes/assistance-1024-79cd6af353c8.webp"
+    }
+  ],
+  "/images/holidays/purposes/business.webp": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/business-320-480ecfb48d13.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/business-480-b26efd86a69f.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/business-768-872aa2e362ff.webp"
+    },
+    {
+      "width": 1024,
+      "src": "/images/flight-heroes/business-1024-c6ce6a5a65bd.webp"
+    }
+  ],
+  "/images/holidays/purposes/celebration-europe.webp": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/celebration-europe-320-4b99db7dfd39.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/celebration-europe-480-41b3c2cf1fe2.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/celebration-europe-768-f0ddef7bf9b4.webp"
+    },
+    {
+      "width": 1024,
+      "src": "/images/flight-heroes/celebration-europe-1024-6d8098a0661a.webp"
+    }
+  ],
+  "/images/holidays/purposes/celebration.webp": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/celebration-320-b1cef1be8a8a.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/celebration-480-449186dcedd4.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/celebration-768-99376f94c7c5.webp"
+    },
+    {
+      "width": 1024,
+      "src": "/images/flight-heroes/celebration-1024-ad4bbdc62195.webp"
+    }
+  ],
+  "/images/holidays/purposes/group.webp": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/group-320-2f753a7a506e.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/group-480-9e28b8bfe4cd.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/group-768-0de86385fab2.webp"
+    },
+    {
+      "width": 1024,
+      "src": "/images/flight-heroes/group-1024-81d9b2812666.webp"
+    }
+  ],
+  "/images/holidays/purposes/students.webp": [
+    {
+      "width": 320,
+      "src": "/images/flight-heroes/students-320-288ba3a43fcb.webp"
+    },
+    {
+      "width": 480,
+      "src": "/images/flight-heroes/students-480-546de2ac7272.webp"
+    },
+    {
+      "width": 768,
+      "src": "/images/flight-heroes/students-768-8c3db2653a4d.webp"
+    },
+    {
+      "width": 1024,
+      "src": "/images/flight-heroes/students-1024-b96c246c89a5.webp"
     }
   ]
 }

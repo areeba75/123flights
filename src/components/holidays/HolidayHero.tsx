@@ -1,4 +1,4 @@
-import Image from "next/image";
+import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Link from "next/link";
 import { ChevronRight, Clock, Headset, Palmtree, Plane } from "lucide-react";
 import { heroCollage, type CollageImage } from "@/data/holidays";
@@ -8,13 +8,12 @@ import HolidayEnquiryForm from "./HolidayEnquiryForm";
 function Photo({ img, sizes, className, priority }: { img: CollageImage; sizes: string; className?: string; priority?: boolean }) {
   return (
     <div className={cn("group absolute overflow-hidden bg-accent-soft", className)}>
-      <Image
+      <FlightHeroImage
         src={img.src}
         alt={img.alt}
-        fill
         sizes={sizes}
-        preload={priority}
-        fetchPriority={priority ? "high" : undefined}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
       />
     </div>

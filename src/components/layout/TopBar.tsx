@@ -50,7 +50,7 @@ export default function TopBar() {
                     href={a.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${a.number ?? a.label}: check on the CAA website (opens in a new tab)`}
+                    aria-label={`Verify ${a.number ?? a.label} (opens in a new tab)`}
                     className="inline-flex items-center gap-1.5 rounded-full py-0.5 pr-1 transition-colors hover:text-lime focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
                   >
                     {content}

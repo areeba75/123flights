@@ -240,10 +240,10 @@ export default async function CountryPage({ params }: PageProps<"/flights-to/[sl
         <section id="explore" aria-labelledby="explore-title" className="container-site scroll-mt-24">
           <h2 data-country-reveal id="explore-title" className={headingClass + " mb-5 sm:mb-6"}>Explore {displayName}</h2>
           <ul className={`grid gap-4 sm:gap-5 ${featuredPlaces.length > 1 ? "sm:grid-cols-[1.1fr_1fr]" : ""} ${featuredPlaces.length === 3 ? "sm:grid-rows-2" : ""}`}>
-            {featuredPlaces.map(({ name, blurb, photo }, index) => (
-              <li data-country-reveal key={name} className={`relative isolate flex min-h-40 items-end overflow-hidden rounded-xl bg-navy-deep sm:min-h-32 ${index === 0 && featuredPlaces.length === 3 ? "sm:row-span-2" : ""}`}>
-                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1280px) 35rem, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                <div className="relative w-full bg-gradient-to-t from-navy-deep/90 via-navy-deep/80 via-[calc(100%-2rem)] to-transparent px-4 pb-3 pt-12 text-white">
+            {featuredPlaces.map(({ name, blurb, photo, photoPosition }, index) => (
+              <li data-country-reveal key={name} className={`relative isolate flex min-h-52 items-end overflow-hidden rounded-xl bg-navy-deep ${index === 0 && featuredPlaces.length === 3 ? "sm:row-span-2" : ""}`}>
+                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1280px) 35rem, (min-width: 640px) 50vw, 100vw" className="object-cover" style={{ objectPosition: photoPosition }} />
+                <div className="relative w-full bg-gradient-to-t from-navy-deep/95 via-navy-deep/80 via-65% to-transparent px-4 pb-3 pt-10 text-white">
                   <h3 className="font-display text-2xl leading-tight">{name}</h3>
                   <p className="mt-0.5 text-sm leading-snug">{blurb}</p>
                 </div>
@@ -256,7 +256,7 @@ export default async function CountryPage({ params }: PageProps<"/flights-to/[sl
       <section id="guide" aria-labelledby="guide-title" className="container-site scroll-mt-24">
         <h2 data-country-reveal id="guide-title" className={headingClass + " mb-5 sm:mb-6"}>Plan your flight</h2>
         <div id="country-faqs" className="scroll-mt-20">
-          <FaqPanel compact id="country-faqs-title" title={`Flight questions about ${c.name}`} faqs={faqs} group={`${c.slug}-faqs`} />
+          <FaqPanel id="country-faqs-title" title={`Flight questions about ${c.name}`} faqs={faqs} group={`${c.slug}-faqs`} />
         </div>
         {tabs.length > 0 && (
           <details className="group mt-5 rounded-xl border border-line">
@@ -300,7 +300,7 @@ export default async function CountryPage({ params }: PageProps<"/flights-to/[sl
 
       </section>
 
-      <DestinationAirports countryName={displayName} airports={airports} fares={fares} feature={featuredPlaces[0]} />
+      <DestinationAirports countryName={displayName} airports={airports} fares={fares} />
 
       {/* ---------- Related destinations ---------- */}
       <section aria-labelledby="related-title" className="bg-white">

@@ -91,10 +91,9 @@ export default function FlightDealsPage() {
         intro="Quick answers about choosing an airline, starting-from fares and how our quotes work."
         faqs={dealsFaqs}
         group="deals-faqs"
-        asidePlacement="side"
         aside={
           <FaqHelpCard
-            lead={<Headset aria-hidden className="size-7 text-accent" />}
+            lead={<Headset aria-hidden className="size-7 text-primary" />}
             title="Still deciding on an airline?"
             text="Tell us your route and dates and our UK team will compare airlines and options for you. Free, no obligation."
             facts={{ label: "Popular destinations", items: markets.filter((m) => m.id !== "worldwide").map((m) => m.label) }}
@@ -104,7 +103,7 @@ export default function FlightDealsPage() {
             </Link>
             <a
               href={`tel:${siteConfig.contact.phoneIntl}`}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-accent px-6 text-sm font-bold text-accent transition-colors hover:bg-white/10"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-primary px-6 text-sm font-bold text-primary transition-colors hover:bg-accent-soft"
             >
               <Phone aria-hidden className="size-4" /> Speak to an expert
               <span className="sr-only">: call our London team on {siteConfig.contact.phone}</span>

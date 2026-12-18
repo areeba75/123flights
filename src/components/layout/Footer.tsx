@@ -26,8 +26,7 @@ function ColumnTitle({ children }: { children: React.ReactNode }) {
  * two SEPARATE accreditation cards, then the copyright bar.
  * - Mobile order: brand → contact + quote → Explore / Help side by side → legal → cards → copyright.
  *   (`lg:contents` lets the two link columns become their own grid columns on desktop.)
- * - Accreditation cards and the ATOL statement come ONLY from siteConfig.accreditations (owner-confirmed records;
- *   none today, so the legal row is hidden: see accreditationRecords in site.ts and CLAUDE.md rule 4).
+ * - Accreditation cards and the ATOL statement use the confirmed records in siteConfig.accreditations.
  * - Links keep 44px touch targets on phones and tighten on desktop.
  */
 export default function Footer() {
@@ -123,32 +122,30 @@ export default function Footer() {
           {accreditations.length > 0 && (
             <ul aria-label="Accreditations" className="grid shrink-0 gap-3 min-[26rem]:grid-cols-2">
               {accreditations.map((a) => {
-                const card = "flex h-full items-center gap-3 rounded-xl border border-line bg-white py-2.5 pl-2.5 pr-4 text-navy";
+                const card = "flex h-full items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-3 text-white";
                 const body = (
                   <>
                     <Image
                       src={a.logo.src}
-                      alt={`${a.name} logo`}
+                      alt=""
                       width={a.logo.width}
                       height={a.logo.height}
-                      sizes="3.5rem"
-                      className="size-14 shrink-0 object-contain"
+                      sizes="2.75rem"
+                      className="size-11 shrink-0 rounded-md bg-white object-contain"
                     />
-                    <span className="min-w-0 leading-tight">
+                    <span className="min-w-0 flex-1 leading-tight">
                       <span className="block text-sm font-bold">{a.label}</span>
-                      {a.number && <span className="mt-0.5 block text-xs text-muted">{a.number}</span>}
-                      {a.href && (
-                        <span className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                          Verify <ExternalLink aria-hidden className="size-3" />
-                        </span>
-                      )}
+                      {a.number ? (
+                        <span className="mt-0.5 block text-xs text-white/75">{a.number}</span>
+                      ) : a.href && <span className="mt-0.5 block text-xs text-white/75">Check agency code</span>}
                     </span>
+                    {a.href && <ExternalLink aria-hidden className="size-3.5 shrink-0 text-accent" />}
                   </>
                 );
                 return (
                   <li key={a.name}>
                     {a.href ? (
-                      <a href={a.href} target="_blank" rel="noopener noreferrer" className={cn(card, "transition-colors hover:border-primary/50")}>
+                      <a href={a.href} target="_blank" rel="noopener noreferrer" className={cn(card, "transition-colors hover:border-accent/60 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent")}>
                         {body}
                         <span className="sr-only"> (opens the {a.name} check page in a new tab)</span>
                       </a>

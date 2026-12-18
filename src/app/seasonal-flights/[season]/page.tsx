@@ -168,7 +168,7 @@ export default async function SeasonalFlightsPage({ params }: PageProps<"/season
 
       <GuideSteps id="season-steps-title" quoteHref={quoteHref} />
 
-      <FaqSection id="season-faqs-title" title={`${season.title} FAQs`} faqs={guide.faqs} openFirst={false} group={`${season.id}-faqs`} />
+      <FaqSection id="season-faqs-title" title={`${season.title} FAQs`} faqs={guide.faqs} group={`${season.id}-faqs`} />
 
       {/* Other seasons */}
       <section aria-labelledby="season-more-title" className="bg-white py-14 sm:py-20">

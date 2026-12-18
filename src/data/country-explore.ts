@@ -23,6 +23,7 @@ export type ExplorePlace = {
   /** One sentence. */
   blurb: string;
   photo: ExplorePhoto;
+  photoPosition?: string;
 };
 
 export type HighlightKind = "food" | "festival" | "celebration" | "heritage" | "culture" | "nature";
@@ -185,6 +186,7 @@ const data: Record<string, ExploreInput> = {
         area: "South coast, near Mombasa",
         blurb: "Powder-white sand, a coral reef and kitesurfing on the Indian Ocean.",
         photo: "kenya/diani",
+        photoPosition: "center 85%",
       },
       {
         name: "Lamu Old Town",

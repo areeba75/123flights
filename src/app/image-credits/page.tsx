@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { portOfSpainPhoto } from "@/data/campaign-landings";
 import type { PhotoCredit } from "@/data/country-explore";
-import { dubaiAirportPhoto } from "@/data/destination-flight-presentation";
+import { dubaiAirportPhoto, jfkAirportPhoto } from "@/data/destination-flight-presentation";
 import { explorePhotos } from "@/data/explore-photos";
 import { openGraphFor } from "@/lib/seo";
 
@@ -39,6 +39,7 @@ export default function ImageCreditsPage() {
     ...Object.values(explorePhotos),
     { alt: portOfSpainPhoto.credit.title, credit: portOfSpainPhoto.credit },
     dubaiAirportPhoto,
+    jfkAirportPhoto,
     independenceArch,
   ];
   const seen = new Set<string>();

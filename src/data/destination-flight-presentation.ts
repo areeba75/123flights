@@ -37,3 +37,15 @@ export const dubaiAirportPhoto: { src: string; alt: string; credit: PhotoCredit 
     title: "Terminal 3 - Emirates line-up",
   },
 };
+
+export const jfkAirportPhoto: typeof dubaiAirportPhoto = {
+  src: "/images/destinations/explore/jfk-terminal-4.webp",
+  alt: "Aerial view of aircraft parked at JFK Airport Terminal 4 in New York",
+  credit: {
+    author: "Oleg Yunakov",
+    licence: "CC0 1.0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    source: "https://commons.wikimedia.org/wiki/File:John_F._Kennedy_International_Airport_(JFK)_Terminal_4_Operations.jpg",
+    title: "John F. Kennedy International Airport (JFK) Terminal 4 Operations",
+  },
+};

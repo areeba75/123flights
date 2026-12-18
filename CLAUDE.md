@@ -303,7 +303,7 @@ Finish and verify one phase before starting the next.
 
 ## Contact (confirmed)
 
-Phone 020 7112 9093 ("Call our London team"), email sales@123flights.co.uk ("Email us anytime"),
+Phone 0207 112 9093 ("Call our London team"), email sales@123flights.co.uk ("Email us anytime"),
 "Get a free quote" (25 Nov 2026: client asked to remove every "within hours" turnaround promise; do not re-add one). Single source: `siteConfig.contact` in `src/config/site.ts`.
 
 ## Hosting

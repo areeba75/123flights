@@ -29,7 +29,6 @@ export default function Faqs() {
         sectionId="faqs"
         id="faqs-title"
         eyebrow="Good to know"
-        editorial
         title="Flights to Africa: your questions answered"
         intro="Quick, clear answers about how quotes and fares work."
         faqs={faqs}

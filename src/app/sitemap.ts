@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { airlineGuidePath, airlineGuides } from "@/data/airline-guides";
 import { countries, countryPath, holidayPath, isIndexable } from "@/data/countries";
 import { holidayGuideFor } from "@/data/holiday-country-guides";
+import { holidayPurposePath, holidayPurposes } from "@/data/holiday-purposes";
 import { purposeGuides, purposePath } from "@/data/purpose-guides";
 import { seasonGuides, seasonPath } from "@/data/season-guides";
 import { absoluteUrl } from "@/lib/seo";
@@ -27,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/flights-to-caribbean"), changeFrequency: "weekly", priority: 0.8 },
     ...airlineGuides.map((a) => ({ url: absoluteUrl(airlineGuidePath(a)), changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: absoluteUrl("/holidays"), changeFrequency: "weekly", priority: 0.8 },
+    ...holidayPurposes.map(({ id }) => ({ url: absoluteUrl(holidayPurposePath(id)), changeFrequency: "monthly" as const, priority: 0.7 })),
     ...countries
       .filter(isIndexable)
       .map((c) => ({ url: absoluteUrl(countryPath(c)), changeFrequency: "weekly" as const, priority: 0.8 })),

@@ -73,10 +73,8 @@ export default async function AirlineGuidePage({ params }: PageProps<"/airline-d
         id="airline-faqs-title"
         title={`${airline.shortName} FAQs`}
         faqs={airline.faqs}
-        openFirst={false}
         group={`${airline.slug}-faqs`}
         aside={<AirlineFaqHelp airline={airline} formId={AIRLINE_QUOTE_ID} />}
-        asidePlacement="side"
       />
       <AirlineFinalCta airline={airline} formId={AIRLINE_QUOTE_ID} />
     </main>

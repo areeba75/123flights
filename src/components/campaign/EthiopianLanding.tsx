@@ -180,10 +180,9 @@ export default function EthiopianLanding() {
         group="ethiopian-faqs"
         sectionId="faqs"
         className="py-10 sm:py-14"
-        asidePlacement="side"
         aside={
           <FaqHelpCard
-            lead={<Headset aria-hidden className="size-7 text-accent" />}
+            lead={<Headset aria-hidden className="size-7 text-primary" />}
             title="Questions about your trip?"
             text="Tell us your route and dates and our UK team will look at Ethiopian Airlines and other options. Free, no obligation."
             facts={{ label: "Popular destinations", items: cards.slice(0, 8).map((c) => c.title) }}

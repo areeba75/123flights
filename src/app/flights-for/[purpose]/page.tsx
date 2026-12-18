@@ -234,7 +234,7 @@ export default async function FlightsForPurposePage({ params }: PageProps<"/flig
         </Reveal>
       </section>
 
-      <FaqSection id="purpose-faqs-title" title={`${purpose.title} FAQs`} faqs={guide.faqs} openFirst={false} group={`${purpose.id}-faqs`} />
+      <FaqSection id="purpose-faqs-title" title={`${purpose.title} FAQs`} faqs={guide.faqs} group={`${purpose.id}-faqs`} />
 
       {/* Other purposes as photo tiles. */}
       <section aria-labelledby="purpose-more-title" className="bg-white py-14 sm:py-20">

@@ -8,15 +8,19 @@ export default function FlightHeroImage({
   alt,
   sizes = "100vw",
   className,
+  loading = "eager",
+  fetchPriority = "high",
 }: {
   src: string;
   alt: string;
   sizes?: string;
   className?: string;
+  loading?: "eager" | "lazy";
+  fetchPriority?: "high" | "low" | "auto";
 }) {
   const variants = flightHeroImages[src];
   if (!variants?.length) {
-    return <Image src={src} alt={alt} sizes={sizes} className={className} fill loading="eager" fetchPriority="high" />;
+    return <Image src={src} alt={alt} sizes={sizes} className={className} fill loading={loading} fetchPriority={fetchPriority} />;
   }
 
   const { props } = getImageProps({
@@ -24,8 +28,8 @@ export default function FlightHeroImage({
     alt,
     fill: true,
     unoptimized: true,
-    loading: "eager",
-    fetchPriority: "high",
+    loading,
+    fetchPriority,
     className,
   });
 

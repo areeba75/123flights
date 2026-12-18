@@ -14,9 +14,12 @@ export default function AirlineOnboard({ airline }: { airline: AirlineGuide }) {
     <section aria-labelledby="onboard-title" className="bg-mist py-14 sm:py-16">
       <div className={`container-site grid gap-8 lg:gap-12 ${image ? "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-stretch" : ""}`}>
         {image && (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-navy shadow-xl shadow-navy/10 lg:aspect-auto lg:min-h-[26rem]">
+          <figure className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-navy shadow-xl shadow-navy/10 lg:aspect-[3/2] lg:self-center">
             <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1280px) 26rem, (min-width: 1024px) 38vw, 100vw" className="object-cover" />
-          </div>
+            <figcaption className="absolute inset-x-0 bottom-0 bg-navy-deep/90 px-4 py-2 text-xs leading-5 text-white">
+              {image.alt}
+            </figcaption>
+          </figure>
         )}
         <div className="flex flex-col justify-center">
           <AccentRule colours={airline.accent} />

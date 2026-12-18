@@ -29,7 +29,7 @@ export default function CallNowButton({
   tone?: keyof typeof tones;
   analyticsId?: string;
   label?: string;
-  /** Appends the number on screens from sm up ("Call us now · 020 7112 9093"). */
+  /** Appends the number on screens from sm up ("Call us now · 0207 112 9093"). */
   showNumber?: boolean;
   className?: string;
 }) {

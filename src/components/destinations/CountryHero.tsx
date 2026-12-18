@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Phone, Plane } from "lucide-react";
 import { CountryFlag } from "@/components/destinations/CountryCard";
+import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import { siteConfig } from "@/config/site";
 import type { Airport } from "@/data/airports";
 import type { Country } from "@/data/countries";
@@ -53,12 +54,9 @@ export default function CountryHero({
     <section data-country-hero aria-labelledby="country-hero-title" className="relative isolate overflow-hidden bg-navy pb-24 pt-6 text-white sm:pb-28 lg:pb-36">
       {/* Photo with cinematic motion (decorative motion only; alt text describes the place). */}
       <div className="absolute inset-0 -z-20 overflow-hidden">
-        <Image
+        <FlightHeroImage
           src={country.image ?? worldwideImage}
           alt={country.image ? (country.imageAlt ?? "") : ""}
-          fill
-          preload
-          fetchPriority="high"
           sizes="100vw"
           className="hero-photo object-cover contrast-[1.06] saturate-[1.15] will-change-transform"
         />

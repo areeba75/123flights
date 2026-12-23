@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 
 /**
  * Region tabs over compact fare rows. Arrow keys, Home and End move between tabs.
- * Phones show three routes per region.
  */
 export default function FareTabs({ groups }: { groups: { region: string; fares: FareCardData[] }[] }) {
   const uid = useId();
@@ -30,7 +29,7 @@ export default function FareTabs({ groups }: { groups: { region: string; fares: 
 
   return (
     <div>
-      <div role="tablist" aria-label="Fares by region" onKeyDown={onKey} className="-mx-1 mb-6 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div role="tablist" aria-label="Fares by region" onKeyDown={onKey} className="-mx-1 mb-6 flex flex-wrap gap-2 px-1 pb-1">
         {groups.map((g, i) => (
           <button
             key={g.region}
@@ -46,11 +45,11 @@ export default function FareTabs({ groups }: { groups: { region: string; fares: 
             onClick={() => setActive(i)}
             className={cn(
               "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors",
-              i === active ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy/40",
+              i === active ? "border-lime bg-lime text-navy" : "border-line bg-white text-navy hover:border-navy/40",
             )}
           >
             {g.region}
-            <span className={cn("rounded-full px-1.5 text-xs tabular-nums", i === active ? "bg-white/15" : "bg-mist text-muted")}>
+            <span className={cn("rounded-full px-1.5 text-xs tabular-nums", i === active ? "bg-white/40" : "bg-mist text-muted")}>
               {g.fares.length}
             </span>
           </button>
@@ -65,10 +64,10 @@ export default function FareTabs({ groups }: { groups: { region: string; fares: 
           aria-labelledby={`${uid}-tab-${i}`}
           hidden={i !== active}
           tabIndex={0}
-          className="mx-auto grid w-full gap-3 lg:max-w-5xl"
+          className="mx-auto grid w-full gap-3 grid-cols-1"
         >
-          {g.fares.map((f, n) => (
-            <FareRow key={f.id} fare={f} className={cn(n >= 3 && "max-sm:hidden")} />
+          {g.fares.map((f) => (
+            <FareRow key={f.id} fare={f} />
           ))}
         </div>
       ))}

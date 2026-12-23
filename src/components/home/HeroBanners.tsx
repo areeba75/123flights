@@ -172,7 +172,7 @@ export default function HeroBanners({ banners, title }: { banners: HeroBannerWit
                     active ? "opacity-100" : "pointer-events-none opacity-0 transition-opacity duration-150",
                   )}
                 >
-                  <div className="max-w-3xl sm:px-10 lg:px-12">
+                  <div className="max-w-3xl">
                     <p
                       style={active ? delay(0) : undefined}
                       className={cn(
@@ -222,7 +222,7 @@ export default function HeroBanners({ banners, title }: { banners: HeroBannerWit
             })}
           </div>
           {/* Phones/tablets: the promo offers as one compact row under the copy (same active offer). */}
-          {current && <HeroPromoRow key={current.id} promos={current.promos} active={offerIndex} className="mt-5 sm:px-10 lg:hidden" />}
+          {current && <HeroPromoRow key={current.id} promos={current.promos} active={offerIndex} className="mt-5 lg:hidden" />}
           </div>
 
           {/* ONE stationary promo card (desktop). Its content follows the active slide + offer index. */}
@@ -234,14 +234,14 @@ export default function HeroBanners({ banners, title }: { banners: HeroBannerWit
               rotating={rotating}
               stepMs={STEP_MS}
               onSelect={setTick}
-              className="hidden shrink-0 lg:mr-12 lg:mt-2 lg:block"
+              className="hidden shrink-0 lg:mt-2 lg:block"
             />
           )}
           </div>
 
           {/* Dots + pause, above the enquiry card. */}
           {count > 1 && (
-            <div className="mt-7 flex items-center justify-center gap-3 sm:mt-4">
+            <div className="mt-7 flex items-center justify-center gap-3 sm:mt-4 sm:min-h-11 xl:min-h-0">
               <div className="flex items-center gap-1">
                 {banners.map((b, i) => (
                   <button
@@ -274,14 +274,14 @@ export default function HeroBanners({ banners, title }: { banners: HeroBannerWit
           )}
         </div>
 
-        {/* Arrows: vertically centred on the banner copy, at the banner edges (hidden on phones: swipe). */}
+        {/* Keep arrows beside the dots where the outer gutters cannot accommodate them. */}
         {count > 1 && (
           <>
             <button
               type="button"
               onClick={() => go(index - 1)}
               aria-label="Previous slide"
-              className="absolute left-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-navy/35 backdrop-blur-md transition-colors hover:bg-navy/60 sm:flex xl:left-6"
+              className="absolute left-3 bottom-0 hidden size-11 xl:bottom-auto xl:top-1/2 xl:-translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-navy/35 backdrop-blur-md transition-colors hover:bg-navy/60 sm:flex xl:left-6"
             >
               <ChevronLeft aria-hidden className="size-5" />
             </button>
@@ -289,7 +289,7 @@ export default function HeroBanners({ banners, title }: { banners: HeroBannerWit
               type="button"
               onClick={() => go(index + 1)}
               aria-label="Next slide"
-              className="absolute right-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-navy/35 backdrop-blur-md transition-colors hover:bg-navy/60 sm:flex xl:right-6"
+              className="absolute right-3 bottom-0 hidden size-11 xl:bottom-auto xl:top-1/2 xl:-translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-navy/35 backdrop-blur-md transition-colors hover:bg-navy/60 sm:flex xl:right-6"
             >
               <ChevronRight aria-hidden className="size-5" />
             </button>

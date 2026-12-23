@@ -29,16 +29,16 @@ export default function Faqs() {
         sectionId="faqs"
         id="faqs-title"
         eyebrow="Good to know"
-        title="Flights to Africa: your questions answered"
+        title="Your questions answered"
         intro="Quick, clear answers about how quotes and fares work."
         faqs={faqs}
         group="home-faqs"
         className="bg-white py-16 sm:pb-24"
         aside={
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <SectionCta href="#enquiry" variant="outline">Ask our team</SectionCta>
-            <a href={`tel:${phoneIntl}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy hover:text-primary">
-              <Phone aria-hidden className="size-4 text-primary" /> or call {phone}
+            <SectionCta href="#enquiry">Ask our team</SectionCta>
+            <a href={`tel:${phoneIntl}`} className="inline-flex min-h-11 rounded-full border border-navy px-4 items-center gap-2 text-sm font-semibold text-navy hover:text-primary">
+              <Phone aria-hidden className="size-4 text-primary" /> Call {phone}
             </a>
           </div>
         }

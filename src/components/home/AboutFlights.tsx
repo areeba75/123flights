@@ -26,9 +26,9 @@ export default function AboutFlights() {
         <Reveal delay={0.1}>
           <div className="rounded-3xl border border-line bg-white p-5 shadow-sm shadow-navy/5 sm:p-7">
             <ScrollPanel label="About flights from the UK">
-              <div className="grid gap-6 text-sm leading-relaxed text-muted sm:text-base">
+              <div className="grid divide-y divide-line border-l-4 border-lime pl-5 text-sm leading-relaxed text-muted sm:text-base">
                 {aboutFlights.map((b) => (
-                  <div key={b.heading}>
+                  <div key={b.heading} className="py-3 first:pt-0">
                     <h3 className="font-display text-lg text-navy">{b.heading}</h3>
                     {b.paragraphs.map((p) => (
                       <p key={p.slice(0, 32)} className="mt-2">

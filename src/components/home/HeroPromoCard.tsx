@@ -174,7 +174,7 @@ export function HeroPromoCard({
 /** Phones/tablets: the same offers as one compact glass row under the hero copy (same active index). */
 export function HeroPromoRow({ promos, active, className }: { promos: HeroPromoView[]; active: number; className?: string }) {
   return (
-    <div className={cn("grid max-w-sm", className)}>
+    <div className={cn("grid grid-cols-1 max-w-sm", className)}>
       {promos.map((p, i) => {
         const on = i === active;
         const href = p.kind === "fare" ? offerPath(p.fare) : p.cta.href;
@@ -203,7 +203,7 @@ export function HeroPromoRow({ promos, active, className }: { promos: HeroPromoV
                   From <span className="text-lime">{p.fare.price}</span> per person
                 </span>
               ) : (
-                <span className="block truncate text-sm font-bold">{p.title}</span>
+                <span className="block text-sm font-bold">{p.title}</span>
               )}
             </span>
             <ArrowRight aria-hidden className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />

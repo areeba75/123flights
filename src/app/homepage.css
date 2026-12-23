@@ -1,0 +1,132 @@
+/* Keep the shared site chrome and quote components unchanged on other routes. */
+body:has(.home-edition) {
+  --brand-primary: #065c85;
+  --brand-navy: #08283e;
+  --brand-navy-deep: #042237;
+  --brand-muted: #344c5d;
+  --cream: #fcf9f2;
+  --splash: #edfaad;
+
+  & .container-site {
+    padding-inline: 16px;
+    @media (min-width: 40rem) { padding-inline: 24px; }
+    @media (min-width: 64rem) {
+      /* Preserve the header's 76rem content width at the site's 80% desktop scale. */
+      max-width: calc(76rem + 64px);
+      padding-inline: 32px;
+    }
+  }
+
+  > header {
+    background: var(--brand-navy);
+    border-color: transparent;
+    & > .container-site > a:first-child {
+      background: white;
+      padding: .3rem .75rem;
+      & img { height: 2.35rem; }
+    }
+    & .nav-link, & .nav-link > *, & .lg\:hidden > button { color: white; }
+    & .nav-link:hover, & .nav-link > :hover { color: var(--brand-lime); }
+    & nav > ul > li > span:has([aria-expanded=true]) { background: var(--brand-lime); color: var(--brand-navy); }
+    & .lg\:hidden > button:hover { background: var(--brand-primary); }
+  }
+  > footer {
+    --brand-accent: var(--brand-lime);
+    & > span:first-child { background: transparent; }
+  }
+  & :is(header, footer, .home-edition > section:not(:first-child)) a.bg-primary,
+  & #enquiry button[type=submit], & .home-button {
+    background: var(--brand-lime);
+    color: var(--brand-navy);
+    font-weight: 800;
+    box-shadow: 0 4px 12px #08283e09;
+    &:hover { background: #d4ee53; }
+  }
+}
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  border-radius: 999px;
+  padding: .5rem .75rem;
+  font-size: .875rem;
+  text-align: center;
+}
+.home-button.fare-action { padding-inline: 24px; }
+.home-edition {
+  background: var(--cream);
+  & > section:first-child { background-color: transparent; }
+  & #enquiry label:has(input[type=radio]:checked) {
+    background: var(--brand-lime);
+    color: var(--brand-navy);
+  }
+  & #enquiry input[type=checkbox] { accent-color: var(--brand-lime); }
+  & [aria-labelledby=purposes-title] .max-w-2xl { max-width: none; }
+  & > section:nth-child(2) { background: transparent; border: none; }
+  & > section[aria-labelledby]:not(:first-child, [aria-labelledby=help-title]) {
+    background-color: transparent;
+    padding-block: clamp(2rem, 4vw, 3.75rem);
+  }
+  & > section:not(:first-child) {
+    & h2, & h3 { font-weight: 800; letter-spacing: -.035em; line-height: 1.06; }
+    & h2:not(#help-title) { font-size: clamp(2.15rem, 4.25vw, 3.4rem); }
+    & p:has(+ h2) {
+      color: var(--brand-navy);
+      & > span:first-child {
+        order: -1;
+        width: 1rem;
+        height: 1.1rem;
+        margin-left: .45rem;
+        transform: skew(-36deg);
+        border-radius: 1px;
+        background: var(--brand-lime);
+      }
+    }
+  }
+  & :is(#destinations, [aria-labelledby=purposes-title]) {
+    background: radial-gradient(ellipse 52% 96% at 112% 75%, #ffe0cd 0%, #ffe7d870 75%, transparent 75.3%);
+  }
+  & [aria-labelledby=about-title] {
+    background: radial-gradient(ellipse 32% 120% at 115% 124%, #d8f6e5 96%, transparent 96.5%);
+  }
+  & [aria-labelledby=why-title] {
+    position: relative;
+    isolation: isolate;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(130deg, var(--cream) 15%, #f1fac2 45%, #edf8bc);
+      border-radius: 55% 0 28% 0 / 24% 0 14% 0;
+    }
+  }
+  & #faqs {
+    & .divide-y { border: 0; }
+    & details {
+      border: 1px solid var(--brand-line);
+      border-radius: .85rem;
+      margin-bottom: .5rem;
+      background: white;
+    }
+    & summary { min-height: 3rem; padding: .5rem 1rem; border-radius: .8rem; }
+    & details[open] summary { background: var(--splash); color: var(--brand-navy); }
+    & .faq-answer { padding: .875rem 1rem; }
+  }
+}
+@media (max-width: 40rem) {
+  .home-edition #enquiry select { padding-inline: .25rem; }
+  .home-edition #enquiry button[type=submit] { padding-inline: 1rem; font-size: 1rem; }
+  .home-edition #enquiry fieldset label { padding-inline: .8rem; }
+  .home-edition > section:nth-child(2) li { flex-direction: column; gap: .4rem; }
+}
+
+@media (min-width: 80rem) {
+  .home-edition .home-button { font-size: 1rem; }
+  .home-edition > section:not(:first-child) {
+    & p.text-sm, & .text-sm:not(a, button) { font-size: 1.06rem; }
+    & h3.text-3xl { font-size: 2rem; }
+  }
+}

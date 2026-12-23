@@ -192,7 +192,7 @@ function TicketCard({
         <span className={cn("absolute -right-3.5 -top-3.5 size-7 rounded-full border border-primary/20 [clip-path:inset(0_50%_0_0)]", notchClass, w("md:-bottom-3.5 md:left-auto md:right-auto md:-left-3.5 md:top-auto md:[clip-path:inset(0_0_50%_0)]"))} />
       </div>
 
-      <div className={cn("flex flex-col justify-center gap-4 px-5 pb-5 pt-5", w("md:w-72 md:shrink-0 md:px-7"))}>
+      <div className={cn("flex flex-col justify-center gap-4 px-5 pb-5 pt-5", w("md:w-[260px] md:shrink-0 md:px-4"))}>
         {f.price ? (
           <div>
             <p className="text-xs font-medium text-muted">From</p>
@@ -217,7 +217,7 @@ function TicketCard({
         )}
         <Link
           href={f.price ? offerPath(f) : f.quoteHref}
-          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border-2 border-primary px-4 text-sm font-bold text-primary transition-colors after:absolute after:inset-0 after:rounded-3xl group-hover:bg-primary group-hover:text-white"
+          className="inline-flex min-h-11 self-center items-center justify-center gap-1.5 rounded-full border-2 border-primary px-[24px] text-sm font-bold text-primary transition-colors after:absolute after:inset-0 after:rounded-3xl group-hover:bg-primary group-hover:text-white"
         >
           {f.price ? "View fare" : "Check fares"}
           <ArrowRight aria-hidden className="size-4" />
@@ -226,7 +226,7 @@ function TicketCard({
             {f.price ? `, ${f.price} per person` : ", for your dates"}
           </span>
         </Link>
-        <CallWhatsApp topic={`${f.fromCity} to ${f.toCity} with ${f.airline}`} />
+        <CallWhatsApp className="flex flex-wrap justify-center" topic={`${f.fromCity} to ${f.toCity} with ${f.airline}`} />
       </div>
     </Tag>
   );

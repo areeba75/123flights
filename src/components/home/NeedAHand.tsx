@@ -60,8 +60,27 @@ function ContactRow({
   );
 }
 
-export default function NeedAHand() {
+export default function NeedAHand({ compact = false }: { compact?: boolean }) {
   const { phone, phoneIntl, phoneLabel, email, emailLabel, quoteLabel, quoteNote } = siteConfig.contact;
+
+  if (compact) return (
+    <section aria-labelledby="help-title" className="rounded-t-[2.5rem] bg-[#e3ece3] py-10 text-navy sm:rounded-t-[4rem]">
+      <div className="container-site grid items-center gap-6 lg:grid-cols-[1fr_1fr_auto]">
+        <h2 id="help-title" className="text-balance font-display text-4xl">Need help finding the right flight?</h2>
+        <div className="lg:border-l lg:border-navy/30 lg:pl-8">
+          <p className="font-semibold">Our travel team can help you compare flights and plan your trip.</p>
+          <div className="mt-2 flex flex-wrap gap-x-5 text-sm font-bold">
+            <a href={`tel:${phoneIntl}`} className="inline-flex min-h-11 items-center gap-2 hover:underline"><Phone aria-hidden size={16} />{phone}</a>
+            <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center gap-2 hover:underline"><Mail aria-hidden size={16} />{email}</a>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-5 lg:flex-col">
+          <Link href={routes.quote} className="inline-flex min-h-12 items-center gap-3 rounded-full bg-navy px-6 font-bold text-white hover:bg-navy-deep">Get a flight quote <ArrowRight aria-hidden size={18} /></Link>
+          <Link className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4" href={routes.flights}>Search flights</Link>
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <section aria-labelledby="help-title" className="bg-white py-16 sm:py-24">

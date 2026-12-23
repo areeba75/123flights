@@ -16,7 +16,7 @@ export default async function Hero() {
       <HeroBanners
         banners={banners}
         title={
-          <h1 id="hero-title" className="flex items-center gap-2.5 text-sm font-semibold text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] sm:px-10 sm:text-base lg:px-12">
+          <h1 id="hero-title" className="flex items-center gap-2.5 text-sm font-semibold text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] sm:text-base">
             <span aria-hidden className="h-0.5 w-6 rounded-full bg-lime" />
             Flights to Africa &amp; worldwide from the UK
           </h1>
@@ -24,7 +24,7 @@ export default async function Hero() {
       />
 
       {/* #enquiry: section CTAs on the homepage scroll back here. */}
-      <div id="enquiry" className="container-site relative z-10 -mt-8 scroll-mt-24 sm:-mt-16 lg:-mt-28">
+      <div id="enquiry" className="container-site relative z-10 mt-4 scroll-mt-24 sm:-mt-16 lg:-mt-28">
         <EnquiryForm tone="light" hero />
       </div>
     </section>

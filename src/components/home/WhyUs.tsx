@@ -15,9 +15,9 @@ const icons = [ClipboardList, Search, MailCheck];
 export default function WhyUs() {
   const { phone, phoneIntl } = siteConfig.contact;
   return (
-    <section aria-labelledby="why-title" className="border-b border-line bg-white py-16 text-navy sm:pb-24">
+    <section aria-labelledby="why-title" className="text-navy">
       <div className="container-site grid gap-10 lg:grid-cols-[6fr_6fr] lg:items-center lg:gap-16">
-        <Reveal className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl lg:max-w-none bg-navy/10 shadow-xl shadow-navy/10">
+        <Reveal className="relative mx-auto aspect-square lg:aspect-[5/6] w-full max-w-md overflow-hidden rounded-[3rem] lg:max-w-none bg-navy/10 shadow-xl shadow-navy/10">
           <Image
             src="/images/flights/call-centre-portrait.webp"
             alt="Travel agents wearing headsets and taking calls at their desks in a busy office"
@@ -45,8 +45,8 @@ export default function WhyUs() {
             {steps.map((s, i) => {
               const Icon = icons[i] ?? ClipboardList;
               return (
-                <StaggerItem key={s.title} className="flex items-start gap-4 rounded-2xl border border-line bg-white p-4 sm:p-5">
-                  <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-primary">
+                <StaggerItem key={s.title} className="flex items-start gap-4 rounded-2xl shadow-md shadow-navy/5 bg-white p-4 sm:p-5">
+                  <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-full bg-lime/35 text-navy">
                     <Icon className="size-5" />
                   </span>
                   <div>

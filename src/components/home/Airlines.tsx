@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { routes } from "@/config/site";
 import { airlineGuidePath, airlineGuides } from "@/data/airline-guides";
 import { airlineLogos } from "@/data/airlines";
@@ -32,7 +33,12 @@ export default async function Airlines() {
           eyebrow="Airlines"
           title="Airlines we compare"
           intro="We compare fares across major airlines flying from the UK. Prefer a particular airline? Tell us and we'll check it."
-          action={<SectionCta href={routes.quote} variant="outline">Ask about an airline</SectionCta>}
+          action={
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href={routes.quote} className="text-sm font-bold text-primary hover:underline">Ask about an airline</Link>
+              <SectionCta href={routes.deals} variant="outline">See all airlines</SectionCta>
+            </div>
+          }
         />
         <AirlineMarquee items={items} label="Airlines we compare" />
         {others.length > 0 && (

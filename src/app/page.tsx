@@ -13,20 +13,17 @@ import TrustStrip from "@/components/home/TrustStrip";
 import WhyUs from "@/components/home/WhyUs";
 import { openGraphFor } from "@/lib/seo";
 
+import "./homepage.css";
+
 export const metadata: Metadata = {
   // Title/description fall back to the root layout defaults, which are written for the homepage.
   alternates: { canonical: "/" },
   openGraph: openGraphFor("/"),
 };
 
-/**
- * Homepage order (CLAUDE.md "Homepage order"). Rhythm: emotion comes from the hero banners and the
- * destination photos only; everything else is calm white / mist sections with one shared header
- * style. How it works lives inside WhyUs ("More than just a flight booking") to keep the page shorter.
- */
 export default function Home() {
   return (
-    <main>
+    <main className="home-edition">
       <Hero />
       <TrustStrip />
       <FareHighlights />
@@ -38,7 +35,7 @@ export default function Home() {
       <TravelTips />
       <AboutFlights />
       <Faqs />
-      <NeedAHand />
+      <NeedAHand compact />
     </main>
   );
 }

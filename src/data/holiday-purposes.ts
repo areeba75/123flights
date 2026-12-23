@@ -41,6 +41,6 @@ export const holidayPurposes = [
     intro: "Plan a trip around accessibility, mobility and family needs.",
     planning: "Tell our team what you need so we can check arrangements with the travel providers.",
   },
-];
+] as const;
 
 export const holidayPurposePath = (id: string) => `/holidays/travel/${id}`;

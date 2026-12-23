@@ -14,7 +14,7 @@ export default function TravelPurposes() {
             <li key={purpose.id} className="min-w-0">
               <Link
                 href={holidayPurposePath(purpose.id)}
-                className="group relative isolate flex aspect-[4/5] min-h-80 flex-col justify-end overflow-hidden rounded-2xl bg-navy-deep text-white focus-visible:outline-offset-4 sm:aspect-[3/4]"
+                className="group relative isolate flex w-full aspect-[4/3] min-h-64 flex-col justify-end overflow-hidden rounded-2xl bg-navy-deep text-white focus-visible:outline-offset-4"
               >
                 <FlightHeroImage
                   src={purpose.image}
@@ -22,13 +22,13 @@ export default function TravelPurposes() {
                   loading="lazy"
                   fetchPriority="auto"
                   sizes="(min-width: 1280px) 25rem, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
-                  className="-z-20 object-cover object-[center_35%] transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transition-none"
+                  className="-z-20 object-cover object-[center_14%] transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transition-none"
                 />
-                <div className="bg-gradient-to-t from-navy-deep via-navy-deep/90 via-[calc(100%-2.5rem)] to-transparent px-5 pb-5 pt-12 sm:px-6">
+                <div className="bg-gradient-to-t from-navy-deep via-navy-deep/75 to-transparent pl-5 pr-16 pb-5 pt-20">
                   <h3 className="font-display text-2xl leading-tight sm:text-3xl">{purpose.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-white/95">{purpose.intro}</p>
-                  <span className="mt-4 flex items-center justify-between gap-2 border-t border-white/30 pt-3 text-sm font-bold">
-                    Explore trip options <ArrowRight aria-hidden className="size-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                  <p className="mt-2 text-sm leading-snug text-white/95">{purpose.intro}</p>
+                  <span className="absolute bottom-5 right-4 grid size-10 place-items-center rounded-full bg-lime text-navy">
+                    <span className="sr-only">Explore trip options</span><ArrowRight aria-hidden className="size-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
                   </span>
                 </div>
               </Link>

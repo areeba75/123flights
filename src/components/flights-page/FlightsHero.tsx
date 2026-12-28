@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, BadgeCheck, CalendarRange, ChevronRight, Globe2, Headset, Phone, Plane, Tag } from "lucide-react";
@@ -58,7 +59,7 @@ export default function FlightsHero() {
           <div className="grid min-w-0 items-end gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
             <div className="min-w-0">
               <p className="text-sm font-bold uppercase tracking-[0.3em] text-accent">Flights from the UK</p>
-              <h1 id="page-title" className="mt-4 font-display leading-[0.95]">
+              <PageHeading id="page-title" className="mt-4 font-display leading-[0.95]">
                 <span className="block text-4xl sm:text-5xl lg:text-6xl">Flights to</span>
                 <span className="relative mt-1 inline-block pb-4 pr-10 text-[2.6rem] sm:whitespace-nowrap sm:pr-12 text-white sm:text-6xl lg:text-7xl">
                   Africa <span className="text-accent">&amp;</span> beyond
@@ -75,7 +76,7 @@ export default function FlightsHero() {
                     />
                   </svg>
                 </span>
-              </h1>
+              </PageHeading>
               <p className="mt-6 max-w-lg text-base leading-7 text-white/90 sm:text-lg">
                 Compare starting-from fares from the UK, then let a real travel agent confirm the best option for your dates.
               </p>

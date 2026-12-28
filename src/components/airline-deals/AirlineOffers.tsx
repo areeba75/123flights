@@ -12,7 +12,7 @@ import { byPrice, getLiveOffers } from "@/lib/offers";
 export default async function AirlineOffers({ airline }: { airline: AirlineGuide }) {
   const seen = new Set<string>();
   const fares = (await getLiveOffers())
-    .filter((o) => o.airline === airline.name)
+    .filter((o) => o.airline === airline.name && o.fareShown && o.priceGBP != null)
     .sort(byPrice)
     .filter((o) => {
       const key = `${o.from}-${o.to}-${o.cabin}`;
@@ -23,8 +23,6 @@ export default async function AirlineOffers({ airline }: { airline: AirlineGuide
     .slice(0, 3)
     .map(toFareCard);
   if (fares.length === 0) return null;
-  // Prices only from supplier-verified fares; otherwise these are route cards with a quote CTA.
-  const priced = fares.some((f) => f.price);
 
   return (
     <section aria-labelledby="offers-title" className="bg-white py-14 sm:py-20">
@@ -32,8 +30,8 @@ export default async function AirlineOffers({ airline }: { airline: AirlineGuide
         <SectionHeading
           id="offers-title"
           eyebrow={airline.shortName}
-          title={priced ? "Starting-from fares" : "More routes to quote"}
-          intro={priced ? "Prices are per person. We confirm fares for your dates." : undefined}
+          title="Starting-from fares"
+          intro="Prices are per person. We confirm fares for your dates."
           action={
             <SectionCta href={routes.flights} variant="outline">
               See all flights

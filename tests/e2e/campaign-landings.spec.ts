@@ -311,7 +311,12 @@ test("no misleading claims: Ethiopian independence note; nonstop claims only whe
   // Photo credits are no longer printed on the page (14 Dec 2026): they live on /image-credits.
   for (const path of ["/ethiopian-airline", "/flight-to-africa", "/flights-to-caribbean"]) {
     await page.goto(path);
-    const text = await page.locator("main").innerText();
+    const main = page.locator("main:visible");
+    const confidence = main.locator('[aria-labelledby="confidence-title"]');
+    await expect(confidence).toContainText("Buy with confidence");
+    await expect(confidence).toContainText("Some flight-only bookings are excluded");
+    await expect(confidence).toContainText("does not provide financial cover");
+    const text = (await main.innerText()).replace(await confidence.innerText(), "");
     expect(text, path).not.toMatch(/\bbook now\b|\bbuy\b|instant booking|\breserve\b|£\s?\d|\d+h\s?\d*m\b|seats? left|cheapest|ATOL|IATA/i);
   }
 });

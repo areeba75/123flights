@@ -1,3 +1,7 @@
+import FlightPlanning from "@/components/flight-details/FlightPlanning";
+import "@/components/flight-details/flight-detail.css";
+import { FlightBanner } from "@/components/flight-details/FlightActions";
+import ExplorePlaces from "@/components/flight-details/ExplorePlaces";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import AlternativeFlights from "@/components/flight-details/AlternativeFlights";
@@ -10,7 +14,6 @@ import FareConditions from "@/components/flight-details/FareConditions";
 import FlightFaqs from "@/components/flight-details/FlightFaqs";
 import FlightHero from "@/components/flight-details/FlightHero";
 import FlightOverview from "@/components/flight-details/FlightOverview";
-import HowItWorks from "@/components/flight-details/HowItWorks";
 import TravelExperts from "@/components/flight-details/TravelExperts";
 import Itinerary from "@/components/flight-details/Itinerary";
 import RouteInfo from "@/components/flight-details/RouteInfo";
@@ -118,20 +121,13 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
     travelWindow: offer.travelFrom && offer.travelTo ? `${formatDate(offer.travelFrom)} – ${formatDate(offer.travelTo)}` : undefined,
   };
 
-  const hasCountry = Boolean(countryForAirport(offer.to));
+  const country = countryForAirport(offer.to);
   // Other UK airports for "Alternative departure airports" (real airport list, not a fare claim).
   const otherAirports = ukAirports.filter((a) => a.code !== offer.from).map((a) => (a.city === "London" ? `London ${a.name}` : a.city));
-  const cabinHref = (cabin: Offer["cabin"]) => `${routes.quote}?from=${offer.from}&to=${offer.to}&trip=${offer.trip}&cabin=${cabin}`;
 
-  /*
-   * Section order (Phase 2 layout):
-   *  1 Hero + summary  2 Overview + sticky quote card  3 Fare details  4 Enquiry form
-   *  5 How it works  6 Alternatives  6b Flexible options  7 Cabin preferences  8 Route + destination
-   *  9 Travel experts (replaces the generic "Need a hand?" CTA on this page)  10 FAQs
-   * Backgrounds alternate white / mist / soft blue; every section uses container-site and py-14 sm:py-20.
-   */
+
   return (
-    <main className="bg-white">
+    <main className="flight-detail bg-white pb-10">
       {/* 1. Hero and flight summary */}
       <FlightHero offer={offer} state={state} image={image} />
 
@@ -162,9 +158,13 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
       {/* 4. Prominent enquiry form */}
       <EnquirySection flight={known} routeLabel={`${fromCity} to ${toCity}`} state={state} />
 
-      {/* 5. How your enquiry works */}
-      <HowItWorks />
+      {country && (
+        <div className="py-12">
+          <ExplorePlaces slug={country.slug} displayName={/^United /.test(country.name) ? `the ${country.name}` : country.name} />
+        </div>
+      )}
 
+      <FlightPlanning slug={country?.slug} place={toCity} image={image} />
       {/* 6. Other fares to the same destination (expired fares only) */}
       {alternatives.length > 0 && (
         <div className="bg-mist py-14 sm:py-20">
@@ -183,20 +183,20 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
         title="Prefer a different cabin?"
         intro={`Tell us and we'll check ${fromCity} to ${toCity} in that cabin for your dates.`}
         exclude={offer.cabin}
-        hrefFor={cabinHref}
+        inline
         showAction={false}
         className="bg-white"
       />
 
       {/* 8. Route and destination information */}
       <div className="bg-mist py-14 sm:py-20">
-        <div className={`container-site grid items-stretch gap-6 ${hasCountry ? "lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" : ""}`}>
+        <div className={`container-site grid items-stretch gap-6 ${country ? "lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" : ""}`}>
           <RouteInfo from={offer.from} to={offer.to} fromCity={fromCity} toCity={toCity} />
           <DestinationBand code={offer.to} city={toCity} image={image} className="min-h-80" />
         </div>
       </div>
 
-      {/* 9. Meet your travel experts (replaces the final "Need a hand?" CTA: same purpose, no extra length) */}
+      {/* Travel team */}
       <TravelExperts route={`${fromCity} to ${toCity}`} />
 
       {/* 10. FAQs */}
@@ -206,6 +206,7 @@ export default async function FlightDetailsPage({ params }: PageProps<"/flights/
         </div>
       </div>
 
+      <FlightBanner place={toCity} image={image} />
       <MobileBarSpacer />
     </main>
   );

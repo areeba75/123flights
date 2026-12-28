@@ -408,3 +408,5 @@ html:has(dialog[open]) { overflow: hidden; }
   .call-now[data-ringing="true"] .call-ping { animation: call-ping 1.8s ease-out 4; }
   .call-now[data-ringing="true"] .call-ring { animation: call-ring 1.8s ease-in-out 4; transform-origin: 50% 50%; }
 }
+
+input[type="date"]:enabled:not([readonly]) { cursor: pointer; }

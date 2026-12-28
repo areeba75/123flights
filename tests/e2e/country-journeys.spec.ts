@@ -180,6 +180,32 @@ test("holiday form: destination preset, holiday API only, context sent", async (
 
 test("flight page quote CTA keeps the flight workflow", async ({ page }) => {
   await page.goto("/flights-to/thailand");
-  const href = await page.locator('[data-country-hero] a[href*="request-a-quote"]').first().getAttribute("href");
-  expect(href).toMatch(/^\/request-a-quote\?to=BKK$/);
+  const href = await page.locator('[data-country-hero] a[href="#flight-quote"]').first().getAttribute("href");
+  expect(href).toBe("#flight-quote");
+  await expect(page.locator('#flight-quote select[name="to"]')).toHaveValue(/BKK/);
+});
+
+test("cached holiday and flight routes keep one H1 and restore the holiday draft", async ({ page }) => {
+  const response = await openHoliday(page, "thailand");
+  expect((await response!.text()).match(/<h1\b/gi)).toHaveLength(1);
+  const hero = page.locator("main:visible [data-country-hero]");
+  await expect(hero.locator("#holiday-form form")).toBeVisible();
+  await expect(hero.locator(".call-now")).toHaveAttribute("href", /^tel:/);
+  const destination = hero.locator('[name="destination"]');
+  await expect(destination).toHaveValue("Thailand");
+  await destination.fill("Thailand - Bangkok");
+  await expect(destination).toHaveValue("Thailand - Bangkok");
+  await hero.locator('a[href="/holidays"]').click();
+  await expect(page.locator("h1")).toHaveText([/escape/]);
+  await page.locator('main:visible a[href="/holidays/kenya"]:visible').first().click();
+  await expect(page.locator("h1")).toHaveText(["Kenya holidays"]);
+  await page.locator('main:visible a[href="/flights-to/kenya"]').click();
+  await expect(page.locator("h1")).toHaveText(["Flights to Kenya from the UK"]);
+  await page.goBack();
+  await expect(page.locator("h1")).toHaveText(["Kenya holidays"]);
+  await page.goBack();
+  await expect(page.locator("h1")).toHaveText([/escape/]);
+  await page.goBack();
+  await expect(page.locator("h1")).toHaveText(["Thailand holidays"]);
+  await expect(hero.locator('[name="destination"]')).toHaveValue("Thailand - Bangkok");
 });

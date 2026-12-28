@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Image from "next/image";
 import Link from "next/link";
@@ -37,9 +38,9 @@ export default function DealsHero({ logoAirlines, airlineCount }: { logoAirlines
             <span aria-hidden className="h-0.5 w-6 rounded-full bg-gradient-to-r from-primary to-green" />
             Airlines &amp; flight deals
           </p>
-          <h1 id="page-title" className="mt-4 text-balance font-display text-4xl leading-[1.05] text-navy sm:text-5xl lg:text-6xl">
+          <PageHeading id="page-title" className="mt-4 text-balance font-display text-4xl leading-[1.05] text-navy sm:text-5xl lg:text-6xl">
             Explore airlines. <span className="text-primary">Fly further.</span>
-          </h1>
+          </PageHeading>
           <p className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
             Discover airlines connecting the UK to Africa and destinations worldwide. Explore your options and let our travel team help you
             find the right flight.

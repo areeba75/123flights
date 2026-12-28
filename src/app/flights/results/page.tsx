@@ -1,3 +1,5 @@
+import FlightPlanning from "@/components/flight-details/FlightPlanning";
+import { countryForAirport } from "@/data/countries";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -73,6 +75,7 @@ async function Results({ searchParams }: Pick<PageProps<"/flights/results">, "se
   };
 
   return (
+    <>
     <div className="grid gap-8 lg:grid-cols-[20rem_1fr] lg:items-start">
       <aside className="grid gap-4 lg:sticky lg:top-24">
         <SearchSummary search={search} issues={issues} />
@@ -128,6 +131,12 @@ async function Results({ searchParams }: Pick<PageProps<"/flights/results">, "se
         )}
       </div>
     </div>
+    <FlightPlanning
+      href={quoteHref}
+      slug={search.to ? countryForAirport(search.to)?.slug : undefined}
+      place={airportByCode(search.to)?.city}
+    />
+    </>
   );
 }
 

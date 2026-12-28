@@ -1,3 +1,4 @@
+import FlightPlanning from "@/components/flight-details/FlightPlanning";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Headset, Phone } from "lucide-react";
@@ -84,6 +85,7 @@ export default function FlightDealsPage() {
       <FeaturedDeals />
       <ChoosingAirline />
 
+      <FlightPlanning href="/request-a-quote" />
       <FaqSection
         id="deals-faqs-title"
         eyebrow="Airline FAQs"

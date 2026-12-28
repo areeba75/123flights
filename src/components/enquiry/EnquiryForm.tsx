@@ -1,5 +1,7 @@
 "use client";
 
+import DateInput from "../DateInput";
+
 import { useEffect, useId, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -102,6 +104,7 @@ export default function EnquiryForm({
   destinationPlaceholder,
   destinationAirports = toSuggestions,
   hero = false,
+  destinationPage = false,
 }: {
   defaultValues?: Partial<EnquiryInput>;
   offerId?: string;
@@ -131,6 +134,7 @@ export default function EnquiryForm({
    * Visual only: fields, validation and submission are identical. Use with tone="light".
    */
   hero?: boolean;
+  destinationPage?: boolean;
 }) {
   const compact = layout === "compact";
   const panel = layout === "panel";
@@ -149,6 +153,7 @@ export default function EnquiryForm({
     setError,
     setValue,
     getValues,
+    getFieldState,
     setFocus,
     formState: { errors, isSubmitting },
   } = useForm<EnquiryInput, unknown, EnquiryData>({
@@ -172,10 +177,18 @@ export default function EnquiryForm({
   });
 
   // Pre-fill from other sections (e.g. airline route cards). Sets only the fields given.
+  const [selection, setSelection] = useState<EnquiryPrefill>();
   const [announce, setAnnounce] = useState("");
   useEffect(() => {
     const onPrefill = (e: Event) => {
-      const { from, to } = (e as CustomEvent<EnquiryPrefill>).detail ?? {};
+      const { from, to, route } = (e as CustomEvent<EnquiryPrefill>).detail ?? {};
+      if (destinationPage) {
+        setSelection(route ? { from, to, route } : undefined);
+        if (route) {
+          if (route.cabin && !getFieldState("cabin").isDirty) setValue("cabin", route.cabin);
+          if (route.trip && !getFieldState("trip").isDirty) setValue("trip", route.trip);
+        }
+      }
       const opts = { shouldDirty: true, shouldValidate: true } as const;
       if (from) setValue("from", from, opts);
       if (to) setValue("to", to, opts);
@@ -187,10 +200,12 @@ export default function EnquiryForm({
     };
     window.addEventListener(ENQUIRY_PREFILL_EVENT, onPrefill);
     return () => window.removeEventListener(ENQUIRY_PREFILL_EVENT, onPrefill);
-  }, [setValue, getValues, setFocus]);
+  }, [setValue, getValues, getFieldState, setFocus, destinationPage]);
 
   const trip = useWatch({ control, name: "trip" });
   const depart = useWatch({ control, name: "depart" });
+  const [origin, destination, cabin] = useWatch({ control, name: ["from", "to", "cabin"] });
+  const selectedRoute = selection?.from === origin && selection?.to === destination ? selection?.route : undefined;
   const dark = tone === "dark";
 
   const setMinDate = (e: FocusEvent<HTMLInputElement>, floor?: string) => {
@@ -212,8 +227,8 @@ export default function EnquiryForm({
         body: JSON.stringify({
           ...data,
           ret: data.trip === "return" ? data.ret : undefined,
-          offerId,
-          airline,
+          offerId: selectedRoute && selectedRoute.trip === trip && selectedRoute.cabin === cabin ? selectedRoute.offerId : offerId,
+          airline: selectedRoute?.airline ?? airline,
           interest,
           sourcePage: window.location.pathname,
           utm,
@@ -314,6 +329,16 @@ export default function EnquiryForm({
       {/* Trip type (+ benefits strip on the homepage hero card) */}
       <div className={cn("flex flex-wrap items-center justify-between gap-3", dense ? "mb-2" : "mb-4", panel && "mb-3 gap-y-2 border-b border-line pb-3")}>
         {panel && heading}
+        {destinationPage && (
+          <div className="text-base font-bold text-navy" aria-live="polite">
+            {selectedRoute ? (
+              <span className="inline-flex flex-wrap items-center gap-2">
+                {selectedRoute.airline} selected
+                <button type="button" onClick={() => setSelection(undefined)} className="min-h-11 text-sm font-semibold text-primary underline">Any airline</button>
+              </span>
+            ) : "Get your free flight quote"}
+          </div>
+        )}
         {hero ? (
           // Segmented control: the gradient thumb slides between the two options (transform only).
           <fieldset className="relative grid grid-cols-2 rounded-full bg-mist p-1 ring-1 ring-navy/5">
@@ -383,28 +408,44 @@ export default function EnquiryForm({
       {compact && <StepLabel n={1} dark={dark}>Your trip</StepLabel>}
       {/* Two columns from 352px (From/To, dates side by side) to shorten the form on phones; one column below. */}
       <div className={cn("grid gap-3 min-[22rem]:grid-cols-2", dense && "gap-y-2.5", !compact && (extras ? "lg:grid-cols-[1fr_1fr_1fr_1fr_2.25fr]" : "lg:grid-cols-[1fr_1fr_1fr_1fr_1.35fr]"))}>
-        <Field tone={tone} fieldId={id} name="from" text="From" icon={MapPin} error={errors.from?.message}>
-          <input {...register("from")} {...a11y("from")} list={id("from-list")} autoComplete="off" placeholder={panel ? "London" : "e.g. London"} className={input(!!errors.from)} />
-          <datalist id={id("from-list")}>
-            {fromSuggestions.map((a) => (
-              <option key={a.code} value={airportLabel(a)} />
-            ))}
-          </datalist>
+        <Field tone={tone} fieldId={id} name="from" text="From" icon={destinationPage ? undefined : MapPin} error={errors.from?.message}>
+          {destinationPage ? (
+            <select {...register("from")} {...a11y("from")} className={input(!!errors.from)}>
+              <option value="">UK airport</option>
+              {fromSuggestions.map(a => <option key={a.code} value={airportLabel(a)}>{a.city} ({a.code})</option>)}
+            </select>
+          ) : (
+            <>
+              <input {...register("from")} {...a11y("from")} list={id("from-list")} autoComplete="off" placeholder={panel ? "London" : "e.g. London"} className={input(!!errors.from)} />
+              <datalist id={id("from-list")}>
+                {fromSuggestions.map((a) => (
+                  <option key={a.code} value={airportLabel(a)} />
+                ))}
+              </datalist>
+            </>
+          )}
         </Field>
-        <Field tone={tone} fieldId={id} name="to" text="To" icon={MapPin} error={errors.to?.message}>
-          <input {...register("to")} {...a11y("to")} list={id("to-list")} autoComplete="off" placeholder={destinationPlaceholder ?? (panel ? "Lagos" : "e.g. Lagos")} className={input(!!errors.to)} />
-          <datalist id={id("to-list")}>
-            {destinationAirports.map((a) => (
-              <option key={a.code} value={airportLabel(a)} />
-            ))}
-          </datalist>
+        <Field tone={tone} fieldId={id} name="to" text="To" icon={destinationPage ? undefined : MapPin} error={errors.to?.message}>
+          {destinationPage ? (
+            <select {...register("to")} {...a11y("to")} className={input(!!errors.to)}>
+              {destinationAirports.map(a => <option key={a.code} value={airportLabel(a)}>{a.city} ({a.code})</option>)}
+            </select>
+          ) : (
+            <>
+              <input {...register("to")} {...a11y("to")} list={id("to-list")} autoComplete="off" placeholder={destinationPlaceholder ?? (panel ? "Lagos" : "e.g. Lagos")} className={input(!!errors.to)} />
+              <datalist id={id("to-list")}>
+                {destinationAirports.map((a) => (
+                  <option key={a.code} value={airportLabel(a)} />
+                ))}
+              </datalist>
+            </>
+          )}
         </Field>
-        <Field tone={tone} fieldId={id} name="depart" text="Departure date" icon={panel ? undefined : CalendarDays} error={errors.depart?.message}>
-          <input type="date" {...register("depart")} {...a11y("depart")} onFocus={(e) => setMinDate(e)} className={input(!!errors.depart)} />
+        <Field tone={tone} fieldId={id} name="depart" text="Departure date" icon={panel || destinationPage ? undefined : CalendarDays} error={errors.depart?.message}>
+          <DateInput {...register("depart")} {...a11y("depart")} onFocus={(e) => setMinDate(e)} className={input(!!errors.depart)} />
         </Field>
-        <Field tone={tone} fieldId={id} name="ret" text="Return date" icon={panel ? undefined : CalendarDays} error={errors.ret?.message} className={cn(trip === "one-way" && "opacity-50")}>
-          <input
-            type="date"
+        <Field tone={tone} fieldId={id} name="ret" text="Return date" icon={panel || destinationPage ? undefined : CalendarDays} error={errors.ret?.message} className={cn(trip === "one-way" && "opacity-50")}>
+          <DateInput
             {...register("ret")}
             {...a11y("ret")}
             disabled={trip === "one-way"}
@@ -414,7 +455,7 @@ export default function EnquiryForm({
         </Field>
         <Field tone={tone} fieldId={id} name="adults" text="Passengers" error={extras ? errors.infants?.message : undefined} className={cn(compact ? "col-span-full" : "col-span-full lg:col-span-1")}>
           <div className={cn(input(), "flex items-center gap-1 px-1", panel && "[&>select]:px-1 [&>select]:text-sm")}>
-            {!panel && <User aria-hidden className="ml-2.5 size-[1.125rem] shrink-0 text-navy/70" />}
+            {!panel && !destinationPage && <User aria-hidden className="ml-2.5 size-[1.125rem] shrink-0 text-navy/70" />}
             <select {...register("adults")} id={id("adults")} aria-label="Adults" className={cn("h-full min-w-0 flex-1 bg-transparent outline-none", compact ? "px-1 text-sm" : "px-2")}>
               {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
                 <option key={n} value={n}>
@@ -506,6 +547,7 @@ export default function EnquiryForm({
           className={cn(
             "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-bold text-white transition-colors hover:bg-primary-strong disabled:cursor-wait disabled:opacity-80",
             dark && !compact && "min-h-14 bg-gradient-to-r from-primary via-primary to-accent px-10 text-lg shadow-[0_10px_30px_-6px_rgba(8,169,223,0.7)] ring-1 ring-white/25 hover:from-primary-strong hover:via-primary",
+            destinationPage && "flight-action shrink-0",
             compact && "w-full",
             panel && "min-h-11 shrink-0 px-5 text-sm",
             hero &&

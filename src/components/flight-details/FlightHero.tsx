@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,10 +9,10 @@ import type { Offer } from "@/data/offers";
 import { cabinLabel, formatDayDate, formatDuration, formatGBP, formatMonth, stopsLabel, tripLabel } from "@/lib/format";
 import { summariseJourney } from "@/lib/itinerary";
 import { airportByCode } from "@/lib/search";
-import { cn } from "@/lib/utils";
+
 import BackToResults from "./BackToResults";
 import type { FareState } from "./QuoteActions";
-import OpenQuoteButton from "./OpenQuoteButton";
+import { FlightActions } from "./FlightActions";
 
 const cityOf = (code: string) => airportByCode(code)?.city ?? code;
 /** "London Heathrow", "Dubai International" (never "Dubai Dubai International"). */
@@ -26,7 +27,7 @@ const airportName = (code: string) => {
  * Flight details hero: destination photo with the H1, and a white boarding pass overlapping its
  * bottom edge that carries the whole fare summary: airline · route with duration and stops ·
  * baggage and travel dates · starting-from price (indicative, per person; no last-checked date on cards, client 25 Nov 2026)
- * and the main "Request this fare" CTA. Built ONLY from the fare's own data; missing values say
+ * and the main quote and call actions. Built ONLY from the fare's own data; missing values say
  * "on request". H1 and pass are static server content (visible on first paint); the photo is the LCP.
  */
 export default function FlightHero({ offer, state, image }: { offer: Offer; state: FareState; image: string }) {
@@ -59,7 +60,7 @@ export default function FlightHero({ offer, state, image }: { offer: Offer; stat
 
   return (
     <>
-      <section aria-labelledby="flight-title" className="relative isolate overflow-hidden bg-navy pb-24 text-white sm:pb-28">
+      <section aria-labelledby="flight-title" className="relative isolate overflow-hidden bg-navy pb-32 text-white sm:pb-40">
         <FlightHeroImage src={image} alt="" sizes="100vw" className="-z-20 object-cover" />
         {/* Wash: strong behind the headline (left), lighter so the destination shows (right). */}
         <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/82 via-navy-deep/68 via-58% to-navy-deep/20 md:bg-gradient-to-r md:from-navy-deep/85 md:via-navy-deep/58 md:to-transparent" />
@@ -92,7 +93,7 @@ export default function FlightHero({ offer, state, image }: { offer: Offer; stat
             </nav>
           </div>
 
-          <div className="mt-5 max-w-2xl sm:mt-8">
+          <div className="mt-6 max-w-3xl sm:mt-12">
             {/* Client, 25 Nov 2026: no "Indicative fare: subject to confirmation" / "Last checked" badge in the hero.
                 Client, 4 Dec 2026: the price box shows "Starting from £X per person" only (no "Indicative" line). */}
             {state === "expired" && (
@@ -102,132 +103,56 @@ export default function FlightHero({ offer, state, image }: { offer: Offer; stat
                 </span>
               </p>
             )}
-            <h1 id="flight-title" className="text-balance font-display text-4xl leading-[1.02] sm:text-6xl">
-              {fromCity} to {toCity} <span className="text-accent">flight details</span>
-            </h1>
-            <p className="mt-4 max-w-lg text-base leading-7 text-white/85">
-              {offer.fareShown
-                ? "A fare our team has seen on this route. Request it and a travel agent confirms the price and times for your dates."
-                : "Tell us your dates and a travel agent checks fares and times on this route for you."}
+            <PageHeading id="flight-title" className="max-w-[16ch] text-balance font-display">
+              Flights from {fromCity} to {toCity}
+            </PageHeading>
+            <p className="mb-6 mt-4 max-w-xl text-lg leading-relaxed">
+              {tripLabel[offer.trip]} &middot; {cabinLabel[offer.cabin]} &middot; {offer.airline}
             </p>
+            <FlightActions />
           </div>
         </div>
       </section>
 
-      {/* Boarding pass: the fare summary, overlapping the hero. */}
-      <div className="container-site relative z-10 -mt-20 sm:-mt-24">
-        <section aria-label="Fare summary" className="drop-shadow-[0_24px_40px_rgba(6,29,52,0.16)]">
-          <div className="ticket-notch grid overflow-hidden rounded-3xl bg-white text-navy ring-1 ring-line lg:grid-cols-[minmax(0,1fr)_17rem]">
-            {/* Route side */}
-            <div className="p-5 sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span
-                    aria-hidden
-                    className="flex h-11 min-w-11 items-center justify-center rounded-xl bg-white px-2 font-display text-sm text-primary-strong ring-1 ring-line"
-                  >
-                    {logo ? (
-                      <Image src={logo.src} alt="" width={logo.width} height={logo.height} sizes="6rem" className="h-6 w-auto max-w-20 object-contain" />
-                    ) : (
-                      initials
-                    )}
-                  </span>
-                  <p className="leading-tight">
-                    <span className="block font-display text-lg">{offer.airline}</span>
-                    <span className="text-sm text-muted">
-                      {tripLabel[offer.trip]} · {cabinLabel[offer.cabin]}
-                    </span>
-                  </p>
-                </div>
-                <span className="hidden items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-muted sm:inline-flex">
-                  <Plane aria-hidden className="size-3.5 fill-primary text-primary" /> Flight summary
-                </span>
-              </div>
-
-              {/* Route */}
-              <div className="mt-6 grid grid-cols-[auto_minmax(4.5rem,1fr)_auto] items-center gap-2 sm:gap-6">
-                <div>
-                  <p className="font-display text-3xl leading-none tracking-tight min-[400px]:text-4xl sm:text-6xl">{offer.from}</p>
-                  <p className="mt-1.5 max-w-[6.5rem] text-xs text-muted sm:max-w-none sm:text-sm">{airportName(offer.from)}</p>
-                </div>
-                <div className="flex min-w-0 flex-col items-center text-center">
-                  <span className="whitespace-nowrap text-xs font-semibold text-navy sm:text-sm">{duration}</span>
-                  <span aria-hidden className="relative my-1.5 flex w-full items-center">
-                    <span className="size-2.5 shrink-0 rounded-full border-2 border-primary bg-white" />
-                    <span className="h-px flex-1 border-t-2 border-dashed border-primary/35" />
-                    <span className="mx-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-md shadow-primary/30 sm:mx-1 sm:size-8">
-                      <Plane className="size-3.5 fill-white sm:size-4" />
-                    </span>
-                    <span className="h-px flex-1 border-t-2 border-dashed border-primary/35" />
-                    <span className="size-2.5 shrink-0 rounded-full bg-primary" />
-                  </span>
-                  <span
-                    className={cn(
-                      "max-w-full truncate rounded-full px-2.5 py-0.5 text-xs font-semibold",
-                      offer.stops === 0 ? "bg-accent-soft text-primary-strong" : "bg-mist text-navy",
-                    )}
-                  >
-                    {stops}
-                  </span>
-                </div>
-                <div className="text-right">
-                  <p className="font-display text-3xl leading-none tracking-tight min-[400px]:text-4xl sm:text-6xl">{offer.to}</p>
-                  <p className="mt-1.5 ml-auto max-w-[6.5rem] text-xs text-muted sm:max-w-none sm:text-sm">{airportName(offer.to)}</p>
-                </div>
-              </div>
-
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4 text-sm">
-                {facts.map(({ icon: Icon, label, value }) => (
-                  <li key={label} className="flex items-center gap-2">
-                    <Icon aria-hidden className="size-4 text-primary" />
-                    <span className="text-muted">{label}:</span>
-                    <span className="font-semibold">{value}</span>
-                  </li>
-                ))}
-              </ul>
+      <div className="container-site relative z-10 -mt-24 sm:-mt-28">
+        <section aria-label="Fare summary" className="grid items-center gap-5 rounded-2xl border border-line bg-white p-5 text-navy shadow-lg shadow-navy/10 sm:p-7 lg:grid-cols-[1fr_2fr_1fr]">
+          <div className="flex items-center gap-3 lg:flex-col lg:items-start">
+            {logo ? <Image src={logo.src} alt="" width={logo.width} height={logo.height} sizes="9rem" className="h-9 w-auto max-w-36 object-contain" /> : initials}
+            <span className="font-bold">{offer.airline}</span>
+          </div>
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 lg:border-x lg:border-line lg:px-6">
+            <div>
+              <p className="font-display text-3xl sm:text-4xl">{offer.from}</p>
+              <p className="text-xs text-muted sm:text-sm">{airportName(offer.from)}</p>
             </div>
-
-            {/* Price stub (tear line on the left from lg; on top below lg) */}
-            <div className="flex flex-col justify-center gap-4 border-t-2 border-dashed border-line bg-gradient-to-br from-accent-soft/60 to-mist p-5 sm:p-7 lg:border-l-2 lg:border-t-0">
-              {state === "fare" && offer.priceGBP != null ? (
-                <>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-strong">Starting from</p>
-                    <p className="mt-1 flex items-baseline gap-1.5">
-                      <span className="font-display text-4xl tabular-nums sm:text-5xl">{formatGBP(offer.priceGBP)}</span>
-                      <span className="text-sm text-muted">per person</span>
-                    </p>
-                  </div>
-                  <OpenQuoteButton className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-colors hover:bg-primary-strong">
-                    Request this fare
-                  </OpenQuoteButton>
-                  <p className="-mt-1 text-center text-xs text-muted">Free quote from a travel agent</p>
-                </>
-              ) : state === "quote" ? (
-                // No supplier-verified fare (5 Dec 2026 rule): never "no longer available" for a record that never was.
-                <>
-                  <p className="text-sm text-navy">
-                    <strong className="block font-display text-lg">Fares for your dates</strong>
-                    Tell us when you&apos;d like to travel and we&apos;ll check this route for you.
-                  </p>
-                  <OpenQuoteButton className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-colors hover:bg-primary-strong">
-                    Check fares for your dates
-                  </OpenQuoteButton>
-                  <p className="-mt-1 text-center text-xs text-muted">Free quote from a travel agent</p>
-                </>
-              ) : (
-                <>
-                  <p className="text-sm text-navy">
-                    <strong className="block font-display text-lg">Fare no longer available</strong>
-                    Ask us for today&apos;s price on this route.
-                  </p>
-                  <OpenQuoteButton className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-primary-strong">
-                    Get a flight quote
-                  </OpenQuoteButton>
-                </>
-              )}
+            <div className="grid max-w-28 justify-items-center gap-1 text-center text-xs font-semibold sm:max-w-44">
+              {duration}
+              <div className="flex w-full items-center gap-1 text-primary" aria-hidden>
+                <span className="flex-1 border-t border-dashed" /><Plane className="size-5 rotate-45" /><span className="flex-1 border-t border-dashed" />
+              </div>
+              {stops}
+            </div>
+            <div className="text-right">
+              <p className="font-display text-3xl sm:text-4xl">{offer.to}</p>
+              <p className="text-xs text-muted sm:text-sm">{airportName(offer.to)}</p>
             </div>
           </div>
+          <div className="lg:text-center">
+            {state === "fare" && offer.priceGBP != null ? (
+              <p className="text-sm">Starting from <strong className="font-display text-3xl text-primary lg:block">{formatGBP(offer.priceGBP)}</strong> per person</p>
+            ) : (
+              <p className="font-bold">{state === "expired" ? "Fare no longer available" : "Price on request"}</p>
+            )}
+          </div>
+          <ul className="flex flex-wrap justify-center gap-x-10 gap-y-2 border-t border-line pt-4 text-sm lg:col-span-full">
+            {facts.map(({ icon: Icon, label, value }) => (
+              <li key={label} className="flex flex-wrap items-center gap-2">
+                <Icon aria-hidden className="size-4 text-primary" />
+                <span className="text-muted">{label}:</span>
+                <span className="font-semibold">{value}</span>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </>

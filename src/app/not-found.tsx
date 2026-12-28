@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionCta } from "@/components/home/SectionHeading";
@@ -20,7 +21,7 @@ export default function NotFound() {
     <main className="bg-mist py-20 sm:py-28">
       <div className="container-site text-center">
         <p aria-hidden className="font-display text-7xl text-primary sm:text-8xl">LHR → 404</p>
-        <h1 className="mt-6 font-display text-4xl text-navy sm:text-5xl">This page has flown off</h1>
+        <PageHeading className="mt-6 font-display text-4xl text-navy sm:text-5xl">This page has flown off</PageHeading>
         <p className="mx-auto mt-3 max-w-md text-lg text-muted">
           The link may be old or mistyped. Try one of these instead, or ask us for a quote.
         </p>

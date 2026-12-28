@@ -6,6 +6,7 @@ import { StaggerItem, StaggerList } from "@/components/motion/Reveal";
 import { routes } from "@/config/site";
 import { cabinCards } from "@/data/flights-page";
 import type { Cabin } from "@/data/offers";
+import OpenQuoteButton from "@/components/flight-details/OpenQuoteButton";
 import { cn } from "@/lib/utils";
 
 /**
@@ -18,7 +19,7 @@ export default function CabinClasses({
   title = "Choose how you fly",
   intro = "Tell us your cabin and we'll compare it across airlines for your dates.",
   exclude,
-  hrefFor = (cabin: Cabin) => `${routes.quote}?cabin=${cabin}`,
+  inline = false,
   showAction = true,
   className = "bg-mist",
 }: {
@@ -27,7 +28,7 @@ export default function CabinClasses({
   intro?: string;
   /** Hide one cabin (e.g. the cabin of the fare being viewed). */
   exclude?: Cabin;
-  hrefFor?: (cabin: Cabin) => string;
+  inline?: boolean;
   showAction?: boolean;
   className?: string;
 }) {
@@ -44,12 +45,10 @@ export default function CabinClasses({
           action={showAction ? <SectionCta href={routes.quote}>Get a flight quote</SectionCta> : undefined}
         />
         <StaggerList className={cn("grid gap-4 sm:grid-cols-2", cards.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
-          {cards.map((c) => (
-            <StaggerItem key={c.cabin} lift>
-              <Link
-                href={hrefFor(c.cabin)}
-                className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-3xl bg-navy p-5 text-white shadow-sm sm:aspect-[3/4]"
-              >
+          {cards.map((c) => {
+            const style = "group relative isolate flex w-full aspect-[4/5] flex-col justify-end overflow-hidden rounded-3xl bg-navy p-5 text-left text-white shadow-sm sm:aspect-[3/4]";
+            const content = (
+              <>
                 <Image
                   src={c.image}
                   alt={c.alt}
@@ -77,9 +76,18 @@ export default function CabinClasses({
                 <span className="mt-4 inline-flex items-center gap-2 self-start rounded-full bg-primary px-4 py-2 text-sm font-bold text-white shadow-md shadow-primary/30 transition-colors group-hover:bg-primary-strong">
                   Get a quote<span className="sr-only"> for {c.label.toLowerCase()}</span> <ArrowRight aria-hidden className="size-4" />
                 </span>
-              </Link>
-            </StaggerItem>
-          ))}
+              </>
+            );
+            return (
+              <StaggerItem key={c.cabin} lift>
+                {inline ? (
+                  <OpenQuoteButton prefill={{ cabin: c.cabin }} arrow={false} className={style}>{content}</OpenQuoteButton>
+                ) : (
+                  <Link href={`${routes.quote}?cabin=${c.cabin}`} className={style}>{content}</Link>
+                )}
+              </StaggerItem>
+            );
+          })}
         </StaggerList>
       </div>
     </section>

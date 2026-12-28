@@ -6,7 +6,16 @@
 
 export const ENQUIRY_PREFILL_EVENT = "enquiry-prefill";
 
-export type EnquiryPrefill = { from?: string; to?: string };
+export type EnquiryPrefill = {
+  from?: string;
+  to?: string;
+  route?: {
+    airline: string;
+    offerId?: string;
+    cabin?: import("./enquiry").EnquiryInput["cabin"];
+    trip?: "return" | "one-way";
+  };
+};
 
 export function prefillEnquiry(prefill: EnquiryPrefill, scrollTargetId?: string) {
   window.dispatchEvent(new CustomEvent<EnquiryPrefill>(ENQUIRY_PREFILL_EVENT, { detail: prefill }));

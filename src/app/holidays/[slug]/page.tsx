@@ -14,10 +14,10 @@ import HashScrollFix from "@/components/destinations/HashScrollFix";
 import FaqHelpCard from "@/components/faq/FaqHelpCard";
 import FaqSection from "@/components/faq/FaqSection";
 import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
-import HolidayEnquiryForm from "@/components/holidays/HolidayEnquiryForm";
-import HolidaySectionBackdrop, { holidayFullPhotoSectionClass, holidayPhotoSectionClass } from "@/components/holidays/HolidaySectionBackdrop";
+import { worldwideImage } from "@/data/home";
+import HolidaySectionBackdrop, { holidayPhotoSectionClass } from "@/components/holidays/HolidaySectionBackdrop";
 import { siteConfig } from "@/config/site";
-import { countries, countryAirports, countryBySlug, countryPath, countryRegion, holidayPath } from "@/data/countries";
+import { countries, countryBySlug, countryPath, countryRegion, holidayPath } from "@/data/countries";
 import { exploreFor } from "@/data/country-explore";
 import { explorePhotos } from "@/data/explore-photos";
 import { holidayGuideFor } from "@/data/holiday-country-guides";
@@ -30,8 +30,6 @@ import { jsonLd } from "@/lib/utils";
  * HOLIDAY country page (/holidays/<slug>, 8 Dec 2026). Independent from the FLIGHT page
  * (/flights-to/<slug>): its own title, description, H1, breadcrumb, FAQs and copy (src/data/holiday-country-guides.ts),
  * and the holiday enquiry form (/api/holiday-enquiry). No fares, schedules or airline routes here.
- * Order: hero → snapshot → Why visit → Top places → holiday styles + itineraries → experiences (Best for) →
- * where to stay + best time → holiday form → FAQs → related holidays → flights cross-link → closing band.
  */
 export function generateStaticParams() {
   return countries.filter((c) => holidayGuideFor(c.slug) && exploreFor(c.slug)).map((c) => ({ slug: c.slug }));
@@ -92,7 +90,7 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
     { href: "#holiday-faqs", label: "FAQs" },
   ];
 
-  const [experiencesBackdrop, enquiryBackdrop, relatedBackdrop] = [
+  const [experiencesBackdrop, relatedBackdrop] = [
     ...new Set([
       ...guide.stay.map(({ photo }) => explorePhotos[photo].src),
       ...explore.places.map(({ photo }) => photo.src),
@@ -105,18 +103,15 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd)} />
 
       <CountryHero
-        variant="holiday"
-        country={c}
-        isAfrica={region === "Africa"}
-        airports={countryAirports(c)}
-        quoteHref={FORM_HREF}
-        ctaLabel="Plan my holiday"
+        title={`${c.name} holidays`}
+        image={c.image ?? worldwideImage}
+        alt={c.imageAlt}
+        destination={c.name}
         intro={`${guide.headline}. ${guide.intro}`}
-        places={explore.places.map((p) => ({ name: p.name, photo: p.photo }))}
       />
 
       {/* ---------- Snapshot strip + in-page links ---------- */}
-      <div className="container-site relative z-10 -mt-14 sm:-mt-16">
+      <div className="container-site relative z-10 mt-6">
         <div className="rounded-[1.75rem] bg-white p-5 shadow-2xl shadow-navy/10 ring-1 ring-line/70 sm:p-7">
           <h2 className="sr-only">{c.name} holiday essentials</h2>
           <dl className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-0 lg:divide-x lg:divide-line">
@@ -228,21 +223,6 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
         </div>
       </section>
 
-      {/* ---------- Holiday enquiry form ---------- */}
-      <section aria-labelledby="holiday-form-title" data-hide-sticky-cta className={holidayFullPhotoSectionClass}>
-        <HolidaySectionBackdrop full src={enquiryBackdrop ?? experiencesBackdrop} />
-        <div className="container-site">
-          <div id={HOLIDAY_FORM_ID} className="mx-auto max-w-3xl scroll-mt-24 rounded-2xl border border-line bg-white p-4 shadow-xl shadow-black/20 sm:p-6">
-            <HolidayEnquiryForm
-              defaultDestination={c.name}
-              headingId="holiday-form-title"
-              tripHeading={`Plan your ${c.name} holiday`}
-              tripIntro="Share your plans for ideas and prices from a UK travel specialist. Free, with no obligation."
-            />
-          </div>
-        </div>
-      </section>
-
       <FaqSection
         sectionId="holiday-faqs"
         id="holiday-faqs-title"
@@ -312,7 +292,7 @@ export default async function HolidayCountryPage({ params }: PageProps<"/holiday
         </div>
       </section>
 
-      <CountryCta country={c} placeName={placeName} quoteHref={FORM_HREF} holiday />
+      <CountryCta country={c} placeName={placeName} />
 
       <CountryStickyCta countryName={c.name} quoteHref={FORM_HREF} title={`${c.name} holidays`} ctaLabel="Plan my holiday" />
       <HashScrollFix />

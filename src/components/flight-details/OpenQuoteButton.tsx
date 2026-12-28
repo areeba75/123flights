@@ -9,10 +9,10 @@ export function openQuoteDialog(prefill?: EnquiryPrefill) {
   window.dispatchEvent(new CustomEvent(OPEN_QUOTE_EVENT, { detail: prefill }));
 }
 
-export default function OpenQuoteButton({ children, className }: { children: React.ReactNode; className?: string }) {
+export default function OpenQuoteButton({ children, className, prefill, arrow = true }: { children: React.ReactNode; className?: string; prefill?: EnquiryPrefill; arrow?: boolean }) {
   return (
-    <button type="button" onClick={() => openQuoteDialog()} className={className}>
-      {children} <ArrowRight aria-hidden className="size-5" />
+    <button type="button" onClick={() => openQuoteDialog(prefill)} className={className}>
+      {children} {arrow && <ArrowRight aria-hidden className="size-5" />}
     </button>
   );
 }

@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import FlightHeroImage from "@/components/flights/FlightHeroImage";
@@ -43,9 +44,9 @@ export default function PageHero({
           ))}
         </ol>
       </nav>
-      <h1 id="page-title" className="mt-2 max-w-3xl text-balance font-display text-4xl leading-[1.05] sm:text-5xl">
+      <PageHeading id="page-title" className="mt-2 max-w-3xl text-balance font-display text-4xl leading-[1.05] sm:text-5xl">
         {title}
-      </h1>
+      </PageHeading>
       {intro && <div className="mt-3 max-w-2xl text-base text-white/85 sm:text-lg">{intro}</div>}
       {children && <div className="mt-6 sm:mt-8">{children}</div>}
     </>

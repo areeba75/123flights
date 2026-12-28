@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Link from "next/link";
 import { ArrowDown, ChevronRight, Phone, Plane } from "lucide-react";
@@ -88,9 +89,9 @@ export default function AirlineHero({ airline }: { airline: AirlineGuide }) {
               <AirlineMark logo={logo} iata={airline.iata} />
               <AccentRule colours={airline.accent} />
             </div>
-            <h1 id="airline-title" className="mt-4 max-w-2xl text-balance font-display text-4xl leading-[1.05] text-navy sm:text-5xl lg:text-6xl">
+            <PageHeading id="airline-title" className="mt-4 max-w-2xl text-balance font-display text-4xl leading-[1.05] text-navy sm:text-5xl lg:text-6xl">
               {name} flights from the UK
-            </h1>
+            </PageHeading>
             <p className="mt-3 max-w-xl text-base leading-7 text-muted">{hero.intro}</p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">

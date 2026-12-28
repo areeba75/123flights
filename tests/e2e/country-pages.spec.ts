@@ -86,14 +86,16 @@ test("UAE destination routes and airport link retain the Dubai quote context", a
   await openCountry(page, "united-arab-emirates");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Flights to the UAE from the UK");
   await expect(page.locator("#fares li")).toHaveCount(2);
-  await expect(page.locator("#fares li").filter({ hasText: "Emirates / Direct" })).toHaveCount(2);
+  await expect(page.locator("#fares li").filter({ hasText: "Direct" }).filter({ hasText: "Emirates" })).toHaveCount(2);
   const airports = page.locator("#airports");
   await expect(airports.getByRole("heading", { name: "Dubai International Airport" })).toBeVisible();
   await expect(airports.getByRole("img", { name: /Dubai International Airport Terminal 3/ })).toBeVisible();
-  await expect(airports.getByRole("link", { name: /Get a quote/ })).toHaveAttribute("href", "/request-a-quote?to=DXB");
-  await page.locator("#fares").getByRole("link", { name: /Check fares.*Manchester to Dubai/ }).click();
-  await expect(page.locator('main input[name="from"]')).toHaveValue(/Manchester.*MAN/);
-  await expect(page.locator('main input[name="to"]')).toHaveValue(/Dubai.*DXB/);
+  await airports.getByRole("button", { name: /Choose this airport/ }).click();
+  await page.locator("#fares").getByRole("button", { name: /Select Manchester.*Dubai/ }).click();
+  await expect(page).toHaveURL(/flights-to\/united-arab-emirates$/);
+  await expect(page.locator('main select[name="from"]')).toHaveValue(/Manchester.*MAN/);
+  await expect(page.locator('main select[name="to"]')).toHaveValue(/Dubai.*DXB/);
+  await expect(page.locator("#flight-quote")).toContainText("Emirates selected");
 });
 
 test("quote CTAs carry the country's airport and every internal link resolves", async ({ page, request }) => {
@@ -102,13 +104,15 @@ test("quote CTAs carry the country's airport and every internal link resolves", 
   for (const slug of SLUGS) {
     await openCountry(page, slug);
     const info = await page.evaluate(() => {
-      const heroQuote = document.querySelector<HTMLAnchorElement>('[data-country-hero] a[href*="request-a-quote"]')?.getAttribute("href") ?? "";
+      const heroQuote = document.querySelector<HTMLAnchorElement>('[data-country-hero] a[href="#flight-quote"]')?.getAttribute("href") ?? "";
       const airportCodes = [...document.querySelectorAll("#airports li")].map((li) => li.textContent?.match(/UK\s*([A-Z]{3})/)?.[1]);
       const links = [...document.querySelectorAll<HTMLAnchorElement>('main a[href^="/"]')].map((a) => a.getAttribute("href")!);
-      return { heroQuote, airportCodes, links };
+      const destination = document.querySelector<HTMLSelectElement>('#flight-quote select[name="to"]')?.value;
+      return { heroQuote, airportCodes, links, destination };
     });
-    const code = info.heroQuote.match(/[?&]to=([A-Z]{3})/)?.[1];
-    expect(code, `${slug}: hero quote CTA has ?to=`).toBeTruthy();
+    expect(info.heroQuote).toBe("#flight-quote");
+    const code = info.destination?.match(/\(([A-Z]{3})\)/)?.[1];
+    expect(code, `${slug}: form has an arrival airport`).toBeTruthy();
     expect(info.airportCodes, `${slug}: hero airport is one of the page's airports`).toContain(code);
     for (const href of info.links) {
       const path = href.split("#")[0];
@@ -146,7 +150,7 @@ test.describe("phones", () => {
     await expect(bar).toHaveAttribute("aria-hidden", "true");
     await page.locator("[data-country-hero]").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY + 1));
     await expect(bar).toHaveAttribute("aria-hidden", "false");
-    const heroHref = await page.locator('[data-country-hero] a[href*="request-a-quote"]').first().getAttribute("href");
+    const heroHref = await page.locator('[data-country-hero] a[href="#flight-quote"]').first().getAttribute("href");
     await expect(bar.getByRole("link", { name: /Get a flight quote/ })).toHaveAttribute("href", heroHref!);
     // The back-to-top button is lifted above the bar.
     await page.waitForTimeout(400);
@@ -163,7 +167,7 @@ test("keyboard: hero CTA reachable, guide tabs and FAQs operable", async ({ page
   let reached = false;
   for (let i = 0; i < 40 && !reached; i++) {
     await page.keyboard.press("Tab");
-    reached = await page.evaluate(() => !!document.activeElement?.closest("[data-country-hero]") && /request-a-quote/.test(document.activeElement?.getAttribute("href") ?? ""));
+    reached = await page.evaluate(() => !!document.activeElement?.closest("[data-country-hero]") && /#flight-quote/.test(document.activeElement?.getAttribute("href") ?? ""));
   }
   expect(reached).toBe(true);
 

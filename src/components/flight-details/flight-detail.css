@@ -1,0 +1,46 @@
+.flight-detail {
+  --brand-navy: #081f40;
+  --brand-primary: #08628e;
+  --brand-primary-strong: #00557d;
+
+  & h1 { overflow-wrap: anywhere; font-size: clamp(2.4rem, 5vw, 5rem); line-height: 1.02; letter-spacing: -.015em; font-weight: 800; }
+  & h2 { letter-spacing: -.025em; font-weight: 800; }
+  & .flight-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .6rem;
+    min-height: max(44px,3rem);
+    padding: .65rem 1.25rem;
+    border-radius: .55rem;
+    background: var(--brand-lime);
+    color: var(--brand-navy);
+    font-weight: 800;
+    &:hover { background: #d9ef58; }
+  }
+  & .call-now[data-ringing=true] :is(.call-ping,.call-ring) { animation-iteration-count: 2; }
+  & .call-ping { border-radius: inherit; }
+  @media (prefers-reduced-motion: no-preference) {
+    & .call-now[data-ringing=true] .call-ping { animation-name: flight-call-pop; }
+  }
+  & .call-now { min-height: max(44px,3rem); }
+
+  & #flight-quote {
+    & select, & input:not([type=radio],[type=checkbox]) { min-height: 44px; }
+    & select[name=adults], & select[name=children] { padding-inline: .25rem; }
+    & input[type=date] { padding-inline: .5rem; }
+    & select:is([name=from], [name=to]) { padding-inline: .4rem; }
+    @media (max-width: 30rem) {
+      & div:has(> select:is([name=from], [name=to])) { grid-column: 1 / -1; }
+    }
+    @media (max-width: 24rem) {
+      & input[type=date], & select { padding-inline: .25rem; font-size: .875rem; }
+      & fieldset label { padding-inline: .75rem; }
+    }
+  }
+}
+
+@keyframes flight-call-pop {
+  from { transform: scale(1); opacity: .65; }
+  80%, to { transform: scale(1.08, 1.4); opacity: 0; }
+}

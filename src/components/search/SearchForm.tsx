@@ -1,5 +1,7 @@
 "use client";
 
+import DateInput from "../DateInput";
+
 import { useState, type FocusEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
@@ -164,8 +166,7 @@ export default function SearchForm({
 
         <label className={field}>
           <span className={label}>Depart</span>
-          <input
-            type="date"
+          <DateInput
             name="depart"
             required
             value={depart}
@@ -180,8 +181,7 @@ export default function SearchForm({
 
         <label className={cn(field, trip === "one-way" && "opacity-50")}>
           <span className={label}>Return</span>
-          <input
-            type="date"
+          <DateInput
             name="return"
             required={trip === "return"}
             disabled={trip === "one-way"}

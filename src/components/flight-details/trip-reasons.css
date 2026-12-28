@@ -1,0 +1,90 @@
+.trip-panels {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.trip-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  border-radius: 1.25rem;
+  background: var(--brand-navy);
+  color: white;
+  min-width: 0;
+  & img { z-index: 0; }
+  & h3, & .trip-copy { z-index: 2; }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(0deg, #051b31fa, #061e3666 68%, #071b3022);
+  }
+  & h3 button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font: 700 1.25rem/1.12 var(--font-display);
+    min-height: 4.5rem;
+    padding: 1rem 1.25rem;
+    text-align: left;
+    &::after { content: ""; position: absolute; inset: 0; }
+    &:focus-visible { outline-offset: -4px; outline-color: white; }
+  }
+  &[data-open=true] {
+    min-height: 20rem;
+    & h3 button { font-size: clamp(1.85rem, 3vw, 3rem); padding-bottom: .6rem; }
+  }
+}
+.trip-copy {
+  padding: 0 1.25rem 1.5rem;
+  & p { max-width: 38ch; line-height: 1.5; }
+  & :is(a, button) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    margin-top: 1rem;
+    min-height: 44px;
+    padding: .6rem 1.25rem;
+    border-radius: 99px;
+    background: var(--brand-lime);
+    color: var(--brand-navy);
+    font-size: .9375rem;
+    font-weight: 800;
+    &:hover { background: white; }
+  }
+}
+@media (min-width: 52rem) {
+  .trip-panels { flex-direction: row; height: clamp(25rem, 38vw, 32rem); }
+  .trip-panel {
+    flex: 1 1 0;
+    min-height: 0;
+    &[data-open=true] { flex-grow: 6; }
+    & .trip-copy { width: min(29rem, 51vw); }
+    &[data-open=false] {
+      & h3, & h3 button { height: 100%; min-height: 0; }
+      & h3 button {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-size: 1.55rem;
+        padding: 1.5rem .5rem;
+      }
+      &:hover::before { background-color: #071b3044; }
+    }
+    &[data-open=true] h3 button { padding-inline: 2rem; }
+  }
+  .trip-copy { padding: 0 2rem 2rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .trip-panel { transition: flex-grow .38s cubic-bezier(.22,1,.36,1); }
+    .trip-panel[data-open=true] .trip-copy { animation: trip-reveal .24s .14s backwards; }
+  }
+}
+@keyframes trip-reveal {
+  from { opacity: 0; transform: translateY(6px); }
+}

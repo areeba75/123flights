@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import Link from "next/link";
 import { SectionCta } from "@/components/home/SectionHeading";
 import { routes } from "@/config/site";
@@ -7,7 +8,7 @@ export default function FlightNotFound() {
   return (
     <main className="bg-mist py-20">
       <div className="container-site max-w-xl text-center">
-        <h1 className="font-display text-3xl text-navy sm:text-4xl">We couldn&apos;t find that flight</h1>
+        <PageHeading className="font-display text-3xl text-navy sm:text-4xl">We couldn&apos;t find that flight</PageHeading>
         <p className="mt-3 text-muted">The link may be old, or the fare has been removed. Browse current fares or ask us for a quote.</p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <SectionCta href={routes.flights}>Browse flights</SectionCta>

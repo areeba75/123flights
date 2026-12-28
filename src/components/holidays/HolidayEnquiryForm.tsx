@@ -1,5 +1,7 @@
 "use client";
 
+import DateInput from "../DateInput";
+
 import { useEffect, useId, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -272,7 +274,7 @@ export default function HolidayEnquiryForm({
             </select>
           </Field>
           <Field id={id("depart")} label="Departure date" error={errors.depart?.message}>
-            <input type="date" {...register("depart")} {...a11y("depart")} onFocus={setMin} className={input(!!errors.depart)} />
+            <DateInput {...register("depart")} {...a11y("depart")} onFocus={setMin} className={input(!!errors.depart)} />
           </Field>
           <Field id={id("duration")} label="How long?" error={errors.duration?.message}>
             <select {...register("duration")} {...a11y("duration")} className={input(!!errors.duration)}>

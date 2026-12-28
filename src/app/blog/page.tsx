@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,7 +25,7 @@ export default function BlogPage() {
       <section aria-labelledby="blog-title" className="bg-mist pb-10 pt-10 sm:pb-16 sm:pt-14">
         <div className="container-site">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 sm:mb-9">
-            <h1 id="blog-title" className="font-display text-5xl leading-none tracking-tight text-navy sm:text-7xl">Travel blog<span className="text-primary" aria-hidden="true">.</span></h1>
+            <PageHeading id="blog-title" className="font-display text-5xl leading-none tracking-tight text-navy sm:text-7xl">Travel blog<span className="text-primary" aria-hidden="true">.</span></PageHeading>
             <p className="max-w-xs text-base leading-6 text-muted">{description}</p>
           </div>
           {featured && (

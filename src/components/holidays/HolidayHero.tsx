@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Link from "next/link";
 import { ChevronRight, Clock, Headset, Palmtree, Plane } from "lucide-react";
@@ -94,9 +95,9 @@ export default function HolidayHero() {
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-primary shadow-sm ring-1 ring-line">
               <Palmtree aria-hidden className="size-4" /> Holidays &amp; destinations from the UK
             </p>
-            <h1 id="holidays-title" className="mt-5 text-balance font-display text-4xl leading-[1.04] text-navy sm:text-5xl lg:text-6xl">
+            <PageHeading id="holidays-title" className="mt-5 text-balance font-display text-4xl leading-[1.04] text-navy sm:text-5xl lg:text-6xl">
               Your next <span className="relative whitespace-nowrap text-primary">escape</span> starts here.
-            </h1>
+            </PageHeading>
             <p className="mt-4 max-w-lg text-base leading-7 text-muted sm:text-lg">
               From sun-soaked beaches to unforgettable adventures, discover places worth travelling for.
             </p>

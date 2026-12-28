@@ -1,14 +1,13 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import FareRow from "./FareRow";
-import type { FareCardData } from "@/lib/fare-card";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Region tabs over compact fare rows. Arrow keys, Home and End move between tabs.
+ * Region tabs over ticket cards. Arrow keys, Home and End move between tabs.
  */
-export default function FareTabs({ groups }: { groups: { region: string; fares: FareCardData[] }[] }) {
+export default function FareTabs({ groups }: { groups: { region: string; fares: ReactNode[] }[] }) {
   const uid = useId();
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -64,11 +63,9 @@ export default function FareTabs({ groups }: { groups: { region: string; fares: 
           aria-labelledby={`${uid}-tab-${i}`}
           hidden={i !== active}
           tabIndex={0}
-          className="mx-auto grid w-full gap-3 grid-cols-1"
+          className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {g.fares.map((f) => (
-            <FareRow key={f.id} fare={f} />
-          ))}
+          {g.fares}
         </div>
       ))}
     </div>

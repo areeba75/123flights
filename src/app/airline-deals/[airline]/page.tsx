@@ -1,3 +1,4 @@
+import FlightPlanning from "@/components/flight-details/FlightPlanning";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AirlineFares from "@/components/airline-deals/AirlineFares";
@@ -69,6 +70,7 @@ export default async function AirlineGuidePage({ params }: PageProps<"/airline-d
       <AirlineFares airline={airline} formId={AIRLINE_QUOTE_ID} />
       <AirlineTravelGuide airline={airline} />
       <AirlineOffers airline={airline} />
+      <FlightPlanning href={`#${AIRLINE_QUOTE_ID}`} image={airline.hero.image.src} />
       <FaqSection
         id="airline-faqs-title"
         title={`${airline.shortName} FAQs`}

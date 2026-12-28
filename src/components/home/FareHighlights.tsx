@@ -1,7 +1,9 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { routes } from "@/config/site";
 import { regionOf, regions } from "@/data/airports";
-import { pickFares, toFareCard } from "@/lib/fare-card";
+import { currentEstimates } from "@/lib/route-estimates";
+import FareRow from "./FareRow";
+import { pickFares } from "@/lib/fare-card";
 import { getLiveOffers } from "@/lib/offers";
 import { airportByCode } from "@/lib/search";
 import FareTabs from "./FareTabs";
@@ -9,18 +11,13 @@ import SectionHeading, { SectionCta } from "./SectionHeading";
 
 const PER_REGION = 6;
 
-/**
- * Homepage fare preview grouped by region (tabs). Compact, photo-free cards, deliberately different
- * from the results page. Every price: "from" price, £, per person; no checked date (CLAUDE.md rule 1).
- * Regions with no live fares are left out rather than padded.
- */
 export default async function FareHighlights() {
-  const offers = await getLiveOffers();
+  const [offers, estimates] = await Promise.all([getLiveOffers(), currentEstimates()]);
   const groups = regions
-    .map((region) => ({ region, fares: pickFares(offers.filter((o) => regionOf(airportByCode(o.to)) === region), PER_REGION).map(toFareCard) }))
+    .map((region) => ({ region, fares: pickFares(offers.filter((o) => regionOf(airportByCode(o.to)) === region), PER_REGION) }))
     .filter((g) => g.fares.length > 0);
   if (!groups.length) return null;
-  const priced = groups.some((g) => g.fares.some((f) => f.price));
+  const priced = groups.some((g) => g.fares.some((f) => f.fareShown));
 
   return (
     <section aria-labelledby="fares-title" className="bg-white py-16 sm:py-24">
@@ -30,14 +27,19 @@ export default async function FareHighlights() {
           eyebrow={priced ? "Starting-from fares" : "Popular routes"}
           title={priced ? "Flight deals from the UK" : "Popular flights from the UK"}
           intro={
-            priced
+            Object.keys(estimates).length ? "Starting prices are per person for economy returns across airlines. Ask us for a quote for the airline and dates you prefer." : priced
               ? "Starting-from fares, Africa first and worldwide. Prices are per person and confirmed before you pay."
               : "Africa first and worldwide. Tell us your dates and we'll check fares on any of these routes for you."
           }
           action={<SectionCta href={routes.flights} variant="outline">{priced ? "See all fares" : "See all routes"}</SectionCta>}
         />
         <Reveal>
-          <FareTabs groups={groups} />
+          <FareTabs groups={groups.map(({ region, fares }) => ({
+            region,
+            fares: fares.map(fare => (
+              <FareRow key={fare.id} fare={fare} estimate={fare.trip === "return" ? estimates[`${fare.from}-${fare.to}`] : undefined} />
+            )),
+          }))} />
         </Reveal>
       </div>
     </section>

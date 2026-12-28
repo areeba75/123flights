@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import HolidayEnquiryForm from "@/components/holidays/HolidayEnquiryForm";
-import SectionHeading, { SectionCta } from "@/components/home/SectionHeading";
+import { ArrowRight, Check } from "lucide-react";
+import CountryHero, { HolidayActions } from "@/components/destinations/CountryHero";
+import CountryStickyCta from "@/components/destinations/CountryStickyCta";
+import SectionHeading from "@/components/home/SectionHeading";
 import { holidayPurposePath, holidayPurposes } from "@/data/holiday-purposes";
 import FaqSection from "@/components/faq/FaqSection";
 import { purposeDetails } from "@/data/holiday-purpose-details";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/holidays/travel/[
   const path = holidayPurposePath(id);
   return {
     title: `${purpose.title} | Holiday Planning`,
-    description: purpose.intro,
+    description: `${purpose.intro} ${purpose.planning}`,
     alternates: { canonical: path },
     openGraph: openGraphFor(path, { images: [{ url: purpose.image }] }),
   };
@@ -43,24 +44,12 @@ export default async function HolidayPurposePage({ params }: PageProps<"/holiday
         { name: "Holidays", path: "/holidays" },
         { name: purpose.title, path: holidayPurposePath(id) },
       ]))} />
-      <section className="bg-navy-deep text-white" aria-labelledby="purpose-title">
-        <div className="container-site grid items-center gap-7 py-7 sm:py-12 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <Link href="/holidays" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold hover:underline">
-              <ArrowLeft aria-hidden className="size-4" /> All holidays
-            </Link>
-            <h1 id="purpose-title" className="mt-5 text-balance font-display text-4xl leading-tight sm:text-6xl">{purpose.title}</h1>
-            <p className="mt-4 max-w-md text-lg leading-8 text-white/85">{purpose.intro}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <SectionCta href="#ideas" tone="dark" variant="outline">Explore trip ideas</SectionCta>
-              <SectionCta href={`#${HOLIDAY_FORM_ID}`}>Plan my trip</SectionCta>
-            </div>
-          </div>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-3xl lg:aspect-[4/3]">
-            <FlightHeroImage src={purpose.image} alt="" sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover object-[center_35%]" />
-          </div>
-        </div>
-      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: guide.faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      })} />
+      <CountryHero title={purpose.title} image={purpose.image} intro={purpose.intro} planning={purpose.planning} />
       <section id="ideas" aria-labelledby="ideas-title" className="scroll-mt-20 bg-white py-14 sm:py-20">
         <div className="container-site">
           <SectionHeading id="ideas-title" eyebrow="Trip ideas" title={guide.heading} />
@@ -86,7 +75,7 @@ export default async function HolidayPurposePage({ params }: PageProps<"/holiday
           </div>
         </div>
       </section>
-      <div className="container-site grid items-start gap-8 py-14 sm:py-20 lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <div className="container-site grid items-start gap-8 py-14 sm:py-20 lg:grid-cols-[3fr_2fr] lg:gap-16">
         <section aria-labelledby="checklist-title">
           <SectionHeading id="checklist-title" eyebrow="Planning checklist" title="What to include in your enquiry" />
           <ul className="space-y-5">
@@ -98,10 +87,13 @@ export default async function HolidayPurposePage({ params }: PageProps<"/holiday
             ))}
           </ul>
         </section>
-        <div id={HOLIDAY_FORM_ID} className="scroll-mt-24 rounded-3xl border border-line bg-white p-5 sm:p-7">
-          <HolidayEnquiryForm tripHeading="Plan your trip" tripIntro={purpose.planning} />
-        </div>
+        <aside data-hide-sticky-cta className="rounded-2xl bg-navy p-6 text-white">
+          <h2 className="mb-4 font-display text-2xl">Talk to our travel team</h2>
+          <p className="mb-5 leading-relaxed">{purpose.planning}</p>
+          <HolidayActions label="Plan my trip" />
+        </aside>
       </div>
+      <CountryStickyCta countryName={purpose.title} title={purpose.title} quoteHref={`#${HOLIDAY_FORM_ID}`} ctaLabel="Plan my trip" />
       <FaqSection id="purpose-faq" eyebrow={purpose.title} title="Frequently asked questions" group={purpose.id} faqs={guide.faqs} />
     </main>
   );

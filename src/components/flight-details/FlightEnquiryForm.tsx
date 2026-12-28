@@ -1,5 +1,7 @@
 "use client";
 
+import DateInput from "../DateInput";
+
 import { useId, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -67,7 +69,7 @@ export type KnownFlight = {
  * /api/enquiry as every other form (shared Zod schema, honeypot, rate limit, idempotency key).
  */
 /** Optional starting values (e.g. from "Flexible travel plans?"). The customer can change them. */
-export type EnquiryPrefill = { flexibleDates?: boolean; notes?: string };
+export type EnquiryPrefill = { cabin?: KnownFlight["cabin"]; flexibleDates?: boolean; notes?: string };
 
 export default function FlightEnquiryForm({
   flight,
@@ -173,11 +175,11 @@ export default function FlightEnquiryForm({
       <fieldset className="grid gap-4 sm:grid-cols-2">
         <legend className="mb-3 text-sm font-bold text-navy">When would you like to travel?</legend>
         <Field id={id("depart")} label="Departure date" error={errors.depart?.message} hint={flight.travelWindow ? `Fare seen for ${flight.travelWindow}` : undefined}>
-          <input type="date" {...register("depart")} {...a11y("depart")} onFocus={(e) => setMin(e)} className={input(!!errors.depart)} />
+          <DateInput {...register("depart")} {...a11y("depart")} onFocus={(e) => setMin(e)} className={input(!!errors.depart)} />
         </Field>
         {flight.trip === "return" && (
           <Field id={id("ret")} label="Return date" error={errors.ret?.message}>
-            <input type="date" {...register("ret")} {...a11y("ret")} onFocus={(e) => setMin(e, depart)} className={input(!!errors.ret)} />
+            <DateInput {...register("ret")} {...a11y("ret")} onFocus={(e) => setMin(e, depart)} className={input(!!errors.ret)} />
           </Field>
         )}
         <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm sm:col-span-2">

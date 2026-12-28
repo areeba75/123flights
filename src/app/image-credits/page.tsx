@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { portOfSpainPhoto } from "@/data/campaign-landings";
@@ -53,7 +54,7 @@ export default function ImageCreditsPage() {
         <nav aria-label="Breadcrumb" className="text-sm text-muted">
           <Link href="/" className="inline-flex min-h-11 items-center hover:text-navy">Home</Link> / <span aria-current="page">Image credits</span>
         </nav>
-        <h1 className="mt-2 font-display text-4xl leading-tight text-navy sm:text-5xl">Image credits</h1>
+        <PageHeading className="mt-2 font-display text-4xl leading-tight text-navy sm:text-5xl">Image credits</PageHeading>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
           Many destination photographs on this site come from Wikimedia Commons and are used under Creative Commons licences. Photos
           were cropped and resized. Thank you to the photographers below.

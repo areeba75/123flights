@@ -1,3 +1,5 @@
+import FlightPlanning from "@/components/flight-details/FlightPlanning";
+import PageHeading from "@/components/layout/PageHeading";
 import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -96,9 +98,9 @@ export default function FlightsToAfricaPage() {
                 <li aria-current="page" className="font-semibold text-white">Flights to Africa</li>
               </ol>
             </nav>
-            <h1 id="africa-title" className="mt-1 text-balance font-display text-3xl leading-[1.05] sm:mt-4 sm:text-5xl xl:mt-5 xl:text-6xl">
+            <PageHeading id="africa-title" className="mt-1 text-balance font-display text-3xl leading-[1.05] sm:mt-4 sm:text-5xl xl:mt-5 xl:text-6xl">
               Flights to Africa <span className="text-lime">from the UK</span>
-            </h1>
+            </PageHeading>
             <p className="mt-2 text-sm leading-6 text-white/90 sm:hidden">Nigeria, Ghana, Kenya, South Africa and more, from UK airports.</p>
             <p className="mt-3 hidden max-w-2xl text-base leading-7 text-white/90 sm:block xl:mt-4 xl:max-w-xl xl:text-lg">
               From family visits to unforgettable holidays, let our travel team help you explore flight options to your chosen African
@@ -311,6 +313,7 @@ export default function FlightsToAfricaPage() {
       </section>
 
       {/* ---------- FAQs (shared FAQ design) ---------- */}
+      <FlightPlanning href={`#${AFRICA_FORM_ID}`} region="africa" place="Africa" />
       <FaqSection id="africa-faqs-title" eyebrow="FAQs" title="Flights to Africa: your questions" faqs={africaFaqs} group="africa-faqs" sectionId="faqs" />
 
       {/* ---------- Final conversion band (the sticky bar hides over it) ---------- */}

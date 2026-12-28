@@ -1,3 +1,5 @@
+import FlightPlanning from "@/components/flight-details/FlightPlanning";
+import PageHeading from "@/components/layout/PageHeading";
 import FlightHeroImage from "@/components/flights/FlightHeroImage";
 import Image from "next/image";
 import Link from "next/link";
@@ -40,9 +42,9 @@ export default function EthiopianLanding() {
           <Link href="/airline-deals/ethiopian-airlines" className="hidden w-fit items-center gap-1.5 text-xs font-semibold text-white/85 underline decoration-white/45 underline-offset-4 hover:text-white md:inline-flex">
             Ethiopian Airlines guide <ArrowUpRight aria-hidden className="size-3.5" />
           </Link>
-          <h1 id="ethiopian-title" className="max-w-[16ch] font-display text-[clamp(2.15rem,4vw,4.25rem)] leading-[1.02] tracking-[-0.045em]">
+          <PageHeading id="ethiopian-title" className="max-w-[16ch] font-display text-[clamp(2.15rem,4vw,4.25rem)] leading-[1.02] tracking-[-0.045em]">
             {hero.title} <span className="whitespace-nowrap text-lime">{hero.accent}</span>
-          </h1>
+          </PageHeading>
           <p className="max-w-md text-sm leading-5 text-white/85 sm:text-base sm:leading-6">
             From London Heathrow or Manchester, through Addis Ababa and onward across Africa.
           </p>
@@ -172,6 +174,7 @@ export default function EthiopianLanding() {
         </div>
       </section>
 
+      <FlightPlanning href={quoteHref} region="africa" image={hero.image} />
       <FaqSection
         id="ethiopian-faqs-title"
         eyebrow="FAQs"

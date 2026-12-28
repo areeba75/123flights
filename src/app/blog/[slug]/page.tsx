@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+import PageHeading from "@/components/layout/PageHeading";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,7 +48,7 @@ export default async function BlogPostPage(props: BlogPageProps) {
             </Link>
             <header className="pb-7 pt-5 sm:pb-10 sm:pt-8">
               <p className="w-fit rounded-full bg-accent-soft px-3 py-1 text-sm font-bold text-primary-strong">{post.category}</p>
-              <h1 className="mt-4 max-w-4xl text-balance font-display text-4xl leading-none tracking-tight text-navy sm:text-6xl">{post.title}</h1>
+              <PageHeading className="mt-4 max-w-4xl text-balance font-display text-4xl leading-none tracking-tight text-navy sm:text-6xl">{post.title}</PageHeading>
               <p className="mt-5 max-w-2xl text-lg leading-7 text-muted">{post.summary}</p>
             </header>
             <div className="relative aspect-[4/3] overflow-hidden rounded-t-3xl bg-navy-deep sm:aspect-[2.4/1]">

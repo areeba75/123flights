@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import Link from "next/link";
 import { CalendarDays, ChevronRight, Phone, Plane, type LucideIcon } from "lucide-react";
 import EnquiryForm from "@/components/enquiry/EnquiryForm";
@@ -70,7 +71,7 @@ export default function SeasonHero({
               <PillIcon aria-hidden className="size-4" />
               {months}
             </p>
-            <h1
+            <PageHeading
               id="page-title"
               className="mt-4 font-sans text-4xl font-extrabold leading-[1.05] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-6xl lg:text-7xl"
             >
@@ -81,7 +82,7 @@ export default function SeasonHero({
                   <path d="M2 9 C 60 2, 140 1, 198 6" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" fill="none" />
                 </svg>
               </span>
-            </h1>
+            </PageHeading>
             <p className="mt-6 max-w-xl text-base leading-7 text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] sm:text-lg">{intro}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a

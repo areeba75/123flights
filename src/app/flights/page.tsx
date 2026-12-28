@@ -1,3 +1,4 @@
+import FlightPlanning from "@/components/flight-details/FlightPlanning";
 import type { Metadata } from "next";
 import FareList from "@/components/flights/FareList";
 import AirlinesPanel from "@/components/flights-page/AirlinesPanel";
@@ -69,6 +70,7 @@ export default async function FlightsPage() {
       <RouteMap offers={offers} />
       <AirlinesPanel airlines={airlines} />
       <JourneySplit />
+      <FlightPlanning href="#flights-quote" />
       <ExploreDestinations />
       <FeatureStrip />
       <WindowBand />

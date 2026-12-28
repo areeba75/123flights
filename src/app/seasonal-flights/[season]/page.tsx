@@ -1,3 +1,4 @@
+import FlightPlanning from "@/components/flight-details/FlightPlanning";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -168,6 +169,7 @@ export default async function SeasonalFlightsPage({ params }: PageProps<"/season
 
       <GuideSteps id="season-steps-title" quoteHref={quoteHref} />
 
+      <FlightPlanning href={quoteHref} image={season.image} />
       <FaqSection id="season-faqs-title" title={`${season.title} FAQs`} faqs={guide.faqs} group={`${season.id}-faqs`} />
 
       {/* Other seasons */}

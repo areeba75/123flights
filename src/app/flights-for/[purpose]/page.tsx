@@ -1,3 +1,4 @@
+import FlightPlanning from "@/components/flight-details/FlightPlanning";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -234,6 +235,7 @@ export default async function FlightsForPurposePage({ params }: PageProps<"/flig
         </Reveal>
       </section>
 
+      <FlightPlanning href={quoteHref} image={guide.image} />
       <FaqSection id="purpose-faqs-title" title={`${purpose.title} FAQs`} faqs={guide.faqs} group={`${purpose.id}-faqs`} />
 
       {/* Other purposes as photo tiles. */}

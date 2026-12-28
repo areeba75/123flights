@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import EnquiryForm from "@/components/enquiry/EnquiryForm";
 import HeroBanners from "@/components/home/HeroBanners";
 import { heroBannersWithPromos } from "@/lib/hero-promo";
@@ -16,10 +17,10 @@ export default async function Hero() {
       <HeroBanners
         banners={banners}
         title={
-          <h1 id="hero-title" className="flex items-center gap-2.5 text-sm font-semibold text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] sm:text-base">
+          <PageHeading id="hero-title" className="flex items-center gap-2.5 text-sm font-semibold text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] sm:text-base">
             <span aria-hidden className="h-0.5 w-6 rounded-full bg-lime" />
             Flights to Africa &amp; worldwide from the UK
-          </h1>
+          </PageHeading>
         }
       />
 

@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import CallNowButton from "@/components/africa/CallNowButton";
 import Image from "next/image";
 import { ArrowRight, Info, Phone, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { cabinLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import FlightEnquiryForm, { type EnquiryPrefill, type KnownFlight } from "./FlightEnquiryForm";
 
@@ -67,6 +69,9 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
 
   // Fares are "starting from" prices, not live fares: show the per-person price only. No traveller
   // counter or total here (it would imply live pricing); travellers are asked in the enquiry form.
+  const requestedFlight = prefill?.cabin
+    ? { ...flight, cabin: prefill.cabin, offerId: undefined, travelWindow: undefined }
+    : flight;
   const ctaText = summary.state === "fare" ? "Request this flight" : summary.state === "expired" ? "Request a new quote" : "Check fares for your dates";
 
   return (
@@ -139,8 +144,9 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
 
       {/* ---------- Mobile sticky bar ---------- */}
       <div data-mobile-bar className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgba(6,29,52,0.08)] backdrop-blur lg:hidden">
-        <div className="mx-auto flex max-w-xl items-center justify-between gap-4">
-          <p className="min-w-0 text-sm leading-tight">
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-2">
+          <CallNowButton label="Call" showNumber={false} className="isolate shrink-0 rounded-xl px-4 text-sm shadow-none" />
+          <p className="hidden min-w-0 text-sm leading-tight sm:block">
             {summary.state === "fare" && summary.priceGBP != null ? (
               <>
                 <span className="block text-xs text-muted">Starting from</span>
@@ -154,7 +160,7 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
           <button
             type="button"
             onClick={open}
-            className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-white"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-lime px-2 text-sm font-bold text-navy sm:flex-none sm:px-5"
           >
             {ctaText} <ArrowRight aria-hidden className="size-4" />
           </button>
@@ -173,7 +179,7 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
               Request this flight
             </h2>
             <p className="mt-0.5 text-sm text-muted">
-              {summary.routeLabel} · {summary.tripLabel} · {summary.cabinLabel}
+              {summary.routeLabel} · {summary.tripLabel} · {cabinLabel[requestedFlight.cabin]}
             </p>
           </div>
           <button type="button" onClick={close} aria-label="Close" className="flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-mist">
@@ -181,7 +187,7 @@ export default function QuoteActions({ summary, flight }: { summary: QuoteSummar
           </button>
         </div>
         <div className="px-5 py-6 sm:px-7">
-          {openCount > 0 && <FlightEnquiryForm key={openCount} flight={flight} passengers={DEFAULT_PAX} prefill={prefill} />}
+          {openCount > 0 && <FlightEnquiryForm key={openCount} flight={requestedFlight} passengers={DEFAULT_PAX} prefill={prefill} />}
         </div>
       </dialog>
     </>

@@ -1,3 +1,5 @@
+import FlightPlanning from "@/components/flight-details/FlightPlanning";
+import PageHeading from "@/components/layout/PageHeading";
 import FlightHeroImage from "@/components/flights/FlightHeroImage";
 ﻿import Image from "next/image";
 import Link from "next/link";
@@ -52,9 +54,9 @@ export default function CampaignLanding() {
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-deep/85 via-navy-deep/65 via-52% to-navy-deep/25 lg:bg-gradient-to-r lg:from-navy-deep/92 lg:via-navy-deep/65 lg:to-transparent" />
         <div className="container-site grid content-center gap-4 py-5 sm:min-h-80 sm:py-6 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-8">
           <div className="grid min-w-0 gap-2.5">
-            <h1 id="campaign-title" className="max-w-xl font-display text-[clamp(2rem,4.1vw,4.4rem)] leading-[1.02] tracking-tight">
+            <PageHeading id="campaign-title" className="max-w-xl font-display text-[clamp(2rem,4.1vw,4.4rem)] leading-[1.02] tracking-tight">
               {hero.title} <span className="whitespace-nowrap text-lime">{hero.accent}</span>
-            </h1>
+            </PageHeading>
             <p className="max-w-md text-sm leading-5 text-white/95 sm:text-base sm:leading-6">
               From beach breaks to visits back home, tell our UK team where you want to go and when.
             </p>
@@ -224,6 +226,7 @@ export default function CampaignLanding() {
         )}
       </section>
 
+      <FlightPlanning href={quoteHref} region="caribbean" place="the Caribbean" />
       <FaqSection
         id="caribbean-faqs-title"
         eyebrow="FAQs"

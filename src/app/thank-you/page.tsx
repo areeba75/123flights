@@ -1,3 +1,4 @@
+import PageHeading from "@/components/layout/PageHeading";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, Phone } from "lucide-react";
@@ -23,7 +24,7 @@ export default function ThankYouPage() {
       <div className="container-site">
         <div className="mx-auto max-w-2xl rounded-3xl bg-white p-8 text-center shadow-sm sm:p-12">
           <CheckCircle2 aria-hidden className="mx-auto size-14 text-primary" />
-          <h1 className="mt-4 font-display text-4xl sm:text-5xl">Enquiry received</h1>
+          <PageHeading className="mt-4 font-display text-4xl sm:text-5xl">Enquiry received</PageHeading>
           <p className="mt-3 text-lg text-muted">Thank you. Your enquiry is with our team.</p>
 
           <ol className="mx-auto mt-8 grid max-w-md gap-3 text-left">
